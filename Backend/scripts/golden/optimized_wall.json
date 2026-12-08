@@ -182,17 +182,20 @@
   "Fighter 10"
  ],
  "class_feat_tax_dict": {
+  "Alertness": [
+   "uncanny alertness"
+  ],
   "Toughness": [
    "reverse-feint"
   ]
  },
  "class_feats": [
-  "Murderer's Circle",
   "Demon Hunter",
+  "Alertness",
   "Snapping Turtle Style",
   "Toughness",
   "Shield Focus",
-  "Craft Construct"
+  "Healer's Mercy"
  ],
  "class_feature_changes_dict": {
   "armored confidence (ex)": {
@@ -492,15 +495,6 @@
     }
    ]
   },
-  "Solo Maneuvers": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "cmb",
-     "text": "+1 on combat maneuver checks against, and +1 to CMD against, an opponent you alone threaten"
-    }
-   ]
-  },
   "Strength of a Warrior (con)": {
    "changes": [
     {
@@ -542,6 +536,20 @@
    "name": "Crane Style: Effect: fighting defensively costs only [[-2]] on attack rolls instead of the normal penalty, and grants an additional +[[1]] dodge bonus to AC while fighting defensively or using total defense",
    "tier": "A"
   },
+  "Death From Above": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "5",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Death from Above: When you charge an opponent from higher ground, or from above while flying: +5 on attack rolls (in place of the charge and higher-ground bonuses)."
+  },
   "Demon Hunter": {
    "default": false,
    "modifiers": [
@@ -572,23 +580,18 @@
   "E-Kat 3",
   "Creation 2",
   "Sphere 1",
-  "Sphere 2",
-  "Profession 1"
+  "Sphere 2"
  ],
  "feats": [
   "Animal Affinity",
   "Ass Pull",
   "It Just Works",
   "Double Down",
-  "Demonologist",
+  "Tandem Trip",
   "Extra Combat Talent (Active Defense / Sacrificial Shield)",
-  "Extra Combat Talent (Punch Block)",
-  "Multi Talented"
+  "Extra Combat Talent (Punch Block)"
  ],
  "feats_feat_tax_dict": {
-  "Demonologist": [
-   "demon grafter"
-  ],
   "Extra Combat Talent (Active Defense / Sacrificial Shield)": [
    "Extra Combat Talent"
   ],
@@ -630,7 +633,7 @@
  "flaw_feats": [
   "Two-Weapon Defense"
  ],
- "formatted_bio": "Zoé Bertin\n- Alignment: Lawful Good\n- Deity: Iomedae\n- Race: Orc\n- Class: Level 11 Fighter\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Str\n- Homeland: Tal-falko\n\nVocation\n- Profession: Scullery Hand (rank 9)\n- Profession: Margin Scribbler (rank 10)\n- Profession: Assassin (rank 7)\n- Known for: Stonemasonry\n- Training: An excellent trainer who taught them Run, Feint Partner, Polearm Expertise (combat)\n- Training: An excellent trainer who taught them Diving Strike, Solo Maneuvers, Blade of Terror\n- Training: An excellent (Spheres) trainer who taught them Interposing Shield, Flexible Cover, Forced Rebound, Catch Blade, Jarring Block, Quaking Block\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Poor Household\n- 3 Younger Sisters\n\nPersonality\n- Personality: Genuine, Impressive, Distant\n- Mannerisms: Scratches head, Puts hands in pockets, Crouches\n- Flaws: Racial Distrust\n\nAppearance\n- Hair: Straight Brown\n- Eyes: Amber\n- Build: Thin",
+ "formatted_bio": "Zoé Bertin\n- Alignment: Lawful Good\n- Deity: Iomedae\n- Race: Orc\n- Class: Level 11 Fighter\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Str\n- Homeland: Tal-falko\n\nVocation\n- Profession: Scullery Hand (rank 9)\n- Profession: Margin Scribbler (rank 10)\n- Profession: Assassin (rank 7)\n- Known for: Stonemasonry\n- Training: An excellent trainer who taught them Lost Legacy, Discipline Mastery, Janni Style\n- Training: An excellent trainer who taught them Death From Above, Mocking Dance, Arisen\n- Training: An excellent (Spheres) trainer who taught them Interposing Shield, Flexible Cover, Forced Rebound, Catch Blade, Jarring Block, Quaking Block\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Genuine, Impressive, Distant\n- Mannerisms: Scratches head, Puts hands in pockets, Crouches\n- Flaws: Racial Distrust\n\nAppearance\n- Hair: Straight Brown\n- Eyes: Amber\n- Build: Thin\n\nStory Hooks\n- Lost Legacy: Has a family with claim to an inherited title or position that no longer belongs to them, or has the Dishonored Family background\n- Arisen: You must have been slain and brought back from the dead",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 5159,
@@ -645,30 +648,30 @@
  "height_number": "7'2\"",
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
+  "Alertness": "You often notice things that others might miss",
   "Animal Affinity": "You are skilled at working with animals and mounts",
+  "Arisen": "Escaping death strengthened your bond to life, but fills you with a need for answers",
   "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-  "Blade of Terror": "You have learned to blend the fearsome arts of the dread with your mind blade. you may use your mind blade to deliver your terrors as if you had used your devastating touch, and you may add half your soulknife level (rounded down) to your dread level to determine saving throws for your terrors. additionally, anytime you successfully use a fear effect (either through a terror or a manifested power) you may regain your psychic strike as a free action once per round.",
-  "Craft Construct": "You can create construct creatures like golems",
   "Crane Style": "Your unarmed fighting techniques blend poise with graceful defense",
+  "Death From Above": "You allow gravity to add extra force to your charges",
   "Demon Hunter": "You are well-versed in demonic lore",
-  "Demonologist": "You have immersed yourself deeply in studies of the nature of the Abyss and its inhabitants",
-  "Diving Strike": "With a tremendous dive, you can both move and attack your foe. when you charge, you may make both a bull rush and a basic melee attack, in that order.",
+  "Discipline Mastery": "Youve learned to use certain skills in reference to your martial ability with practiced ease. you may take 10 on skill checks made with any associated skill of a discipline you possess (with 8 or more ranks) without increasing the time needed to make the check, even if combat or distractions would otherwise prevent you from doing so.",
   "Double Down": "Double permanent E-Kat acquisition.",
   "Extra Combat Talent": "Your knowledge of combat is easily expanded.\n\nBenefit: Gain an additional sphere or a talent from a combat sphere you possess.\n\nSpecial: You may take this feat multiple times. The effects stack.",
   "Extra Combat Talent (Active Defense / Sacrificial Shield)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Active Defense (Shield): If you are using a shield and you are attacked by a creature you are aware of while not flat-footed, you may spend an attack of opportunity to increase your shield bonus to AC against that attack by +2. This decision must be made before the roll is made. For every 4 points of base attack bonus you p\n- Sacrificial Shield (Shield): You may spend an immediate action to redirect the damage from a successful attack against you to your shield. This action is taken after the result of the attack roll is known but before the damage is revealed. Attacks that do not target you directly or which do not deal hit point damage cannot be r",
   "Extra Combat Talent (Punch Block)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Punch Block (Shield): When you use your active defense, you may choose to make an attack roll as if making a shield bash and must use the result of this attack in place of your AC for resolving the attack, even if lower. You must be capable of making shield bash attacks with the shield to use this ability.  Note: Punch B",
-  "Feint Partner": "A little diversion is all you need to slip through your foe's defenses",
+  "Healer's Mercy": "Sometimes a creature is beyond your ability to heal, but you know how to grant them a swift and painless death. when you use a coup de grace action, you can substitute a heal check in place of the normal damage roll for your weapon, but still use your weapons normal critical multiplier. in addition, if the creature you are coup de gracing has regeneration of a type that can be overcome, you suppress that creatures regeneration for the duration of the round in which you coup de grace them",
   "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
+  "Janni Style": "Your whirling fighting technique makes you difficult to hit",
+  "Lost Legacy": "What once belonged to your family shall be yours again",
+  "Mocking Dance": "You do a little dance that mocks your foe and entertains the crowd",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Murderer's Circle": "After savaging your foe, you circle like a hunter ready for the kill",
-  "Polearm Expertise (combat)": "Your expertise with reach weapons lets you strike foes that are adjacent to you. Normal You cannot strike an enemy that is adjacent to you while wielding a reach weapon. as a free action, you can shorten your grip on a reach weapon that you are proficient with to use it against adjacent targets. while doing so, the weapon does not have reach, instead threatening the area for a normal melee weapon. you have a 2 penalty on attack rolls while using this feat. you can use another free action to return to the normal grip and reach.",
-  "Run": "You are swift of foot",
   "Shield Focus": "You are skilled at def lecting blows with your shield",
   "Snapping Turtle Style": "Your deft unarmed style allows you to shield your body from harm",
-  "Solo Maneuvers": "You fight best when you're on your own",
   "Spheres Mentor": "<strong>Spheres funded:</strong> Shield (Might)<br><br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent > Extra Combat Talent<br><br>Interposing Shield (Shield)<br>Flexible Cover (Shield)<br>Forced Rebound (Shield)<br>Catch Blade (Shield)<br>Jarring Block (Shield)<br>Quaking Block (Shield)",
   "Strength of a Warrior (con)": "Your muscle bound body shirks off blows with ease, your tough hide and muscles deflect arrows like thick armor",
   "Strength of a Warrior (str)": "Your muscle bound body shirks off blows with ease, your tough hide and muscles deflect arrows like thick armor",
+  "Tandem Trip": "You know how to work together to trip your foes",
   "Toughness": "You have enhanced physical stamina",
   "Two-Weapon Defense": "You are skilled at defending yourself while dual-wielding",
   "Two-Weapon Fighting": "You can fight with a weapon wielded in each of your hands You can make one extra attack each round with the secondary weapon"
@@ -1030,7 +1033,7 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "dead mother, loving father, raised in a poor household",
+ "parents": "loving mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Genuine",
   "Impressive",
@@ -1109,6 +1112,7 @@
     "Use Magic Device",
     "Perception"
    ],
+   "buff_ranks": 9,
    "cap": 10,
    "name": "Scullery Hand",
    "rank15_abilities": [],
@@ -1145,7 +1149,8 @@
     }
    ],
    "ranks": 9,
-   "skill_label": "Profession (Scullery Hand)"
+   "skill_label": "Profession (Scullery Hand)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "scholar",
@@ -1156,6 +1161,7 @@
     "Diplomacy",
     "Appraise"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Margin Scribbler",
    "rank15_abilities": [],
@@ -1200,7 +1206,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Margin Scribbler)"
+   "skill_label": "Profession (Margin Scribbler)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1210,6 +1217,7 @@
     "Craft",
     "Knowledge (local)"
    ],
+   "buff_ranks": 7,
    "cap": 10,
    "name": "Assassin",
    "rank15_abilities": [],
@@ -1246,7 +1254,8 @@
     }
    ],
    "ranks": 7,
-   "skill_label": "Profession (Assassin)"
+   "skill_label": "Profession (Assassin)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1326,7 +1335,7 @@
  "shield_weight": "15 lbs.",
  "skill_rank_budget": 52,
  "skill_ranks": {
-  "acrobatics": 3,
+  "acrobatics": 4,
   "appraise": 3,
   "bluff": 4,
   "climb": 0,
@@ -1334,31 +1343,31 @@
   "diplomacy": 0,
   "disable device": 0,
   "disguise": 0,
-  "escape artist": 7,
+  "escape artist": 4,
   "fly": 1,
-  "handle animal": 5,
-  "heal": 1,
+  "handle animal": 4,
+  "heal": 5,
   "intimidate": 0,
   "knowledge arcana": 2,
-  "knowledge dungeoneering": 7,
+  "knowledge dungeoneering": 3,
   "knowledge engineering": 0,
   "knowledge geography": 2,
   "knowledge history": 3,
   "knowledge local": 0,
   "knowledge nature": 0,
-  "knowledge nobility": 4,
-  "knowledge planes": 0,
+  "knowledge nobility": 3,
+  "knowledge planes": 6,
   "knowledge religion": 0,
   "linguistics": 0,
   "perception": 0,
-  "perform": 2,
+  "perform": 3,
   "profession": 0,
   "ride": 0,
   "sense motive": 0,
   "sleight of hand": 0,
   "spellcraft": 0,
   "stealth": 2,
-  "survival": 6,
+  "survival": 3,
   "swim": 0,
   "use magic device": 0
  },
@@ -1455,18 +1464,19 @@
   "(Trainer 3 - Spheres)"
  ],
  "trainer_feat_tax_dict": {
-  "Solo Maneuvers": [
-   "betraying blow"
+  "Janni Style": [
+   "janni tempest",
+   "janni rush"
   ],
   "Spheres Mentor": []
  },
  "trainer_feats": [
-  "Run",
-  "Feint Partner",
-  "Polearm Expertise (combat)",
-  "Diving Strike",
-  "Solo Maneuvers",
-  "Blade of Terror",
+  "Lost Legacy",
+  "Discipline Mastery",
+  "Janni Style",
+  "Death From Above",
+  "Mocking Dance",
+  "Arisen",
   "Spheres Mentor"
  ],
  "weapon_enhancement_bonus": 2,
@@ -1481,5 +1491,5 @@
  "weight_number": 340,
  "wis": 9,
  "younger_brothers": " you have 0 younger brothers",
- "younger_sisters": " you have 3 younger sisters"
+ "younger_sisters": " you have 0 younger sisters"
 }

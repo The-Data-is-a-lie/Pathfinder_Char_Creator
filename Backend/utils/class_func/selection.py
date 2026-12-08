@@ -45,7 +45,11 @@ from .pipeline import phase
 
 # The keys a `selection` object may carry. Anything else is reported rather than ignored: an
 # unrecognised key is almost always a misspelled one, and silence would read as "honoured".
-REQUEST_KEYS = ('classes', 'stat_priority', 'schools', 'spheres', 'path_of_war', 'feats', 'build')
+REQUEST_KEYS = ('classes', 'stat_priority', 'schools', 'spheres', 'path_of_war', 'feats', 'build',
+                'class_options')
+
+# Capabilities `options()` advertises under `features` (see the comment there).
+FEATURES = ('random_class_rows', 'field_report', 'profession_buff_ranks')
 
 # A3: an ordered list of one to four classes, the first being the primary.
 MAX_PINNED_CLASSES = 4
@@ -79,6 +83,16 @@ def _norm(value):
     text = str(value if value is not None else '').lower()
     text = text.replace("'", '').replace('’', '').replace('-', ' ').replace('_', ' ')
     return re.sub(r'\s+', ' ', text).strip()
+
+
+def _open_class_group(name):
+    """'' for a class row left on plain Random, the family token for a "random <group>" row,
+    or None when the row names a class. Read from the same token table ``util.chooseClass`` uses,
+    so the main dialog's dropdown and a class row accept exactly the same entries."""
+    from utils.util import slug, _RANDOM_SENTINELS, group_tokens
+    if name is None or slug(name) in _RANDOM_SENTINELS:
+        return ''
+    return group_tokens().get(_norm(name))
 
 
 def _as_list(value):
@@ -140,6 +154,20 @@ def _resolve_classes(character, raw):
             name, level_raw = item.get('name'), item.get('level')
         else:
             name, level_raw = item, None
+        open_group = _open_class_group(name)
+        if open_group is not None:
+            # A row left on Random: it holds a place (and may fix a level) but names no class yet.
+            # `roll_open_classes` fills it at the chooser, so this phase still draws nothing.
+            if len(out) >= MAX_PINNED_CLASSES:
+                unmet(character, f'{label}: {name}',
+                      f'a character is built from at most {MAX_PINNED_CLASSES} classes')
+                continue
+            level = _as_level(level_raw)
+            if level_raw not in (None, '') and level is None:
+                unmet(character, f'{label}.level: {level_raw}',
+                      'a class level is a whole number of 1 or more; the level was left to the roll')
+            out.append({'name': None, 'roll': open_group, 'level': level})
+            continue
         key = known.get(_norm(name))
         if key is None:
             unmet(character, f'{label}: {name}', 'no class by that name')
@@ -367,10 +395,11 @@ def phase_selection(character, request):
         'path_of_war': _resolve_path_of_war(character, request.get('path_of_war')),
         'feats': _resolve_feats(character, request.get('feats')),
         'build': _resolve_build(character, request.get('build')),
+        'class_options': _resolve_class_options(request.get('class_options')),
     }
     schools, martial = plan['schools'], plan['path_of_war']
     pinned_anything = (plan['classes'] or plan['stat_priority'] or plan['spheres'] or plan['feats']
-                       or plan['build']
+                       or plan['build'] or plan['class_options']
                        or schools['specialty'] or schools['preferred'] or schools['opposition']
                        or martial['disciplines'] or martial['paths'] is not None)
     if pinned_anything:
@@ -382,6 +411,50 @@ def phase_selection(character, request):
 # --------------------------------------------------------------------------- #
 def _plan(character):
     return getattr(character, 'selection', None) or None
+
+
+def roll_open_classes(character):
+    """Give every class row that was left on Random a class, in place, in row order.
+
+    Called by ``util.select_classes`` -- the chooser, which is where every draw a pin replaces or
+    adds belongs -- immediately before it reads ``pinned_classes``. A plan with no open row is
+    untouched and nothing is drawn, so a request that names every class behaves exactly as before.
+
+    An open row draws from the rollable pool (or one class family, for a "random <group>" row)
+    with the same guards the random multiclass roll applies: no class twice, at most one Path of
+    War and one Spheres class, at most ``MAX_CASTER_CLASSES`` casters. A row with nothing left to
+    draw is dropped and reported.
+
+    THE FAMILY ROWS DRAW FIRST, whatever order the rows are in. A plain Random row can land on a
+    Path of War class, and a character has room for one: drawn in row order, "Random, then Random
+    Path of War" would sometimes leave the second row nothing legal to roll. The rows keep their
+    places in the list either way -- only the order of the draws changes.
+    """
+    plan = _plan(character)
+    if not plan or not any(row['name'] is None for row in plan['classes']):
+        return
+    import random
+    from utils.util import _available_class_pool, _group_pool, _prune_class_pool, _is_caster
+
+    rows = plan['classes']
+    names = [row['name'] for row in rows]                # filled in place; None = still open
+    open_rows = [index for index, row in enumerate(rows) if row['name'] is None]
+    for index in sorted(open_rows, key=lambda i: (not rows[i]['roll'], i)):
+        row = rows[index]
+        taken = [name for name in names if name is not None]
+        pool = (_group_pool(character, row['roll']) if row['roll']
+                else _available_class_pool(character))
+        for name in taken:
+            pool = _prune_class_pool(pool, name)
+        if sum(1 for name in taken if _is_caster(character, name)) >= MAX_CASTER_CLASSES:
+            pool = [name for name in pool if not _is_caster(character, name)]
+        if not pool:
+            unmet(character, f'classes[{index}]: random {row["roll"]}'.rstrip(),
+                  'no class left to roll for this row beside the others')
+            continue
+        names[index] = random.choice(pool)
+    plan['classes'] = [{'name': name, 'level': row['level']}
+                       for name, row in zip(names, rows) if name is not None]
 
 
 def pinned_classes(character):
@@ -431,6 +504,55 @@ def pinned_feats(character):
     """Pinned feat names in pin order, spelled as the feat data spells them."""
     plan = _plan(character)
     return list(plan['feats']) if plan else []
+
+
+def _option_key(name):
+    from . import names
+    return names.norm(name)
+
+
+def _resolve_class_options(raw):
+    """Pinned class options (a discovery, an arcana, a wild talent, a combat style), as written.
+
+    A list of names, or {bucket: name or [names]}: the bucket is only a label for the client, the
+    name is what is matched. Nothing is judged here: the character's classes are not rolled yet,
+    and whether an option is legal is decided by the chooser that offers it. A pin no chooser
+    took is reported by `report_class_options`."""
+    if isinstance(raw, dict):
+        raw = [name for value in raw.values() for name in _as_list(value)]
+    out = []
+    for name in _as_list(raw):
+        if str(name).strip() and str(name).strip() not in out:
+            out.append(str(name).strip())
+    return out
+
+
+def take_pinned_option(character, offered):
+    """The first of `offered` (a chooser's legal options, as its data spells them) that a pin
+    names, or None. Deterministic and draws nothing, so an unpinned character is untouched."""
+    plan = _plan(character)
+    if not plan or not plan.get('class_options'):
+        return None
+    wanted = {_option_key(name) for name in plan['class_options']}
+    taken = getattr(character, 'class_options_chosen', None) or ()
+    hits = sorted(option for option in offered if _option_key(option) in wanted and _option_key(option) not in taken)
+    return hits[0] if hits else None
+
+
+def note_class_option(character, choice):
+    """Record a class option the character chose (`requirements.Facts.options` reads the set)."""
+    character.__dict__.setdefault('class_options_chosen', set()).add(_option_key(choice))
+
+
+def report_class_options(character):
+    """Report every pinned class option no chooser took. Called once, after the class-option
+    choosers have run and before feats are chosen."""
+    plan = _plan(character)
+    taken = getattr(character, 'class_options_chosen', None) or ()
+    for name in (plan or {}).get('class_options') or []:
+        if _option_key(name) not in taken:
+            unmet(character, f'class_options: {name}',
+                  'not taken: no class this character has offers it, or its requirement is not met')
 
 
 def pinned_build(character):
@@ -599,6 +721,12 @@ def options(character):
         # must check before sending the key: a backend from before it would treat the flag as one
         # of the positional inputs.
         'blank': True,
+        # What this backend does beyond the request keys, so a client can adapt without probing:
+        # `random_class_rows` -- a `classes` entry may be "random" or "random <group>";
+        # `field_report` -- a missed race / class / region / alignment / deity is reported in
+        # `selection_report`; `profession_buff_ranks` -- `profession_ranks` rows split
+        # `buff_ranks` from `skill_ranks`, and profession feats are no longer in `feats`.
+        'features': list(FEATURES),
         'keys': list(REQUEST_KEYS),
         'limits': {'max_classes': MAX_PINNED_CLASSES, 'max_caster_classes': MAX_CASTER_CLASSES,
                    'max_level': MAX_CHARACTER_LEVEL},

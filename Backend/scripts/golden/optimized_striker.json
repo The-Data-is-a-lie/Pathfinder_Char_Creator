@@ -123,6 +123,9 @@
     "Active modifiers": "Roll-based E-Kat bonuses are multiplied by 3 (Very Lucky Boy).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
+   "Actions (Purchased)": {
+    "Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
+   },
    "Feats Not Taken (reference)": {
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
     "Feat: Luck God": "[+4 Luck] All E-Kat costs (excluding the 99 tier and purchasing new Luck Traits) are cut in half; you gain a +2 bonus to all saves, attacks, ability checks, skill checks, AC, and Caster Level Checks. You gain a +4 Luck, and once per day can force a reroll in your favor.",
@@ -195,14 +198,8 @@
   "Fighter 16"
  ],
  "class_feat_tax_dict": {
-  "Endurance": [
-   "altitude affinity",
-   "cold celerity",
-   "diehard",
-   "drunken brawler"
-  ],
-  "Lightning Reflexes": [
-   "improved lightning reflexes"
+  "Great Fortitude": [
+   "improved great fortitude"
   ],
   "Martial Training I (Roaring Mouse)": [
    "Martial Training II (Roaring Mouse)"
@@ -219,15 +216,15 @@
   ]
  },
  "class_feats": [
-  "Endurance",
-  "Nemesis",
-  "Dark Allure",
+  "Dirgesinger",
+  "Explorer",
   "Martial Training I (Roaring Mouse)",
   "Martial Training III (Roaring Mouse)",
   "Martial Training V (Roaring Mouse)",
-  "Toughness",
-  "Lightning Reflexes",
-  "Vital Strike"
+  "Great Fortitude",
+  "Run",
+  "Vital Strike",
+  "Blinding Critical"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -259,6 +256,9 @@
     "99 E-Kats: survive anything": "You may exchange 99 E-Kats to survive anything.",
     "Active modifiers": "Roll-based E-Kat bonuses are multiplied by 3 (Very Lucky Boy).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
+   },
+   "Actions (Purchased)": {
+    "Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
    },
    "Feats Not Taken (reference)": {
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
@@ -438,37 +438,15 @@
   "profession": 1,
   "story": 4,
   "teamwork": 0,
-  "trainer": 8
+  "trainer": 7
  },
  "feat_changes_dict": {
-  "Improved Drag": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "cmb",
-     "text": "+2 on combat maneuver checks made to drag a foe."
-    },
-    {
-     "target": "cmd",
-     "text": "+2 to CMD when an opponent tries to drag you."
-    }
-   ]
-  },
   "Mobility": {
    "changes": [],
    "contextNotes": [
     {
      "target": "ac",
      "text": "+4 dodge bonus to AC against attacks of opportunity provoked by moving out of or within a threatened area; lost when you lose your Dex bonus to AC."
-    }
-   ]
-  },
-  "Necromantic Affinity": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "allSavingThrows",
-     "text": "+2 bonus on saving throws to resist spells/effects that use negative energy, cause negative levels, or cause ability damage/drain/penalties."
     }
    ]
   },
@@ -493,28 +471,6 @@
   }
  },
  "feat_conditionals_dict": {
-  "Disorienting Maneuver": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "circumstance"
-    },
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "circumstance"
-    }
-   ],
-   "name": "Disorienting Maneuver: After tumbling through an opponent's space with Acrobatics, +2 circumstance on attack rolls vs that opponent (and +4 circumstance on a trip CMB) until your next turn."
-  },
   "Furious Focus": {
    "default": false,
    "modifiers": [
@@ -541,47 +497,53 @@
   "Creation 1",
   "Creation 2",
   "Feat 1",
-  "Feat 3",
-  "Profession 1"
+  "Feat 3"
  ],
  "feats": [
-  "Combat Reflexes",
+  "Endurance",
   "Ass Pull",
   "Lucky Boy",
   "Middle Finger",
   "It Just Works",
   "Very Lucky Boy",
-  "Noble Scion",
-  "Iron Will",
-  "Vicious Stomp",
-  "Blind-Fight",
-  "Multi Talented"
+  "Lightning Reflexes",
+  "Combat Reflexes",
+  "Lunge",
+  "Deflect Arrows"
  ],
  "feats_feat_tax_dict": {
   "Combat Reflexes": [
-   "bodyguard",
-   "in harm's way",
-   "panther style",
-   "pin down",
-   "porcupine defense",
-   "stand still",
-   "steady engagement"
+   "bodyguard"
   ],
-  "Iron Will": [
-   "courage in numbers",
-   "improved iron will",
-   "stoic",
-   "witchbreaker"
+  "Endurance": [
+   "altitude affinity",
+   "cold celerity",
+   "diehard",
+   "drunken brawler",
+   "fast healer",
+   "stalwart",
+   "survivor"
+  ],
+  "Lightning Reflexes": [
+   "improved lightning reflexes"
+  ],
+  "Lunge": [
+   "monkey lunge"
   ]
  },
  "flavor_feat_tax_dict": {
-  "Step Up": [
-   "following step",
-   "step up and strike"
+  "Mobility": [
+   "circling offense",
+   "landing roll",
+   "sidestep",
+   "spring attack",
+   "wand dancer",
+   "whirlwind attack",
+   "improved sidestep"
   ]
  },
  "flavor_feats": [
-  "Step Up"
+  "Mobility"
  ],
  "flaw": [
   "Motion Sickness",
@@ -612,21 +574,22 @@
   }
  },
  "flaw_feat_tax_dict": {
-  "Mobility": [
-   "circling offense",
-   "combat patrol",
-   "landing roll",
-   "sidestep",
-   "spring attack",
-   "wand dancer",
-   "whirlwind attack"
+  "Iron Will": [
+   "courage in numbers",
+   "improved iron will",
+   "stoic",
+   "witchbreaker",
+   "exorcist's rebuttal"
+  ],
+  "Weapon Specialization": [
+   "point-blank master"
   ]
  },
  "flaw_feats": [
-  "Run",
-  "Mobility"
+  "Iron Will",
+  "Prone Shooter"
  ],
- "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Torag\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: Keep Away Fighter\n- Tactics: Holds the edge of its threatened area and makes entering it cost an attack -- or a trip, with more attacks when the target stands. Generates most of its damage off-turn, converting enemy movement into free hits while allies shoot over its zone.\n- Stat Focus: Str\n- Disciplines: Roaring Mouse\n- Homeland: Tal-falko\n\nVocation\n- Profession: Master Enchanter (rank 10)\n- Profession: Lamp Lighter (rank 10)\n- Profession: Grand Lorekeeper (rank 3)\n- Profession: Watch Underling (rank 8)\n- Known for: Cooking\n- Training: An average trainer who taught them Disorienting Maneuver, Urban Tracking\n- Training: An average trainer who taught them Shadow Strike, Catch Off-Guard\n- Training: An average trainer who taught them Improved Drag, Necromantic Affinity\n- Training: An average trainer who taught them Lastwall Phalanx, Cooperative Crafting\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Poor Household\n- 1 Older Brother\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Touseled Blond\n- Eyes: Hazel\n- Build: Gap-toothed",
+ "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Torag\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: Keep Away Fighter\n- Tactics: Holds the edge of its threatened area and makes entering it cost an attack -- or a trip, with more attacks when the target stands. Generates most of its damage off-turn, converting enemy movement into free hits while allies shoot over its zone.\n- Stat Focus: Str\n- Disciplines: Roaring Mouse\n- Homeland: Tal-falko\n\nVocation\n- Profession: Master Enchanter (rank 10)\n- Profession: Lamp Lighter (rank 10)\n- Profession: Grand Lorekeeper (rank 3)\n- Profession: Watch Underling (rank 8)\n- Known for: Cooking\n- Training: A terrible trainer who taught them Recover Senses\n- Training: An excellent trainer who taught them Accursed, Wind Stance, Exotic Weapon Proficiency\n- Training: An excellent trainer who taught them Shield Wall, Fearsome Barricade, Two-Handed Thrower\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Middle Income Household\n- 2 Older Brothers\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Touseled Blond\n- Eyes: Hazel\n- Build: Gap-toothed\n\nStory Hooks\n- Explorer: You must have crossed at least 30 miles of wilderness without map\n- Accursed: You must carry a curse that can be lifted only by a quest or similar great undertaking\n- Fearsome Barricade: Has earned standing 20 with the Ulfen Guard",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 3002,
@@ -641,20 +604,21 @@
  "height_number": "5'10\"",
  "hero_points": 3,
  "homebrew_feat_desc_dict": {
+  "Accursed": "Your curse weighs down your soul like a millstone around your neck",
   "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-  "Blind-Fight": "You are skilled at attacking opponents that you cannot clearly perceive",
-  "Catch Off-Guard": "Foes are surprised by your skilled use of unorthodox and improvised weapons",
+  "Blinding Critical": "Your critical hits blind your opponents",
   "Combat Reflexes": "You can make additional attacks of opportunity",
-  "Cooperative Crafting": "Your assistance makes item crafting far more efficient",
-  "Dark Allure": "Those you have Claimed by become distracted by your presence. Special Characters with the Dark Authority feat cannot take this feat. creatures claimed by you take a penalty on attack rolls against creatures other than you equal to the number of creatures you currently have claimed.",
-  "Disorienting Maneuver": "Your erratic movements disorient your opponent",
+  "Deflect Arrows": "You can knock arrows and other projectiles off course, preventing them from hitting you",
+  "Dirgesinger": "You have learned to affect the undead with your bardic power. you may affect undead with your bardic performances as though they were not immune to mind-affecting abilities. mindless undead remain immune to your performances.",
   "Endurance": "Harsh conditions or long exertions do not easily tire you",
+  "Exotic Weapon Proficiency": "Choose one type of exotic weapon, such as the spiked chain or whip You understand how to use that type of exotic weapon in combat, and can utilize any special tricks or qualities that exotic weapon might allow",
+  "Explorer": "You dream of discovering new vistas",
+  "Fearsome Barricade": "Your wrath is as potent a barrier as your blades",
   "Furious Focus": "Even in the midst of fierce and furious blows, you can find focus in the carnage and your seemingly wild blows strike home",
   "Great Fortitude": "You are resistant to poisons, diseases, and other maladies",
-  "Improved Drag": "You are skilled at dragging foes around the battlefield",
+  "Improved Critical": "Attacks made with your chosen weapon are quite deadly",
   "Iron Will": "You are more resistant to mental effects",
   "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
-  "Lastwall Phalanx": "When battling the terrifying hordes of Belkzen, you find strength in your shield brothers and sisters",
   "Lightning Reflexes": "You have faster ref lexes than normal",
   "Lucky Boy": "E-Kat (roll based) bonuses are doubled.",
   "Lunge": "You can strike foes that would normally be out of reach",
@@ -667,18 +631,16 @@
   "Middle Finger": "Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
   "Mobility": "You can easily move through a dangerous melee",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Necromantic Affinity": "Long exposure to necromantic energies has granted you a small measure of resistance against them",
-  "Nemesis": "A past enemy seeks your ruin",
-  "Noble Scion": "You are a member of a proud noble family, whether or not you remain in good standing with your family",
+  "Prone Shooter": "While prone, you use the ground to stabilize your aim while using a crossbow or firearm",
+  "Reckless Offense": "You can shift your focus from defense to offense. when you use the attack action or full attack action in melee, you can take a penalty of 4 to your armor class and add a +2 bonus on your melee attack roll. the bonus on attack rolls and penalty to armor class last until the beginning of your next turn.",
+  "Recover Senses": "You quickly regain your senses when they are attacked. when you fail a save against an effect that causes you to become blinded, dazzled, deafened, or otherwise hinders your sense of sight or hearing, you can make a second save to negate the effect at the start of your next turn. only one additional save is allowed. if the effect does not allow a saving throw, its duration is halved instead (minimum of 1 round). this only applies to the effects that hinder your senses; any other effects such as damage, fear, or a different condition that accompanies the effect remain.",
   "Run": "You are swift of foot",
-  "Shadow Strike": "You accurately strike even those you cannot clearly see",
-  "Step Up": "You can close the distance when a foe tries to move away",
-  "Toughness": "You have enhanced physical stamina",
-  "Urban Tracking": "You can track down the location of missing persons or wanted individuals within communities. Normal A character without this feat can use Diplomacy to find out information about a particular individual, but each check takes 1d4+1 hours and doesnt allow effective trailing. Special A character with 5 ranks in Knowledge (local) gains a +2 bonus on the Diplomacy checks to gather information to use this feat. You can cut the time between Diplomacy checks to gather information in half (to 30 minutes per check rather than 1 hour), but you take a -5 penalty on the check. to find the trail of an individual or to follow it for 1 hour requires a diplomacy check to gather information. you must make another diplomacy check every hour of the search, as well as each time the trail becomes difficult to follow, such as when it moves to a different area of town. the dc of the check, and the number of checks required to track down your quarry, depends on the community size and the conditions. if you fail a diplomacy check, you can retry after 1 hour of questioning. the game master should roll the number of checks required secretly, so that the player doesnt know exactly how long the task will require.",
+  "Shield Wall": "You form a unified defense with those around you",
+  "Two-Handed Thrower": "You hurl weapons with both hands and with great force, sometimes using a whirling technique to send your weapon flying through the air at tremendous speeds",
   "Very Lucky Boy": "E-Kat (roll based) bonuses are increased to triple.",
-  "Vicious Stomp": "You take advantage of the moment to brutally kick an enemy when he is down",
   "Vital Strike": "You make a single attack that deals significantly more damage than normal",
-  "Weapon Focus": "Choose one type of weapon You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for the purposes of this feat"
+  "Weapon Focus": "Choose one type of weapon You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for the purposes of this feat",
+  "Wind Stance": "Your erratic movements make it difficult for enemies to pinpoint your location"
  },
  "inherents": {
   "cha": 0,
@@ -1010,11 +972,11 @@
    "target": 6
   },
   "trait_benefits": {
-   "Lucky Survivor": "Each Luck Point can reduce damage by 2 rather than one."
+   "E-Kat Exchange: Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
   },
   "trait_changes": {},
   "traits": [
-   "Lucky Survivor"
+   "E-Kat Exchange: Convenient Failure"
   ],
   "twist_fate_per_day": 0,
   "type": "Default",
@@ -1223,10 +1185,10 @@
  ],
  "mythic": null,
  "normal_feat_amount": 10,
- "older_brothers": " you have 1 older brothers",
+ "older_brothers": " you have 2 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, dead father, raised in a poor household",
+ "parents": "loving mother, dead father, raised in a middle income household",
  "personality_traits": [
   "Fervent",
   "Rebellious",
@@ -1305,6 +1267,7 @@
     "Craft",
     "Appraise"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Master Enchanter",
    "rank15_abilities": [],
@@ -1348,7 +1311,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Master Enchanter)"
+   "skill_label": "Profession (Master Enchanter)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "menial",
@@ -1359,6 +1323,7 @@
     "Profession",
     "Craft"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Lamp Lighter",
    "rank15_abilities": [],
@@ -1379,7 +1344,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Lamp Lighter)"
+   "skill_label": "Profession (Lamp Lighter)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1387,12 +1353,14 @@
    "associate_skills": [
     "Handle Animal"
    ],
+   "buff_ranks": 3,
    "cap": 10,
    "name": "Grand Lorekeeper",
    "rank15_abilities": [],
    "rank5_abilities": [],
    "ranks": 3,
-   "skill_label": "Profession (Grand Lorekeeper)"
+   "skill_label": "Profession (Grand Lorekeeper)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1402,6 +1370,7 @@
     "Sleight of Hand",
     "Profession"
    ],
+   "buff_ranks": 8,
    "cap": 10,
    "name": "Watch Underling",
    "rank15_abilities": [],
@@ -1445,7 +1414,8 @@
     }
    ],
    "ranks": 8,
-   "skill_label": "Profession (Watch Underling)"
+   "skill_label": "Profession (Watch Underling)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1527,7 +1497,7 @@
  "skill_rank_budget": 113,
  "skill_ranks": {
   "acrobatics": 0,
-  "appraise": 21,
+  "appraise": 17,
   "bluff": 0,
   "climb": 0,
   "craft": 3,
@@ -1538,7 +1508,7 @@
   "fly": 10,
   "handle animal": 3,
   "heal": 0,
-  "intimidate": 0,
+  "intimidate": 5,
   "knowledge arcana": 0,
   "knowledge dungeoneering": 0,
   "knowledge engineering": 10,
@@ -1557,7 +1527,7 @@
   "sense motive": 0,
   "sleight of hand": 3,
   "spellcraft": 3,
-  "stealth": 18,
+  "stealth": 17,
   "survival": 0,
   "swim": 0,
   "use magic device": 0
@@ -1620,9 +1590,6 @@
   "Furious Focus": [
    "dreadful carnage"
   ],
-  "Great Fortitude": [
-   "improved great fortitude"
-  ],
   "Weapon Focus": [
    "greater weapon focus",
    "weapon specialization",
@@ -1632,8 +1599,8 @@
  "story_feats": [
   "Weapon Focus",
   "Furious Focus",
-  "Great Fortitude",
-  "Lunge"
+  "Improved Critical",
+  "Reckless Offense"
  ],
  "str": 19,
  "teamwork_feat_labels": [],
@@ -1641,36 +1608,32 @@
  "total_level": 16,
  "total_rolled_hp": 150,
  "trainer_calibers": [
-  2,
-  2,
-  2,
-  2
+  1,
+  3,
+  3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
-  "(Trainer 1)",
+  "(Trainer 2)",
   "(Trainer 2)",
   "(Trainer 2)",
   "(Trainer 3)",
   "(Trainer 3)",
-  "(Trainer 4)",
-  "(Trainer 4)"
+  "(Trainer 3)"
  ],
  "trainer_feat_tax_dict": {
-  "Improved Drag": [
-   "greater drag",
-   "quick drag"
+  "Wind Stance": [
+   "lightning stance"
   ]
  },
  "trainer_feats": [
-  "Disorienting Maneuver",
-  "Urban Tracking",
-  "Shadow Strike",
-  "Catch Off-Guard",
-  "Improved Drag",
-  "Necromantic Affinity",
-  "Lastwall Phalanx",
-  "Cooperative Crafting"
+  "Recover Senses",
+  "Accursed",
+  "Wind Stance",
+  "Exotic Weapon Proficiency",
+  "Shield Wall",
+  "Fearsome Barricade",
+  "Two-Handed Thrower"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [

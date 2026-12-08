@@ -33,12 +33,17 @@ def language_chooser(character, skill_ranks=None):
         pool = bonus_language_pool(language_text, known)
         known += random.sample(pool, min(bonus_count, len(pool)))
 
+    # Kept on the character: a feat can ask for a language ("speaks Draconic"), and feats are
+    # chosen after this (`requirements.Facts.languages`).
+    character.languages_known = list(known)
     return known
 
 
 def automatic_languages(language_text):
     """Parse the race's guaranteed starting languages from its Languages blurb."""
-    match = re.search(r'begin play speaking (.*?)(?:\.|$)', language_text)
+    # "Gathlains speak Common and Sylvan." is the same statement as "begin play speaking ...":
+    # read only the second, a race worded the first way spoke Common and nothing else.
+    match = re.search(r'(?:begin play speaking|\bspeak) (.*?)(?:\.|$)', language_text)
     if not match:
         return ['Common']
     tokens = split_language_list(match.group(1))
@@ -77,7 +82,9 @@ def split_language_list(text):
     """Split 'Common, Dwarven, and Giant' style prose into clean name tokens."""
     text = re.sub(r'\([^)]*\)', '', text)  # drop parentheticals like "(understanding only)"
     tokens = re.split(r',|\band\b', text)
-    return [re.sub(r'\s+', ' ', token).strip(' .') for token in tokens]
+    # A list may close with "or" ("Terran, or Undercommon"). Only that leading word goes: "either
+    # Abyssal or Infernal" is one token, a choice `resolve_either` makes.
+    return [re.sub(r'^or\s+', '', re.sub(r'\s+', ' ', token).strip(' .')) for token in tokens]
 
 
 def is_prose(token):

@@ -4,7 +4,7 @@
  "alignment": "Neutral Good",
  "animal_companion": null,
  "appearance": [
-  "Spiky hair"
+  "Smooth skin"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"First Worlder\": {\n        \"source\": \"Inner Sea Magic pg. 35 Most summoners have a close connection to creatures from the farthest reaches of the planes. A few have a primal connection to nature, and their power is tied to the First World. It is not unusual for these summoners to associate with druids, for like druids, first worlders have a powerful tie to the natural world. Some first worlders are driven half-mad by the strange energies and intelligences that seep into their minds and bodies, though, and these poor souls are prone to lash out at loggers, druids, or innocent passersby without considering whether or not they are threats. A first worlder's eidolon usually resembles a fey creature or a plant monster, though some are fantastic otherworldly animals with exaggerated features. A first worlder has the following class features.\",\n        \"summon nature's ally (sp)\": \"  Starting at 1st level, a first worlder can cast summon nature's ally a number of times per day equal to 3 + his Charisma modifier. At levels where a summoner would gain a more powerful summon monster spell as a spell-like ability, he instead gains the equivalent summon nature's ally spell (at 19th level, he can use summon nature's ally IX or gate ). When a first worlder gains a summon nature's ally spell as a spell-like ability, he adds it to his class spell list (he must still select it as a spell known if he wants to cast it as an actual spell). This ability otherwise replaces the summon monster ability of a normal summoner.\",\n        \"fey summons (su)\": \"  At 3rd level, a first worlder adds the following creatures to the lists of what he can summon with his summon nature's ally spell-like ability: Summon nature's ally II : gremlin ( jinkin, pugwampi, or vexgit, see Bestiary 2). Summon nature's ally III : gremlin (nuglub, see Bestiary 2). Summon nature's ally IV : unicorn. Summon nature's ally V : pixie, satyr. Summon nature's ally VII : nymph.\",\n        \"eidolon\": \"  Instead of an outsider, a first worlder's eidolon has the fey creature type and the extraplanar subtype. Its statistics are changed from a standard eidolon as follows: Hit Dice : d6 Hit Die (instead of d10). BAB : Equal to 1/2 the eidolon's Hit Dice. Good/Bad Saves : The eidolon's good saves area always Reflex and Will. Skills : The eidolon's class skills are Acrobatics, Bluff, Climb, Craft, Diplomacy, Disguise, Escape Artist, Fly, Knowledge (geography), Knowledge (nature), Perception, Perform, Sense Motive, Sleight of Hand, Stealth, Swim, and Use Magic Device. Senses : The eidolon gains low-light vision instead of darkvision. The summoner can grant the eidolon darkvision 60 ft. as a 1-point evolution. Damage Reduction : If the first worlder chooses this evolution, he may select DR/cold iron instead of one of the alignment-based types of damage reduction. This otherwise works like and replaces the eidolon ability of a normal summoner.\"\n    }\n}",
@@ -14,10 +14,10 @@
  "armor_enhancement_chosen_list": [],
  "armor_material": "",
  "armor_material_dr": 0,
- "armor_max_dex_bonus": "4",
- "armor_name": "Lamellar cuirass",
- "armor_spell_failure": "5%",
- "armor_weight": "8 lbs.",
+ "armor_max_dex_bonus": "6",
+ "armor_name": "Rosewood armor",
+ "armor_spell_failure": "10%",
+ "armor_weight": "15 lbs.",
  "bab_total": 9,
  "background_traits": [
   "Inheritor"
@@ -134,16 +134,16 @@
     "Eidolon 11"
    ],
    "feat_notes": [
-    "feat pool: 849 feats after the creature exclusions (hands: True), 5 taken, prerequisites fail closed",
+    "feat pool: 850 feats after the creature exclusions (hands: True), 5 taken, prerequisites fail closed",
     "no flaws and no feat-tax children by ruling (see eidolon_feats)"
    ],
    "feat_tax_dict": {},
    "feats": [
-    "Run",
-    "Martial Weapon Proficiency",
-    "Improved Unarmed Strike",
     "Rugged Northerner",
-    "Divine Defiance"
+    "Lunge",
+    "Improved Natural Attack",
+    "Scholar",
+    "Dodge"
    ],
    "flags": [],
    "flaw_feats": [],
@@ -197,12 +197,17 @@
      "str": 4,
      "wis": 0
     },
-    "ac": 25,
+    "ac": 26,
     "applied_changes": [
      {
       "source": "Large",
       "target": "nac",
       "value": 2
+     },
+     {
+      "source": "Dodge",
+      "target": "ac",
+      "value": 1
      }
     ],
     "attacks": [
@@ -240,9 +245,9 @@
     "cmd": 26,
     "context_notes": [
      {
-      "source": "Run",
-      "target": "effect",
-      "text": "Run: run at 5x normal speed (4x in medium or heavy barding), keep the Dexterity bonus to AC while running, and gain +4 on Acrobatics checks to jump after a running start."
+      "source": "Improved Natural Attack",
+      "target": "attack",
+      "text": "Improved Natural Attack: the damage die of one natural attack increases by one step."
      }
     ],
     "flat_footed_ac": 23,
@@ -407,7 +412,7 @@
      "str",
      "dex"
     ],
-    "touch_ac": 11,
+    "touch_ac": 12,
     "unapplied": [
      "Bleed: rules text only",
      "Immunity (cold): immunity to the chosen energy type",
@@ -417,7 +422,8 @@
      "Push: rules text only",
      "Reach: +5 ft. reach on one attack; reach is deliberately absent from this stat block (D12)",
      "Scent: rules text only",
-     "Shadow Blend: rules text only"
+     "Shadow Blend: rules text only",
+     "Improved Natural Attack: a die-size step on one chosen natural attack; the generator picks no attack and this stat block has no die-step table."
     ]
    },
    "type": "eidolon"
@@ -431,13 +437,17 @@
  "c_class_display": "Summoner",
  "casting_level_str_foundry": "med",
  "casting_tradition": {
-  "bonus_spell_points": 1,
+  "bonus_spell_points": 0,
   "boons": [
+   "Easy Focus",
    "Empowered Abilities",
-   "Fortified Casting",
-   "Overcharge"
+   "Fortified Casting"
   ],
   "boons_detail": [
+   {
+    "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
+    "name": "Easy Focus"
+   },
    {
     "description": "Your sphere abilities are more potent; for example, while your current spell points are at half your total or less you gain +1 caster level, rising to +2 at 0 spell points.",
     "name": "Empowered Abilities"
@@ -445,22 +455,27 @@
    {
     "description": "(Pairs with Draining Casting) You shore up your lifeforce against draining magic; you may use Constitution as your casting ability modifier if it is higher than your usual one.",
     "name": "Fortified Casting"
-   },
-   {
-    "description": "You can push your magic harder, taking +2 caster level on a sphere ability but becoming fatigued (then exhausted, then unconscious) afterward.",
-    "name": "Overcharge"
    }
   ],
   "casting_ability_modifier": "Intelligence",
   "drawbacks": [
+   "Addictive Casting",
+   "Somatic Casting",
    "Focus Casting",
-   "Material Casting",
-   "Painful Magic",
-   "Verbal Casting",
-   "Extended Casting",
-   "Skilled Casting"
+   "Wild Magic",
+   "Painful Magic"
   ],
   "drawbacks_detail": [
+   {
+    "counts_as": 2,
+    "description": "Your magic is addictive; each time you spend spell points you must make an escalating Fortitude save or risk gaining/intensifying an addiction, taking escalating penalties until you cast again.",
+    "name": "Addictive Casting"
+   },
+   {
+    "counts_as": 1,
+    "description": "Your magic requires elaborate gestures; you need a free hand and suffer arcane-style spell failure in armor heavier than light. May be taken twice (no armor or shield at all without failure).",
+    "name": "Somatic Casting"
+   },
    {
     "counts_as": 1,
     "description": "You must wield or wear a specific item (wand, staff, holy symbol, ring, etc.) to cast; without it you must make a concentration check (DC 20 + 1/2 caster level) or the ability fails.",
@@ -468,28 +483,13 @@
    },
    {
     "counts_as": 1,
-    "description": "Your magic requires expending consumable materials/components worth roughly 1 sp per caster level each time you use a sphere ability.",
-    "name": "Material Casting"
+    "description": "Whenever you spend a spell point there is a base 10% chance (modified by caster level) to trigger an unexpected wild-magic event, rolled on the rod of wonder table.",
+    "name": "Wild Magic"
    },
    {
     "counts_as": 1,
     "description": "Spending a spell point forces a Fortitude save (DC 10 + 1/2 caster level) or you become sickened (then nauseated, then stunned on repeated failures).",
     "name": "Painful Magic"
-   },
-   {
-    "counts_as": 1,
-    "description": "You must speak in a loud, clear voice to cast; your magic fails in areas of magical silence or when you cannot speak clearly, and casting breaks stealth.",
-    "name": "Verbal Casting"
-   },
-   {
-    "counts_as": 2,
-    "description": "Every sphere ability takes one step longer to activate than normal (swift to move, move to standard, standard to full-round, etc.).",
-    "name": "Extended Casting"
-   },
-   {
-    "counts_as": 1,
-    "description": "Your magic is channeled through an activity tied to a specific Craft, Perform, or Profession skill; you must succeed on a skill check (DC 15 + the ability's caster level) for any sphere ability to take effect.",
-    "name": "Skilled Casting"
    }
   ]
  },
@@ -512,11 +512,11 @@
   "Aspect": {
    "Pull": "An eidolon gains the ability to pull creatures closer with a successful attack. Select one type of natural attack. Whenever the eidolon makes a successful attack of the selected type, it can attempt a free combat maneuver check. If successful, the target of the attack is pulled 5 feet closer to the eidolon. This ability only works on creatures of a size equal to or smaller than the eidolon. Creatures pulled in this way do not provoke attacks of opportunity . The eidolon must have a reach of 10 feet or more to select this evolution. This evolution can be selected more than once. Its effects do not stack. Each time an eidolon selects this evolution, it applies to a different natural attack."
   },
-  "Skill Unlock: Linguistics": {
-   "10 Ranks": "Exceed a writing-examination check by 10 to learn its precise meaning, never draw false conclusions on a failure, and decipher spoken meaning at high DCs.",
-   "15 Ranks": "You can decipher magical writings (DC 25 + caster level) as if using read magic, and gain a +2 bonus on Disable Device for identified magical traps.",
-   "20 Ranks": "You decipher text at one page per round, and spending 1 minute per page lets you roll twice and take the better result.",
-   "5 Ranks": "You can use Linguistics in place of Sense Motive to intercept secret messages, and gain a scaling insight bonus on Perception/Disable Device checks for written magical traps."
+  "Skill Unlock: Knowledge (nobility)": {
+   "10 Ranks": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15 Ranks": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20 Ranks": "You can roll twice and take the better result on Knowledge checks.",
+   "5 Ranks": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill."
   }
  },
  "class_ability": [
@@ -570,11 +570,11 @@
   "Aspect": {
    "Pull": "An eidolon gains the ability to pull creatures closer with a successful attack. Select one type of natural attack. Whenever the eidolon makes a successful attack of the selected type, it can attempt a free combat maneuver check. If successful, the target of the attack is pulled 5 feet closer to the eidolon. This ability only works on creatures of a size equal to or smaller than the eidolon. Creatures pulled in this way do not provoke attacks of opportunity . The eidolon must have a reach of 10 feet or more to select this evolution. This evolution can be selected more than once. Its effects do not stack. Each time an eidolon selects this evolution, it applies to a different natural attack."
   },
-  "Skill Unlock: Linguistics": {
-   "10 Ranks": "Exceed a writing-examination check by 10 to learn its precise meaning, never draw false conclusions on a failure, and decipher spoken meaning at high DCs.",
-   "15 Ranks": "You can decipher magical writings (DC 25 + caster level) as if using read magic, and gain a +2 bonus on Disable Device for identified magical traps.",
-   "20 Ranks": "You decipher text at one page per round, and spending 1 minute per page lets you roll twice and take the better result.",
-   "5 Ranks": "You can use Linguistics in place of Sense Motive to intercept secret messages, and gain a scaling insight bonus on Perception/Disable Device checks for written magical traps."
+  "Skill Unlock: Knowledge (nobility)": {
+   "10 Ranks": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15 Ranks": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20 Ranks": "You can roll twice and take the better result on Knowledge checks.",
+   "5 Ranks": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill."
   }
  },
  "classes": [
@@ -616,40 +616,30 @@
  "enhancement_effects_dict": {},
  "equip_descrip": {
   "belts": {
-   "description": " this 8-foot length of corroded, broken chain is threaded with a leather strap to hold it together; it is worn like a belt and must be tied in place, as it lacks a buckle. Once per day, the wearer can call upon its power to summon an evil creature from the summon monster i list; the creature attacks the wearer's enemies if any are present, but it is not under the wearer's control and attacks the wearer or the wearer's allies if there are no more enemies to kill. If rovagug is the wearer's patron, the wearer can gain the benefits of a rage spell once per day by speaking the god's name. If the wearer is ever bound, shackled, or otherwise rendered helpless while still conscious, this rage ability automatically activates if the wearer hasn't already used it that day. ",
-   "item_name": "Broken Chain of the Beast"
+   "description": " this belt is worked with images of horses stampeding across\r a barren, windswept plain. The belt's wearer automatically\r succeeds at any check to guide with the knees, stay in the\r saddle, fight with a combat-trained mount, control a mount in battle, or make a fast mount or dismount, as long as the belt's\r wearer is wearing medium, light, or no armor. Furthermore, \r the belt grants a +4 competence bonus on all other ride checks, \r including ones made while the wearer is in heavy armor. ",
+   "item_name": "Equestrian Belt"
   },
   "body": {
-   "description": " this sleeveless white tabard, worn over armor or other clothing, prominently bears the symbol of the glorious reclamation and can be used as a divine focus by members of the glorious reclamation who are followers of iomedae. Once per day, the wearer of a lesser glorious tabard can activate the tabard to gain a +2 sacred bonus to her ac and on saving throws for 10 minutes. Both bonuses apply only against attacks made or effects created by outsiders with the evil subtype or creatures with an evil aura. A greater glorious tabard bears the symbol of the glorious reclamation in gold. It has all the powers of a lesser glorious tabard but can be used twice per day. In addition, whenever a greater glorious tabard is activated, all longswords within 20 feet shed light as per a torch and ignore the dr of evil creatures (except dr/epic) for 3 rounds. When a greater glorious tabard is used as a divine focus to cast a spell, the wearer does not need any material components that cost more than 5. A glorious tabard functions only for wearers who are both members of the glorious reclamation and followers of iomedae. ",
-   "item_name": "Glorious Tabard, Lesser"
+   "description": " this coarse hempen robe seems made from a single strand of\r twine. The wearer can draw up to 30 feet of twine or up to 10\r feet of hemp rope per round from the robe without harming\r it. As an immediate action, the wearer can draw up to 150\r feet of twine or 50 feet of rope from the robe, but this gives\r the robe the broken condition and suppresses its powers until\r it is repaired. Twine or rope drawn from the robe remains\r connected until cut or torn, but is treated as common material\r rather than part of a magic item. Pieces removed become\r normal twine or rope. ",
+   "item_name": "Robe of Infinite Twine"
   },
-  "chest": {
-   "description": " these linen bandages have the same\r color and softness as the feathers of a\r dove, but their antiseptic smell suggests\r a less natural origin. Any creature\r wrapped in these bandages recovers\r from wounds and ability damage each\r day as if receiving complete bed rest, regardless of activity\r (core rulebook 191). A creature actually receiving long-term\r care (from the heal skill) or complete bed rest while wearing\r the bandages gains a +4 bonus to its effective level or hit\r dice when determining how many hit points it recovers each\r day. The bandages are destroyed once removed or when the\r wearer recovers all hit points and ability damage, whichever\r comes first. ",
-   "item_name": "Bandages of Rapid Recovery"
+  "feet": {
+   "description": " these leather boots bear a knife\r motif worked into their durable blue\r leather. Three times per day, the\r wearer can speak a command word\r as a swift action, causing a serrated\r knife to fly from the boots and instantly slice through any\r nonmagical bond currently restraining the wearer. The\r knife conjured from bondbreaker's boots can cut through\r brambles, ropes, tanglefoot bags, vines, webs, or any other\r similar nonmagical item restraining the wearer, but cannot\r help when the owner is actively restrained by a creature. Bondbreaker's boots also cannot free the wearer if manacles\r or chains restrain her. ",
+   "item_name": "Bondbreaker's Boots"
   },
   "hands": {
    "description": " the wearer of these simple gloves can\r speak a command word create a glowing\r disembodied hand. As a swift action, the\r wearer can have the hand assist him with\r a task as if using the aid another action. \r the hand uses the wearer's base attack\r bonus or skill ranks when making the check to see if aid another is\r successful (it does not gain the benefit of the wearer's ability scores\r or other bonuses). The hand remains until it has attempted one\r action or until 1 minute passes, whichever comes first, at which\r time the gloves become nonmagical. ",
    "item_name": "Assisting Gloves"
-  },
-  "shoulders": {
-   "description": " this silvery cape furls and ripples\r like a flag with every step its\r owner takes. As a swift action, \r the wearer can order the cape to\r transform into a faint sphere of\r force that surrounds him on all\r sides. The field grants the wearer\r concealment (20% miss chance)\r against ranged attacks and lasts for 1 minute or until the\r wearer is missed by a ranged attack due to the power of the\r cloak, whichever comes first. When the field is used, all magic\r is lost from the cloak, leaving only a mundane silvery garment. ",
-   "item_name": "Catching Cape"
-  },
-  "wrist": {
-   "description": " these scarred and worn armbands have clearly seen rough\r use, and are constructed out of coarse leather and fastened\r with thick leather straps. They grant their wearer a +1\r competence bonus on grapple checks and checks to break\r a grapple. ",
-   "item_name": "Armbands of the Brawler"
   }
  },
  "equipment_list": [
-  "Broken Chain of the Beast",
-  "Armbands of the Brawler",
-  "Glorious Tabard, Lesser",
-  "Bandages of Rapid Recovery",
+  "Bondbreaker's Boots",
   "Assisting Gloves",
-  "Catching Cape"
+  "Equestrian Belt",
+  "Robe of Infinite Twine"
  ],
  "eye_color": [
-  "Amber"
+  "Hazel"
  ],
  "feat_budget": {
   "bloodline": 0,
@@ -660,73 +650,101 @@
   "profession": 3,
   "story": 3,
   "teamwork": 0,
-  "trainer": 10
+  "trainer": 9
  },
  "feat_changes_dict": {
-  "Sea Legs": {
-   "changes": [
+  "Vengeance": {
+   "changes": [],
+   "contextNotes": [
     {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.acr",
-     "type": "untyped"
-    },
+     "target": "allSavingThrows",
+     "text": "+1 on saving throws against your chosen foe and its known minions."
+    }
+   ]
+  }
+ },
+ "feat_conditionals_dict": {
+  "Footslasher": {
+   "default": false,
+   "modifiers": [
     {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.clm",
-     "type": "untyped"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.swm",
+     "critical": "normal",
+     "damageType": [],
+     "formula": "-2",
+     "subTarget": "allAttack",
+     "target": "attack",
      "type": "untyped"
     }
    ],
-   "contextNotes": []
+   "name": "Footslasher: Activation: standard action only, requires a piercing or slashing weapon against a larger foe; Effect: on a hit dealing at least [[1]] point of damage, halve the target's speed for [[24]] hours until treated with a DC [[15]] Heal check or magical healing",
+   "tier": "A"
+  },
+  "Redemption": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Redemption: Cost: become shaken for [[1]] minute; Activation: immediate action, chosen before the result is revealed; Effect: gain a bonus on this attack roll you have just made",
+   "tier": "A"
+  },
+  "Vengeance": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allDamage",
+     "target": "damage",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Vengeance: +1 on attack rolls against your chosen foe and its known minions. +1 on weapon damage rolls against your chosen foe and its known minions."
   }
  },
- "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
   "Creation 1",
   "Creation 2",
   "Feat 1",
-  "Martial Training 1",
-  "Martial Training 2",
-  "Profession 1",
-  "Profession 2",
-  "Profession 3"
+  "Feat 3",
+  "Feat 5"
  ],
  "feats": [
-  "Sea Legs",
-  "Persuasive",
-  "Celestial Obedience",
-  "Spell Bluff",
-  "Martial Training I (Brutal Crocodile)",
-  "Martial Training III (Brutal Crocodile)",
-  "Multi Talented",
-  "True Calling",
-  "Always Improving"
+  "Redemption",
+  "Demonic Obedience",
+  "Explorer",
+  "Martial Charge",
+  "Lingering Spirit",
+  "Quick Draw"
  ],
- "feats_feat_tax_dict": {
-  "Martial Training I (Brutal Crocodile)": [
-   "Martial Training II (Brutal Crocodile)"
-  ],
-  "Martial Training III (Brutal Crocodile)": [
-   "Martial Training IV (Brutal Crocodile)"
-  ],
-  "Persuasive": [
-   "rhetorical flourish"
-  ]
- },
+ "feats_feat_tax_dict": {},
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Unseen Terror"
+  "Stout Maneuvers"
  ],
  "flaw": [
   "Motion Sickness"
@@ -746,49 +764,46 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Versatile Spontaneity"
+  "Resilient Eidolon"
  ],
- "formatted_bio": "Léna Dubois\n- Alignment: Neutral Good\n- Deity: Sarenrae\n- Race: Human\n- Class: Level 12 Summoner\n- Archetype: Eidolon Master\n- Tactics: Sends the eidolon into melee and treats its own turns as the eidolon's support crew -- buffs, repositioning, and emergency summons. Personal offense is a last resort; if the eidolon falls, it flees or floods the field with summoned cover.\n- Stat Focus: Int\n- Disciplines: Brutal Crocodile\n- Homeland: Tal-falko\n\nVocation\n- Profession: Crypt-Crawler (rank 15)\n- Profession: Apprentice Smith (rank 12)\n- Profession: Scribe (rank 2)\n- Profession: Animal Nutritionist (rank 3)\n- Known for: Brewing\n- Training: An average trainer who taught them Skilled Driver, Enhance Manifestation\n- Training: An excellent trainer who taught them Collective Recollection, Blighted Critical, Plague Doctor\n- Training: An average trainer who taught them Elemental Focus, Natural Telekinetic\n- Training: An excellent trainer who taught them Lingering Shadows, Nemesis, Undermine\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Middle Income Household\n- 1 Older Brother\n- 3 Older Sisters\n\nPersonality\n- Personality: Trusting, Dependable, Devoted, Elegant\n- Mannerisms: Withdraws into oneself, Taps foot, Leans forward\n- Flaws: Motion Sickness\n\nAppearance\n- Hair: Straight White\n- Eyes: Amber\n- Build: Spiky Hair",
+ "formatted_bio": "Léna Dubois\n- Alignment: Neutral Good\n- Deity: Sarenrae\n- Race: Human\n- Class: Level 12 Summoner\n- Archetype: Eidolon Master\n- Tactics: Sends the eidolon into melee and treats its own turns as the eidolon's support crew -- buffs, repositioning, and emergency summons. Personal offense is a last resort; if the eidolon falls, it flees or floods the field with summoned cover.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Crypt-Crawler (rank 15)\n- Profession: Apprentice Smith (rank 8)\n- Profession: Scribe (rank 1)\n- Profession: Animal Nutritionist (rank 3)\n- Known for: Brewing\n- Training: An average trainer who taught them Vengeance, Siege Commander\n- Training: A terrible trainer who taught them Self-Sufficient\n- Training: An excellent trainer who taught them Enhance Manifestation, Master Alchemist, Dragonslayer\n- Training: An excellent trainer who taught them Flying Fish Leap, Improved Steal, Footslasher\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Poor Household\n- No Siblings\n\nPersonality\n- Personality: Trusting, Dependable, Devoted, Elegant\n- Mannerisms: Withdraws into oneself, Taps foot, Leans forward\n- Flaws: Motion Sickness\n\nAppearance\n- Hair: Bald Grey\n- Eyes: Hazel\n- Build: Smooth Skin\n\nStory Hooks\n- Redemption: You must have lost class features by violating the code of conduct of a class that possesses such a code\n- Explorer: You must have crossed at least 30 miles of wilderness without map\n- Vengeance: You must have a close family member or other loved one slain by a specific challenging foe or that foe's minions",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 8555,
  "generator_version": "2026-07-15 racial-stats",
- "gold": 20,
+ "gold": 10,
  "hair_color": [
-  "White"
+  "Grey"
  ],
  "hair_type": [
-  "Straight"
+  "Bald"
  ],
  "height_number": "6'3\"",
- "hero_points": 0,
+ "hero_points": 1,
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
-  "Blighted Critical": "With a critical hit from a spell or spell-like ability, you give the target a minor spellblight",
-  "Celestial Obedience": "Your reverence for an empyreal lord is so great that daily prayer and minor sacrifices grant you special boons",
-  "Collective Recollection": "You and your allies can quickly jog each other's memories to remember essential facts",
-  "Ectoplasmic Spell": "Your spells breach the gulf between dimensions, sending ghostly emanations into the ether",
-  "Elemental Focus": "Your spells of a certain element are more difficult to resist",
+  "Blood Affinity": "Your nature enhances spells for which you have an affinity. spells you cast with a descriptor that matches one of your subtypes (such as a spell with the good descriptor cast by a creature with the good subtype) have their caster level and save dcs increased by 1.",
+  "Demonic Obedience": "You physically defile yourself, others, or holy objects in order to prove your blasphemous devotion to a demon lord and gain special boons",
+  "Dragonslayer": "You have been trained to fight dragons",
   "Enhance Manifestation": "You pour additional psychic power into your attacks to assert your superiority in psychic combat When creating an offensive manifestation, you may spend additional MP to extend the duration of a condition you inflict on your foe by a number of rounds equal the amount of additional MP spent. When creating a defensive manifestation, you may increase or reduce a numerical alteration by the amount of additional MP spent. When creating a thought-form creature, increase the max MP limit on all of its augmentations by 2. while engaged in a psychic duel, you may enhance your manifestations by spending additional mp.",
-  "Lingering Shadows": "Your darkness spells are harder to suppress and even more difficult to counter. Normal Most spells that lower lighting conditions (such as darkness) can have the area brightened by a light spell at least one level higher than the darkness spell. Most spells with the light descriptor can be used to counter and dispel a darkness spell of the same spell level or lower. magical light sources cannot increase the light level within the area of spells you cast with the darkness descriptor (such as darkness) unless the light spell is at least two spell levels higher than your darkness spell. spells with the light descriptor cannot be used to counter or dispel your darkness spells unless they are at least two spell levels higher than your darkness spells.",
-  "Martial Training I (Brutal Crocodile)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
-  "Martial Training II (Brutal Crocodile)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training III (Brutal Crocodile)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training IV (Brutal Crocodile)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Mind Trick": "This is not the one you are looking for. Special You can take this feat multiple times. Its effects do not stack; you must select a different class skill each time you take this feat. select 1 class skill which uses dexterity as its associated ability score, such as sleight of hand or stealth. you can use charisma as its associated ability score instead (this allows you to ignore armor check penalty for the chosen skill). in addition, when you use the aid another action to provide a bonus to another creature attempting a check with the selected skill, increase that bonus by your charisma modifier.",
+  "Explorer": "You dream of discovering new vistas",
+  "Flying Fish Leap": "You are an expert at jumping out of the water. when you make a high jump out of the water, you do not receive the normal 10 penalty. in addition, you can move as far horizontally as you can jump vertically.",
+  "Footslasher": "You are trained to strike at a large foe's feet to impede its movement and cause great pain",
+  "Improved Steal": "You have a knack for snatching items from your opponents",
+  "Lingering Spirit": "Your spirit is unusually tenacious, and death does not become you. Normal A character without this feat dies when reduced to their Constitution score, expressed as a negative number. you do not die until reduced to twice your constitution score, expressed as a negative number (for example, a character with a 13 constitution does not die until they are reduced to -26 hit points or lower).",
+  "Martial Charge": "You have learned how to initiate a martial strike on the move, delivering them at the end of a charge attack. as a full-round action, you can make a special charge attack. first, move up to twice your speed in a straight line towards a creature, obeying the normal restrictions on movement during a charge, as well as applying any effects or you might have to such movement. then, at the end of your movement, you can initiate a strike on the creature you moved towards with an initiation action of 1 standard action. you gain a +2 bonus on attack rolls during the strike, and take a 2 penalty to your ac until the start of your next turn. during the strike, you do not gain any other you would have gained for charging, such as pounce.",
+  "Master Alchemist": "Your mastery of alchemy is nearly supernatural",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Natural Telekinetic": "You have an in-born ability to move things with your mind. you gain far hand as a psi-like ability, usable at will. however, the weight limit of this ability increases by 5 pound for every hit die you possess.",
-  "Nemesis": "A past enemy seeks your ruin",
-  "Persuasive": "You are skilled at swaying attitudes and intimidating others into your way of thinking",
-  "Plague Doctor": "You know how to treat disease and prevent its spread if you have successfully treated someone for a disease using the heal skill, you can perform a heal check on healthy individuals to give them a bonus on saving throws against that disease for one month equal to your wisdom modifier. the dc of this heal check is the same as the dc to treat the disease.",
-  "Sea Legs": "You have a sailor's instincts for moving about while aboard seagoing vessels",
-  "Skilled Driver": "Choose a type a type of vehicle (either air, land, or water) You are more skilled when driving that vehicle",
-  "Spell Bluff": "You know the principles of arcane dueling, and when fighting other spellcasters, you have learned to hide the true nature of your spells until the last possible moment",
+  "Piercing Cold": "Your cold spells are so cold that they can damage creatures normally resistant or immune to cold. Special Piercing cold allows spells with the [Ice] descriptor to create ice at any depth. you can only apply this metamagic feat to spells with the cold descriptor. piercing cold spells completely ignore any resistance to cold a creature possesses. they are still entitled to whatever other defenses the attack allows (such as saving throws and spell resistance). creatures normally immune to cold can be damaged by piercing cold spells as well. piercing cold spells deal half damage to these creatures (or one-quarter on a successful saving throw).",
+  "Quick Draw": "You can draw weapons faster than most",
+  "Redemption": "Your past failure haunts you and drives you on",
+  "Resilient Eidolon": "Your link with your eidolon is strong enough that it can remain with you for a short time after you fall unconscious or are killed",
+  "Self-Sufficient": "You know how to get along in the wild and how to effectively treat wounds",
+  "Siege Commander": "Under your leadership, the time required to assemble and move a siege engine is greatly reduced",
+  "Stout Maneuvers": "Normal You add your Strength modifier to CMB checks. you can add your constitution modifier to cmb checks in place of your strength modifier.",
+  "Swap Places": "You are skilled at changing places with your ally during a chaotic melee",
   "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
-  "Undermine": "You and your allies take advantage of shifting terrain to unbalance enemies",
-  "Unknowable Fear": "Your terrifying presence precedes you. other creatures take a 2 penalty on intimidate checks against you, and you can perform the project hostility occult skill unlock even if you can't cast psychic spells. if you can cast psychic spells or have the psychic sensitivity feat, then creatures do not become immune to your project hostility for 24 hours after being targeted with it.",
-  "Unseen Terror": "Creatures are naturally afraid of what they cannot see. Normal You can only make an Intimidate check to demoralize an opponent if it is within 30 feet and can clearly see and hear you. you can make intimidate checks to demoralize a creature even if it cannot see you. you must still influence it in some other way, such as by taunting, making sounds, or using visual effects such as silent image or light from a torch. you gain a +2 bonus on intimidate checks made while in dim light or darkness.",
-  "Versatile Spontaneity": "You made a good name for yourself in the Pathf inder Society in part because you knew how to prepare for the challenges before you, even if your natural magical abilities lend themselves less to preparation and more to spontaneity"
+  "Vengeance": "The need to avenge those you loved drives you to great deeds"
  },
  "inherents": {
   "cha": 0,
@@ -799,21 +814,9 @@
   "wis": 3
  },
  "initiation_stat": "int",
- "initiator_level": 6,
+ "initiator_level": 0,
  "int": 22,
  "item_changes_dict": {
-  "Armbands of the Brawler": {
-   "changes": [
-    {
-     "formula": "1",
-     "operator": "add",
-     "priority": 0,
-     "target": "cmb",
-     "type": "competence"
-    }
-   ],
-   "contextNotes": []
-  },
   "Assisting Gloves": {
    "changes": [],
    "contextNotes": [],
@@ -821,52 +824,77 @@
     "The wearer of these simple gloves can speak a command word create a glowing disembodied hand. As a swift action, the wearer can have the hand assist him with a task as if using the aid another action. The hand remains until it has attempted one action or until 1 minute passes, whichever comes first, at which time the gloves become nonmagical."
    ]
   },
-  "Bandages of Rapid Recovery": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skills",
-     "text": "Any creature wrapped in these bandages recovers from wounds and ability damage each day as if receiving complete bed rest, regardless of activity (core rulebook 191). A creature actually receiving long-term care (from the heal skill) or complete bed rest while wearing the bandages gains a +[[4]] bonus to its effective level or hit dice when determining how many hit points it recovers each day."
-    }
-   ]
-  },
-  "Broken Chain of the Beast": {
+  "Bondbreaker's Boots": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "This 8-foot length of corroded, broken chain is threaded with a leather strap to hold it together; Once per day, the wearer can call upon its power to summon an evil creature from the summon monster i list; If rovagug is the wearer's patron, the wearer can gain the benefits of a rage spell once per day by speaking the god's name."
+    "Three times per day, the wearer can speak a command word as a swift action, causing a serrated knife to fly from the boots and instantly slice through any nonmagical bond currently restraining the wearer."
    ]
   },
-  "Catching Cape": {
+  "Equestrian Belt": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "attack",
-     "text": "As a swift action, the wearer can order the cape to transform into a faint sphere of force that surrounds him on all sides. The field grants the wearer concealment (20% miss chance) against ranged attacks and lasts for [[1]] minute or until the wearer is missed by a ranged attack due to the power of the cloak, whichever comes first."
+     "target": "skill.rid",
+     "text": "Furthermore, the belt grants a +[[4]] competence bonus on all other ride checks, including ones made while the wearer is in heavy armor."
     }
    ]
   },
-  "Glorious Tabard, Lesser": {
+  "Robe of Infinite Twine": {
    "changes": [],
-   "contextNotes": [
-    {
-     "target": "ac",
-     "text": "Once per day, the wearer of a lesser glorious tabard can activate the tabard to gain a +[[2]] sacred bonus to her ac and on saving throws for [[10]] minutes. In addition, whenever a greater glorious tabard is activated, all longswords within [[20]] feet shed light as per a torch and ignore the dr of evil creatures (except dr/epic) for [[3]] rounds. When a greater glorious tabard is used as a divine focus to cast a spell, the wearer does not need any material components that cost more than 5."
-    }
+   "contextNotes": [],
+   "unplaced": [
+    "The wearer can draw up to 30 feet of twine or up to 10 feet of hemp rope per round from the robe without harming it. As an immediate action, the wearer can draw up to 150 feet of twine or 50 feet of rope from the robe, but this gives the robe the broken condition and suppresses its powers until it is repaired. Twine or rope drawn from the robe remains connected until cut or torn, but is treated as common material rather than part of a magic item."
    ]
   }
  },
  "item_durability": {
   "armor": {
-   "hardness": 14,
+   "hardness": 17,
    "hardness_lines": [
     [
      "Armor",
      10
     ],
     [
-     "Leather",
+     "Wood",
+     5
+    ],
+    [
+     "Enhancement",
      2
+    ]
+   ],
+   "hp": 30,
+   "hp_lines": [
+    [
+     "Armor",
+     10
+    ],
+    [
+     "Wood",
+     10
+    ],
+    [
+     "Enhancement",
+     10
+    ]
+   ],
+   "material": "wood",
+   "material_label": "Wood",
+   "size_lines": [],
+   "size_sources": []
+  },
+  "weapon": {
+   "hardness": 12,
+   "hardness_lines": [
+    [
+     "Projectile",
+     5
+    ],
+    [
+     "Darkwood",
+     5
     ],
     [
      "Enhancement",
@@ -876,56 +904,20 @@
    "hp": 25,
    "hp_lines": [
     [
-     "Armor",
-     10
-    ],
-    [
-     "Leather",
+     "Projectile",
      5
     ],
     [
-     "Enhancement",
+     "Darkwood",
      10
-    ]
-   ],
-   "material": "leather",
-   "material_label": "Leather",
-   "size_lines": [],
-   "size_sources": []
-  },
-  "weapon": {
-   "hardness": 22,
-   "hardness_lines": [
-    [
-     "Light Metal-Hafted",
-     10
-    ],
-    [
-     "Iron",
-     10
-    ],
-    [
-     "Enhancement",
-     2
-    ]
-   ],
-   "hp": 50,
-   "hp_lines": [
-    [
-     "Light Metal-Hafted",
-     10
-    ],
-    [
-     "Iron",
-     30
     ],
     [
      "Enhancement",
      10
     ]
    ],
-   "material": "steel",
-   "material_label": "Iron",
+   "material": "darkwood",
+   "material_label": "Darkwood",
    "size_lines": [],
    "size_sources": []
   }
@@ -940,18 +932,21 @@
  "land_speed": 30,
  "language_text": [
   "Common",
-  "Halfling",
-  "Aklo",
+  "Celestial",
+  "Draconic",
   "Orc",
-  "Drow Sign Language",
   "Abyssal",
-  "Grippli",
+  "Halfling",
+  "Tengu",
+  "Aklo",
+  "Undercommon",
+  "Giant",
+  "Auran",
   "Aquan",
-  "Ignan",
-  "Kelish",
-  "Gnoll",
-  "Protean",
-  "Celestial"
+  "Elven",
+  "Terran",
+  "Infernal",
+  "Ignan"
  ],
  "level": 12,
  "level_up_stats": {
@@ -1030,159 +1025,34 @@
  },
  "magic_talent_items": [],
  "main_stat": "int",
- "maneuvers_choose_from": [
-  [
-   "Expert Grip",
-   "Trampling Pin"
-  ],
-  [
-   "Bestial Dash",
-   "Anaconda's Coils"
-  ],
-  [
-   "Monkey Vault",
-   "Trapping Jaws"
-  ],
-  [
-   "Alligator Suplex"
-  ]
- ],
- "maneuvers_desc_dict": {
-  "Alligator Suplex": {
-   "action": "1 standard action or [G]",
-   "description": "Wrapping your arms around a grappled target, you slam them into the ground with immense force. The creature takes an amount of damage equal to 4d10 damage and must make a Fortitude save or be dazed for one round DC 14 + your initiation modifier. Initiating this maneuver automatically releases the creature from your grapple.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 4,
-   "range": "Melee",
-   "type": "strike"
-  },
-  "Anaconda's Coils": {
-   "action": "1 swift",
-   "description": "In a flash, you pounce on your opponent and slam them into the ground, pressing all of your weight on top of them. When you initiate this boost, make a Climb check. If the result exceeds the targets CMD, you immediately pin the creature.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 2,
-   "range": "Melee",
-   "type": "boost"
-  },
-  "Bestial Dash": {
-   "action": "1 standard action or [G]",
-   "description": "Prey in hand, the initiator rushes across the battlefield. Make a move action using your standard movement speed as opposed to your diminished grappled speed. This movement provokes attack of opportunity as normal. Creatures you are grappling move with you, maintaining the same relative position to you all throughout the movement. If a grappled creature would end its turn in the same space as another creature or object or would collide with an object or creature in a way that would stop it being moved, both entities take 2d10 damage.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 2,
-   "range": "Melee",
-   "type": "strike"
-  },
-  "Catfish Hold": {
-   "action": "1 swift action",
-   "description": "Bracing yourself against the terrain, you steel yourself to control and redirect any oncoming assaults. While in this stance, you ignore any size modifiers to CMB that you or any creatures you are attempting to grapple possess, and may grapple creatures of any size. In addition, when you maintain a grapple, you deal an additional amount of damage equal to your initiation modifier.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 3,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Expert Grip": {
-   "action": "1 swift action",
-   "description": "You utilize your skill at carrying yourself to carry your foe much in the same way. After the initiating this boost, if you make a grapple check at any point in the round, you may make a climb check and use the result in place of your grapple check. You may add any bonuses from items, feats, or abilities that you possess to this check that would normally apply to grapple checks.",
-   "discipline": "Brutal Crocodile",
-   "duration": "1 round",
-   "level": 1,
-   "range": "Personal",
-   "type": "boost"
-  },
-  "Monkey Vault": {
-   "action": "1 swift action",
-   "description": "Snagging an opponent, you use them as a base as you vault over or around them. Make a Climb check against the foes CMD. If successful, you may move to any square adjacent to the target, and the target is considered to be flat-footed until the end of your next turn.",
-   "discipline": "Brutal Crocodile",
-   "duration": "1 round",
-   "level": 3,
-   "range": "Melee",
-   "type": "boost"
-  },
-  "Painbringer": {
-   "action": "1 swift action",
-   "description": "You force yourself onto the opponent while grappling with them, complicating their resistance further. Any creature you are grappling has the dexterity penalty from grappling increased from -4 to -8, and takes a -4 penalty on attack rolls and combat maneuver checks rather than -2.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 1,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Trampling Pin": {
-   "action": "1 standard action or [G]",
-   "description": "You slam your foe into the ground with excessive force and hold them down. This maneuver causes the target to gain the pinned condition and deals 2d8 points of damage. You still keep the grappled condition so long as you continue to pin the opponent.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 1,
-   "range": "Grappled",
-   "type": "strike"
-  },
-  "Trapping Jaws": {
-   "action": "1 immediate action",
-   "description": "You snag your opponent in the midst of their attack, refusing to let go. When a creature makes a melee attack roll against you, you may initiate this counter to make a grapple check against the target. On a success, the creatures attack is negated, and you begin grappling the target. While grappling the creature, you deal 2d6 points of damage each round that you maintain the grapple this stacks with any damage you may deal with constrict.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Initiated grapple",
-   "level": 3,
-   "range": "Melee",
-   "type": "counter"
-  }
- },
- "maneuvers_known_list": [
-  2,
-  2,
-  2,
-  1
- ],
- "maneuvers_readied_list": [
-  0,
-  1,
-  2,
-  1
- ],
- "maneuvers_readied_names": [
-  [],
-  [
-   "Bestial Dash"
-  ],
-  [
-   "Monkey Vault",
-   "Trapping Jaws"
-  ],
-  [
-   "Alligator Suplex"
-  ]
- ],
+ "maneuvers_choose_from": [],
+ "maneuvers_desc_dict": {},
+ "maneuvers_known_list": [],
+ "maneuvers_readied_list": [],
+ "maneuvers_readied_names": [],
  "manifesters": [],
  "mannerisms": [
   "Withdraws into oneself",
   "Taps foot",
   "Leans forward"
  ],
- "martial_disciplines": [
-  "Brutal Crocodile"
- ],
+ "martial_disciplines": [],
  "mini_alignment": "ng",
  "mod_char_sheet_var": false,
- "mt_feats": [
-  "Martial Training I (Brutal Crocodile)",
-  "Martial Training III (Brutal Crocodile)"
- ],
+ "mt_feats": [],
  "mythic": null,
  "normal_feat_amount": 6,
- "older_brothers": " you have 1 older brothers",
- "older_sisters": " you have 3 older sisters",
+ "older_brothers": " you have 0 older brothers",
+ "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, loving father, raised in a middle income household",
+ "parents": "loving mother, dead father, raised in a poor household",
  "personality_traits": [
   "Trusting",
   "Dependable",
   "Devoted",
   "Elegant"
  ],
- "platnium": 2.0,
+ "platnium": 1.0,
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
@@ -1240,13 +1110,9 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Apprentice Smith) - rank 12/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Perception, Appraise, Sleight of Hand.</em></p><hr><p><strong>Calloused Grip (Ex)</strong></p><p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p><hr><p><strong>Patient Mender (Ex)</strong></p><p>Given 1 hour and any scrap materials at hand, you can repair a broken (but not destroyed) object, restoring it to working order; the repair lasts 24 hours before the object becomes broken again unless properly fixed. Once per day this same repair can instead be permanent. You also gain a +2 competence bonus on Craft checks made to repair items.</p>",
+   "description": "<p><em>Profession (Apprentice Smith) - rank 8/10. Associate skills (ranks 1/4/7/10): Profession, Use Magic Device, Sleight of Hand.</em></p><hr><p><strong>Calloused Grip (Ex)</strong></p><p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p><hr><p><strong>Skilled Hands (Ex)</strong></p><p>Years at the workbench steady your hands. You gain a +2 bonus on your primary Craft or Profession skill and you can always take 10 on it, even when distracted.</p>",
    "name": "Profession Rank 5: (Apprentice Smith)",
-   "uses": {
-    "maxFormula": "1",
-    "per": "day",
-    "value": null
-   }
+   "uses": null
   }
  ],
  "profession_feat_desc": {
@@ -1270,6 +1136,7 @@
     "Use Magic Device",
     "Perception"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Crypt-Crawler",
    "rank15_abilities": [
@@ -1329,17 +1196,18 @@
     }
    ],
    "ranks": 15,
-   "skill_label": "Profession (Crypt-Crawler)"
+   "skill_label": "Profession (Crypt-Crawler)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "craft",
    "ability_tier": "bad",
    "associate_skills": [
+    "Profession",
     "Use Magic Device",
-    "Perception",
-    "Appraise",
     "Sleight of Hand"
    ],
+   "buff_ranks": 8,
    "cap": 10,
    "name": "Apprentice Smith",
    "rank15_abilities": [],
@@ -1370,30 +1238,29 @@
       }
      ],
      "contextNotes": [],
-     "desc": "<p>Given 1 hour and any scrap materials at hand, you can repair a broken (but not destroyed) object, restoring it to working order; the repair lasts 24 hours before the object becomes broken again unless properly fixed. Once per day this same repair can instead be permanent. You also gain a +2 competence bonus on Craft checks made to repair items.</p>",
-     "name": "Patient Mender (Ex)",
-     "uses": {
-      "maxFormula": "1",
-      "per": "day",
-      "value": null
-     }
+     "desc": "<p>Years at the workbench steady your hands. You gain a +2 bonus on your primary Craft or Profession skill and you can always take 10 on it, even when distracted.</p>",
+     "name": "Skilled Hands (Ex)",
+     "uses": null
     }
    ],
-   "ranks": 12,
-   "skill_label": "Profession (Apprentice Smith)"
+   "ranks": 8,
+   "skill_label": "Profession (Apprentice Smith)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "scholar",
    "ability_tier": "bad",
    "associate_skills": [
-    "Perception"
+    "Profession"
    ],
+   "buff_ranks": 1,
    "cap": 10,
    "name": "Scribe",
    "rank15_abilities": [],
    "rank5_abilities": [],
-   "ranks": 2,
-   "skill_label": "Profession (Scribe)"
+   "ranks": 1,
+   "skill_label": "Profession (Scribe)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "craft",
@@ -1401,12 +1268,14 @@
    "associate_skills": [
     "Perception"
    ],
+   "buff_ranks": 3,
    "cap": 10,
    "name": "Animal Nutritionist",
    "rank15_abilities": [],
    "rank5_abilities": [],
    "ranks": 3,
-   "skill_label": "Profession (Animal Nutritionist)"
+   "skill_label": "Profession (Animal Nutritionist)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1487,52 +1356,53 @@
  "shield_weight": " ",
  "skill_rank_budget": 156,
  "skill_ranks": {
-  "acrobatics": 0,
-  "appraise": 10,
+  "acrobatics": 8,
+  "appraise": 9,
   "bluff": 0,
-  "climb": 10,
-  "craft": 11,
+  "climb": 9,
+  "craft": 13,
   "diplomacy": 2,
   "disable device": 9,
-  "disguise": 0,
+  "disguise": 6,
   "escape artist": 0,
   "fly": 6,
   "handle animal": 0,
-  "heal": 0,
+  "heal": 3,
   "intimidate": 9,
-  "knowledge arcana": 10,
-  "knowledge dungeoneering": 7,
-  "knowledge engineering": 4,
+  "knowledge arcana": 7,
+  "knowledge dungeoneering": 0,
+  "knowledge engineering": 6,
   "knowledge geography": 3,
-  "knowledge history": 14,
+  "knowledge history": 8,
   "knowledge local": 1,
-  "knowledge nature": 3,
-  "knowledge nobility": 10,
-  "knowledge planes": 2,
-  "linguistics": 6,
-  "perception": 0,
-  "perform": 10,
-  "profession": 5,
+  "knowledge nature": 1,
+  "knowledge nobility": 5,
+  "knowledge planes": 3,
+  "knowledge religion": 8,
+  "linguistics": 9,
+  "perception": 7,
+  "perform": 3,
+  "profession": 0,
   "ride": 0,
   "sense motive": 0,
-  "sleight of hand": 1,
-  "spellcraft": 10,
-  "stealth": 3,
+  "sleight of hand": 4,
+  "spellcraft": 0,
+  "stealth": 7,
   "survival": 3,
-  "swim": 7,
-  "use magic device": 0
+  "swim": 0,
+  "use magic device": 7
  },
  "skill_unlock": {
-  "base_skill": "linguistics",
-  "ranks": 6,
-  "skill": "Linguistics",
+  "base_skill": "knowledge",
+  "ranks": 5,
+  "skill": "Knowledge (nobility)",
   "unlock": {
-   "10": "Exceed a writing-examination check by 10 to learn its precise meaning, never draw false conclusions on a failure, and decipher spoken meaning at high DCs.",
-   "15": "You can decipher magical writings (DC 25 + caster level) as if using read magic, and gain a +2 bonus on Disable Device for identified magical traps.",
-   "20": "You decipher text at one page per round, and spending 1 minute per page lets you roll twice and take the better result.",
-   "5": "You can use Linguistics in place of Sense Motive to intercept secret messages, and gain a scaling insight bonus on Perception/Disable Device checks for written magical traps."
+   "10": "After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.",
+   "15": "You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.",
+   "20": "You can roll twice and take the better result on Knowledge checks.",
+   "5": "You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill."
   },
-  "unlock_html": "<h2>Linguistics</h2><p><strong>5 Ranks</strong>: You can use Linguistics in place of Sense Motive to intercept secret messages, and gain a scaling insight bonus on Perception/Disable Device checks for written magical traps.</p><p><strong>10 Ranks</strong>: Exceed a writing-examination check by 10 to learn its precise meaning, never draw false conclusions on a failure, and decipher spoken meaning at high DCs.</p><p><strong>15 Ranks</strong>: You can decipher magical writings (DC 25 + caster level) as if using read magic, and gain a +2 bonus on Disable Device for identified magical traps.</p><p><strong>20 Ranks</strong>: You decipher text at one page per round, and spending 1 minute per page lets you roll twice and take the better result.</p>"
+  "unlock_html": "<h2>Knowledge (nobility)</h2><p><strong>5 Ranks</strong>: You gain one additional piece of useful information for every 5 ranks you possess in that Knowledge skill.</p><p><strong>10 Ranks</strong>: After identifying a creature you gain a +1 competence bonus (increasing per 5 ranks) on attack rolls, opposed checks, skill checks, and caster level checks against creatures of that kind for 1 minute.</p><p><strong>15 Ranks</strong>: You can reroll a failed Knowledge check at a -10 penalty, and the competence bonus also applies to saving throws against that creature type's special abilities.</p><p><strong>20 Ranks</strong>: You can roll twice and take the better result on Knowledge checks.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1732,43 +1602,42 @@
   3
  ],
  "sphere_boons": [
+  "Easy Focus",
   "Empowered Abilities",
-  "Fortified Casting",
-  "Overcharge"
+  "Fortified Casting"
  ],
  "sphere_counts": {},
  "sphere_drawbacks": [
+  "Addictive Casting",
+  "Somatic Casting",
   "Focus Casting",
-  "Material Casting",
-  "Painful Magic",
-  "Verbal Casting",
-  "Extended Casting",
-  "Skilled Casting"
+  "Wild Magic",
+  "Painful Magic"
  ],
  "sphere_feat_tax": {},
  "sphere_feats": [],
  "sphere_mana_pool": 0,
  "sphere_traits": [
+  "Addictive Casting",
+  "Somatic Casting",
   "Focus Casting",
-  "Material Casting",
+  "Wild Magic",
   "Painful Magic",
-  "Verbal Casting",
-  "Extended Casting",
-  "Skilled Casting",
+  "Easy Focus",
   "Empowered Abilities",
-  "Fortified Casting",
-  "Overcharge"
+  "Fortified Casting"
  ],
  "spheres_chosen": [],
- "stances_chosen": [
-  "Painbringer",
-  "Catfish Hold"
- ],
- "story_feat_tax_dict": {},
+ "stances_chosen": [],
+ "story_feat_tax_dict": {
+  "Extra Cantrips Or Orisons": [
+   "extra cantrips or orisons"
+  ]
+ },
  "story_feats": [
-  "Mind Trick",
-  "Ectoplasmic Spell",
-  "Unknowable Fear"
+  "Piercing Cold",
+  "Blood Affinity",
+  "Swap Places"
  ],
  "str": 9,
  "teamwork_feat_labels": [],
@@ -1777,16 +1646,15 @@
  "total_rolled_hp": 88,
  "trainer_calibers": [
   2,
+  1,
   3,
-  2,
   3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
   "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 2)",
+  "(Trainer 3)",
   "(Trainer 3)",
   "(Trainer 3)",
   "(Trainer 4)",
@@ -1794,27 +1662,27 @@
   "(Trainer 4)"
  ],
  "trainer_feat_tax_dict": {
-  "Elemental Focus": [
-   "greater elemental focus"
+  "Improved Steal": [
+   "greater steal",
+   "quick steal"
   ]
  },
  "trainer_feats": [
-  "Skilled Driver",
+  "Vengeance",
+  "Siege Commander",
+  "Self-Sufficient",
   "Enhance Manifestation",
-  "Collective Recollection",
-  "Blighted Critical",
-  "Plague Doctor",
-  "Elemental Focus",
-  "Natural Telekinetic",
-  "Lingering Shadows",
-  "Nemesis",
-  "Undermine"
+  "Master Alchemist",
+  "Dragonslayer",
+  "Flying Fish Leap",
+  "Improved Steal",
+  "Footslasher"
  ],
  "weapon_enhancement_bonus": 1,
  "weapon_enhancement_chosen_list": [],
- "weapon_material": "",
+ "weapon_material": "darkwood",
  "weapon_material_damage": 0,
- "weapon_name": "Traveling kettle",
+ "weapon_name": "Blowgun",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,

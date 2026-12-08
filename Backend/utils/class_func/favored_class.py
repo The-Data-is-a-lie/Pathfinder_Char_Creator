@@ -4,7 +4,15 @@ from utils.class_func.race_func import *
 def favored_class_option(character):
     race_data = full_race_data(character)
     favored_class_list = []
-    favored_class_string = race_data.get(character.chosen_race.capitalize(), {}).get(character.c_class.capitalize(), "").strip()
+    # The race is looked up under its own key. It used to be `.capitalize()`d first, which only
+    # finds a one-word name: a Half-Elf, a Half-Orc and every two-word race ("Aquatic Elf") had
+    # no racial option at all.
+    race_entry = race_data.get(character.chosen_race) or race_data.get(character.chosen_race.capitalize(), {})
+    favored_class_string = str(race_entry.get(character.c_class.capitalize(), "") or "").strip()
+    # A race entry also lists its SIZE under the key "Medium", which is the medium class's key
+    # too. A race with no option for that class would offer its size line as one.
+    if character.c_class.lower() == 'medium' and 'Medium creatures' in favored_class_string:
+        favored_class_string = ""
     # Only offer the racial option when the race/class pair actually HAS one. Uncovered pairs used to
     # contribute an empty string that still occupied a slot in the sample below, so ~1 in 3 non-humans
     # rolled a favored-class bonus that did nothing at all.

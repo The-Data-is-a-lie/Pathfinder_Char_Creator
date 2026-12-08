@@ -213,6 +213,13 @@ def structured_bio(brief):
         looks.append(f"Build: {cap(brief.get('appearance'))}")
     sections.append(section("Appearance", looks))
 
+    # Story hooks: what the character's feats say about its past. A feat's story requirement
+    # ("you must have been slain and brought back from the dead") never blocks the feat; it is
+    # written here instead, so the GM has it to build on.
+    hooks = [f"{_flat(feat)}: {_flat(hook)[:1].upper() + _flat(hook)[1:]}"
+             for feat, hook in (brief.get("story_hooks") or []) if _flat(hook)]
+    sections.append(section("Story Hooks", hooks))
+
     return "\n\n".join("\n".join(s) for s in sections if s)
 
 

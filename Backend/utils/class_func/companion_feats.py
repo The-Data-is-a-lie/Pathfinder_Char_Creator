@@ -229,8 +229,7 @@ _POOL_CACHE = {}
 _ROWS_CACHE = None
 _EXCLUSIONS_CACHE = None
 
-# Which `data/feats.csv` types ANY bonded creature may draw from. The same exact-type-match
-# discipline `feats.py::metzofitz_feat_frame` uses for the homebrew pool, and for the same reason:
+# Which `data/feats.csv` types ANY bonded creature may draw from. An exact type match, because
 # the excluded types are SUBSYSTEM feats whose subsystem the creature does not have. Metamagic and
 # Item Creation need spellcasting, Story needs a story, Grit needs grit, Mythic needs a tier, Path
 # of War needs an initiator level, Achievement needs a campaign. Left in, they are legal-but-dead

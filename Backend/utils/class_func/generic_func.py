@@ -1,4 +1,5 @@
 from utils import data
+from utils.class_func import selection
 import random, re
 from math import floor, ceil
 import pandas as pd
@@ -106,7 +107,10 @@ def generic_class_option_chooser(character, class_1,  dataset_name, dataset_name
         from utils.class_func.feats import bonus_searcher
 
         if not multiple:
-            choice = random.choice(list(dataset))
+            # A pinned class option (selection `class_options`) is taken when this list offers it;
+            # with no pin the draw is exactly what it was.
+            choice = selection.take_pinned_option(character, list(dataset)) or random.choice(list(dataset))
+            selection.note_class_option(character, choice)
             description = getattr(character, class_1, {None}).get(dataset_name, {None}).get(choice,{None})
 
 
@@ -171,12 +175,16 @@ def generic_class_option_chooser(character, class_1,  dataset_name, dataset_name
                 if len(chosen_set) >= len(set(dataset_list)):
                     break
 
-                chosen = random.choice(dataset_list)
+                # A pinned class option this list offers is taken first; with no pin the draw is
+                # exactly what it was.
+                chosen = (selection.take_pinned_option(character, [o for o in dataset_list if o not in chosen_set])
+                          or random.choice(dataset_list))
                 if chosen not in chosen_set:
                     # The k-th distinct pick is gated on levels[k-1]; that IS its level.
                     idx = min(len(chosen_set), len(levels) - 1)
                     _record_choice_level(character, dict_name, chosen, levels[idx])
                     chosen_set.add(chosen)
+                    selection.note_class_option(character, chosen)
                 i = len(chosen_set)
 
             if len(chosen_set) <= 0:
@@ -260,7 +268,9 @@ def choosing_talents(character, amount, dataset, dict_name = "Talents", levels =
         if not candidates:
             break
 
-        chosen = random.choice(candidates)
+        # A pinned class option is taken first, as soon as the character qualifies for it.
+        chosen = (selection.take_pinned_option(character, [t for t in candidates if t not in chosen_set])
+                  or random.choice(candidates))
         if chosen in chosen_set:
             character.chooseable_talents.remove(chosen)  # make progress; never spin
             continue
@@ -272,6 +282,7 @@ def choosing_talents(character, amount, dataset, dict_name = "Talents", levels =
         character.chooseable.update([even, odd, chosen])
 
         chosen_set.add(chosen)
+        selection.note_class_option(character, chosen)
         # The k-th talent (1-based) is gained at the schedule's k-th level. One source for the
         # count and the stamp, so they cannot disagree (ticket 01 ruling 3).
         k = len(chosen_set)
@@ -320,37 +331,99 @@ def prereq_part_satisfied(part, satisfied, normalize=None):
     return any(candidate in satisfied for candidate in candidates)
 
 
-def no_prereq_loop(character, dataset):
+def text_matches(character, info):
+    """The TEXT MATCHER's answer for one option: every comma-separated fragment of its prose
+    prerequisite is either waved through by a filter word or present in character.chooseable.
+
+    This is the generator's first prerequisite engine, kept as one function because two things
+    still need its answer exactly: the catalogues that have not moved onto typed requirements
+    (talent pools, sphere talents), and the shadow comparison that measures the move.
+    """
+    prerequisites_clean = determine_prerequisite_name(info)
+
+    # Split by comma and strip each part. filter_pattern runs BEFORE the disjunction split in
+    # prereq_part_satisfied, so a fragment already treated as auto-satisfied is dropped whole
+    # rather than resurrected as two branches.
+    prereq_parts = [
+        part.strip() for part in prerequisites_clean.split(",")
+        if part.strip() and not character.filter_pattern.search(part.strip())
+    ]
+
+    # Every part must be met, but a part with alternatives needs only one of them. This ran in
+    # OPTIMIZED MODE ONLY until 2026-09-08, on the reasoning that widening random mode would
+    # move the goldens. It does, and it was worth it: measured over data/feats.csv, 163 of the
+    # 1,254 prerequisite-bearing rows carry an "A or B" fragment, and every one of them was
+    # unreachable for every randomly generated character -- silently, since the data is present
+    # and the pool builds without error.
+    return not prereq_parts or all(prereq_part_satisfied(part, character.chooseable)
+                                   for part in prereq_parts)
+
+
+def fragment_text_matches(character, fragment):
+    """The text matcher's answer for ONE fragment: waved through by a filter word, or present in
+    the pool. What an unread leaf of a typed requirement falls back to (see no_prereq_loop)."""
+    fragment = str(fragment).lower().strip()
+    if not fragment or character.filter_pattern.search(fragment):
+        return True
+    return prereq_part_satisfied(fragment, character.chooseable)
+
+
+def no_prereq_loop(character, dataset, catalogue=None):
+    """Add to character.chooseable_talents every option of `dataset` the character qualifies for.
+
+    `catalogue='feats'` decides through the TYPED requirement checker
+    (utils/class_func/requirements.py) and its generated table: a race, a deity, a class level, an
+    alignment, a caster level or a feat is read as what it is, where the text matcher either had
+    no word for it (and refused the feat to everyone) or carried a filter word (and granted it to
+    everyone). A fragment the table has not read yet keeps the text matcher's answer, fragment by
+    fragment, so nothing unread changes. A feat the table has no row for, or whose prose here is
+    not the prose the table was read from, is decided by the text matcher whole.
+
+    Every other catalogue is the text matcher, unchanged.
+    """
     # Dedupe in a single O(n) pass via a `seen` set seeded from the already-accumulated list,
     # instead of calling remove_duplicates_list on every iteration (which made this O(n^2) and
     # was the main reason generation crawled above level 20). Same append order, same prereq
     # gating, same cross-call accumulation of character.chooseable_talents.
     seen = set(character.chooseable_talents)
 
+    table = facts = unread = standing = None
+    if catalogue == 'feats':
+        from . import requirements
+        table = requirements.feat_table()
+        facts = requirements.Facts(character)
+        unread = lambda leaf: fragment_text_matches(character, requirements.unread_text(leaf))   # noqa: E731
+        # What does not change between one pick and the next, kept on the character: whether the
+        # table's row may be used for this feat at all, and whether the character could EVER meet
+        # it. A chooser calls this loop again after every pick; without this each call re-read
+        # ~1,700 requirement trees and generation took nearly twice as long.
+        standing = character.__dict__.setdefault('_requirement_standing', {})
+
     for name, info in dataset.items():
         name_lower = name.lower()
         if name_lower in character.chooseable or name_lower in seen:
             continue
 
-        prerequisites_clean = determine_prerequisite_name(info)
-
-        # Split by comma and strip each part. filter_pattern runs BEFORE the disjunction split in
-        # prereq_part_satisfied, so a fragment already treated as auto-satisfied is dropped whole
-        # rather than resurrected as two branches.
-        prereq_parts = [
-            part.strip() for part in prerequisites_clean.split(",")
-            if part.strip() and not character.filter_pattern.search(part.strip())
-        ]
-
-
-        # Every part must be met, but a part with alternatives needs only one of them. This ran in
-        # OPTIMIZED MODE ONLY until 2026-09-08, on the reasoning that widening random mode would
-        # move the goldens. It does, and it was worth it: measured over data/feats.csv, 163 of the
-        # 1,254 prerequisite-bearing rows carry an "A or B" fragment, and every one of them was
-        # unreachable for every randomly generated character -- silently, since the data is present
-        # and the pool builds without error.
-        satisfied = not prereq_parts or all(prereq_part_satisfied(part, character.chooseable)
-                                            for part in prereq_parts)
+        if table is None:
+            satisfied = text_matches(character, info)
+        else:
+            state = standing.get(name_lower)
+            if state is None:
+                row = table.get(name_lower)
+                # The table's reading is used only when it was read from THIS prose: a pool may
+                # carry a feat of the same name with a prerequisite of its own.
+                usable = row is not None and (
+                    determine_prerequisite_name({'prerequisites': row.get('text', '')})
+                    == determine_prerequisite_name(info))
+                state = standing[name_lower] = (
+                    'text' if not usable else
+                    'typed' if requirements.could_ever(row['req'], facts) else 'never')
+            if state == 'never':
+                continue
+            if state == 'text':
+                satisfied = text_matches(character, info)
+            else:
+                satisfied = requirements.check(table[name_lower]['req'], facts, unread)[0] is requirements.MET
         if satisfied:
             character.chooseable_talents.append(name_lower)
             seen.add(name_lower)

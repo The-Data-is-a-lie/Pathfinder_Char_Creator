@@ -42,8 +42,7 @@ def main():
 
     playable_ci = {r.lower() for r in playable}
     for race in changes:
-        # Lookups are case-insensitive (race_chooser title-cases input, e.g.
-        # 'Monkey Goblin' vs the data file's 'Monkey goblin').
+        # The lookup is case-insensitive (race_func lower-cases both sides).
         if race.lower() not in playable_ci:
             REPORT.error(f"entry '{race}' matches no playable race")
 

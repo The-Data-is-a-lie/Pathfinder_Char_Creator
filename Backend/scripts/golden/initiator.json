@@ -29,8 +29,8 @@
  "bloodline_feats": [],
  "bonded_creatures": [],
  "buff_gaps": [],
- "build_archetype": "Brawler",
- "build_tactics": "Flurries unarmed strikes every round it can stand still, mixing in stunning or ki riders to stack conditions onto the damage. Uses superior speed to pick fights and unarmored defenses to survive them.",
+ "build_archetype": "HP Tank",
+ "build_tactics": "Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.",
  "c_class": "warlord",
  "c_class_2": "",
  "c_class_display": "Warlord",
@@ -121,7 +121,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
+    "Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
@@ -187,9 +187,9 @@
  ],
  "class_feat_tax_dict": {},
  "class_feats": [
-  "Extend the Bulwark",
-  "Exploit Schema",
-  "Sure Grasp"
+  "Hermean Blood",
+  "Open Minded",
+  "Harrowed"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -210,7 +210,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
+    "Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
@@ -308,51 +308,85 @@
   "profession": 2,
   "story": 3,
   "teamwork": 0,
-  "trainer": 9
+  "trainer": 2
  },
  "feat_changes_dict": {
-  "Necromantic Affinity": {
+  "Crisis of Conscience": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "allSavingThrows",
-     "text": "+2 bonus on saving throws to resist spells/effects that use negative energy, cause negative levels, or cause ability damage/drain/penalties."
+     "target": "will",
+     "text": "When someone tries to discern your alignment, loyalties, or intentions (incl. detect thoughts, or your Bluff to send a secret message/feint being read): +2 on opposed skill checks and on Will saving throws to resist such effects."
     }
    ]
   },
-  "Storm-Lashed": {
+  "Harrowed": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "allSavingThrows",
-     "text": "+2 on all saving throws against electrical effects."
+     "target": "will",
+     "text": "+1 on all Will saves made to resist enchantment effects."
     }
    ]
   }
  },
- "feat_conditionals_dict": {},
+ "feat_conditionals_dict": {
+  "Ferocious Loyalty": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "morale"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "morale"
+    }
+   ],
+   "name": "Ferocious Loyalty: +1 morale on attack rolls vs a foe threatening an ally who also has this feat (+2 morale for 1 min if such an ally is downed/killed within 30 ft)"
+  },
+  "Harrowed": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Harrowed: Cost: [[1]]/day (Harrow card draw); Activation: applied after the roll but before the result is known; Effect: +[[2]] bonus to the attack roll if the drawn card's suit matches",
+   "tier": "A"
+  }
+ },
  "feat_labels": [
   "Creation 1",
   "E-Kat 1",
   "E-Kat 2",
   "E-Kat 3",
-  "Creation 2",
-  "Profession 1",
-  "Profession 2"
+  "Creation 2"
  ],
  "feats": [
-  "Storm-Lashed",
+  "Ferocious Loyalty",
   "Right of Deferment",
   "Lucky Boy",
   "Very Lucky Boy",
-  "Natural Ruler",
-  "Multi Talented",
-  "True Calling"
+  "Siphon Poison"
  ],
  "feats_feat_tax_dict": {},
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Necromantic Affinity"
+  "Stance of the Xorn"
  ],
  "flaw": [
   "Beady Eyes"
@@ -373,11 +407,15 @@
    "tier": "minor"
   }
  },
- "flaw_feat_tax_dict": {},
+ "flaw_feat_tax_dict": {
+  "Back to Back": [
+   "improved back to back"
+  ]
+ },
  "flaw_feats": [
-  "Athletic"
+  "Back to Back"
  ],
- "formatted_bio": "Pascal Bertin\n- Alignment: Lawful Neutral\n- Deity: Ragathiel\n- Race: Half-Orc\n- Class: Level 10 Warlord\n- Archetype: Brawler\n- Tactics: Flurries unarmed strikes every round it can stand still, mixing in stunning or ki riders to stack conditions onto the damage. Uses superior speed to pick fights and unarmored defenses to survive them.\n- Stat Focus: Cha\n- Disciplines: Thrashing Dragon, Primal Fury, Golden Lion\n- Homeland: Tal-falko\n\nVocation\n- Profession: Fishing Boat Captain (rank 15)\n- Profession: Penitent Novice (rank 6)\n- Profession: Privateer (rank 4)\n- Known for: Basketweaving\n- Training: An excellent trainer who taught them Distance Thrower, Lunge, Swarm Strike\n- Training: An average trainer who taught them Siphon Poison, Nimble Moves\n- Training: An average trainer who taught them Bloodletting, Defensive Combat Training\n- Training: An average (Path of War) trainer who taught them Primal Fury Style, Thrashing Dragon Style\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Poor Household\n- 2 Older Sisters\n\nPersonality\n- Personality: Wise, Egotistic, Assertive, Just, Disruptive, Self-sufficient\n- Mannerisms: Grits teeth, Leans back\n- Flaws: Beady Eyes\n\nAppearance\n- Hair: Bald Red\n- Eyes: Grey\n- Build: Old-fashioned",
+ "formatted_bio": "Pascal Bertin\n- Alignment: Lawful Neutral\n- Deity: Ragathiel\n- Race: Half-Orc\n- Class: Level 10 Warlord\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Cha\n- Disciplines: Thrashing Dragon, Primal Fury, Golden Lion\n- Homeland: Tal-falko\n\nVocation\n- Profession: Fishing Boat Captain (rank 15)\n- Profession: Penitent Novice (rank 6)\n- Profession: Privateer (rank 4)\n- Known for: Basketweaving\n- Training: An average (Path of War) trainer who taught them Primal Fury Style, Thrashing Dragon Style\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Poor Household\n- 3 Younger Brothers\n- 2 Younger Sisters\n\nPersonality\n- Personality: Wise, Egotistic, Assertive, Just, Disruptive, Self-sufficient\n- Mannerisms: Grits teeth, Leans back\n- Flaws: Beady Eyes\n\nAppearance\n- Hair: Bald Red\n- Eyes: Grey\n- Build: Old-fashioned\n\nStory Hooks\n- Crisis of Conscience: Their alignment has shifted away from good or evil at least once\n- Hermean Blood: This was taken at 1st level, as part of who the character already was",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 1004,
@@ -392,29 +430,22 @@
  "height_number": "6'10\"",
  "hero_points": 1,
  "homebrew_feat_desc_dict": {
-  "Athletic": "You possess inherent physical prowess",
-  "Bloodletting": "When you attack with a piercing or slashing weapon, the wounds you cause bleed profusely",
-  "Cloak Dance": "You are skilled at using optical tricks to make yourself seem to be where you are not. you can take a move action to obscure your exact position. until your next turn, you have concealment. alternatively, you can take a full-round action to entirely obscure your exact position. until your next action, you have total concealment.",
-  "Collective Recollection": "You and your allies can quickly jog each other's memories to remember essential facts",
-  "Cosmopolitan": "Living in large, exotic cities has put you in touch with many diverse civilizations, cultures, and races",
-  "Defensive Combat Training": "You excel at defending yourself from all manner of combat maneuvers",
-  "Distance Thrower": "You are accurate with thrown weapons at longer ranges than normal",
-  "Exploit Schema": "You can act in such a way that you seem so out of place that people just fail to notice you. as a standard action, you may adjust your personage to become so outlandish that those who witness your actions are convinced they are seeing things. creatures must make a will save (dc = 10 + 1/2 ranks in perform or bluff + charisma modifier), or fail to notice you, treating you as invisible. you must spend a standard action each round to maintain the personage, and creatures receive a new save each round to recognize your presence. if you attempt any overtly hostile action (draw a weapon, attack someone) the effect immediately ends. creatures with an intelligence score of 3 or less, without an intelligence score, or with the animal type are immune to this effect, and any interaction between you and the subject ends the effect. this is a mind-affecting supernatural effect.",
-  "Extend the Bulwark": "You can bolster a trained ally's defenses by interposing your own armored body",
+  "Back to Back": "Your ally's eyes are your own, and yours are his",
+  "Crisis of Conscience": "Your internal struggle and contradictory actions have left you teetering on a knife's edge between good and evil You must choose which path you will make your own",
+  "Current Rider": "You have learned how to compensate for water currents. Normal While in a current you travel at a rate equal to the speed of the current, minus any of your base swim speed that you wish to sacrifice to the current. for every 5 feet that you sacrifice to fight the effects of a water current, you may subtract 10 feet from how far the current takes you. in addition, you gain a +5 circumstance bonus to any acrobatics check made to leave a current.",
+  "Demonic Obedience": "You physically defile yourself, others, or holy objects in order to prove your blasphemous devotion to a demon lord and gain special boons",
+  "Ferocious Loyalty": "You have a powerful sense of responsibility for your allies",
+  "Harrowed": "Numerous Harrow readings early in your life seem to have hit the mark precisely, increasing your belief that you are destined for a specific purpose in life",
+  "Hermean Blood": "You are the descendant of someone recruited to Hermea or the bastard result of a Hermean's illicit pairing with someone foreign to that land",
   "Lucky Boy": "E-Kat (roll based) bonuses are doubled.",
-  "Lunge": "You can strike foes that would normally be out of reach",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Natural Ruler": "You have a special talent for ruling a nation, and take to the task with ease",
-  "Necromantic Affinity": "Long exposure to necromantic energies has granted you a small measure of resistance against them",
-  "Nimble Moves": "You can move across a single obstacle with ease",
+  "Open Minded": "You are naturally able to reroute your memory, mind, and skill expertise. You have an amazing ability to learn and develop skills. you gain 1 skill point for every hit die you possess. you gain 1 skill point whenever you gain a hit die (such as when you gain a level). you spend these skill points as normal. you cannot exceed the normal maximum point for your level in any skill.",
   "Primal Fury Leap": "Not even the sky is safe from your wrath. you can make charge attacks against opponents in the air. if you do, you are treated as having a fly speed equal to your land speed during the charge, with good maneuverability. if you do not normally have a fly speed, you fall after this charge. you reduce the effective distance of this fall by 10 feet per initiator level.",
   "Primal Fury Slash": "Your swift movements and skill allow you to strike enemies as you close with your target. when you charge a creature, you can make a single melee attack against another creature that is adjacent to you at any point during your movement.",
   "Primal Fury Style": "Your fury drives you to close with your foes so that you can tear into them more easily. you can make survival checks in place of acrobatics checks to move through threatened squares. in addition, you can charge through difficult terrain and spaces containing opponents. you do not provoke attacks of opportunity for entering an opponents space when charging, although you provoke attacks of opportunity as normal for moving through an opponents threatened area.",
   "Right of Deferment": "You may wait to apply E-Kats after a roll for no penalty.",
   "Siphon Poison": "You can remove poison from afflicted creatures",
-  "Storm-Lashed": "A life spent enduring gales and storms has hardened your body to the elements",
-  "Sure Grasp": "Your quick ref lexes and skill at climbing keep you from falling to your doom",
-  "Swarm Strike": "You and your allies have trained to overwhelm foes like a swarm of rodents",
+  "Stance of the Xorn": "You have heightened awareness of enemies on all sides",
   "Thrashing Dragon Pounce": "Your swift movements allow you to close the gap and strike quickly against your foe. whenever you initiate a strike that requires you to make only a single melee attack, you can make an additional attack with another weapon as a free action. this attack is made at your highest base attack bonus, although you take the penalties for fighting with two weapons as normal. this attack does not gain any of the of the strike you initiated.",
   "Thrashing Dragon Style": "Your skill with two weapons makes you as dangerous as foes who wield one larger weapon. once per round, when you make an attack as a standard action or attack action, you can make an additional attack with another weapon as a free action. this attack is made at your highest base attack bonus, although you take the penalties for fighting with two weapons as normal.",
   "Thrashing Dragon Whirlwind": "Your fury strikes out at all enemies around you. as a full-round action, you can make one melee attack with a weapon in your main hand and a weapon in your off hand against each opponent within reach. this attack is made at your highest base attack bonus, and you do not take the penalties for fighting with two weapons on these attacks.",
@@ -652,11 +683,11 @@
    "target": -8
   },
   "trait_benefits": {
-   "E-Kat Exchange: Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
+   "E-Kat Exchange: Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
   },
   "trait_changes": {},
   "traits": [
-   "E-Kat Exchange: Pull"
+   "E-Kat Exchange: Loot Box"
   ],
   "twist_fate_per_day": 0,
   "type": "Dimorphic",
@@ -877,9 +908,9 @@
  "mythic": null,
  "normal_feat_amount": 5,
  "older_brothers": " you have 0 older brothers",
- "older_sisters": " you have 2 older sisters",
+ "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, loving father, raised in a poor household",
+ "parents": "loving mother, absent father, raised in a poor household",
  "personality_traits": [
   "Wise",
   "Egotistic",
@@ -977,6 +1008,7 @@
     "Perception",
     "Sleight of Hand"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Fishing Boat Captain",
    "rank15_abilities": [
@@ -1064,7 +1096,8 @@
     }
    ],
    "ranks": 15,
-   "skill_label": "Profession (Fishing Boat Captain)"
+   "skill_label": "Profession (Fishing Boat Captain)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "divine",
@@ -1073,6 +1106,7 @@
     "Diplomacy",
     "Sleight of Hand"
    ],
+   "buff_ranks": 6,
    "cap": 10,
    "name": "Penitent Novice",
    "rank15_abilities": [],
@@ -1101,7 +1135,8 @@
     }
    ],
    "ranks": 6,
-   "skill_label": "Profession (Penitent Novice)"
+   "skill_label": "Profession (Penitent Novice)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1110,12 +1145,14 @@
     "Appraise",
     "Knowledge (local)"
    ],
+   "buff_ranks": 4,
    "cap": 10,
    "name": "Privateer",
    "rank15_abilities": [],
    "rank5_abilities": [],
    "ranks": 4,
-   "skill_label": "Profession (Privateer)"
+   "skill_label": "Profession (Privateer)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1195,7 +1232,7 @@
  "shield_weight": " ",
  "skill_rank_budget": 160,
  "skill_ranks": {
-  "acrobatics": 2,
+  "acrobatics": 3,
   "appraise": 6,
   "bluff": 0,
   "climb": 12,
@@ -1224,7 +1261,7 @@
   "profession": 0,
   "ride": 4,
   "sense motive": 0,
-  "sleight of hand": 13,
+  "sleight of hand": 12,
   "spellcraft": 0,
   "stealth": 11,
   "survival": 5,
@@ -1290,38 +1327,21 @@
  ],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Collective Recollection",
-  "Cloak Dance",
-  "Cosmopolitan"
+  "Current Rider",
+  "Crisis of Conscience",
+  "Demonic Obedience"
  ],
  "str": 14,
  "teamwork_feat_labels": [],
  "teamwork_feats": 0,
  "total_level": 10,
  "total_rolled_hp": 90,
- "trainer_calibers": [
-  3,
-  2,
-  2
- ],
+ "trainer_calibers": [],
  "trainer_feat_labels": [
-  "(Trainer 1)",
-  "(Trainer 1)",
-  "(Trainer 1)",
-  "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 4 - Path of War)",
-  "(Trainer 4 - Path of War)"
+  "(Trainer 1 - Path of War)",
+  "(Trainer 1 - Path of War)"
  ],
  "trainer_feat_tax_dict": {
-  "Lunge": [
-   "monkey lunge"
-  ],
-  "Nimble Moves": [
-   "acrobatic steps"
-  ],
   "Primal Fury Style": [
    "Primal Fury Slash",
    "Primal Fury Leap"
@@ -1332,13 +1352,6 @@
   ]
  },
  "trainer_feats": [
-  "Distance Thrower",
-  "Lunge",
-  "Swarm Strike",
-  "Siphon Poison",
-  "Nimble Moves",
-  "Bloodletting",
-  "Defensive Combat Training",
   "Primal Fury Style",
   "Thrashing Dragon Style"
  ],
@@ -1353,6 +1366,6 @@
  "weapon_size_steps": 0,
  "weight_number": 272,
  "wis": 15,
- "younger_brothers": " you have 0 younger brothers",
- "younger_sisters": " you have 0 younger sisters"
+ "younger_brothers": " you have 3 younger brothers",
+ "younger_sisters": " you have 2 younger sisters"
 }

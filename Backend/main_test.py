@@ -73,6 +73,7 @@ from utils.class_func.feats_to_chooseable 			import add_feats_to_chooseable
 from utils.class_func.feats						import pinned_feat_chooser
 from utils.class_func								import blank
 from utils.class_func								import feat_sources
+from utils.class_func								import requirements
 from utils.class_func.feat_tax 						import feat_tax_func, feat_spell_searcher
 from utils.class_func.feat_skill_choice 			import FREE_AT_BAB1, filter_free_feats, specialize_skill_choice_feats
 from utils.class_func.weapon_focus_buffs import weapon_focus_changes
@@ -113,7 +114,8 @@ from utils.class_func.race_func 					import apply_racial_stats
 # from utils.class_func.race_func 					import (race_ability_score_changes, race_ability_split,
 #                                                      		race_traits_chooser, subrace_chooser)#, full_race_data
 from utils.class_func.randomize_flaw 				import randomize_flaw_amount
-from utils.class_func.skill_ranks 					import skills_selector, misc_homebrew_enabled, homebrew_enabled
+from utils.class_func.skill_ranks 					import (skills_selector, misc_homebrew_enabled, homebrew_enabled,
+															note_assigned, hold_named_skills, settle_skill_commitments)
 from utils.class_func.spells 						import (extra_spells_divine, spells_known_attr,
 										   					spells_known_extra_roll, spells_known_selection,
                                                    	        spells_per_day_attr, spells_per_day_from_ability_mod,
@@ -952,6 +954,9 @@ def phase_professions_and_skills(character, truly_random_feats, skill_rank_level
 	skill_ranks = skills_selector(character, 'skills', skill_rank_level)
 	# ... and the ranks that DID go to Profession are folded back onto the professions themselves.
 	apply_always_improving_ranks(character, skill_ranks)
+	# From here the ranks are on the character for the requirement checker: a feat that needs
+	# "Bluff 6 ranks" is judged against them, and settle_skill_commitments moves ranks to keep it.
+	note_assigned(character, skill_ranks)
 	return professions, skill_ranks
 
 
@@ -1350,6 +1355,10 @@ def phase_path_of_war_and_spheres(character, spheres_flag, trainers_enabled):
 	# have no style feats. The feat-budget reservation now happens after the Spheres section.
 	style_feats = style_feats[:realize_style]
 	style_feat_tax = {k: v for k, v in style_feat_tax.items() if k in style_feats}
+	# Owned from here on, BEFORE any feat is drawn: the style feats are in the homebrew feat pool
+	# too (every Metzofitz row is, since 2026-11-21), and a draw would otherwise pick one of these
+	# a second time.
+	add_feats_to_chooseable(character, style_feats, [c for ch in style_feat_tax.values() for c in ch])
 	# Which PoW feats the mentor paid for. Chains / style bases are realized in order, so the TRAILING
 	# ones are precisely what its capacity bought; once the top-up is exhausted the leftover caliber
 	# keeps paying, refunding feats the character's own half-share had realized (mirroring the Spheres
@@ -1798,7 +1807,12 @@ def phase_feat_selection(character, grants, skill_ranks, truly_random_feats, tea
 	character.feats = filter_free_feats(character.feats)
 	# Skill-choosing feats (Skill Focus / Prodigy) -> point them at the character's professions
 	# (highest rank first); their numeric bonus is recorded on the chosen profession.
+	# The ranks the feats chosen so far rest on are moved onto the sheet FIRST, so the pass below
+	# points Skill Focus at the ranks the character will really have; and the skills it names are
+	# then held where they are, so a later commitment cannot take the tenth rank back out.
+	settle_skill_commitments(character, character.feats)
 	specialize_skill_choice_feats(character, character.feats, skill_ranks)
+	hold_named_skills(character, character.feats)
 
 	# Teamwork feats selector
 	if character.teamwork_feats > 0:
@@ -2188,15 +2202,15 @@ def phase_feat_tax_and_swaps(character, feats, grants, pw, casting_level_str,
 	print(f"feat guarantee -> general {len(feats)}/{_feat_target}, story {len(story_feats)}/{feat_budget['story']}"
 		f", class {len(class_feats)}/{feat_budget['class']} | generator {GENERATOR_VERSION}")
 
-	# Now drop the profession feats into the general feat track -- AFTER the feat-tax passes and the
-	# count guarantee, so they are never chained/taxed and never trimmed (their slots were reserved
-	# out of feat_amounts / normal_feat_amount above, so each costs a feat). Each renders as its own
-	# ordinary feat; register descriptions in pw.homebrew_feat_desc_dict (case-insensitive) so the
-	# module / description backfill resolve them instead of hitting the CSV.
-	if profession_feats:
-		feats.extend(profession_feats)
-		for _pf_name, _pf_desc in profession_feat_desc.items():
-			pw.homebrew_feat_desc_dict[_pf_name] = _pf_desc
+	# The profession feats are NOT part of the general feat track. They still COST a general slot
+	# each (reserved out of feat_amounts / normal_feat_amount above), but they are exported only
+	# under their own `profession_feats` key and both sheets file them with the professions --
+	# a True Calling listed among the combat feats read as a feat the character had rolled, not as
+	# part of its vocation. They used to be appended here, after the feat-tax passes and the count
+	# guarantee. Their descriptions still register in pw.homebrew_feat_desc_dict
+	# (case-insensitive), so the module / description backfill resolve them without the CSV.
+	for _pf_name, _pf_desc in profession_feat_desc.items():
+		pw.homebrew_feat_desc_dict[_pf_name] = _pf_desc
 
 	# The monk's bonus feats and the ranger's combat style feats join the class bonus feats HERE,
 	# after the general track is settled, labelled with the class level each came at (see the note
@@ -2574,7 +2588,7 @@ def phase_luck_resolution(character, feats, hero_points, general_feats=(), reser
 # Make sure to make a flag for adding metzofitz feats later
 # Make sure to add a flag for path of war feats later
 def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", userInput_race='Orc', class_choice='wizard', chosen_BAB='low', chosen_caster_level = 'random', multi_class='N', 
-						 alignment_input = 'LG' , deity_flag = 'asdfasd', userInput_gender='female', truly_random_feats = "Y", inherents = "Y", modded_char_sheet = 'n', 
+						 alignment_input = 'LG' , deity_flag = '', userInput_gender='female', truly_random_feats = "Y", inherents = "Y", modded_char_sheet = 'n', 
 						 homebrew_feat_amount="Y",num_dice="8", num_sides="8", high_level=15, low_level=15, gold_num=1000000, use_backstory_api="Y", spheres_flag="N", backstory_focus=None,
 						 seed=None, professions_flag="Y", trainers_flag="Y", misc_homebrew_rules="Y",
 						 luck_direction=None, optimize=None, house_rules=None, mythic_request=None, selection_request=None,
@@ -2797,6 +2811,8 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 		print("cached dataset without prereqs allows for feats to buy class specific talents ")
 		print("character.cached_dataset_without_prerequisites", sorted(character.cached_dataset_without_prerequisites))
 
+		# Every class-option chooser has run: a pinned option none of them took is reported now.
+		selection.report_class_options(character)
 		fs = phase_feat_selection(character, grants, skill_ranks, truly_random_feats, teamwork_feats)
 		casting_level_str = fs.casting_level_str
 		teamwork_feats = fs.teamwork_feats
@@ -2872,6 +2888,15 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 		# slots; the character holds all of them.
 		_held_feat_names = [*feats, *story_feats, *flaw_feats, *flavor_feats, *class_feats,
 							*trainer_feats]
+		# THE SKILL COMMITMENTS ARE KEPT HERE, on the final feat list: every feat that rests on
+		# skill ranks has them on the sheet from this line on (ranks moved, none created). A
+		# shortfall can only come from a feat that reached the sheet without the checker being
+		# asked (a subsystem that grants feats its own way); it is kept on the character and
+		# logged. NOT in selection_report: that list is the pins that could not be honoured, and a
+		# blank sheet would carry the row with nothing on it to explain it.
+		character.skill_rank_shortfalls = settle_skill_commitments(character, _held_feat_names)
+		for _skill, _need, _has in character.skill_rank_shortfalls:
+			print(f'skill ranks: a feat on the sheet needs {_need} ranks in {_skill} and only {_has} could be found')
 		lk = phase_luck_resolution(character, _held_feat_names, look.hero_points,
 								   general_feats=feats,
 								   reserved_feats=list(pw.mt_feats or []) + list(pw.style_feats or [])
@@ -2911,8 +2936,8 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 		# Built here (after the feat section) so trainer feats + their tax chains exist.
 		# Professions render their Rank 5 / Rank 15 ability items as their own feat-section items, each
 		# carrying pf1 changes/contextNotes/uses -- see profession_abilities.build_profession_ability_items.
-		# (The profession FEATS themselves render as ordinary feats in the general feat track -- see the
-		# feats.extend(profession_feats) right after the feat-count guarantee above.)
+		# (The profession FEATS themselves are exported under `profession_feats` and filed with the
+		# professions by both sheets -- see the note right after the feat-count guarantee above.)
 		# Trainers render through the normal feat pipeline in the FoundryVTT module (trainer_feats +
 		# trainer_feat_labels + trainer_feat_tax_dict) -> full feat text, no caliber line. Neither rides
 		# the class-features renderer anymore; only the Skill Unlock still does.
@@ -3072,6 +3097,10 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 			# structured_bio-only fields (the prose prompt keeps appearance as one field)
 			'hair_type': look.hair_type, 'hair_color': look.hair_color, 'eye_color': look.eye_color,
 			'build_archetype': build_archetype, 'build_tactics': build_tactics,
+			# What the held feats' STORY requirements say about this character's past. A story
+			# requirement never blocks a feat; it is written into the biography instead.
+			'story_hooks': requirements.feat_story_hooks(
+				[*feats, *story_feats, *flaw_feats, *flavor_feats, *class_feats, *trainer_feats]),
 		}
 		# Prose backstory disabled for now: the structured fact block below is meant to serve as a
 		# prompt (for a GM or an AI), not a summary. generate_backstory stays wired for the website:
@@ -3425,7 +3454,6 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 		payload["feat_labels"] = feat_sources.general_feat_labels(
 			character, payload.get("feats") or [],
 			feat_sources.spent_sources(
-				profession=profession_feats,
 				martial=[*(pw.mt_feats or []), *(pw.style_feats or [])],
 				sphere=pw.sphere_feats,
 				e_kat=getattr(character, 'e_kat_feats_chosen', None),
@@ -3525,7 +3553,7 @@ def generate_random_char(create_new_char='Y', userInput_region="Tal-Falko", user
 		# as "this one needs a licence and that one doesn't".
 		character.data_dict['license_url'] = LICENSE_PATH
 		if blank_mode:
-			blank.apply(character, trainers_enabled)
+			blank.apply(character, trainers_enabled, professions_enabled)
 		return character.data_dict
 
 # CLI smoke test only: importing this module (e.g. app.py does `from main_test import ...`) must NOT

@@ -41,6 +41,17 @@ def slug(value):
 _RANDOM_SENTINELS = {'', 'random', '0', 'none'}
 
 
+def _report_miss(character, field, value, reason):
+    """A classic input field (race, class, region, ...) named something the data does not have.
+
+    The generator still rolls -- a typo must not cost the caller a character -- but the miss goes
+    onto ``selection_report`` beside the unmet build-concept pins, which is the one list a client
+    shows after generating. Before this a missed pick looked exactly like an honoured one.
+    """
+    from utils.class_func.selection import unmet
+    unmet(character, f'{field}: {value}', reason)
+
+
 def region_chooser(character, userInput_region):
     """Resolve a requested region to its CANONICAL key, or roll one.
 
@@ -72,6 +83,8 @@ def region_chooser(character, userInput_region):
         if chosen is None:
             print(f"region_chooser: unknown region {userInput_region!r}; rolling randomly "
                   f"(known: {', '.join(regions)})")
+            _report_miss(character, 'region', userInput_region,
+                         'no region by that name; one was rolled')
 
     character.region = chosen or random.choice(regions)
     return character.region
@@ -85,10 +98,12 @@ def race_chooser(character, userInput_race):
     race_data = full_race_data(character)
     # Match on an alphanumeric-only key so any client spelling resolves to the data files'
     # exact key: the web sheet / Foundry module send slugs ('monkey-goblin', 'half-elf'),
-    # and the data keys mix casing ('Monkey goblin', 'Half-Elf'). Unknown input (incl.
+    # whatever the client's casing ('Monkey Goblin', 'Half-Elf'). Unknown input (incl.
     # 'Random') falls through to a random race. `slug` is shared with region_chooser.
     canonical = {slug(r): r for r in race_data}
     chosen = canonical.get(slug(userInput_race)) if isinstance(userInput_race, str) else None
+    if chosen is None and isinstance(userInput_race, str) and slug(userInput_race) not in _RANDOM_SENTINELS:
+        _report_miss(character, 'race', userInput_race, 'no race by that name; one was rolled')
     character.chosen_race = chosen or random.choice(list(race_data.keys()))
     return character.chosen_race
         
@@ -233,6 +248,11 @@ def chooseClass(character, class_choice, chosen_BAB, chosen_caster_level=None):
         # the four space-named classes (the Unchained variants) never matched and fell back to a
         # random class.
         class_choice = class_choice.lower().replace('-', ' ')
+        # ... and then onto the data's own key by slug, so a spelling that differs only in casing,
+        # spacing or punctuation resolves the way races and regions do.
+        class_choice = {slug(name): name for name in character.class_data}.get(
+            slug(class_choice), class_choice)
+    requested_class = class_choice
 
     # "Random <group>" from the dropdown: roll inside one family instead of the whole pool. The
     # BAB / caster-level filters below still apply on top, so the two compose -- ask for a random
@@ -246,6 +266,14 @@ def chooseClass(character, class_choice, chosen_BAB, chosen_caster_level=None):
             available_classes = grouped
 
     if not class_choice in available_classes:
+        # A NAMED class that cannot be honoured is rolled AND reported. The "random" sentinels and
+        # the per-family "random <group>" tokens are requests for a roll, not misses.
+        if (isinstance(requested_class, str) and group is None
+                and slug(requested_class) not in _RANDOM_SENTINELS):
+            _report_miss(character, 'class', requested_class,
+                         'not in the rollable class pool yet; one was rolled'
+                         if requested_class in character.class_data
+                         else 'no class by that name; one was rolled')
         available_classes_manip = ensure_BAB_and_caster_level(character, available_classes, "bab", chosen_BAB)
         available_classes_manip = ensure_BAB_and_caster_level(character, available_classes_manip, "casting level", chosen_caster_level)
         # SELECTION MODE: a pinned build with no pinned class draws from the classes that can
@@ -360,6 +388,7 @@ def select_classes(character, class_choice, chosen_BAB, chosen_caster_level=None
     # two or more pinned classes are the whole list. The plan was resolved before this ran
     # (selection.phase_selection), so every name here is already a class_data key.
     from utils.class_func import selection
+    selection.roll_open_classes(character)
     pinned = selection.pinned_classes(character)
     if pinned:
         character.c_class = pinned[0]

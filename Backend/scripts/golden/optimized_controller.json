@@ -154,12 +154,16 @@
     "size_change": null,
     "skills": {
      "acrobatics": {
-      "ranks": 11,
-      "total": 16
+      "ranks": 10,
+      "total": 15
      },
      "appraise": {
       "ranks": 15,
       "total": 19
+     },
+     "bluff": {
+      "ranks": 1,
+      "total": 0
      },
      "climb": {
       "ranks": 9,
@@ -174,8 +178,8 @@
       "total": 9
      },
      "escape artist": {
-      "ranks": 14,
-      "total": 19
+      "ranks": 10,
+      "total": 15
      },
      "fly": {
       "ranks": 1,
@@ -186,20 +190,20 @@
       "total": 2
      },
      "heal": {
-      "ranks": 13,
-      "total": 17
+      "ranks": 12,
+      "total": 16
      },
      "intimidate": {
       "ranks": 7,
       "total": 6
      },
      "knowledge arcana": {
-      "ranks": 12,
-      "total": 16
+      "ranks": 10,
+      "total": 14
      },
      "knowledge dungeoneering": {
-      "ranks": 1,
-      "total": 5
+      "ranks": 4,
+      "total": 8
      },
      "knowledge engineering": {
       "ranks": 10,
@@ -214,8 +218,8 @@
       "total": 11
      },
      "knowledge nobility": {
-      "ranks": 11,
-      "total": 15
+      "ranks": 10,
+      "total": 14
      },
      "knowledge planes": {
       "ranks": 10,
@@ -242,12 +246,12 @@
       "total": 10
      },
      "spellcraft": {
-      "ranks": 2,
-      "total": 6
+      "ranks": 10,
+      "total": 14
      },
      "stealth": {
-      "ranks": 12,
-      "total": 25
+      "ranks": 9,
+      "total": 22
      },
      "survival": {
       "ranks": 7,
@@ -390,17 +394,10 @@
   "Wizard 10",
   "Wizard 15"
  ],
- "class_feat_tax_dict": {
-  "Deft Hands": [
-   "close call"
-  ],
-  "Demonologist": [
-   "demon grafter"
-  ]
- },
+ "class_feat_tax_dict": {},
  "class_feats": [
-  "Deft Hands",
-  "Demonologist",
+  "Spell Mastery",
+  "Craft Wondrous Item",
   "Craft Staff"
  ],
  "class_feature_changes_dict": {},
@@ -570,36 +567,17 @@
   "profession": 2,
   "story": 4,
   "teamwork": 0,
-  "trainer": 0
+  "trainer": 16
  },
  "feat_changes_dict": {
-  "Demon Hunter": {
+  "Planar Traveler": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "skill.kpl",
-     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
+     "target": "skills",
+     "text": "+2 bonus on Survival checks when outside your home plane."
     }
    ]
-  },
-  "Prodigy (Profession (Sigil-Scribe), Profession (Whittler))": {
-   "changes": [
-    {
-     "formula": "4",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.pro",
-     "type": "untyped"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.pro",
-     "type": "untyped"
-    }
-   ],
-   "contextNotes": []
   },
   "Stone Read": {
    "changes": [],
@@ -611,30 +589,7 @@
    ]
   }
  },
- "feat_conditionals_dict": {
-  "Demon Hunter": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    },
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    }
-   ],
-   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
-  }
- },
+ "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
   "Creation 1",
@@ -644,31 +599,33 @@
   "Feat 5",
   "Feat 7",
   "Feat 9",
-  "Feat 11",
-  "Profession 1",
-  "Profession 2"
+  "Feat 11"
  ],
  "feats": [
-  "Prodigy (Profession (Sigil-Scribe), Profession (Whittler))",
+  "Toughness",
   "Persuasive",
-  "Magical Aptitude",
-  "Stealthy",
-  "Dazing Spell",
-  "Shielded Caster",
   "Scholar",
-  "Demon Hunter",
-  "Craft Construct",
-  "Multi Talented",
-  "True Calling"
+  "Stone Read",
+  "Demonologist",
+  "Focused Spell",
+  "Craft Magic Arms and Armor",
+  "Craft Rod",
+  "Arcane Shield"
  ],
  "feats_feat_tax_dict": {
+  "Craft Magic Arms and Armor": [
+   "craft construct"
+  ],
+  "Demonologist": [
+   "demon grafter"
+  ],
   "Persuasive": [
    "rhetorical flourish"
   ]
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Stone Read"
+  "Stealthy"
  ],
  "flaw": [
   "City Slicker",
@@ -731,13 +688,17 @@
  "flaw_feat_tax_dict": {
   "Alertness": [
    "uncanny alertness"
+  ],
+  "Defiant Luck": [
+   "inexplicable luck",
+   "bestow luck"
   ]
  },
  "flaw_feats": [
-  "Deceitful",
+  "Defiant Luck",
   "Alertness"
  ],
- "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Ragathiel\n- Race: Human\n- Class: Level 15 Wizard\n- Archetype: Magic Battlefield Controller\n- Tactics: Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Sigil-Scribe (rank 15)\n- Profession: Whittler (rank 9)\n- Profession: Sea Urchin Harvester (rank 6)\n- Known for: Upholstery\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Poor Household\n- No Siblings\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: City Slicker, Shattered Psyche, Elemental Vulnerability\n\nAppearance\n- Hair: Bald White\n- Eyes: Blue\n- Build: Homely",
+ "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Ragathiel\n- Race: Human\n- Class: Level 15 Wizard\n- Archetype: Magic Battlefield Controller\n- Tactics: Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Sigil-Scribe (rank 15)\n- Profession: Whittler (rank 9)\n- Profession: Sea Urchin Harvester (rank 6)\n- Known for: Upholstery\n- Training: An average trainer who taught them Plague Doctor, Widen Spell\n- Training: An excellent trainer who taught them Fortunate Ruler, Master of the Staff, Half-Hearted Charge\n- Training: An excellent trainer who taught them Cosmopolitan, Splintering Weapon, Improved Share Spells\n- Training: An excellent trainer who taught them Rugged Northerner, Sunlight Summons, Mind Over Body\n- Training: An excellent trainer who taught them Master Craftsman, Feral Heart, Master of Your Kind\n- Training: An average trainer who taught them Hermean Blood, Bloatmage Initiate\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: City Slicker, Shattered Psyche, Elemental Vulnerability\n\nAppearance\n- Hair: Bald White\n- Eyes: Blue\n- Build: Homely\n\nStory Hooks\n- Planar Traveler: You must be related to an outsider or have been born on a plane other than the material plane\n- Fortunate Ruler: Holds the Ruler leadership role for a kingdom\n- Splintering Weapon: The character fights with arms of bone, stone or obsidian\n- Feral Heart: You must have reverted to savage behavior through a traumatic event or extended period in the wilderness\n- Hermean Blood: This was taken at 1st level, as part of who the character already was",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 5002,
@@ -753,26 +714,42 @@
  "hero_points": 1,
  "homebrew_feat_desc_dict": {
   "Alertness": "You often notice things that others might miss",
-  "Craft Construct": "You can create construct creatures like golems",
+  "Arcane Shield": "You can convert any spell into a defense",
+  "Bloatmage Initiate": "Your introduction to the ways of the bloatmage allows you to use elaborate rituals and gruesome rites to increase the amount of blood and lymph in your body, expanding your reserves of magical energy",
+  "Cosmopolitan": "Living in large, exotic cities has put you in touch with many diverse civilizations, cultures, and races",
+  "Craft Magic Arms and Armor": "You can create magic armor, shields, and weapons",
+  "Craft Rod": "You can create magic rods",
   "Craft Staff": "You can create magic staves",
-  "Dazing Spell": "You can daze creatures with the power of your spells",
-  "Deceitful": "You are skilled at deceiving others, both with the spoken word and with physical disguises",
-  "Deft Hands": "You have exceptional manual dexterity",
-  "Demon Hunter": "You are well-versed in demonic lore",
+  "Craft Wondrous Item": "You can create wondrous items, a type of magic item",
+  "Defiant Luck": "You can sometimes defiantly shrug off spells and attacks that would kill a lesser creature",
   "Demonologist": "You have immersed yourself deeply in studies of the nature of the Abyss and its inhabitants",
-  "Familiar Focus": "You are closely connected to your master's powers",
+  "Feral Heart": "In your chest beasts the heart of a wild beast",
+  "Focused Spell": "When you cast a spell that affects more than one creature, one opponent finds it more difficult to resist",
+  "Fortunate Ruler": "Your good luck shines on your people, even in the most trying times",
+  "Half-Hearted Charge": "You hedge your bets - charging in but not quite throwing your all into it. when you make a charge, if you miss your attack you do not suffer the penalty to your ac like you normally do. if you hit with any attack made during the charge, you still suffer the penalty. when making a half-hearted charge you may not from the power attack or spirited charge feats.",
+  "Hermean Blood": "You are the descendant of someone recruited to Hermea or the bastard result of a Hermean's illicit pairing with someone foreign to that land",
   "Improved Initiative": "Your quick ref lexes allow you to react rapidly to danger",
-  "Magical Aptitude": "You are skilled at spellcasting and using magic items",
+  "Improved Share Spells": "You can share spells with those you have a magical connection with",
+  "Master Craftsman": "Your superior crafting skills allow you to create simple magic items",
+  "Master of Your Kind": "When you speak to other animals of your kind, you can influence them to act according to your wishes and those of your master",
+  "Master of the Staff": "You have whipped your servants into shape - they are the best in the business. Note This is not a metamagic feat and does not modify the level of the spell. unseen servants, whether conjured by the spell or the battle butler class feature, have improved statistics. they have a strength score of 6 (about 60 pounds of lift, 300 lbs dragging), its base speed is 30 feet, and they can take 20 points of damage before they disappear.",
+  "Mind Over Body": "Your ability damage heals more rapidly. Normal You heal ability damage and ability burn damage at a rate of 1 point per day. Your body recovers quickly from ability damage. you heal ability damage and ability burn damage more quickly than normal. you heal a number of ability points per day equal to 1 + your constitution bonus.",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Persuasive": "You are skilled at swaying attitudes and intimidating others into your way of thinking",
-  "Prodigy (Profession (Sigil-Scribe), Profession (Whittler))": "",
+  "Plague Doctor": "You know how to treat disease and prevent its spread if you have successfully treated someone for a disease using the heal skill, you can perform a heal check on healthy individuals to give them a bonus on saving throws against that disease for one month equal to your wisdom modifier. the dc of this heal check is the same as the dc to treat the disease.",
+  "Planar Traveler": "The confines of the Material Plane cannot sate your wanderlust, and you walk between alternate spheres of reality unhindered",
+  "Rugged Northerner": "You live a hard life in a cold climate and gain some benefit from it",
   "Scholar": "You have graduated from one of the many colleges, universities, and specialty schools of higher learning scattered throughout the Inner Sea region",
-  "Shielded Caster": "Your allies cover you while you cast complicated spells",
   "Spell Focus": "Choose a school of magic Any spells you cast of that school are more difficult to resist",
+  "Spell Mastery": "You have mastered a small handful of spells, and can prepare these spells without referencing your spellbooks at all",
   "Spell Penetration": "Your spells break through spell resistance more easily than most",
+  "Splintering Weapon": "Your fragile weapon works to your advantage, breaking off fragments in wounds you inf lict",
   "Stealthy": "You are good at avoiding unwanted attention and slipping out of bonds",
   "Stone Read": "Even the faint movement and vibrations of stone can alert you to trouble",
-  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession."
+  "Sunlight Summons": "Your summoned minions shine with the power of the sun",
+  "Toughness": "You have enhanced physical stamina",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "Widen Spell": "You can cast your spells so that they occupy a larger space"
  },
  "inherents": {
   "cha": 0,
@@ -1064,19 +1041,22 @@
   },
   "cap": 25,
   "derivation": [
-   "= 0"
+   "+1 from 1 hero point / luck feat(s)",
+   "= 1"
   ],
-  "dr_pool": 0,
+  "dr_pool": 1,
   "e_kat_earned": 0,
   "e_kat_reserve": 0,
   "e_kat_store_cap": 99,
   "feats": [],
   "floor": -50,
-  "luck_feats": [],
+  "luck_feats": [
+   "Defiant Luck"
+  ],
   "mod": 0,
   "negative_feats": [],
   "payout_changes": [],
-  "score": 0,
+  "score": 1,
   "stake": null,
   "trait_benefits": {},
   "trait_changes": {},
@@ -1084,7 +1064,7 @@
   "twist_fate_per_day": 0,
   "type": "Default",
   "values": {
-   "default": 0,
+   "default": 1,
    "negative": 0,
    "proximity": 0
   },
@@ -1117,7 +1097,7 @@
   "transmutation",
   "evocation"
  ],
- "parents": "dead mother, loving father, raised in a poor household",
+ "parents": "loving mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Enthusiastic",
   "Agreeable",
@@ -1215,6 +1195,7 @@
     "Perception",
     "Profession"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Sigil-Scribe",
    "rank15_abilities": [
@@ -1277,13 +1258,8 @@
     }
    ],
    "ranks": 15,
-   "skill_focus_bonuses": [
-    {
-     "bonus": 4,
-     "feat": "Prodigy"
-    }
-   ],
-   "skill_label": "Profession (Sigil-Scribe)"
+   "skill_label": "Profession (Sigil-Scribe)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "craft",
@@ -1293,6 +1269,7 @@
     "Craft",
     "Diplomacy"
    ],
+   "buff_ranks": 9,
    "cap": 10,
    "name": "Whittler",
    "rank15_abilities": [],
@@ -1333,13 +1310,8 @@
     }
    ],
    "ranks": 9,
-   "skill_focus_bonuses": [
-    {
-     "bonus": 2,
-     "feat": "Prodigy"
-    }
-   ],
-   "skill_label": "Profession (Whittler)"
+   "skill_label": "Profession (Whittler)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "skill",
@@ -1348,6 +1320,7 @@
     "Appraise",
     "Sleight of Hand"
    ],
+   "buff_ranks": 6,
    "cap": 10,
    "name": "Sea Urchin Harvester",
    "rank15_abilities": [],
@@ -1376,7 +1349,8 @@
     }
    ],
    "ranks": 6,
-   "skill_label": "Profession (Sea Urchin Harvester)"
+   "skill_label": "Profession (Sea Urchin Harvester)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1456,26 +1430,26 @@
  "shield_weight": " ",
  "skill_rank_budget": 240,
  "skill_ranks": {
-  "acrobatics": 11,
+  "acrobatics": 10,
   "appraise": 17,
-  "bluff": 0,
+  "bluff": 1,
   "climb": 9,
   "craft": 7,
   "diplomacy": 6,
   "disable device": 4,
   "disguise": 0,
-  "escape artist": 14,
+  "escape artist": 10,
   "fly": 1,
   "handle animal": 3,
-  "heal": 13,
+  "heal": 12,
   "intimidate": 7,
-  "knowledge arcana": 12,
-  "knowledge dungeoneering": 1,
+  "knowledge arcana": 10,
+  "knowledge dungeoneering": 4,
   "knowledge engineering": 10,
   "knowledge history": 8,
   "knowledge local": 7,
   "knowledge nature": 0,
-  "knowledge nobility": 11,
+  "knowledge nobility": 10,
   "knowledge planes": 10,
   "knowledge religion": 8,
   "linguistics": 18,
@@ -1485,8 +1459,8 @@
   "ride": 8,
   "sense motive": 7,
   "sleight of hand": 5,
-  "spellcraft": 2,
-  "stealth": 12,
+  "spellcraft": 10,
+  "stealth": 9,
   "survival": 7,
   "swim": 8,
   "use magic device": 5
@@ -2148,17 +2122,58 @@
   "Spell Focus",
   "Spell Penetration",
   "Improved Initiative",
-  "Familiar Focus"
+  "Planar Traveler"
  ],
  "str": 11,
  "teamwork_feat_labels": [],
  "teamwork_feats": 0,
  "total_level": 15,
  "total_rolled_hp": 84,
- "trainer_calibers": [],
- "trainer_feat_labels": [],
+ "trainer_calibers": [
+  2,
+  3,
+  3,
+  3,
+  3,
+  2
+ ],
+ "trainer_feat_labels": [
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 3)",
+  "(Trainer 3)",
+  "(Trainer 3)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 5)",
+  "(Trainer 5)",
+  "(Trainer 5)",
+  "(Trainer 6)",
+  "(Trainer 6)"
+ ],
  "trainer_feat_tax_dict": {},
- "trainer_feats": [],
+ "trainer_feats": [
+  "Plague Doctor",
+  "Widen Spell",
+  "Fortunate Ruler",
+  "Master of the Staff",
+  "Half-Hearted Charge",
+  "Cosmopolitan",
+  "Splintering Weapon",
+  "Improved Share Spells",
+  "Rugged Northerner",
+  "Sunlight Summons",
+  "Mind Over Body",
+  "Master Craftsman",
+  "Feral Heart",
+  "Master of Your Kind",
+  "Hermean Blood",
+  "Bloatmage Initiate"
+ ],
  "weapon_enhancement_bonus": 3,
  "weapon_enhancement_chosen_list": [],
  "weapon_material": "",

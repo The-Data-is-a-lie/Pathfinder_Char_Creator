@@ -399,20 +399,55 @@
   "profession": 1,
   "story": 4,
   "teamwork": 0,
-  "trainer": 6
+  "trainer": 5
  },
- "feat_changes_dict": {
-  "Divine Defiance": {
-   "changes": [],
-   "contextNotes": [
+ "feat_changes_dict": {},
+ "feat_conditionals_dict": {
+  "Bloodstone Manhunter": {
+   "default": false,
+   "modifiers": [
     {
-     "target": "allSavingThrows",
-     "text": "+2 on saving throws against divine spells and the spell-like abilities granted by divine casting classes."
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
     }
-   ]
+   ],
+   "name": "Bloodstone Manhunter: +1 on weapon attack and damage rolls and on Bluff/Knowledge/Perception/Sense Motive/Survival checks against humans (does not stack with a favored enemy bonus vs humans)."
+  },
+  "Shamed": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Shamed: +1 on attack rolls and skill checks while in a conflict observed by uninvolved others"
   }
  },
- "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
   "Creation 1",
@@ -423,23 +458,24 @@
   "Sphere 4",
   "Sphere 5",
   "Sphere 6",
-  "Sphere 7",
-  "Profession 1"
+  "Sphere 7"
  ],
  "feats": [
-  "Wild Talent",
-  "Masked Identity",
-  "Minor Spell Expertise",
+  "Shamed",
+  "Bloodstone Manhunter",
+  "Brew Potion",
   "Basic Magic Training",
   "Extra Magic Talent (Lens / Nimbus)",
   "Extra Magic Talent (Doubled Nimbus / Fenestrate)",
   "Extra Magic Talent (Beam / Repelling Light)",
   "Extra Magic Talent (Style / Visual Overload)",
   "Extra Magic Talent (Daylight)",
-  "Twilight Adept",
-  "Multi Talented"
+  "Twilight Adept"
  ],
  "feats_feat_tax_dict": {
+  "Brew Potion": [
+   "create sanguine elixir"
+  ],
   "Extra Magic Talent (Beam / Repelling Light)": [
    "Extra Magic Talent"
   ],
@@ -454,20 +490,11 @@
   ],
   "Extra Magic Talent (Style / Visual Overload)": [
    "Extra Magic Talent"
-  ],
-  "Minor Spell Expertise": [
-   "major spell expertise"
   ]
  },
- "flavor_feat_tax_dict": {
-  "Divine Defiance": [
-   "atheist abjurations",
-   "divine denouncer",
-   "focused disbelief"
-  ]
- },
+ "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Divine Defiance"
+  "Technologist"
  ],
  "flaw": [
   "Animal Phobia",
@@ -499,10 +526,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Elemental Spell",
-  "Reach Spell"
+  "Forge Ring",
+  "Spontaneous Metafocus"
  ],
- "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 9 Summoner (Unchained) / Cleric\n- Archetype: Spellblade\n- Tactics: Loads a touch spell into its blade and delivers spell and sword damage in the same swing, spiking one target with everything at once. Banks spell slots between novas behind decent armor and self-buffs like shield or mirror image.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Javelineer (rank 1)\n- Profession: Page of the Court (rank 9)\n- Profession: Diplomat (rank 10)\n- Profession: Shadow Diabolist (rank 10)\n- Known for: Papermaking\n- Training: An average trainer who taught them Undermining Exploit, Ancestral Scorn\n- Training: An average trainer who taught them Divine Interference, Forge Ring\n- Training: An average trainer who taught them Unseen Terror, Additional Traits\n\nFamily\n- Absent Mother\n- Dead Father\n- Raised In An Orphanage\n- No Siblings\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: Animal Phobia, Powerless Prophecy\n\nAppearance\n- Hair: Spiky Grey\n- Eyes: Hazel\n- Build: Sallow",
+ "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 9 Summoner (Unchained) / Cleric\n- Archetype: Spellblade\n- Tactics: Loads a touch spell into its blade and delivers spell and sword damage in the same swing, spiking one target with everything at once. Banks spell slots between novas behind decent armor and self-buffs like shield or mirror image.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Javelineer (rank 1)\n- Profession: Page of the Court (rank 9)\n- Profession: Diplomat (rank 10)\n- Profession: Shadow Diabolist (rank 10)\n- Known for: Papermaking\n- Training: An excellent trainer who taught them Defending Eidolon, Flying Fish Leap, Noble Scion\n- Training: An average trainer who taught them Alertness, Mixed Blood (feat)\n\nFamily\n- Absent Mother\n- Loving Father\n- Raised In A Middle Income Household\n- 1 Older Brother\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: Animal Phobia, Powerless Prophecy\n\nAppearance\n- Hair: Spiky Grey\n- Eyes: Hazel\n- Build: Sallow\n\nStory Hooks\n- Shamed: Was publicly embarrassed to the significant harm of their honor or social standing, or has the Bastard Born background\n- Bloodstone Manhunter: Has earned standing with a faction (bloodstone swords 10 tpa: total prestige award)",
  "full_domain": [
   "Strength",
   "Community"
@@ -520,31 +547,30 @@
  "height_number": "5'8\"",
  "hero_points": 3,
  "homebrew_feat_desc_dict": {
-  "Additional Traits": "You have more traits than normal",
-  "Ancestral Scorn": "The fury you harbor for your fiendish ancestors gives evil outsiders great reason to fear you",
+  "Alertness": "You often notice things that others might miss",
   "Basic Magic Training": "Benefit: Choose a sphere of magic. You gain access to this basic sphere. You gain an effective caster level of 1, a magic skill bonus of 1, a magic skill defense of 12, and a spell pool of 1. You may also select a casting tradition when you gain this feat. You are considered to possess the casting class feature, but do not gain the +2 magic talents a caster gains for their 1st level in a casting class.\n\nIf you later gain levels in a class granting the casting class feature, exchange this feat for the Extra Magic Talent feat.\n\nSpecial: For retraining purposes, having the casting class feature counts as Basic Magic Training.\nSphere/talent gained: Searing Light (Light)",
-  "Divine Defiance": "You distrust, disrespect, or doubt the gods, which helps you fight off their power",
-  "Divine Interference": "You can convert a spell to interfere with an enemy's attack",
-  "Elemental Channel": "Choose one elemental subtype, such as air, earth, fire, or water You can channel your divine energy to harm or heal outsiders that possess your chosen elemental subtype",
-  "Elemental Spell": "You can manipulate the elemental nature of your spells",
+  "Bloodstone Manhunter": "You are skilled at fighting criminal humans such as bandits",
+  "Brew Potion": "You can create magic potions",
+  "Defending Eidolon": "You have trained your eidolon to protect you",
   "Extra Magic Talent": "Benefit: Gain an additional sphere or a talent from a sphere you possess. You may take this feat multiple times. The effects stack.",
   "Extra Magic Talent (Beam / Repelling Light)": "Extra Magic Talent > Extra Magic Talent (house rule: one slot, two talents).\nTalents gained:\n- Beam (Light): When you cause a glow effect to shed normal or bright light, you can focus this light into a cone (doubling the affected distance) or a line (quadrupling the affected distance). This also doubles or quadruples the distance to which light is increased one step to a maximum of normal light. You may ch\n- Repelling Light (Light): You may spend a spell point to create light that repels unwanted creatures. Choose one creature type. In the case of humanoids and outsiders, you must instead choose one subtype.  Any creature of this type or subtype within the area of bright light must succeed at a Fortitude save or be unable to mo",
   "Extra Magic Talent (Daylight)": "Extra Magic Talent > Extra Magic Talent (house rule: one slot, two talents).\nTalents gained:\n- Daylight (Light): When causing an object to shed bright light, you may spend 2 additional spell points to cause the object to shed bright light for a 2 mile radius and normal light for 5 miles beyond that.",
   "Extra Magic Talent (Doubled Nimbus / Fenestrate)": "Extra Magic Talent > Extra Magic Talent (house rule: one slot, two talents).\nTalents gained:\n- Doubled Nimbus (Light): By increasing the casting time of your glow by one step or by spending a spell point you may apply two (nimbus) talents to a single glow effect, causing it to shed light in the area defined in both (nimbus) talents. Alternatively, you may choose to apply a single (nimbus) talent while also shedding \n- Fenestrate (Light): You can create bright light that makes everything and everyone within the area of the bright light translucent enough that they can be seen through. This includes creatures, objects, structures, and even the ground itself. Objects are not invisible, however, and seeing through them is difficult. Obj",
   "Extra Magic Talent (Lens / Nimbus)": "Extra Magic Talent > Extra Magic Talent (house rule: one slot, two talents).\nTalents gained:\n- Lens (Light): (Lens) effects allow a user of the Light sphere to bend or alter light and its properties. The caster may place a lens as a standard action on any target (or sometimes a space) within the same range as their glow. This requires a melee or ranged touch attack when used on unwilling targets, and is su\n- Nimbus (Light): Some Light talents are designated (nimbus), which notes a talent that alters the area of light shed by your glow effects, changing the area in which light is increased as well as where the effects of (light) talents are applied. You may only apply a single (nimbus) talent to a glow at a time but may",
   "Extra Magic Talent (Style / Visual Overload)": "Extra Magic Talent > Extra Magic Talent (house rule: one slot, two talents).\nTalents gained:\n- Style (Light): Your glows may be composed of multiple colors, allowing you to outline or highlight specific portions of a glowing object or create art. When you cause your glow to shed light, you may also create patterns and different colors in the light it sheds, casting intricate designs on surfaces. These patte\n- Visual Overload (Light): When you cause a creature to glow, you may spend a spell point to overwhelm the target of the glow with visual stimulation. The target must succeed at a Will save each round the glow is in effect on them or be staggered for one round. When causing a glow to shed bright light the target must succeed ",
-  "Flaring Spell": "You dazzle creatures when you affect them with a spell that has the fire, light, or electricity descriptor",
+  "Flying Fish Leap": "You are an expert at jumping out of the water. when you make a high jump out of the water, you do not receive the normal 10 penalty. in addition, you can move as far horizontally as you can jump vertically.",
   "Forge Ring": "You can create magic rings",
-  "Improved Counterspell": "You are skilled at countering the spells of others using similar spells",
-  "Masked Identity": "Special You cannot select this feat if you have the dual identity class feature or a feature that grants you a second identity. you gain the dual identity class feature of a vigilante of your character level.",
-  "Minor Spell Expertise": "You are able to cast a 1st-level spell as a spell-like ability",
+  "Half-Hearted Charge": "You hedge your bets - charging in but not quite throwing your all into it. when you make a charge, if you miss your attack you do not suffer the penalty to your ac like you normally do. if you hit with any attack made during the charge, you still suffer the penalty. when making a half-hearted charge you may not from the power attack or spirited charge feats.",
+  "Heighten Spell": "You can cast spells as if they were a higher level",
+  "Mixed Blood (feat)": "You come from a family with diverse heritage. Special You may take this feat multiple times. Each time, you choose a different type and/or subtype from the above list. You may not select a type or subtype you already possess or gain both the cold and fire subtypes through this feat. Unlike other creatures with the air subtype, a creature who gains the air subtype with this feat does not gain or improve a fly speed. choose one aberration, air, chaotic, cold, dragon, dwarf, earth, elf, evil, fey, fire, giant, gnome, goblinoid, good, halfling, lawful, magical beast, monstrous humanoid, orc, ooze, outsider, plant, reptilian, undead, or water. gain the associated with your chosen type or subtype from table 4-1 on the next page. you may choose a subtype that is not appropriate for your creature type (such as a monstrous humanoid gaining the dwarf subtype through this feat). do not recalculate your base attack bonus, saving throws, skill points, or hit dice.",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Reach Spell": "Your spells go farther than normal",
-  "Secret Backup Plan": "\"Man, I never thought Id need to use this!\" you may, upon beating the dc to identify a monster by 10 or more, elect to spontaneously re-prepare a spell (or add a new spell to your list of spells known until it is used). you may use this ability a number of times per day equal to 1/2 your character level or 1/2 your intelligence modifier, whichever is greater.",
-  "Twilight Adept": "Benefit: Your Dark sphere talents or abilities continue to function in areas where you or someone else with the Twilight Adept feat cast a Light sphere talent or ability. Your Light sphere talents or abilities continue to function in areas where you or someone else with the Twilight Adept feat cast a Dark sphere talent or ability. The MSD to dispel a Light or Dark sphere effect overlapping in this way is increased by +2. You may choose to have your Dark and Light sphere talents or abilities interact normally if you wish. The light level in overlapping areas defaults to the ambient lighting conditions.\n\nNormal: If a Light sphere effect interacts with a darkness effect (such as from the Dark sphere) or vice versa, the creator of the second effect must succeed at a magic skill check against the creator of the first effect.",
-  "Undermining Exploit": "Your familiarity with earth and stone gives you a distinct advantage on rocky battlefields",
-  "Unseen Terror": "Creatures are naturally afraid of what they cannot see. Normal You can only make an Intimidate check to demoralize an opponent if it is within 30 feet and can clearly see and hear you. you can make intimidate checks to demoralize a creature even if it cannot see you. you must still influence it in some other way, such as by taunting, making sounds, or using visual effects such as silent image or light from a torch. you gain a +2 bonus on intimidate checks made while in dim light or darkness.",
-  "Wild Talent": "Your mind wakes to a previously unrealized talent for psionics. your latent power of psionics flares to life, conferring upon you the designation of a psionic character. as a psionic character, you gain a reserve of 2 power points and can take psionic feats, metapsionic feats, and psionic item creation feats. you do not, however, gain the ability to manifest powers simply by virtue of having this feat."
+  "Natural Telekinetic": "You have an in-born ability to move things with your mind. you gain far hand as a psi-like ability, usable at will. however, the weight limit of this ability increases by 5 pound for every hit die you possess.",
+  "Noble Scion": "You are a member of a proud noble family, whether or not you remain in good standing with your family",
+  "School Friend": "You are skilled at blending into schools of fish without disrupting them. you may make a dc 20 handle animal skill check to enter into a school of fish. while within a school of fish you gain concealment. the school must be larger than you for you to receive any , and any sudden or violent movements on your part will cause the school to scatter.",
+  "Shamed": "A past humiliation haunts you to this day",
+  "Spontaneous Metafocus": "You can focus to combine one of your known spells and metamagic feats",
+  "Technologist": "You are familiar with the basic mechanics of technology. Normal You treat all skill checks made against technology as if they were untrained skill checks. This may mean that you cannot attempt certain skill checks, even if you possess ranks in the skill in question. you are considered to be trained in any skill used against a technology-based subject. if the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to gain the of technologist.",
+  "Twilight Adept": "Benefit: Your Dark sphere talents or abilities continue to function in areas where you or someone else with the Twilight Adept feat cast a Light sphere talent or ability. Your Light sphere talents or abilities continue to function in areas where you or someone else with the Twilight Adept feat cast a Dark sphere talent or ability. The MSD to dispel a Light or Dark sphere effect overlapping in this way is increased by +2. You may choose to have your Dark and Light sphere talents or abilities interact normally if you wish. The light level in overlapping areas defaults to the ambient lighting conditions.\n\nNormal: If a Light sphere effect interacts with a darkness effect (such as from the Dark sphere) or vice versa, the creator of the second effect must succeed at a magic skill check against the creator of the first effect."
  },
  "inherents": {
   "cha": 4,
@@ -866,10 +892,10 @@
  "mt_feats": [],
  "mythic": null,
  "normal_feat_amount": 10,
- "older_brothers": " you have 0 older brothers",
+ "older_brothers": " you have 1 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "absent mother, dead father, raised in an orphanage",
+ "parents": "absent mother, loving father, raised in a middle income household",
  "personality_traits": [
   "Enthusiastic",
   "Agreeable",
@@ -960,12 +986,14 @@
    "associate_skills": [
     "Knowledge (local)"
    ],
+   "buff_ranks": 1,
    "cap": 10,
    "name": "Javelineer",
    "rank15_abilities": [],
    "rank5_abilities": [],
    "ranks": 1,
-   "skill_label": "Profession (Javelineer)"
+   "skill_label": "Profession (Javelineer)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "noble",
@@ -975,6 +1003,7 @@
     "Diplomacy",
     "Use Magic Device"
    ],
+   "buff_ranks": 9,
    "cap": 10,
    "name": "Page of the Court",
    "rank15_abilities": [],
@@ -1011,7 +1040,8 @@
     }
    ],
    "ranks": 9,
-   "skill_label": "Profession (Page of the Court)"
+   "skill_label": "Profession (Page of the Court)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "scholar",
@@ -1022,6 +1052,7 @@
     "Craft",
     "Profession"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Diplomat",
    "rank15_abilities": [],
@@ -1087,7 +1118,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Diplomat)"
+   "skill_label": "Profession (Diplomat)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "occult",
@@ -1098,6 +1130,7 @@
     "Craft",
     "Appraise"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Shadow Diabolist",
    "rank15_abilities": [],
@@ -1118,7 +1151,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Shadow Diabolist)"
+   "skill_label": "Profession (Shadow Diabolist)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1199,7 +1233,7 @@
  "shield_weight": " ",
  "skill_rank_budget": 180,
  "skill_ranks": {
-  "acrobatics": 0,
+  "acrobatics": 8,
   "appraise": 3,
   "bluff": 13,
   "climb": 0,
@@ -1228,7 +1262,7 @@
   "profession": 0,
   "ride": 8,
   "sense motive": 0,
-  "sleight of hand": 29,
+  "sleight of hand": 21,
   "spellcraft": 0,
   "stealth": 11,
   "survival": 9,
@@ -1564,16 +1598,12 @@
   }
  ],
  "stances_chosen": [],
- "story_feat_tax_dict": {
-  "Improved Counterspell": [
-   "parry spell"
-  ]
- },
+ "story_feat_tax_dict": {},
  "story_feats": [
-  "Improved Counterspell",
-  "Elemental Channel",
-  "Flaring Spell",
-  "Secret Backup Plan"
+  "School Friend",
+  "Half-Hearted Charge",
+  "Natural Telekinetic",
+  "Heighten Spell"
  ],
  "str": 10,
  "teamwork_feat_labels": [],
@@ -1581,26 +1611,27 @@
  "total_level": 15,
  "total_rolled_hp": 112,
  "trainer_calibers": [
-  2,
-  2,
+  3,
   2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
+  "(Trainer 1)",
   "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)"
+  "(Trainer 2)"
  ],
- "trainer_feat_tax_dict": {},
+ "trainer_feat_tax_dict": {
+  "Alertness": [
+   "uncanny alertness"
+  ]
+ },
  "trainer_feats": [
-  "Undermining Exploit",
-  "Ancestral Scorn",
-  "Divine Interference",
-  "Forge Ring",
-  "Unseen Terror",
-  "Additional Traits"
+  "Defending Eidolon",
+  "Flying Fish Leap",
+  "Noble Scion",
+  "Alertness",
+  "Mixed Blood (feat)"
  ],
  "weapon_enhancement_bonus": 2,
  "weapon_enhancement_chosen_list": [],

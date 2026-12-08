@@ -5,16 +5,18 @@
 WHAT THIS ASSERTS
 -----------------
 The general feat list mixes sources -- level feats, the house creation feats, the human bonus
-feat, and slots spent on professions or a martial path -- and ``feat_labels`` (built by
+feat, and slots spent on a martial path -- and ``feat_labels`` (built by
 utils/class_func/feat_sources.py) names each row. Three bugs sat behind the old positional
 numbering, so each has a check of its own, on generated characters:
 
 1. **The labels are parallel and true.** One label per feat; the free-choice rows carry the slot
    names in order (Human, Creation 1, Creation 2, then Feat 1, 3, 5 ... never past the character's
-   level); a profession feat's row says Profession.
+   level); a profession feat is NOT a row of this list (it is exported under
+   ``profession_feats`` and filed with the professions).
 2. **The track is the size its sources add up to.** Level feats + creation feats + the human feat:
-   the rows that are not bought with luck or granted for gear number exactly that. This is the
-   check that fails if a human's bonus feat is drawn and trimmed away again, which it was.
+   the rows that are not bought with luck or granted for gear, PLUS the slots spent on profession
+   feats (which cost a general slot each and are listed elsewhere), number exactly that. This is
+   the check that fails if a human's bonus feat is drawn and trimmed away again, which it was.
 3. **A human has the Human row, and nobody else does.**
 4. **A monk's bonus feats and a ranger's combat style feats reach the sheet**, as class bonus feats
    labelled with the class level each came at, with ``class_feat_labels`` still aligned.
@@ -104,17 +106,19 @@ def check_labels(report):
             report.check(free == slots[:len(free)],
                          f'{where}: the free-choice rows are {free}, not the first {len(free)} of {slots}')
             on_track = [label for label in labels if not label.startswith(OFF_TRACK)]
-            report.check(len(on_track) == len(slots),
-                         f'{where}: the general track has {len(on_track)} rows; its sources add up to '
+            profession_feats = payload.get('profession_feats') or []
+            report.check(len(on_track) + len(profession_feats) == len(slots),
+                         f'{where}: the general track has {len(on_track)} rows and {len(profession_feats)} '
+                         f'slot(s) went to profession feats; its sources add up to '
                          f'{len(slots)} ({ceil(level / 2)} level feats'
                          f'{" + 2 creation" if house else ""}{" + 1 human" if human else ""})')
             report.check(labels.count('Human') == (1 if human and free else 0),
                          f'{where}: {labels.count("Human")} Human row(s) on a {race.lower()}')
-            professions = {str(name).lower() for name in payload.get('profession_feats') or []}
-            for name, label in zip(feats, labels):
-                if str(name).lower() in professions:
-                    report.check(label.startswith('Profession '),
-                                 f'{where}: profession feat {name} is labelled {label}')
+            professions = {str(name).lower() for name in profession_feats}
+            listed = [name for name in feats if str(name).lower() in professions]
+            report.check(not listed, f'{where}: profession feat(s) {listed} are in the general feat list')
+            report.check(not any(label.startswith('Profession ') for label in labels),
+                         f'{where}: a general feat row is labelled as a profession slot: {labels}')
 
 
 def check_class_grants(report):
@@ -160,7 +164,8 @@ def prove_the_checks_can_fail():
                 payload = generate(seed, 'fighter', 10, 'Human')
                 labels = payload.get('feat_labels') or []
                 on_track = [label for label in labels if not label.startswith(OFF_TRACK)]
-                scratch.check(len(on_track) == len(expected_slots(10, True, True)), 'track size')
+                spent = len(payload.get('profession_feats') or [])
+                scratch.check(len(on_track) + spent == len(expected_slots(10, True, True)), 'track size')
     finally:
         main_test.human_flag_assigner = original
     REPORT.check(scratch.errors,

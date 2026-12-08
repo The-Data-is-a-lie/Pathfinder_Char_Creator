@@ -268,7 +268,7 @@
         }
     },
 
-    "Monkey goblin": {
+    "Monkey Goblin": {
         "age": [10, "2d6"],
         "height": [32, "2d6"],
         "weight": [30, "1d20"],
@@ -454,6 +454,312 @@
             "Constitution": "+2",
             "Intelligence": "-2",
             "Strength": "+2"
+        }
+    },
+    "Aquatic Elf": {
+        "age": [10, "20d10"],
+        "height": [53, "2d10"],
+        "weight": [75, "3d31"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Normal Speed", "Aquatic", "Amphibious", "Low-Light Vision", "Elven Immunities", "Elven Magic", "Keen Senses", "Weapon Familiarity"],
+        "languages": ["Common", "Elven"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Intelligence": "+2",
+            "Constitution": "-2"
+        }
+    },
+    "Changeling": {
+        "age": [15, "5d6"],
+        "height": [62, "2d4"],
+        "weight": [85, "2d20"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Humanoid", "Normal Speed", "Hag Racial Trait", "Claws", "Natural Armor", "Darkvision"],
+        "languages": ["Common"],
+        "ability scores": {
+            "Wisdom": "+2",
+            "Charisma": "+2",
+            "Constitution": "-2"
+        }
+    },
+    "Gathlain": {
+        "age": [20, "5d20"],
+        "height": [30, "2d4"],
+        "weight": [25, "2d6"],
+        "size": "Small",
+        "speed": 30,
+        "traits": ["Fey", "Small", "Normal Speed", "Low-Light Vision", "Natural Armor", "Spell-Like Abilities"],
+        "languages": ["Common", "Sylvan"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Charisma": "+2",
+            "Constitution": "-2"
+        }
+    },
+    "Ghoran": {
+        "age": [2, "3d6"],
+        "height": [58, "2d10"],
+        "weight": [110, "3d31"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "+2 Natural Armor", "Plant", "Delicious (Ex)", "Natural Magic (Sp)", "Seed (Ex)", "Light Dependent", "Past-Life Knowledge (Ex)"],
+        "languages": ["Common", "Sylvan"],
+        "ability scores": {
+            "Constitution": "+2",
+            "Charisma": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Gillman": {
+        "age": [20, "5d8"],
+        "height": [56, "2d10"],
+        "weight": [102, "2d50"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Aquatic", "Normal Speed", "Amphibious", "Enchantment Resistance", "Water Dependent"],
+        "languages": ["Common", "Aboleth"],
+        "ability scores": {
+            "Constitution": "+2",
+            "Charisma": "+2",
+            "Wisdom": "-2"
+        }
+    },
+    "Grippli": {
+        "age": [12, "5d6"],
+        "height": [18, "2d4"],
+        "weight": [22, "2d4"],
+        "size": "Small",
+        "speed": 30,
+        "traits": ["Small", "Grippli", "Normal Speed", "Natural Climber", "Darkvision", "Camouflage", "Swamp Stride", "Weapon Familiarity"],
+        "languages": ["Common", "Grippli"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Wisdom": "+2",
+            "Strength": "-2"
+        }
+    },
+    "Locathah": {
+        "age": [10, "5d6"],
+        "height": [56, "2d8"],
+        "weight": [150, "2d40"],
+        "size": "Medium",
+        "speed": 10,
+        "traits": ["Aquatic", "Medium", "Low-Light Vision", "Natural Armor", "Slow Speed", "Fast Swimmer", "Amphibious"],
+        "languages": ["Aquan", "Common"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Wisdom": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Merfolk": {
+        "age": [15, "5d8"],
+        "height": [69, "2d10"],
+        "weight": [140, "2d50"],
+        "size": "Medium",
+        "speed": 5,
+        "traits": ["Medium", "Aquatic", "Low-Light Vision", "Armor"],
+        "languages": ["Common", "Aquan"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Constitution": "+2",
+            "Charisma": "+2"
+        }
+    },
+    "Nagaji": {
+        "age": [20, "5d8"],
+        "height": [68, "2d10"],
+        "weight": [170, "2d70"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Reptilian", "Normal Speed", "Low-Light Vision", "Armored Scales", "Resistant", "Serpent's Sense"],
+        "languages": ["Common", "Nagaji"],
+        "ability scores": {
+            "Strength": "+2",
+            "Charisma": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Sahuagin": {
+        "age": [10, "5d6"],
+        "height": [74, "2d10"],
+        "weight": [200, "2d50"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Monstrous Humanoid", "Medium", "Blindsense", "Darkvision", "Light Blindness", "Natural Armor", "Normal Speed", "Fast Swimmer", "Bite", "Claws", "Blood Frenzy", "Speak with Sharks"],
+        "languages": ["Aquan", "Common"],
+        "ability scores": {
+            "Strength": "+2",
+            "Wisdom": "+2",
+            "Charisma": "-2"
+        }
+    },
+    "Skinwalker": {
+        "age": [15, "5d8"],
+        "height": [58, "2d10"],
+        "weight": [120, "4d31"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Normal Speed", "Low-Light Vision", "Spell-Like Ability", "Animal-Minded", "Change Shape (Su)"],
+        "languages": ["Common"],
+        "ability scores": {
+            "Wisdom": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Strix": {
+        "age": [12, "4d6"],
+        "height": [63, "2d8"],
+        "weight": [120, "2d40"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Medium", "Normal Speed", "Flight", "Low-Light Vision", "Darkvision", "Hatred", "Nocturnal", "Suspicious"],
+        "languages": ["Strix"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Charisma": "-2"
+        }
+    },
+    "Svirfneblin": {
+        "age": [40, "9d6"],
+        "height": [35, "2d4"],
+        "weight": [32, "2d4"],
+        "size": "Small",
+        "speed": 20,
+        "traits": ["Gnome", "Small", "Slow Speed", "Defensive Training", "Senses", "Fortunate", "Skilled", "Hatred", "Stonecunning", "Spell Resistance", "Svirfneblin Magic"],
+        "languages": ["Gnome", "Undercommon"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Wisdom": "+2",
+            "Strength": "-2",
+            "Charisma": "-4"
+        }
+    },
+    "Syrinx": {
+        "age": [18, "5d6"],
+        "height": [60, "2d10"],
+        "weight": [95, "3d31"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Normal Speed", "Flight", "Low-Light Vision", "Darkvision", "Nocturnal", "Pride", "Speak with Avians"],
+        "languages": ["Syrinx"],
+        "ability scores": {
+            "Wisdom": "+2",
+            "Dexterity": "-2"
+        }
+    },
+    "Triaxian": {
+        "age": [15, "5d8"],
+        "height": [58, "2d10"],
+        "weight": [115, "4d31"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Low-Light Vision", "Keen Senses", "Bonus Feat", "Seasoned"],
+        "languages": ["Triaxian (the common trade language of Triaxus)"],
+        "ability scores": {
+            "Constitution": "+2",
+            "Wisdom": "+2",
+            "Strength": "-2"
+        }
+    },
+    "Triton": {
+        "age": [20, "5d20"],
+        "height": [62, "2d10"],
+        "weight": [130, "2d50"],
+        "size": "Medium",
+        "speed": 5,
+        "traits": ["Outsider", "Medium", "Darkvision", "Low-Light Vision", "Natural Armor", "Slow Speed", "Swim Speed", "Spell-Like Ability"],
+        "languages": ["Aquan", "Common"],
+        "ability scores": {
+            "Strength": "+2",
+            "Charisma": "+2",
+            "Dexterity": "-2"
+        }
+    },
+    "Vanara": {
+        "age": [14, "5d6"],
+        "height": [53, "2d8"],
+        "weight": [98, "2d40"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Vanara", "Medium", "Normal Speed", "Low-Light Vision", "Nimble", "Prehensile Tail"],
+        "languages": ["Common", "Vanaran"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Wisdom": "+2",
+            "Charisma": "-2"
+        }
+    },
+    "Vine Leshy": {
+        "age": [1, "4d10"],
+        "height": [30, "2d4"],
+        "weight": [25, "2d6"],
+        "size": "Small",
+        "speed": 20,
+        "traits": ["Leshy", "Small", "Slow Speed", "Darkvision", "Low-Light Vision", "Pass without Trace", "Change Shape", "Plantspeech", "Verdant Burst", "Unassuming Foliage", "Climber"],
+        "languages": ["Common", "Sylvan"],
+        "ability scores": {
+            "Constitution": "+2",
+            "Wisdom": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Vishkanya": {
+        "age": [15, "5d6"],
+        "height": [62, "2d8"],
+        "weight": [80, "2d40"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Vishkanya", "Medium", "Normal Speed", "Low-Light Vision", "Keen Senses", "Limber", "Poison Resistance", "Poison Use", "Toxic", "Weapon Familiarity"],
+        "languages": ["Common", "Vishkanya"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Charisma": "+2",
+            "Wisdom": "-2"
+        }
+    },
+    "Wyrwood": {
+        "age": [1, "10d20"],
+        "height": [38, "2d4"],
+        "weight": [35, "2d6"],
+        "size": "Small",
+        "speed": 30,
+        "traits": ["Construct", "Normal Speed", "Small", "Darkvision", "Low-Light Vision"],
+        "languages": ["Common"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Intelligence": "+2",
+            "Charisma": "-2"
+        }
+    },
+    "Wyvaran": {
+        "age": [12, "5d6"],
+        "height": [66, "2d10"],
+        "weight": [150, "2d50"],
+        "size": "Medium",
+        "speed": 30,
+        "traits": ["Dragon", "Medium", "Normal Speed", "Flight", "Slapping Tail", "Darkvision", "Low-Light Vision"],
+        "languages": ["Common", "Draconic"],
+        "ability scores": {
+            "Dexterity": "+2",
+            "Wisdom": "+2",
+            "Intelligence": "-2"
+        }
+    },
+    "Yaddithian": {
+        "age": [100, "10d100"],
+        "height": [66, "2d10"],
+        "weight": [160, "2d50"],
+        "size": "Medium",
+        "speed": 20,
+        "traits": ["Aberration", "Slow", "Darkvision", "Defensive Abilities", "Claws", "Rugose", "Cosmic Mind (Ex)", "Long-Lived (Ex)"],
+        "languages": ["Yaddithian"],
+        "ability scores": {
+            "Constitution": "+2",
+            "Intelligence": "+2",
+            "Wisdom": "-2"
         }
     }
 

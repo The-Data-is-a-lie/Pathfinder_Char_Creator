@@ -213,7 +213,16 @@ regions = ["Tal-falko","Dolestan","Sojoria","Ieso", "Spire", "Feyador", "Esterdr
 REGION_ALIASES = {
     'grundykindamplands': 'Grundy',
 }
-races = options = ["Random", "Dwarf", "Elf", "Gnome", "Half-Elf", "Halfling", "Half-Orc", "Human", "Aasimar", "Catfolk", "Dhampir", "Drow", "Fetchling", "Goblin", "Hobgoblin", "Ifrit", "Kitsune", "Kobold", "Monkey Goblin", "Orc", "Oread", "Ratfolk", "Sylph", "Tengu", "Tiefling", "Wayang"]
+# The roster, in the Foundry dialog's order (its RACE_NAMES). The races themselves are the keys of
+# PlayableRaces.json; gates/validate_race_roster.py holds this list, that file, the stat table and
+# the module's list to one another.
+races = options = ["Random", "Dwarf", "Elf", "Gnome", "Half-Elf", "Halfling", "Half-Orc", "Human",
+                   "Aasimar", "Aquatic Elf", "Catfolk", "Changeling", "Dhampir", "Drow", "Fetchling",
+                   "Gathlain", "Ghoran", "Gillman", "Goblin", "Grippli", "Hobgoblin", "Ifrit", "Kitsune",
+                   "Kobold", "Locathah", "Merfolk", "Monkey Goblin", "Nagaji", "Orc", "Oread", "Ratfolk",
+                   "Sahuagin", "Skinwalker", "Strix", "Svirfneblin", "Sylph", "Syrinx", "Tengu",
+                   "Tiefling", "Triaxian", "Triton", "Undine", "Vanara", "Vine Leshy", "Vishkanya",
+                   "Wayang", "Wyrwood", "Wyvaran", "Yaddithian"]
 # eventually can add all these classes (especially for FoundryVtt)
 # ["Human", "Aasimar", "Catfolk", "Dragonborn", "Dhampir", "Drow", "Duergar", "Elf", "Fetchling", "Goblin", "Gnome", "Halfling", "Dwarf", "Half-Elf", "Half-Orc", "Hobgoblin", "Ifrit", "Kitsune", "Kobold", "Monkey Goblin", "Orc", "Oread", "Ratfolk", "Sylph", "Tengu", "Tiefling", "Undine", "Wayang", "Loxophant", "D-ziriak", "Tortugan"]
 weapon_groups = ['Axes', 'Blades, Heavy', 'Blades, Light', 'Bows', 'Close', 'Crossbows', 'Double', 'Firearms', 'Flails', 'Hammers', 'Monk', 'Natural', 'Polearms', 'Siege Engines', 'Spears', 'Thrown', 'Tribal']

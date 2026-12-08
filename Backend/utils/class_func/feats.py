@@ -9,7 +9,7 @@ from utils.class_func.generic_func import _record_choice_level
 from utils.class_func.chooseable import *
 from utils.class_func.skill_ranks import homebrew_enabled
 from utils.class_func.power_role import role_feat_spine
-from utils.class_func import luck
+from utils.class_func import luck, requirements
 from utils.paths import repo_path
 
 def _divine_arcane_flags(character):
@@ -217,7 +217,7 @@ def get_feats_without_prerequisites(character, class_1, dataset_name, level= Non
     amount = feat_amount
     # print("dataset_name", dataset_name)
     # amount = ceil(character.c_class_level/2)
-    base_no_prereq = no_prereq_loop(character, dataset_name)
+    base_no_prereq = no_prereq_loop(character, dataset_name, catalogue='feats')
     total_choices = base_no_prereq
 
 
@@ -249,6 +249,73 @@ def _spine_pick(character, pool):
     return None
 
 
+def chain_buying_on(character):
+    """True when a random pick may buy the feats it needs first (ruled 2026-11-18).
+
+    Off under the house feat tax: there a chain's first feat hands the rest of the chain over for
+    free, so a chain end is already reachable through it, and buying the chain with slots as well
+    would pay for it twice.
+    """
+    return str(getattr(character, 'homebrew_feat_amount', 'Y')) in ('N', 'n')
+
+
+def _chain_context(character, base):
+    """(table, standing, pool, facts, unread) for reading chains out of the pool `base`."""
+    table = requirements.feat_table()
+    standing = character.__dict__.setdefault('_requirement_standing', {})
+    pool = {str(name).lower() for name in base}
+    facts = requirements.Facts(character)
+    unread = lambda leaf: fragment_text_matches(character, requirements.unread_text(leaf))  # noqa: E731
+    return table, standing, pool, facts, unread
+
+
+def chain_ends(character, base):
+    """The feats of the pool `base` the character lacks ONLY other feats for.
+
+    They are offered beside the feats it already qualifies for. Whether the feats they need can
+    really be taken, and in how many slots, is settled when one is drawn (`chain_to`): this is
+    one cheap look at each feat, not a search.
+    """
+    table, standing, pool, facts, unread = _chain_context(character, base)
+    out = set()
+    for key in pool:
+        if standing.get(key) != 'typed' or key in character.chooseable:
+            continue
+        need = requirements.missing(table[key]['req'], facts, unread)
+        if need and all(leaf.get('kind') == 'feat' for leaf in need):
+            out.add(key)
+    return out
+
+
+def chain_to(character, key, base, budget):
+    """The feats to take, in order and ending with `key`, for `key` to be legal; [] when the
+    chain cannot be completed from the pool `base` within `budget` slots.
+
+    Every feat on the way is itself checked: a parent that needs a race, a level or a class
+    feature the character lacks ends the walk, exactly as it would for a pick of its own.
+    """
+    table, standing, pool, facts, unread = _chain_context(character, base)
+
+    def walk(feat, trail):
+        if feat not in pool or standing.get(feat) != 'typed' or feat in trail:
+            return None
+        chain = []
+        for leaf in requirements.missing(table[feat]['req'], facts, unread):
+            if leaf.get('kind') != 'feat':
+                return None
+            parent = str(leaf['name']).lower().split(' (')[0].strip()
+            if parent in chain:
+                continue
+            before = walk(parent, trail | {feat})
+            if before is None:
+                return None
+            chain += [step for step in before if step not in chain]
+        return chain + [feat]
+
+    chain = walk(key, frozenset())
+    return chain if chain and len(chain) <= budget else []
+
+
 def choosing_feats(character, amount, base, total_choices):
     if amount is None or amount <= 0:
         return []
@@ -264,9 +331,13 @@ def choosing_feats(character, amount, base, total_choices):
     # pool. Drop owned feats so no pass can re-pick another pass's selection (duplicate feats).
     total_choices_set = {c for c in total_choices if c not in character.chooseable}
     stale = 0
+    # Feats the character lacks only other feats for: a draw may land on one and take the feats
+    # it needs first, with this pass's remaining slots. Empty unless chain buying is on, so the
+    # draw below is then exactly the draw it always was.
+    chainable = chain_ends(character, base) if chain_buying_on(character) else set()
 
     while len(chosen_feats) < amount:
-        if not total_choices_set:
+        if not total_choices_set and not chainable:
             break
         before = len(chosen_feats)
         # OPTIMIZED MODE: the role's feat spine claims the slot when one of its entries is legal
@@ -278,17 +349,30 @@ def choosing_feats(character, amount, base, total_choices):
             # hashing per process -- so tuple(set) gave a DIFFERENT feat on every run even under a fixed
             # random.seed(). Sorting makes the draw reproducible (see the seed param on
             # main_test.generate_random_char); the set is mutated below, so this re-sorts each pass.
-            chosen = random.choice(sorted(total_choices_set))
-        chosen_feats[chosen.lower()] = None
-
-        # Update character's chooseable feats
-        character.chooseable.add(chosen)
+            chosen = random.choice(sorted(total_choices_set | chainable))
+        picks = [chosen]
+        if chosen in chainable and chosen not in total_choices_set:
+            picks = chain_to(character, chosen, base, amount - len(chosen_feats))
+            chainable.discard(chosen)
+            if not picks:
+                # Its chain does not fit (or a parent cannot be taken): not offered again this
+                # pass. The slot is still open, so draw again.
+                stale += 1
+                if stale > len(total_choices_set) + len(chainable):
+                    break
+                continue
+            character.__dict__.setdefault('chains_bought', []).append(list(picks))
+        for pick in picks:
+            chosen_feats[pick.lower()] = None
+            # Update character's chooseable feats
+            character.chooseable.add(pick)
+        chainable.difference_update(picks)
 
         # Recompute the prereq_list after adding the chosen feat
-        prereq_list = no_prereq_loop(character, base)
+        prereq_list = no_prereq_loop(character, base, catalogue='feats')
 
         # Update total_choices_set with new prerequisites
-        total_choices_set.add(chosen.lower())
+        total_choices_set.update(pick.lower() for pick in picks)
         total_choices_set.update(c for c in prereq_list if c not in character.chooseable)
 
         # Termination guard: if we keep drawing feats we already have and the candidate pool
@@ -329,25 +413,40 @@ def grab_and_clean_feats(location):
     return feat_data.copy()
 
 # Metzofitz homebrew library (oks/pathfinder/house-rules/homebrew-content.md), joined into the
-# generic pools behind the homebrew flag. Only rows typed EXACTLY 'General' or 'Combat' are taken:
-# the chooser filters on type equality, and the CSV's comma-joined subsystem types ('Akashic,
-# General', 'Combat, Style', ...) can never match it -- which is what keeps veilweaving / psionic /
-# kineticist feats a generic class can't use out, and style chains out of the random pool (those
-# are granted through path_of_war.py's Martial Training machinery instead).
+# generic pools behind the homebrew flag. EVERY row is offered (ruled 2026-11-18, built
+# 2026-11-21): what keeps a psionic or kineticist feat off a character who cannot use it is the
+# requirement checker (the row's own prerequisite plus its family's gate, see `families` in
+# json/requirements/requirement_overrides.json), not the row's type. Until 2026-11-21 only rows
+# typed EXACTLY 'General' or 'Combat' were taken, which hid 1,246 of the 1,735.
 _METZ_LOCATION = 'data/Metzofitz_Feats.csv'
-_METZ_TYPES = ('General', 'Combat')
+# The SLOT a homebrew row competes for, read off the tokens of its `type` ("Akashic, Combat",
+# "Cerulean_Seas, Metamagic"): the chooser filters on type equality and knows these words.
+# The first token found wins; a row with none of them is a General feat.
+_METZ_SLOTS = (('combat', 'Combat'), ('metamagic', 'Metamagic'), ('item_creation', 'Item Creation'))
 _METZ_DESCS = None
 
 
+def metzofitz_slot(kind):
+    """'Combat' / 'Metamagic' / 'Item Creation' / 'General' for a Metzofitz `type` value."""
+    tokens = {token.strip().lower() for token in str(kind).split(',')}
+    for token, slot in _METZ_SLOTS:
+        if token in tokens:
+            return slot
+    return 'General'
+
+
 def metzofitz_feat_frame():
-    """General/Combat Metzofitz rows shaped like data/feats.csv for the pool concat. The CSV keeps
-    flavor in 'description' and the rules text in 'benefits'; the sheet wants both, so they are
-    merged into 'description' here."""
+    """Every Metzofitz row shaped like data/feats.csv for the pool concat: `type` is the slot it
+    competes for (`metzofitz_slot`), `family` the file's own type, `teamwork` its teamwork flag
+    (so a homebrew teamwork feat joins the teamwork draw). The CSV keeps flavor in 'description'
+    and the rules text in 'benefits'; the sheet wants both, so they are merged into 'description'
+    here."""
     metz = grab_and_clean_feats(_METZ_LOCATION)
-    metz = metz[metz['type'].isin(_METZ_TYPES)].copy()
+    metz['family'] = metz['type'].astype(str).str.strip()
+    metz['type'] = metz['family'].map(metzofitz_slot)
     metz['description'] = (metz['description'].astype(str).str.strip() + ' '
                            + metz['benefits'].astype(str).str.strip()).str.strip()
-    return metz[['name', 'type', 'prerequisites', 'description']]
+    return metz[['name', 'type', 'prerequisites', 'description', 'family', 'teamwork']]
 
 
 # SELECTION MODE: the feats a build concept may pin, and the chooser that takes them.
@@ -397,6 +496,18 @@ def _feat_named(index, fragment):
 _ABILITY_FLOOR = re.compile(r'^(str|dex|con|int|wis|cha) (\d+)$')
 
 
+def _typed_row(key, info):
+    """The typed requirement row for a pinnable feat, or None when the table has no reading of
+    THIS prose (a row is used only when it was read from the same prerequisite text -- the rule
+    `generic_func.no_prereq_loop` applies to the random pool)."""
+    row = requirements.feat_table().get(key)
+    if row is None:
+        return None
+    same = (determine_prerequisite_name({'prerequisites': row.get('text', '')})
+            == determine_prerequisite_name(info))
+    return row if same else None
+
+
 def pinned_feat_ability_floors(character):
     """``{ability: score}`` the pinned feats ask for, their feat prerequisites included.
 
@@ -419,6 +530,17 @@ def pinned_feat_ability_floors(character):
         if key in seen or key not in index:
             return
         seen.add(key)
+        row = _typed_row(key, index[key])
+        if row is not None:
+            # The typed requirement: its ability leaves are the floors, its feat leaves the parents.
+            for leaf in requirements.demanded(row['req']):
+                if leaf['kind'] == 'ability':
+                    floors[leaf['ability']] = max(floors.get(leaf['ability'], 0), leaf['min'])
+                elif leaf['kind'] == 'feat':
+                    parent = _feat_named(index, leaf['name'])
+                    if parent:
+                        walk(parent)
+            return
         for fragment in determine_prerequisite_name(index[key]).split(','):
             fragment = fragment.strip()
             score = _ABILITY_FLOOR.match(fragment)
@@ -445,10 +567,11 @@ def pinned_feat_chooser(character, budget):
 
     "Working toward" a feat (ruled 2026-11-15): a prerequisite that is itself a feat is taken
     first, parents before children, each costing a slot like any other feat. Legality is the
-    generator's own prerequisite test -- the same fragments ``no_prereq_loop`` reads, against the
-    same ``character.chooseable`` -- so a pin can never be taken on terms a random pick could not.
-    What still fails (a base attack bonus, an ability score, a class level, or simply no slot left)
-    is dropped and reported with the fragment that failed.
+    generator's own prerequisite test -- the typed requirement checker the random pool decides
+    through (``no_prereq_loop(..., catalogue='feats')``), with the same fallback to the text
+    matcher for a fragment nobody has read -- so a pin can never be taken on terms a random pick
+    could not. What still fails (a base attack bonus, an ability score, a class level, a race, a
+    deity, or simply no slot left) is dropped and reported with the requirement that failed.
 
     A feat the character already holds -- free at base attack bonus +1, or granted by a class --
     costs nothing and is recorded on ``character.pinned_feats_held`` for the audit.
@@ -465,6 +588,62 @@ def pinned_feat_chooser(character, budget):
     homebrew = homebrew_enabled(character)
     picked = []
 
+    def unread(leaf):
+        return fragment_text_matches(character, requirements.unread_text(leaf))
+
+    def take_typed(key, row, trail):
+        """`take`, for a feat with a typed requirement. Feat leaves that are not met are taken
+        first; anything else that is not met is the reason."""
+        info = index[key]
+        for _attempt in range(12):                       # each pass takes at least one parent
+            facts = requirements.Facts(character)
+            wanted = requirements.missing(row['req'], facts, unread)
+            if not wanted:
+                break
+            blocker = next((leaf for leaf in wanted if leaf['kind'] not in ('feat', 'feats_of_kind')), None)
+            if blocker is not None:
+                return requirements.check(blocker, facts, unread)[1][0]
+            if wanted[0]['kind'] == 'feats_of_kind':
+                # "Any two critical feats": worked toward like a named parent, one feat of the
+                # kind per pass. The first the character can take outright; failing that, the
+                # first it lacks only other feats for.
+                reason = take_one_of_kind(wanted[0], facts, trail | {key})
+                if reason:
+                    return reason
+                continue
+            parent = _feat_named(index, wanted[0]['name'])
+            if parent is None or parent in trail or parent == key:
+                return f'needs the feat {wanted[0]["name"]}'
+            reason = take(parent, trail | {key})
+            if reason:
+                return f'needs {index[parent]["name"]}, which {reason}'
+        else:
+            return 'its feat prerequisites could not be completed'
+        if len(picked) >= budget:
+            return 'no feat slot left'
+        picked.append(info['name'])
+        character.chooseable.add(key)
+        return None
+
+    def take_one_of_kind(leaf, facts, trail):
+        """None when one more feat carrying `leaf['tag']` is held on return, else the reason."""
+        ready, chained = [], []
+        for candidate in requirements.feats_tagged(leaf['tag']):
+            if candidate not in index or candidate in trail or facts.holds(candidate):
+                continue
+            row = _typed_row(candidate, index[candidate])
+            if row is None:
+                continue
+            need = requirements.missing(row['req'], facts, unread)
+            if not need:
+                ready.append(candidate)
+            elif all(step['kind'] == 'feat' for step in need):
+                chained.append(candidate)
+        for candidate in ready + chained:
+            if take(candidate, trail) is None:
+                return None
+        return requirements.check(leaf, facts, unread)[1][0]
+
     def take(key, trail):
         """None when `key` is held on return, else the reason it is not."""
         info = index[key]
@@ -472,6 +651,10 @@ def pinned_feat_chooser(character, budget):
             return None
         if info['homebrew'] and not homebrew:
             return 'a homebrew feat, and homebrew feats are off'
+        row = _typed_row(key, info)
+        if row is not None:
+            return take_typed(key, row, trail)
+        # No typed reading of this prose: the text matcher, fragment by fragment, as before.
         fragments = [part.strip() for part in determine_prerequisite_name(info).split(',')]
         for fragment in fragments:
             if not fragment or character.filter_pattern.search(fragment):

@@ -9,15 +9,15 @@
  "archetype1": null,
  "archetype_info": "{\n    \"Eldritch Guardian\": {\n        \"source\": \"Familiar Folio pg. 7 Eldritch guardians are trained to detect and give warning about magic threats to the people and places they protect.\",\n        \"class skills\": \"  The eldritch guardian adds Perception, Spellcraft, and Use Magic Device to his list of class skills, but does not gain Intimidate, Ride, or Swim as class skills.\",\n        \"familiar (ex)\": \"  At 1st level, an eldritch guardian gains a familiar, treating his fighter level as his effective wizard level for the purpose of this ability. This ability replaces the bonus feat gained at 1st level.\",\n        \"share training (ex)\": \"  At 2nd level, when the familiar can see and hear its master, it can use any combat feat possessed by the eldritch guardian. The familiar doesn't have to meet the feat's prerequisites, but at the GM's discretion may be precluded from using certain combat feats due to its physical form. For example, an eldritch guardian's pig familiar with access to Exotic Weapon Proficiency (spiked chain) would not gain the ability to use spiked chains, since it doesn't have any limbs capable of properly handling them. This ability replaces the bonus feat gained at 2nd level.\",\n        \"steel will (ex)\": \"  At 2nd level, the eldritch guardian gains a +1 bonus on Will saves against fear and mind-affecting effects. This bonus increases by 1 for every 4 levels beyond 2nd. This ability replaces bravery.\"\n    }\n}",
  "armor_ac": "7",
- "armor_armor_check_penalty": "-7",
+ "armor_armor_check_penalty": "-6",
  "armor_enhancement_bonus": 4,
  "armor_enhancement_chosen_list": [],
  "armor_material": "",
  "armor_material_dr": 0,
- "armor_max_dex_bonus": "0",
- "armor_name": "Iron lamellar",
- "armor_spell_failure": "40%",
- "armor_weight": "50 lbs.",
+ "armor_max_dex_bonus": "1",
+ "armor_name": "Banded mail",
+ "armor_spell_failure": "35%",
+ "armor_weight": "35 lbs.",
  "bab_total": 15,
  "background_traits": [
   "Bog Scamp"
@@ -102,11 +102,11 @@
   "weapon_training": "fighter"
  },
  "class features": {
-  "Skill Unlock: Spellcraft": {
-   "10 Ranks": "You can identify magic items without using detect magic, though the DC is increased by 10.",
-   "15 Ranks": "Identifying magic items is a standard action, and learning a spell takes 1 minute per spell level.",
-   "20 Ranks": "When attempting a caster level check, you can attempt a Spellcraft check at -20 against the same DC; success grants a +2 circumstance bonus.",
-   "5 Ranks": "Identifying magic items takes 1 full round, and the time to learn a spell from a spellbook is halved."
+  "Skill Unlock: Acrobatics": {
+   "10 Ranks": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
+   "15 Ranks": "You do not provoke attacks of opportunity when standing up from prone.",
+   "20 Ranks": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
+   "5 Ranks": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -155,22 +155,19 @@
   "Fighter 14"
  ],
  "class_feat_tax_dict": {
-  "Gang Up": [
-   "team up"
-  ],
   "Martial Training V (Radiant Dawn)": [
    "Martial Training VI (Radiant Dawn)"
   ]
  },
  "class_feats": [
-  "Opening Volley",
-  "Hellcat Stealth",
+  "Fortunate Manager",
+  "Esoteric Advantage",
   "Martial Training V (Radiant Dawn)",
-  "Gang Up",
-  "Death From Below",
-  "Flanking Foil",
-  "Tribal Scars",
-  "Jaguar Pounce"
+  "Necromantic Affinity",
+  "Shadow Strike",
+  "Dragonheart",
+  "Pikemans Training",
+  "Punch Through"
  ],
  "class_feature_changes_dict": {
   "armored confidence (ex)": {
@@ -218,11 +215,11 @@
   "weapon_training": "fighter"
  },
  "class_features": {
-  "Skill Unlock: Spellcraft": {
-   "10 Ranks": "You can identify magic items without using detect magic, though the DC is increased by 10.",
-   "15 Ranks": "Identifying magic items is a standard action, and learning a spell takes 1 minute per spell level.",
-   "20 Ranks": "When attempting a caster level check, you can attempt a Spellcraft check at -20 against the same DC; success grants a +2 circumstance bonus.",
-   "5 Ranks": "Identifying magic items takes 1 full round, and the time to learn a spell from a spellbook is halved."
+  "Skill Unlock: Acrobatics": {
+   "10 Ranks": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
+   "15 Ranks": "You do not provoke attacks of opportunity when standing up from prone.",
+   "20 Ranks": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
+   "5 Ranks": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -355,16 +352,20 @@
  "enhancement_effects_dict": {},
  "equip_descrip": {
   "belts": {
-   "description": " this belt grants the wearer an\r enhancement bonus to two physical\r ability scores (strength, dexterity, or\r constitution) of +2, +4, or +6. Treat\r this as a temporary ability bonus for\r the first 24 hours the belt is worn. These bonuses are chosen\r when the belt is created and cannot be changed. ",
-   "item_name": "Belt of Physical Might +4 (Dex & Con)"
+   "description": " long believed to have been gnome in origin, this stately\r cummerbund features a number of dancing dolphins\r embroidered on its deep blue material. The cummerbund grants\r its wearer a +4 competence bonus on swim checks, and allows\r her to take 10 on such checks even if distracted or endangered. ",
+   "item_name": "Aquatic Cummerbund"
   },
   "body": {
-   "description": " this dark, hooded robe has six long, \r silvery, razor-sharp needles protruding\r from the bottom of its loose sleeves, \r three on each side. The wearer can launch\r one needle as a ranged touch attack. The\r needle counts as a thrown weapon with a\r range increment of 10 feet. If the needle\r hits, it embeds itself in the target's flesh, \r dealing 1 point of piercing damage and 1\r point of bleed damage. A creature can pull out the needle as\r a full-round action, which ends the bleed effect. The needle\r is destroyed if an attack with it misses or when it is removed\r from a creature it was embedded in. The robe regrows all\r spent needles each morning. ",
-   "item_name": "Robe of Needles"
+   "description": " this warm outfit consists of a woolen coat and pants, boots, gloves, and a heavy fur cloak with a leather hood. The habit of the winter explorer provides a constant endure elements effect in cold weather (it has no effect in warm weather), and the wearer gains a +2 bonus on saving throws against magic cold effects and spells with the cold descriptor. When the hood of the habit is drawn up around the head, the wearer's eyes turn a piercing sky blue color. The wearer becomes immune to snow blindness and gains the ability to see through natural or magical fog, sleet, snow, and other similar weather conditions with a range of 60 feet. The habit of the winter explorer also grants its wearer a +4 competence bonus on stealth checks made in cold weather (temperatures below 40 f). In addition, once per day in cold weather, the wearer may turn invisible for 3 rounds as the vanish spell (pathfinder rpg advanced player's guide 253). All pieces of the habit of the winter explorer must be worn for the item to function. ",
+   "item_name": "Habit of the Winter Explorer"
   },
   "chest": {
-   "description": " the praenomen is a two-part amulet, comprising an oval plate that covers the wearer's chest and a counterweight that hangs down the wearer's back, joined by chains. The front plate is inscribed with the cartouche of the pharaoh who is the praenomen's master; the counterweight is shaped like a cobra to honor wadjet, protector of osirion and osirion's pharaohs. The praenomen was traditionally worn by a pharaoh's royal envoy to signify that the envoy acted in the pharaoh's name and was under her protection. It grants its benefits only to loyal subjects of its masterthe pharaoh whose cartouche is inscribed upon it. The praenomen grants its wearer a +4 bonus on diplomacy and intimidate checks. Once per day, the wearer can impose a geas on another creature, compelling the target to undertake a mission for the praenomen's master. The praenomen also shields its wearer and other faithful subjects of the pharaoh from the pharaoh's enemies. Its wearer gains a +2 deflection bonus to armor class, and three times per day, the wearer can activate the praenomen to grant the benefits of heroism to all loyal subjects of its master within 30 feet. The praenomen can be rededicated to a new master by replacing the front plate and engraving the name of its new master on the cartouche, requiring a successful dc 21 craft (jewelry) check. ",
-   "item_name": "Praenomen"
+   "description": " this black linen tunic has simple brass buttons. Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. This damage cannot be reduced or redirected, and if the wielder is incapable of sacrificing hit points, the damage to the ally cannot be prevented. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement. ",
+   "item_name": "Shadowbond Tunic"
+  },
+  "eyes": {
+   "description": " these circular prisms let their wearer\r detect minute details, gaining a +5\r competence bonus on perception\r checks. It also aids in tracking, adding\r a +5 competence bonus on survival\r checks when tracking. ",
+   "item_name": "Lenses of Detection"
   },
   "feet": {
    "description": " slippers of scampering function in almost every way like slippers of spider climbing , except the slippers can be used for 10 rounds per day, split up as the wearer chooses (minimum 1 round per use). ",
@@ -375,22 +376,38 @@
    "item_name": "Gloves of Improvised Might +1"
   },
   "head": {
-   "description": " this black leather cord has a red wooden ball attached at its center. When the cord is tied around a creature's head and the wooden ball is placed in the creature's mouth, the creature cannot speak or make any vocal sounds, including verbal components of spells. When removed from the creature, the ball breaks off from the leather cord, ending the effect. A creature that is not otherwise restrained can easily untie the gag and remove it. ",
-   "item_name": "Gag of Silence"
+   "description": " like a hat of disguise , this garment allows its wearer to alter her appearance. It functions as an alter self spell (as opposed to disguise self). The hat becomes a part of the disguise and can be a hat, a helmet, a headscarf, and so forth. ",
+   "item_name": "Greater Hat of Disguise"
   },
   "headband": {
    "description": " adorned with stylized bronze feathers, these headbands are prized by treacherous nobles who fear an assassin's dagger in the back. While worn, an imperious headband grants its wearer a +4 deflection bonus to his ac against any attack made by a hireling, a slave, a servant, or any other sentient creature in his employ. In addition, such creatures must succeed at a dc 13 will save or treat their master as if he were affected by a sanctuary spell. If such creatures are subject to magical compulsion to attack the wearer, they must roll all attack rolls and checks to overcome spell resistance against the wearer twice and take the lower result. ",
    "item_name": "Imperious Headband"
+  },
+  "neck": {
+   "description": " the iron road is a melancholic talisman (pathfinder campaign setting: princes of darkness, book of the damned, volume 1 40), a potent magic item that contains a bound hellmouth devil (a portal to hell crafted from a devil). Once per day the wearer can activate the talisman to summon a hellmouth, which takes the form of jyangzipao, an eyeless, amphisbaenic underworld dragon with corroded iron scales. Each of jyangzipao's two mouths forms a 10-foot portal to hell; one connects to avernus and the other to dis. Only one portal can be used each time the talisman is activated, remaining open for 10 minutes (or until the wearer dismisses it) and functioning as the spell gate . The portal cannot connect to any other locations, so should the wearer of the iron road pass through the gate and linger in hell for more than 10 minutes, the hellmouth closes behind him and traps him in hell. Jyangzipao currently exists only as a portal, and is not an independent creature with his own desires or needs. The hellmouth maw that connects to dis always connects to the souk sinister, an auction house in the city of dis operated by hasharizi, a heavily tattooed contract devil (pathfinder rpg bestiary 3 76). Hasharizi happily offers her services as a fence for stolen goods, and she is willing to search the markets of dis for rare treasures for a commission (typically 10% of the item's cost), providing the talisman's wearer a portable means of liquidating wealth and securing otherwise unavailable goods. It usually takes at least a day for the devil to fence or find the requested items. For those requiring more immediate boons, hasharizi is always willing to tailor an infernal contract to meet her patron's needs. Jyangzipao's other maw opens just outside seventh spire, a lead-brick fortress surrounded by a moat of rusty quicksand in avernus. The ambitious cornugon ulkruoth commands the keep and its ever-growing garrison of warmonger devils (princes of darkness 60) and bearded devils. For a fair price much as though the wearer had cast planar ally he sells his troops' services as mercenaries. For particularly glorious assignments likely to hasten his eventual transformation into a malebranche, ulkruoth is known to halve his price or waive it entirely. ",
+   "item_name": "Iron Road"
+  },
+  "shoulders": {
+   "description": " these black iron pauldrons are studded with jagged spikes\r of various lengths. Demonspike pauldrons act as +2 armor\r spikes and also deal 1d2 bleed damage on a successful\r grapple attack or melee attack made with the pauldrons. If\r these pauldrons are worn with normal armor spikes, increase\r the damage done by the armor spikes to 1d6 (small) or 1d8\r (medium), and use the greater of the two enhancement\r bonuses to attack and damageeither from the armor spikes\r (if any) or the demonspike pauldrons ",
+   "item_name": "Demonspike Pauldrons"
+  },
+  "wrist": {
+   "description": " these scarred and worn armbands have clearly seen rough\r use, and are constructed out of coarse leather and fastened\r with thick leather straps. They grant their wearer a +1\r competence bonus on grapple checks and checks to break\r a grapple. ",
+   "item_name": "Armbands of the Brawler"
   }
  },
  "equipment_list": [
-  "Belt of Physical Might +4 (Dex & Con)",
-  "Praenomen",
+  "Aquatic Cummerbund",
+  "Habit of the Winter Explorer",
+  "Shadowbond Tunic",
   "Slippers of Scampering",
   "Gloves of Improvised Might +1",
+  "Greater Hat of Disguise",
   "Imperious Headband",
-  "Robe of Needles",
-  "Gag of Silence"
+  "Iron Road",
+  "Demonspike Pauldrons",
+  "Lenses of Detection",
+  "Armbands of the Brawler"
  ],
  "eye_color": [
   "Grey"
@@ -404,49 +421,68 @@
   "profession": 4,
   "story": 4,
   "teamwork": 0,
-  "trainer": 8
+  "trainer": 3
  },
  "feat_changes_dict": {
-  "Tribal Scars": {
+  "Coordinated Defense": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "cmd",
+     "text": "While adjacent to an ally who also has this feat: +2 competence bonus to CMD (+4 if the creature attempting the maneuver is larger than both you and your ally)."
+    }
+   ]
+  },
+  "Dragonheart": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "+1 on all saving throws against auras, breath weapons, SLAs, spells, supernatural abilities, and other special attacks of creatures with the dragon type."
+    }
+   ]
+  },
+  "Improved Bull Rush": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "cmb",
+     "text": "+2 on combat maneuver checks made to bull rush a foe."
+    },
+    {
+     "target": "cmd",
+     "text": "+2 to CMD when an opponent tries to bull rush you."
+    }
+   ]
+  },
+  "Jackal Heritage": {
    "changes": [
     {
-     "formula": "6",
+     "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "mhp",
-     "type": "untyped"
+     "target": "skill.per",
+     "type": "racial"
     }
    ],
    "contextNotes": [
     {
-     "target": "effect",
-     "text": "Also grants one Mammoth Lords tribe sub-benefit (Bearpelt, Greattusk, Ice Chasm, Night Hunt, Raptorscale, or Slothjaw) chosen at selection — a small save/skill/speed bonus that varies by tribe."
+     "target": "allSavingThrows",
+     "text": "+2 racial bonus on saving throws against mind-affecting effects."
+    }
+   ]
+  },
+  "Necromantic Affinity": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "+2 bonus on saving throws to resist spells/effects that use negative energy, cause negative levels, or cause ability damage/drain/penalties."
     }
    ]
   }
  },
- "feat_conditionals_dict": {
-  "Bloody Assault": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "-5",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "untyped"
-    }
-   ],
-   "name": "Bloody Assault: Effect: melee attacks and combat maneuver checks also deal [[1d4]] bleed damage",
-   "tier": "A"
-  },
-  "Shield of Swings": {
-   "default": false,
-   "modifiers": [],
-   "name": "Shield of Swings: full-attack with a two-handed weapon, reduce your weapon damage by [[1/2]] to gain a +[[4]] shield bonus to AC and a +[[4]] shield bonus to CMD until your next turn"
-  }
- },
+ "feat_conditionals_dict": {},
  "feat_labels": [
   "Martial Training 1",
   "Martial Training 2",
@@ -454,24 +490,16 @@
   "Sphere 1",
   "Sphere 2",
   "Sphere 3",
-  "Sphere 4",
-  "Profession 1",
-  "Profession 2",
-  "Profession 3",
-  "Profession 4"
+  "Sphere 4"
  ],
  "feats": [
   "Martial Training I (Radiant Dawn)",
   "Martial Training III (Radiant Dawn)",
-  "Reckless Offense",
+  "Improved Bull Rush",
   "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)",
   "Extra Combat Talent (Call Attention / Advanced Notice)",
   "Extra Combat Talent (Projecting Voice / Disarming Roar)",
-  "Extra Combat Talent (Piercing Voice)",
-  "Multi Talented",
-  "True Calling",
-  "Always Improving",
-  "Multi Talented (2nd)"
+  "Extra Combat Talent (Piercing Voice)"
  ],
  "feats_feat_tax_dict": {
   "Extra Combat Talent (Call Attention / Advanced Notice)": [
@@ -486,6 +514,14 @@
   "Extra Combat Talent (Projecting Voice / Disarming Roar)": [
    "Extra Combat Talent"
   ],
+  "Improved Bull Rush": [
+   "greater bull rush",
+   "bull rush strike",
+   "merciless rush",
+   "quick bull rush",
+   "rhino charge",
+   "squash flat"
+  ],
   "Martial Training I (Radiant Dawn)": [
    "Martial Training II (Radiant Dawn)"
   ],
@@ -495,7 +531,7 @@
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Racial Heritage"
+  "Ready Response"
  ],
  "flaw": [
   "Illiterate",
@@ -526,20 +562,20 @@
   }
  },
  "flaw_feat_tax_dict": {
-  "Lightning Reflexes": [
-   "improved lightning reflexes"
+  "Extra Readied Maneuver": [
+   "extra readied maneuver"
   ]
  },
  "flaw_feats": [
-  "Horn of the Criosphinx",
-  "Lightning Reflexes"
+  "Hustle Power",
+  "Extra Social Talent"
  ],
- "formatted_bio": "Charles Coulombe\n- Alignment: Lawful Good\n- Deity: Apsu\n- Race: Human\n- Class: Level 15 Fighter\n- Archetype: Bruiser\n- Tactics: Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.\n- Stat Focus: Str\n- Disciplines: Radiant Dawn\n- Homeland: Tal-falko\n\nVocation\n- Profession: Legend of the Uncharted (rank 15)\n- Profession: Dentist (rank 10)\n- Profession: Master-at-Arms (rank 5)\n- Profession: Upholsterer (rank 10)\n- Known for: Basketweaving\n- Training: An average trainer who taught them Improved Lightning Reflexes, Pikemans Training\n- Training: An average trainer who taught them Powerful Throwing (combat), Darting Viper\n- Training: An average trainer who taught them Flanking Specialist (combat), Bloody Assault\n- Training: An average trainer who taught them Simple Weapon Proficiency, Shield of Swings\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Reverent, Analytical, Doubtful\n- Mannerisms: Combs mustache, Bites lower lip\n- Flaws: Illiterate, Alcoholic\n\nAppearance\n- Hair: Unkempt Red\n- Eyes: Grey\n- Build: Defined Cheekbones",
+ "formatted_bio": "Charles Coulombe\n- Alignment: Lawful Good\n- Deity: Apsu\n- Race: Human\n- Class: Level 15 Fighter\n- Archetype: Bruiser\n- Tactics: Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.\n- Stat Focus: Str\n- Disciplines: Radiant Dawn\n- Homeland: Tal-falko\n\nVocation\n- Profession: Legend of the Uncharted (rank 15)\n- Profession: Dentist (rank 10)\n- Profession: Master-at-Arms (rank 5)\n- Profession: Upholsterer (rank 10)\n- Known for: Basketweaving\n- Training: An excellent trainer who taught them Broken Wing Gambit, Jackal Heritage, Plunge Anything\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Reverent, Analytical, Doubtful\n- Mannerisms: Combs mustache, Bites lower lip\n- Flaws: Illiterate, Alcoholic\n\nAppearance\n- Hair: Unkempt Red\n- Eyes: Grey\n- Build: Defined Cheekbones\n\nStory Hooks\n- Fortunate Manager: Owns at least one building\n- Jackal Heritage: This was taken at 1st level, as part of who the character already was",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 6009,
  "generator_version": "2026-07-15 racial-stats",
- "gold": 100,
+ "gold": 470,
  "hair_color": [
   "Red"
  ],
@@ -550,24 +586,22 @@
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
-  "Bloody Assault": "Sacrificing accuracy, you can inflict bloody wounds that are slow to heal",
-  "Combat Reflexes": "You can make additional attacks of opportunity",
-  "Darting Viper": "When using a dorn-dergar, you can quickly attack both near and distant foes",
-  "Death From Below": "You have been trained to fight flying creatures",
+  "Broken Wing Gambit": "You feign weakness, making yourself a tempting and distracting target",
+  "Coordinated Defense": "You are adept at working with allies to avoid being tripped, grappled, and subjected to other maneuvers",
+  "Dragonheart": "Your familiarity with dragonkind makes you less susceptible to their abilities",
+  "Druidic Decoder": "You have a natural understanding of the Druidic language",
+  "Esoteric Advantage": "You're able to discern subtle and ineffable flaws in a creature's defenses",
   "Extra Combat Talent": "Your knowledge of combat is easily expanded.\n\nBenefit: Gain an additional sphere or a talent from a combat sphere you possess.\n\nSpecial: You may take this feat multiple times. The effects stack.",
   "Extra Combat Talent (Call Attention / Advanced Notice)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Call Attention (Warleader): When you use this shout, your opponents' attention is drawn to you for its duration, making it hard for them to focus on your allies. Allies within the shout's affected area may make a Stealth check to hide even if they do not have cover or concealment for the duration of the shout, but you automati\n- Advanced Notice (Warleader): You warn your allies easier and quicker before shouting, preventing your enemies from reacting. You may warn your allies as part of a shout, rather than spending a move action. Nearby enemies do not receive a bonus on their save against your shouts when you warn your allies.",
   "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Fortifying Phalanx (Warleader): Allies within range of this tactic are granted a +1 morale bonus on Fortitude saving throws, +1 for every 4 ranks in Diplomacy you possess, as long as they are within the natural reach of at least one other ally affected by this tactic. Once per round when an ally affected by this tactic fails a For\n- Invigorating Call (Warleader): You can spur your allies into action to react faster to imminent threats. For the duration of this shout, you and your allies are immune to sleep and fascinated. In addition, when first affected by this shout, any sleeping allies immediately wake up, fascinated allies automatically break free of the",
   "Extra Combat Talent (Piercing Voice)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Piercing Voice (Warleader): Whenever you would be affected by a magic effect that would make you unable to speak (such as the silence option of the Suppression Illusion talent), the caster must first attempt a magic skill check against a DC equal to 10 + 1/2 your Diplomacy ranks + your practitioner modifier (minimum 1). If the",
   "Extra Combat Talent (Projecting Voice / Disarming Roar)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Projecting Voice (Warleader): When using a shout, you may center your shout inside any square of an ongoing tactic you are maintaining, treating that square as the point of origin for that shout. If you have Breath Support or another talent or effect which would allow you to change the shape of your shout (such as into a line or\n- Disarming Roar (Warleader): You may expend your martial focus to cause all affected enemies to attempt a Will saving throw. On a failed save, the creature loses their martial focus. This is an instantaneous effect.",
-  "Flanking Foil": "Fighting multiple foes is easy for you",
-  "Flanking Specialist (combat)": "You are more adept at flanking with allies. you count as occupying both your current space and any space adjacent to you for the purpose of flanking an opponent (including allowing your allies to flank as if you were in any of those spaces). the space must be open; you cannot use this ability to flank from a space that contains an object, creature, or barrier.",
-  "Gang Up": "You are adept at using greater numbers against foes",
-  "Hellcat Stealth": "You are difficult to see in the light",
-  "Horn of the Criosphinx": "You end your charge in a devastating two-handed attack",
-  "Improved Lightning Reflexes": "You have a knack for avoiding danger all around you",
-  "Jaguar Pounce": "Your ambushes are especially lethal",
-  "Lightning Reflexes": "You have faster ref lexes than normal",
-  "Malevolence": "Your Claim carries a hindering curse. creatures claimed by you become cursed and take a 2 penalty on combat maneuver checks and skill checks for as long as they are claimed.",
+  "Extra Social Talent": "Special You can select this feat multiple times, each time selecting a different social talent. you gain a social talent. if you do not have the dual identity class feature or another class feature which gives you a second identity, you cannot select social talents which require a second identity. if you do not have a second identity, you are always treated as though in your social identity for the purpose of social talents, although you cannot select the social grace social talent.",
+  "Fast Crawl": "You are skilled at moving while prone",
+  "Fortunate Manager": "Your good luck helps you and your business persevere even during the most troublesome times",
+  "Hustle Power": "You can hasten the manifesting time of some powers. Using this feat increases the power point cost of the power by 4. The powers total cost cannot exceed your manifester level. Manifesting a hustled power still provokes attacks of opportunity. Special This feat cannot be used on powers that cannot be quickened. to use this feat, you must expend your psionic focus. you may manifest a power with a manifesting time of one standard action as a move action instead. powers with manifesting times other than one standard action may not be affected by this feat. you can perform another action, even manifest another power, in the same round that you manifest a hustled power.",
+  "Improved Bull Rush": "You are skilled at pushing your foes around",
+  "Jackal Heritage": "A jackalwere crouches somewhere in your family tree",
   "Martial Training I (Radiant Dawn)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
   "Martial Training II (Radiant Dawn)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
   "Martial Training III (Radiant Dawn)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
@@ -576,17 +610,14 @@
   "Martial Training VI (Radiant Dawn)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
-  "Opening Volley": "Your ranged assault leaves your foe disoriented and vulnerable to your melee attack",
+  "Necromantic Affinity": "Long exposure to necromantic energies has granted you a small measure of resistance against them",
   "Pikemans Training": "Militaries across the land rely on lines of pikemen carrying both their long spears and a shield. You are familiar with this fighting style. you can wield a normally two-handed polearm or spear in one hand, provided you are wielding a light or heavy shield in your other hand. when wielding a weapon in this manner, you treat it in all ways as being a one-handed weapon, rather than a weapon of its normal handedness.",
-  "Polearm Expertise (combat)": "Your expertise with reach weapons lets you strike foes that are adjacent to you. Normal You cannot strike an enemy that is adjacent to you while wielding a reach weapon. as a free action, you can shorten your grip on a reach weapon that you are proficient with to use it against adjacent targets. while doing so, the weapon does not have reach, instead threatening the area for a normal melee weapon. you have a 2 penalty on attack rolls while using this feat. you can use another free action to return to the normal grip and reach.",
-  "Powerful Throwing (combat)": "Your thrown weapons are as strong as they are accurate. Special Starting at 2nd level, a ranger with the thrown weaponACG combat style may select Powerful Throwing as a combat style feat. you can use your strength modifier for both your attack and damage rolls with thrown weapons.",
-  "Racial Heritage": "The blood of a non-human ancestor flows in your veins",
-  "Reckless Offense": "You can shift your focus from defense to offense. when you use the attack action or full attack action in melee, you can take a penalty of 4 to your armor class and add a +2 bonus on your melee attack roll. the bonus on attack rolls and penalty to armor class last until the beginning of your next turn.",
-  "Shield of Swings": "A wild frenzy of attacks serves to bolster your defenses",
-  "Simple Weapon Proficiency": "You are trained in the use of basic weapons",
-  "Tandem Trip": "You know how to work together to trip your foes",
-  "Tribal Scars": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem",
-  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession."
+  "Plunge Anything": "You are a master at using buoyancy to attack with whatever you have on hand. Normal You take a -4 penalty on attack rolls made with an improvised weapon. you do not suffer any penalties for using an improvised plunging weapon. you receive a +1 circumstance bonus on attack rolls made with plunging splash weapons.",
+  "Punch Through": "You and your allies are adept at bypassing enemy defenses",
+  "Ready Response": "You can move yourself more quickly through sheer willpower. Normal A character that is allowed to act in a surprise round can take only a standard action or a move action, not both. at the beginning of a surprise round, if you would not normally take an action, you can expend your psionic focus to roll initiative and take a standard action or a move action. if you do move normally in a surprise round, you can expend your psionic focus to take a full-round of action, rather than only a standard or move action.",
+  "Shadow Strike": "You accurately strike even those you cannot clearly see",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "Wild Talent": "Your mind wakes to a previously unrealized talent for psionics. your latent power of psionics flares to life, conferring upon you the designation of a psionic character. as a psionic character, you gain a reserve of 2 power points and can take psionic feats, metapsionic feats, and psionic item creation feats. you do not, however, gain the ability to manifest powers simply by virtue of having this feat."
  },
  "inherents": {
   "cha": 10,
@@ -600,6 +631,36 @@
  "initiator_level": 7,
  "int": 13,
  "item_changes_dict": {
+  "Aquatic Cummerbund": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "skill.swm",
+     "text": "The cummerbund grants its wearer a +[[4]] competence bonus on swim checks, and allows her to take 10 on such checks even if distracted or endangered."
+    }
+   ]
+  },
+  "Armbands of the Brawler": {
+   "changes": [
+    {
+     "formula": "1",
+     "operator": "add",
+     "priority": 0,
+     "target": "cmb",
+     "type": "competence"
+    }
+   ],
+   "contextNotes": []
+  },
+  "Demonspike Pauldrons": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "Demonspike pauldrons act as +[[2]] armor spikes and also deal [[1d2]] bleed damage on a successful grapple attack or melee attack made with the pauldrons. If these pauldrons are worn with normal armor spikes, increase the damage done by the armor spikes to [[1d6]] (small) or [[1d8]] (medium), and use the greater of the two enhancement bonuses to attack and damageeither from the armor spikes (if any) or the demonspike pauldrons"
+    }
+   ]
+  },
   "Gloves of Improvised Might +1": {
    "changes": [
     {
@@ -617,6 +678,30 @@
     }
    ]
   },
+  "Greater Hat of Disguise": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "It functions as an alter self spell (as opposed to disguise self)."
+   ]
+  },
+  "Habit of the Winter Explorer": {
+   "changes": [
+    {
+     "formula": "4",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.ste",
+     "type": "competence"
+    }
+   ],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "The habit of the winter explorer provides a constant endure elements effect in cold weather (it has no effect in warm weather), and the wearer gains a +[[2]] bonus on saving throws against magic cold effects and spells with the cold descriptor. The wearer becomes immune to snow blindness and gains the ability to see through natural or magical fog, sleet, snow, and other similar weather conditions with a range of [[60]] feet. In addition, once per day in cold weather, the wearer may turn invisible for [[3]] rounds as the vanish spell (pathfinder rpg advanced player's guide 253)."
+    }
+   ]
+  },
   "Imperious Headband": {
    "changes": [],
    "contextNotes": [
@@ -630,35 +715,35 @@
     }
    ]
   },
-  "Praenomen": {
+  "Iron Road": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The iron road is a melancholic talisman (pathfinder campaign setting: princes of darkness, book of the damned, volume 1 40), a potent magic item that contains a bound hellmouth devil (a portal to hell crafted from a devil). Once per day the wearer can activate the talisman to summon a hellmouth, which takes the form of jyangzipao, an eyeless, amphisbaenic underworld dragon with corroded iron scales. Each of jyangzipao's two mouths forms a 10-foot portal to hell;"
+   ]
+  },
+  "Lenses of Detection": {
    "changes": [
     {
-     "formula": "4",
+     "formula": "5",
      "operator": "add",
      "priority": 0,
-     "target": "skill.dip",
-     "type": "untyped"
-    },
-    {
-     "formula": "4",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.int",
-     "type": "untyped"
+     "target": "skill.per",
+     "type": "competence"
     }
    ],
    "contextNotes": [
     {
-     "target": "ac",
-     "text": "Once per day, the wearer can impose a geas on another creature, compelling the target to undertake a mission for the praenomen's master. The praenomen can be rededicated to a new master by replacing the front plate and engraving the name of its new master on the cartouche, requiring a successful dc [[21]] craft (jewelry) check. Its wearer gains a +[[2]] deflection bonus to armor class, and three times per day, the wearer can activate the praenomen to grant the benefits of heroism to all loyal subjects of its master within [[30]] feet."
+     "target": "skill.sur",
+     "text": "It also aids in tracking, adding a +[[5]] competence bonus on survival checks when tracking."
     }
    ]
   },
-  "Robe of Needles": {
+  "Shadowbond Tunic": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "The needle counts as a thrown weapon with a range increment of 10 feet. If the needle hits, it embeds itself in the target's flesh, dealing 1 point of piercing damage and 1 point of bleed damage. A creature can pull out the needle as a full-round action, which ends the bleed effect."
+    "Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement."
    ]
   },
   "Slippers of Scampering": {
@@ -707,38 +792,38 @@
    "size_sources": []
   },
   "weapon": {
-   "hardness": 35,
+   "hardness": 20,
    "hardness_lines": [
     [
      "Two-Handed Hafted",
      5
     ],
     [
-     "Adamantine",
-     20
+     "Wood",
+     5
     ],
     [
      "Enhancement",
      10
     ]
    ],
-   "hp": 100,
+   "hp": 70,
    "hp_lines": [
     [
      "Two-Handed Hafted",
      10
     ],
     [
-     "Adamantine",
-     40
+     "Wood",
+     10
     ],
     [
      "Enhancement",
      50
     ]
    ],
-   "material": "adamantine",
-   "material_label": "Adamantine",
+   "material": "wood",
+   "material_label": "Wood",
    "size_lines": [],
    "size_sources": []
   }
@@ -1028,13 +1113,13 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, dead father, raised in a wealthy household",
+ "parents": "dead mother, loving father, raised in a middle income household",
  "personality_traits": [
   "Reverent",
   "Analytical",
   "Doubtful"
  ],
- "platnium": 10.0,
+ "platnium": 47.0,
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
@@ -1201,6 +1286,7 @@
     "Perception",
     "Appraise"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Legend of the Uncharted",
    "rank15_abilities": [
@@ -1323,7 +1409,8 @@
     }
    ],
    "ranks": 15,
-   "skill_label": "Profession (Legend of the Uncharted)"
+   "skill_label": "Profession (Legend of the Uncharted)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "medical",
@@ -1334,6 +1421,7 @@
     "Craft",
     "Handle Animal"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Dentist",
    "rank15_abilities": [],
@@ -1359,7 +1447,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Dentist)"
+   "skill_label": "Profession (Dentist)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1368,6 +1457,7 @@
     "Perception",
     "Sleight of Hand"
    ],
+   "buff_ranks": 5,
    "cap": 10,
    "name": "Master-at-Arms",
    "rank15_abilities": [],
@@ -1423,7 +1513,8 @@
     }
    ],
    "ranks": 5,
-   "skill_label": "Profession (Master-at-Arms)"
+   "skill_label": "Profession (Master-at-Arms)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "craft",
@@ -1434,6 +1525,7 @@
     "Appraise",
     "Profession"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Upholsterer",
    "rank15_abilities": [],
@@ -1462,7 +1554,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Upholsterer)"
+   "skill_label": "Profession (Upholsterer)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1543,53 +1636,53 @@
  "shield_weight": " ",
  "skill_rank_budget": 195,
  "skill_ranks": {
-  "acrobatics": 17,
-  "appraise": 7,
-  "bluff": 0,
+  "acrobatics": 15,
+  "appraise": 13,
+  "bluff": 5,
   "climb": 0,
   "craft": 0,
-  "diplomacy": 12,
+  "diplomacy": 6,
   "disable device": 0,
-  "disguise": 10,
+  "disguise": 0,
   "escape artist": 5,
   "fly": 0,
-  "handle animal": 15,
+  "handle animal": 5,
   "heal": 10,
-  "intimidate": 5,
-  "knowledge arcana": 0,
-  "knowledge dungeoneering": 18,
-  "knowledge engineering": 13,
-  "knowledge geography": 9,
-  "knowledge history": 9,
+  "intimidate": 6,
+  "knowledge arcana": 3,
+  "knowledge dungeoneering": 0,
+  "knowledge engineering": 17,
+  "knowledge geography": 15,
+  "knowledge history": 17,
   "knowledge local": 0,
   "knowledge nature": 0,
   "knowledge nobility": 2,
   "knowledge planes": 0,
   "knowledge religion": 0,
   "linguistics": 5,
-  "perception": 11,
-  "perform": 9,
+  "perception": 0,
+  "perform": 16,
   "profession": 0,
   "ride": 0,
-  "sense motive": 7,
-  "sleight of hand": 16,
-  "spellcraft": 9,
-  "stealth": 0,
-  "survival": 0,
+  "sense motive": 5,
+  "sleight of hand": 14,
+  "spellcraft": 13,
+  "stealth": 10,
+  "survival": 7,
   "swim": 6,
   "use magic device": 0
  },
  "skill_unlock": {
-  "base_skill": "spellcraft",
-  "ranks": 9,
-  "skill": "Spellcraft",
+  "base_skill": "acrobatics",
+  "ranks": 15,
+  "skill": "Acrobatics",
   "unlock": {
-   "10": "You can identify magic items without using detect magic, though the DC is increased by 10.",
-   "15": "Identifying magic items is a standard action, and learning a spell takes 1 minute per spell level.",
-   "20": "When attempting a caster level check, you can attempt a Spellcraft check at -20 against the same DC; success grants a +2 circumstance bonus.",
-   "5": "Identifying magic items takes 1 full round, and the time to learn a spell from a spellbook is halved."
+   "10": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
+   "15": "You do not provoke attacks of opportunity when standing up from prone.",
+   "20": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
+   "5": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
   },
-  "unlock_html": "<h2>Spellcraft</h2><p><strong>5 Ranks</strong>: Identifying magic items takes 1 full round, and the time to learn a spell from a spellbook is halved.</p><p><strong>10 Ranks</strong>: You can identify magic items without using detect magic, though the DC is increased by 10.</p><p><strong>15 Ranks</strong>: Identifying magic items is a standard action, and learning a spell takes 1 minute per spell level.</p><p><strong>20 Ranks</strong>: When attempting a caster level check, you can attempt a Spellcraft check at -20 against the same DC; success grants a +2 circumstance bonus.</p>"
+  "unlock_html": "<h2>Acrobatics</h2><p><strong>5 Ranks</strong>: You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed).</p><p><strong>10 Ranks</strong>: You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.</p><p><strong>15 Ranks</strong>: You do not provoke attacks of opportunity when standing up from prone.</p><p><strong>20 Ranks</strong>: Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1660,17 +1753,12 @@
   "Stance of the Sunlight Shield",
   "Battle Against the Sun"
  ],
- "story_feat_tax_dict": {
-  "Combat Reflexes": [
-   "bodyguard",
-   "in harm's way"
-  ]
- },
+ "story_feat_tax_dict": {},
  "story_feats": [
-  "Polearm Expertise (combat)",
-  "Tandem Trip",
-  "Combat Reflexes",
-  "Malevolence"
+  "Wild Talent",
+  "Coordinated Defense",
+  "Fast Crawl",
+  "Druidic Decoder"
  ],
  "str": 23,
  "teamwork_feat_labels": [],
@@ -1678,37 +1766,24 @@
  "total_level": 15,
  "total_rolled_hp": 140,
  "trainer_calibers": [
-  2,
-  2,
-  2,
-  2
+  3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
-  "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 4)",
-  "(Trainer 4)"
+  "(Trainer 1)"
  ],
  "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Improved Lightning Reflexes",
-  "Pikemans Training",
-  "Powerful Throwing (combat)",
-  "Darting Viper",
-  "Flanking Specialist (combat)",
-  "Bloody Assault",
-  "Simple Weapon Proficiency",
-  "Shield of Swings"
+  "Broken Wing Gambit",
+  "Jackal Heritage",
+  "Plunge Anything"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [],
- "weapon_material": "adamantine",
+ "weapon_material": "",
  "weapon_material_damage": 0,
- "weapon_name": "Mattock",
+ "weapon_name": "Greataxe",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,

@@ -73,6 +73,9 @@ BLANK_TRAITS = TRAIT_COUNT
 # half the maximum, one slot each, is a sheet with room for trainers that is not mostly rows to
 # delete.
 BLANK_TRAINER_SHARE = 0.5
+# Empty profession rows on a blank sheet, when professions are on: enough to show the shape of the
+# sub-system (one primary and two more) without pretending to know how the pool will be spent.
+BLANK_PROFESSIONS = 3
 
 # Keys that pass through untouched: decided by the request (region), the race, or the pinned
 # classes and levels, and by nothing the dice touch. Anything not here is emptied by type.
@@ -96,6 +99,9 @@ NEUTRAL = {
     'shield_name': '', 'shield_spell_failure': '', 'shield_weight': '',
     'shield_armor_check_penalty': '', 'shield_max_dex_bonus': '',
     'animal_companion': None,
+    # None on a character with an ordinary weapon, a feat's name on one who rolled an oversizing
+    # feat (Titan Technique, Bigfolk Training): rollable since the whole homebrew pool is offered.
+    'weapon_size_source': None,
 }
 
 _HIT_DIE = re.compile(r'd(\d+)')
@@ -158,7 +164,7 @@ def trainer_slots(character):
     return ceil(max_trainer_slots(character) * BLANK_TRAINER_SHARE)
 
 
-def slots(character, trainers_enabled=False):
+def slots(character, trainers_enabled=False, professions_enabled=False):
     """One row per thing the character is owed and has not chosen.
 
     ``{'section', 'kind', 'label', 'class', 'level', 'bucket'}``: ``section`` is where the client
@@ -213,6 +219,11 @@ def slots(character, trainers_enabled=False):
     if trainers_enabled:
         for number in range(1, trainer_slots(character) + 1):
             add('trainer_feats', 'feat', f'Trainer {number}', level=number)
+    # Professions: empty rows the client turns into Profession subskills and lines on the
+    # permanent Professions buff, so a hand-built sheet starts with the place its ranks go.
+    if professions_enabled:
+        for number in range(1, BLANK_PROFESSIONS + 1):
+            add('professions', 'profession', f'Profession {number}', level=number)
 
     schedule = (getattr(character, 'class_choice_schedule', None) or {}).get('classes', {})
     for entry in character.classes:
@@ -249,7 +260,7 @@ def _blank_spellbook(character, book):
     return out
 
 
-def apply(character, trainers_enabled=False):
+def apply(character, trainers_enabled=False, professions_enabled=False):
     """Rewrite ``character.data_dict`` -- the finished payload -- as a blank sheet, in place and in
     the same key order. Call it last, after everything else has been written to the payload.
 
@@ -277,7 +288,7 @@ def apply(character, trainers_enabled=False):
     # The feat budget keeps its keys (the client reads them by name) with nothing owed through it:
     # what the character is owed is in `slots`.
     blanked['feat_budget'] = {key: 0 for key in (sheet.get('feat_budget') or {})}
-    blanked['slots'] = slots(character, trainers_enabled)
+    blanked['slots'] = slots(character, trainers_enabled, professions_enabled)
 
     sheet.clear()
     sheet.update(blanked)

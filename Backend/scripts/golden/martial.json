@@ -15,9 +15,9 @@
  "armor_material": "",
  "armor_material_dr": 0,
  "armor_max_dex_bonus": "0",
- "armor_name": "Half-plate",
+ "armor_name": "Agile half-plate",
  "armor_spell_failure": "40%",
- "armor_weight": "50 lbs.",
+ "armor_weight": "55 lbs.",
  "bab_total": 16,
  "background_traits": [
   "Precocious Spellcaster",
@@ -126,11 +126,11 @@
     "Your reserve": "0 E-Kat(s) carried into play, of 25 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Sense Motive": {
-   "10 Ranks": "After conversing for 1 minute, you can read a creature's surface thoughts at a -20 penalty opposed by its Bluff (as detect thoughts).",
-   "15 Ranks": "You can read surface thoughts after 1 round, and when attacked may attempt an immediate-action Sense Motive check to gain a +2 insight bonus to AC against that foe.",
-   "20 Ranks": "You can read surface thoughts as a standard action, and a successful insight-bonus check negates the triggering attack.",
-   "5 Ranks": "If aware of an opponent before initiative, you can attempt a Sense Motive check as part of initiative to gain a scaling initiative bonus."
+  "Skill Unlock: Survival": {
+   "10 Ranks": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
+   "15 Ranks": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
+   "20 Ranks": "You take only a -10 penalty when tracking creatures that leave no tracks.",
+   "5 Ranks": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
   },
   "armor_training": {
    "adaptable training (ex)": {
@@ -180,6 +180,10 @@
   "Fighter 16"
  ],
  "class_feat_tax_dict": {
+  "Blind-Fight": [
+   "improved blind-fight",
+   "greater blind-fight"
+  ],
   "Martial Training I (Brutal Crocodile)": [
    "Martial Training II (Brutal Crocodile)"
   ],
@@ -188,18 +192,21 @@
   ],
   "Martial Training V (Brutal Crocodile)": [
    "Martial Training VI (Brutal Crocodile)"
+  ],
+  "Two-Weapon Fighting": [
+   "improved two-weapon fighting"
   ]
  },
  "class_feats": [
-  "Careful Speaker",
-  "Pack Attack",
-  "Butterfly's Sting",
+  "Thief of Legend",
+  "Polearm Expertise (combat)",
+  "Two-Weapon Fighting",
   "Martial Training I (Brutal Crocodile)",
   "Martial Training III (Brutal Crocodile)",
   "Martial Training V (Brutal Crocodile)",
-  "Einhander",
-  "Catch Off-Guard",
-  "Dirgesinger"
+  "Blind-Fight",
+  "Improved Unarmed Strike",
+  "Feral Heart"
  ],
  "class_feature_changes_dict": {
   "adaptable training (ex)": {
@@ -260,11 +267,11 @@
     "Your reserve": "0 E-Kat(s) carried into play, of 25 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Sense Motive": {
-   "10 Ranks": "After conversing for 1 minute, you can read a creature's surface thoughts at a -20 penalty opposed by its Bluff (as detect thoughts).",
-   "15 Ranks": "You can read surface thoughts after 1 round, and when attacked may attempt an immediate-action Sense Motive check to gain a +2 insight bonus to AC against that foe.",
-   "20 Ranks": "You can read surface thoughts as a standard action, and a successful insight-bonus check negates the triggering attack.",
-   "5 Ranks": "If aware of an opponent before initiative, you can attempt a Sense Motive check as part of initiative to gain a scaling initiative bonus."
+  "Skill Unlock: Survival": {
+   "10 Ranks": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
+   "15 Ranks": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
+   "20 Ranks": "You take only a -10 penalty when tracking creatures that leave no tracks.",
+   "5 Ranks": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
   },
   "armor_training": {
    "adaptable training (ex)": {
@@ -414,17 +421,7 @@
   "teamwork": 0,
   "trainer": 2
  },
- "feat_changes_dict": {
-  "Careful Speaker": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "will",
-     "text": "+2 on Will saves against attempts to scry on you or read your mind; +2 on Bluff to fool someone or pass secret messages (not to feint in combat)."
-    }
-   ]
-  }
- },
+ "feat_changes_dict": {},
  "feat_conditionals_dict": {
   "Bloody Assault": {
    "default": false,
@@ -440,27 +437,6 @@
    ],
    "name": "Bloody Assault: Effect: melee attacks and combat maneuver checks also deal [[1d4]] bleed damage",
    "tier": "A"
-  },
-  "Butterfly's Sting": {
-   "default": false,
-   "modifiers": [],
-   "name": "Butterfly's Sting: Effect: forgo this critical hit's extra damage; the next ally who hits the target with a melee attack before the start of your next turn automatically confirms a critical hit",
-   "tier": "A"
-  },
-  "Furious Focus": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "1+floor(@attributes.bab.total/4)",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "untyped"
-    }
-   ],
-   "name": "Furious Focus: Effect: negate the Power Attack penalty on your first attack this turn (requires a two-handed weapon or two hands on a one-handed weapon)",
-   "tier": "A"
   }
  },
  "feat_labels": [
@@ -470,11 +446,7 @@
   "E-Kat 4",
   "E-Kat 5",
   "Human",
-  "Creation 1",
-  "Profession 1",
-  "Profession 2",
-  "Profession 3",
-  "Profession 4"
+  "Creation 1"
  ],
  "feats": [
   "Double Down",
@@ -482,17 +454,18 @@
   "It Just Works",
   "Middle Finger",
   "Lucky Boy",
-  "Siphon Poison",
-  "Technologist",
-  "Multi Talented",
-  "True Calling",
-  "Always Improving",
-  "Multi Talented (2nd)"
+  "Blind Warrior",
+  "Trapper's Setup"
  ],
- "feats_feat_tax_dict": {},
+ "feats_feat_tax_dict": {
+  "Light Armor Proficiency": [
+   "arcane armor training",
+   "medium armor proficiency"
+  ]
+ },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Bloody Assault"
+  "Fortunate Ruler"
  ],
  "flaw": [
   "Motion Sickness",
@@ -524,10 +497,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Heavy Armor Proficiency",
-  "Haft Strike"
+  "Mixed Blood (feat)",
+  "Bull Charge (combat)"
  ],
- "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Erastil\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: AC Tank\n- Tactics: Plants itself between the enemy and everyone squishier and simply does not move. Its damage is modest; its job is that every swing aimed at it misses and every path around it costs an attack of opportunity.\n- Stat Focus: Str\n- Disciplines: Brutal Crocodile\n- Homeland: Tal-falko\n\nVocation\n- Profession: Court Jester (rank 16)\n- Profession: Raid Marauder (rank 11)\n- Profession: Storm-Wise Helmsman (rank 8)\n- Profession: Lookout Boy (rank 10)\n- Known for: Pickling\n- Training: An average trainer who taught them Furious Focus, Blind-Fight\n\nFamily\n- Dead Mother\n- Dead Father\n- Adopted Into A Middle Income Family\n- No Siblings\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Straight Blond\n- Eyes: Blue\n- Build: Handsome",
+ "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Erastil\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: AC Tank\n- Tactics: Plants itself between the enemy and everyone squishier and simply does not move. Its damage is modest; its job is that every swing aimed at it misses and every path around it costs an attack of opportunity.\n- Stat Focus: Str\n- Disciplines: Brutal Crocodile\n- Homeland: Tal-falko\n\nVocation\n- Profession: Court Jester (rank 16)\n- Profession: Raid Marauder (rank 8)\n- Profession: Storm-Wise Helmsman (rank 8)\n- Profession: Lookout Boy (rank 10)\n- Known for: Pickling\n- Training: An average trainer who taught them Martial Charge, Bloody Assault\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Straight Blond\n- Eyes: Blue\n- Build: Handsome\n\nStory Hooks\n- Fortunate Ruler: Holds the Ruler leadership role for a kingdom\n- Thief of Legend: Has stolen at least 1,000 gp worth of treasure without being caught and kept mementos of the thefts worth at least 500 gp, or has the Greed background\n- Feral Heart: You must have reverted to savage behavior through a traumatic event or extended period in the wilderness",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 3002,
@@ -544,21 +517,18 @@
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
   "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
+  "Blind Warrior": "Without sight, youve learned to perceive the environment through heightened senses and dedicated training. Special Upon selecting this feat, you are permanently blinded (if you werent previously blind). If you would somehow regain your sight, you immediately lose this feat, and must retrain it instantly. If a player has chosen to play a blind character via either backstory or taking the Blind Warrior feat, the GM should allow players to stop playing a blind character during the campaign if a player already is or becomes uncomfortable with the concept. Flavour it as magic, a miracle, a result of training, or any other suitable excuse that seems fitting. On the other hand, dont force a cure on the players if they dont want one, whether through in-game actions or out-of-game decrees. If a player is uncomfortable with another persons depiction of a blind character, err on the side of deferring to them and asking the player of the blind character to stop. Blind people are the authorities on how to respect blindness. As a team with disabled members, we encourage you to play blind characters with maturity and to explore the realities of living with blindness. When treated with respect towards blind people, exploring blind characters can be a rewarding learning experience and add gravity to your roleplaying. If you yourself are blind, we hope that we made representing disability positively at the table easier for you. you gain blindsense 30 feet and blindsight 5 feet as long as you are unable to see. for every three hit dice you possess, your blindsense increases by 5 feet. for every six hit dice you possess, your blindsight increases by 5 feet.",
   "Blind-Fight": "You are skilled at attacking opponents that you cannot clearly perceive",
   "Bloody Assault": "Sacrificing accuracy, you can inflict bloody wounds that are slow to heal",
-  "Butterfly's Sting": "You can forgo a critical hit in order to pass it on to an ally",
-  "Careful Speaker": "The paranoid terror that comes from living in a region with a dangerous government (such as Cheliax or Galt) has made you unusually aware of what you say",
-  "Catch Off-Guard": "Foes are surprised by your skilled use of unorthodox and improvised weapons",
-  "Dark Presence": "Those you have Claimed cannot escape your malice. creatures claimed by you provoke an attack of opportunity from you whenever they make a 5-foot step into or out of one of your threatened squares.",
-  "Dirgesinger": "You have learned to affect the undead with your bardic power. you may affect undead with your bardic performances as though they were not immune to mind-affecting abilities. mindless undead remain immune to your performances.",
+  "Bull Charge (combat)": "You rush into battle with a devastating attack. Normal Charging causes you to take a -2 penalty to your AC until the start of your next turn. you take no penalty to your ac when you make a charge attack. if you have the vital strike feat, you can use vital strike (or improved vital strike or greater vital strike, if you have them) in place of the attack at the end of a charge. the damage dice added by vital strike, improved vital strike, or greater vital strike are not doubled when charging with a lance while mounted.",
+  "Distance Thrower": "You are accurate with thrown weapons at longer ranges than normal",
   "Double Down": "Double permanent E-Kat acquisition.",
-  "Einhander": "With grace, you sweep through your enemies with a single blade. In addition, once per round when a creature within your weapons reach misses you with a melee attack while you are wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you may make an attack of opportunity against that creature. as long as you are only wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you gain a +2 dodge bonus to your armor class.",
-  "Furious Focus": "Even in the midst of fierce and furious blows, you can find focus in the carnage and your seemingly wild blows strike home",
-  "Haft Strike": "Holding your polearm further up its length, you can strike adjacent foes as well as those further away. you can choose to take a 2 penalty to your ac to gain the ability to threaten all opponents within the reach of your reach weapon, rather than those you would normally threaten with your weapon. you must choose to use this feat before making an attack roll during your turn, and its effects last until the start of your next turn.",
-  "Heavy Armor Proficiency": "You are skilled at wearing heavy armor",
-  "Improved Implantation": "Your body has been trained to sustain additional implantations to your mind and nervous system your constitution and intelligence scores are both treated as 4 higher for the purpose of the maximum implantation value of cybertech within your system.",
+  "Feral Heart": "In your chest beasts the heart of a wild beast",
+  "Fortunate Ruler": "Your good luck shines on your people, even in the most trying times",
+  "Improved Unarmed Strike": "You are skilled at fighting while unarmed",
   "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
   "Lucky Boy": "E-Kat (roll based) bonuses are doubled.",
+  "Martial Charge": "You have learned how to initiate a martial strike on the move, delivering them at the end of a charge attack. as a full-round action, you can make a special charge attack. first, move up to twice your speed in a straight line towards a creature, obeying the normal restrictions on movement during a charge, as well as applying any effects or you might have to such movement. then, at the end of your movement, you can initiate a strike on the creature you moved towards with an initiation action of 1 standard action. you gain a +2 bonus on attack rolls during the strike, and take a 2 penalty to your ac until the start of your next turn. during the strike, you do not gain any other you would have gained for charging, such as pounce.",
   "Martial Training I (Brutal Crocodile)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
   "Martial Training II (Brutal Crocodile)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
   "Martial Training III (Brutal Crocodile)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
@@ -566,14 +536,17 @@
   "Martial Training V (Brutal Crocodile)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
   "Martial Training VI (Brutal Crocodile)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
   "Middle Finger": "Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
+  "Mixed Blood (feat)": "You come from a family with diverse heritage. Special You may take this feat multiple times. Each time, you choose a different type and/or subtype from the above list. You may not select a type or subtype you already possess or gain both the cold and fire subtypes through this feat. Unlike other creatures with the air subtype, a creature who gains the air subtype with this feat does not gain or improve a fly speed. choose one aberration, air, chaotic, cold, dragon, dwarf, earth, elf, evil, fey, fire, giant, gnome, goblinoid, good, halfling, lawful, magical beast, monstrous humanoid, orc, ooze, outsider, plant, reptilian, undead, or water. gain the associated with your chosen type or subtype from table 4-1 on the next page. you may choose a subtype that is not appropriate for your creature type (such as a monstrous humanoid gaining the dwarf subtype through this feat). do not recalculate your base attack bonus, saving throws, skill points, or hit dice.",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
-  "Pack Attack": "You are skilled at surrounding your enemies",
-  "Precise Strike": "You are skilled at striking where it counts, as long as an ally distracts your foe",
-  "Shield Proficiency": "You are trained in how to properly use a shield",
-  "Siphon Poison": "You can remove poison from afflicted creatures",
-  "Technologist": "You are familiar with the basic mechanics of technology. Normal You treat all skill checks made against technology as if they were untrained skill checks. This may mean that you cannot attempt certain skill checks, even if you possess ranks in the skill in question. you are considered to be trained in any skill used against a technology-based subject. if the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to gain the of technologist.",
-  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession."
+  "Night Dweller": "Your long time spent in darkness has made you accustomed to its terrors. you gain a +4 bonus on saving throws against fear, phantasm, darkness, shadow, and shadowmorph effects. the dc of intimidate checks made to demoralize you increases by 5.",
+  "Plunge Anything": "You are a master at using buoyancy to attack with whatever you have on hand. Normal You take a -4 penalty on attack rolls made with an improvised weapon. you do not suffer any penalties for using an improvised plunging weapon. you receive a +1 circumstance bonus on attack rolls made with plunging splash weapons.",
+  "Polearm Expertise (combat)": "Your expertise with reach weapons lets you strike foes that are adjacent to you. Normal You cannot strike an enemy that is adjacent to you while wielding a reach weapon. as a free action, you can shorten your grip on a reach weapon that you are proficient with to use it against adjacent targets. while doing so, the weapon does not have reach, instead threatening the area for a normal melee weapon. you have a 2 penalty on attack rolls while using this feat. you can use another free action to return to the normal grip and reach.",
+  "Thief of Legend": "More than just a burglar, you aspire to commit crimes of legendary stature",
+  "Trapper's Setup": "You have an instinct for waiting until just the right moment to spring a hazard or trap",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "Two-Weapon Fighting": "You can fight with a weapon wielded in each of your hands You can make one extra attack each round with the secondary weapon",
+  "Woodland Sage": "Understanding nature requires patience far more than education or guile. add your wisdom modifier as an additional bonus to your handle animal, knowledge (nature), and knowledge (geography) checks. if you have the wild empathy class feature, add your wisdom modifier as an additional bonus on checks with that ability."
  },
  "inherents": {
   "cha": 7,
@@ -1122,7 +1095,7 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "dead mother, dead father, adopted into a middle income family",
+ "parents": "loving mother, absent father, raised in a middle income household",
  "personality_traits": [
   "Fervent",
   "Rebellious",
@@ -1150,7 +1123,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Court Jester) - rank 16/15. Associate skills (ranks 1/4/7/10): Profession, Perception, Sense Motive, Handle Animal.</em></p><hr><p><strong>Quick Curtsy (Ex)</strong></p><p>A practiced bow or pirouette keeps you light on your feet under the stage lights. You gain a <strong>+2 competence bonus</strong> on Acrobatics checks.</p><hr><p><strong>Crowd-Pleaser (Ex)</strong></p><p>You have a knack for playing to whatever audience is in front of you. You gain a <strong>+2 competence bonus</strong> on Perform checks to entertain a crowd.</p>",
+   "description": "<p><em>Profession (Court Jester) - rank 16/15. Associate skills (ranks 1/4/7/10): Sense Motive, Profession, Knowledge (local), Diplomacy.</em></p><hr><p><strong>Quick Curtsy (Ex)</strong></p><p>A practiced bow or pirouette keeps you light on your feet under the stage lights. You gain a <strong>+2 competence bonus</strong> on Acrobatics checks.</p><hr><p><strong>Crowd-Pleaser (Ex)</strong></p><p>You have a knack for playing to whatever audience is in front of you. You gain a <strong>+2 competence bonus</strong> on Perform checks to entertain a crowd.</p>",
    "name": "Profession Rank 5: (Court Jester)",
    "uses": null
   },
@@ -1170,7 +1143,7 @@
      "text": "+1 morale on attacks while you perform for them"
     }
    ],
-   "description": "<p><em>Profession (Court Jester) - rank 16/15.</em></p><hr><p><strong>Inspiring Refrain (Su)</strong></p><p>When you raise your voice in song, your companions take heart. While you perform, allies who can hear you gain a <strong>+1 morale bonus</strong> on attack rolls.</p><hr><p><strong>Fascinating Flourish (Sp)</strong></p><p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p><hr><p><strong>Heckler's Tongue (Ex)</strong></p><p>Years of trading insults from the stage have honed your tongue to a razor. You gain a <strong>+3 competence bonus</strong> on Intimidate checks.</p>",
+   "description": "<p><em>Profession (Court Jester) - rank 16/15.</em></p><hr><p><strong>Inspiring Refrain (Su)</strong></p><p>When you raise your voice in song, your companions take heart. While you perform, allies who can hear you gain a <strong>+1 morale bonus</strong> on attack rolls.</p><hr><p><strong>Heckler's Tongue (Ex)</strong></p><p>Years of trading insults from the stage have honed your tongue to a razor. You gain a <strong>+3 competence bonus</strong> on Intimidate checks.</p><hr><p><strong>Fascinating Flourish (Sp)</strong></p><p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p>",
    "name": "Profession Rank 15: (Court Jester)",
    "uses": {
     "maxFormula": "3 + @abilities.cha.mod",
@@ -1179,18 +1152,22 @@
    }
   },
   {
-   "changes": [],
+   "changes": [
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.int",
+     "type": "competence"
+    }
+   ],
    "contextNotes": [
     {
      "target": "attack",
      "text": "+1 morale to attack and damage vs foes below half HP"
-    },
-    {
-     "target": "allSavingThrows",
-     "text": "+2 on saves vs fear, pain, and compulsion"
     }
    ],
-   "description": "<p><em>Profession (Raid Marauder) - rank 11/10. Associate skills (ranks 1/4/7/10): Profession, Knowledge (local), Handle Animal, Craft.</em></p><hr><p><strong>Savage Strike (Ex)</strong></p><p>You strike to maim, not to win. You gain a +1 morale bonus on attack and damage rolls against any creature that is below half its maximum hit points.</p><hr><p><strong>Cruel Resolve (Ex)</strong></p><p>Years of inflicting pain have left you numb to your own. You gain a +2 untyped bonus on saving throws against fear, pain, and compulsion effects, and you are never sickened by the sight of blood or suffering.</p>",
+   "description": "<p><em>Profession (Raid Marauder) - rank 8/10. Associate skills (ranks 1/4/7/10): Sense Motive, Knowledge (local), Profession.</em></p><hr><p><strong>Savage Strike (Ex)</strong></p><p>You strike to maim, not to win. You gain a +1 morale bonus on attack and damage rolls against any creature that is below half its maximum hit points.</p><hr><p><strong>Brigand's Menace (Ex)</strong></p><p>You have shaken down enough victims to make fear your trade. You gain a +3 competence bonus on Intimidate checks, and demoralizing a creature with Intimidate takes you only a move action instead of a standard action.</p>",
    "name": "Profession Rank 5: (Raid Marauder)",
    "uses": null
   },
@@ -1199,14 +1176,14 @@
    "contextNotes": [
     {
      "target": "init",
-     "text": "+2 initiative in favored terrain"
+     "text": "Ignores natural difficult terrain when moving"
     },
     {
      "target": "init",
-     "text": "Ignores natural difficult terrain when moving"
+     "text": "+2 initiative in favored terrain"
     }
    ],
-   "description": "<p><em>Profession (Storm-Wise Helmsman) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Handle Animal, Sleight of Hand.</em></p><hr><p><strong>Favored Terrain (Ex)</strong></p><p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p><hr><p><strong>Animal Companion (Ex)</strong></p><p>You gain a loyal animal companion that advances as that of a druid of a level equal to half your character level (minimum 1).</p><hr><p><strong>Woodland Stride (Ex)</strong></p><p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p>",
+   "description": "<p><em>Profession (Storm-Wise Helmsman) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Handle Animal, Sleight of Hand.</em></p><hr><p><strong>Woodland Stride (Ex)</strong></p><p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p><hr><p><strong>Animal Companion (Ex)</strong></p><p>You gain a loyal animal companion that advances as that of a druid of a level equal to half your character level (minimum 1).</p><hr><p><strong>Favored Terrain (Ex)</strong></p><p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p>",
    "name": "Profession Rank 5: (Storm-Wise Helmsman)",
    "uses": null
   },
@@ -1218,10 +1195,17 @@
      "priority": 0,
      "target": "skill.slt",
      "type": "circumstance"
+    },
+    {
+     "formula": "2",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.per",
+     "type": "competence"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Lookout Boy) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Perception, Handle Animal, Use Magic Device.</em></p><hr><p><strong>Light Fingers (Ex)</strong></p><p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Fighter gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p><hr><p><strong>Quick Study (Ex)</strong></p><p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p>",
+   "description": "<p><em>Profession (Lookout Boy) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Perception, Handle Animal, Use Magic Device.</em></p><hr><p><strong>Light Fingers (Ex)</strong></p><p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Fighter gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p><hr><p><strong>Shifty Eyes (Ex)</strong></p><p>Always watching for marks and witnesses, the Fighter notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p>",
    "name": "Profession Rank 5: (Lookout Boy)",
    "uses": null
   }
@@ -1244,11 +1228,12 @@
    "ability_theme": "performance",
    "ability_tier": "average",
    "associate_skills": [
-    "Profession",
-    "Perception",
     "Sense Motive",
-    "Handle Animal"
+    "Profession",
+    "Knowledge (local)",
+    "Diplomacy"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Court Jester",
    "rank15_abilities": [
@@ -1265,17 +1250,6 @@
      "uses": null
     },
     {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p>",
-     "name": "Fascinating Flourish (Sp)",
-     "uses": {
-      "maxFormula": "3 + @abilities.cha.mod",
-      "per": "day",
-      "value": null
-     }
-    },
-    {
      "changes": [
       {
        "formula": "3",
@@ -1289,6 +1263,17 @@
      "desc": "<p>Years of trading insults from the stage have honed your tongue to a razor. You gain a <strong>+3 competence bonus</strong> on Intimidate checks.</p>",
      "name": "Heckler's Tongue (Ex)",
      "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p>",
+     "name": "Fascinating Flourish (Sp)",
+     "uses": {
+      "maxFormula": "3 + @abilities.cha.mod",
+      "per": "day",
+      "value": null
+     }
     }
    ],
    "rank5_abilities": [
@@ -1324,17 +1309,18 @@
     }
    ],
    "ranks": 16,
-   "skill_label": "Profession (Court Jester)"
+   "skill_label": "Profession (Court Jester)",
+   "skill_ranks": 1
   },
   {
    "ability_theme": "villain",
    "ability_tier": "average",
    "associate_skills": [
-    "Profession",
+    "Sense Motive",
     "Knowledge (local)",
-    "Handle Animal",
-    "Craft"
+    "Profession"
    ],
+   "buff_ranks": 8,
    "cap": 10,
    "name": "Raid Marauder",
    "rank15_abilities": [],
@@ -1352,20 +1338,24 @@
      "uses": null
     },
     {
-     "changes": [],
-     "contextNotes": [
+     "changes": [
       {
-       "target": "allSavingThrows",
-       "text": "+2 on saves vs fear, pain, and compulsion"
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.int",
+       "type": "competence"
       }
      ],
-     "desc": "<p>Years of inflicting pain have left you numb to your own. You gain a +2 untyped bonus on saving throws against fear, pain, and compulsion effects, and you are never sickened by the sight of blood or suffering.</p>",
-     "name": "Cruel Resolve (Ex)",
+     "contextNotes": [],
+     "desc": "<p>You have shaken down enough victims to make fear your trade. You gain a +3 competence bonus on Intimidate checks, and demoralizing a creature with Intimidate takes you only a move action instead of a standard action.</p>",
+     "name": "Brigand's Menace (Ex)",
      "uses": null
     }
    ],
-   "ranks": 11,
-   "skill_label": "Profession (Raid Marauder)"
+   "ranks": 8,
+   "skill_label": "Profession (Raid Marauder)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "nature",
@@ -1375,6 +1365,7 @@
     "Handle Animal",
     "Sleight of Hand"
    ],
+   "buff_ranks": 8,
    "cap": 10,
    "name": "Storm-Wise Helmsman",
    "rank15_abilities": [],
@@ -1384,11 +1375,11 @@
      "contextNotes": [
       {
        "target": "init",
-       "text": "+2 initiative in favored terrain"
+       "text": "Ignores natural difficult terrain when moving"
       }
      ],
-     "desc": "<p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p>",
-     "name": "Favored Terrain (Ex)",
+     "desc": "<p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p>",
+     "name": "Woodland Stride (Ex)",
      "uses": null
     },
     {
@@ -1403,16 +1394,17 @@
      "contextNotes": [
       {
        "target": "init",
-       "text": "Ignores natural difficult terrain when moving"
+       "text": "+2 initiative in favored terrain"
       }
      ],
-     "desc": "<p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p>",
-     "name": "Woodland Stride (Ex)",
+     "desc": "<p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p>",
+     "name": "Favored Terrain (Ex)",
      "uses": null
     }
    ],
    "ranks": 8,
-   "skill_label": "Profession (Storm-Wise Helmsman)"
+   "skill_label": "Profession (Storm-Wise Helmsman)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "skill",
@@ -1423,6 +1415,7 @@
     "Handle Animal",
     "Use Magic Device"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Lookout Boy",
    "rank15_abilities": [],
@@ -1443,15 +1436,24 @@
      "uses": null
     },
     {
-     "changes": [],
+     "changes": [
+      {
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.per",
+       "type": "competence"
+      }
+     ],
      "contextNotes": [],
-     "desc": "<p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p>",
-     "name": "Quick Study (Ex)",
+     "desc": "<p>Always watching for marks and witnesses, the Fighter notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p>",
+     "name": "Shifty Eyes (Ex)",
      "uses": null
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Lookout Boy)"
+   "skill_label": "Profession (Lookout Boy)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1532,11 +1534,11 @@
  "shield_weight": "6 lbs.",
  "skill_rank_budget": 161,
  "skill_ranks": {
-  "acrobatics": 11,
+  "acrobatics": 10,
   "appraise": 2,
   "bluff": 0,
   "climb": 0,
-  "craft": 1,
+  "craft": 5,
   "diplomacy": 7,
   "disable device": 0,
   "disguise": 0,
@@ -1548,20 +1550,20 @@
   "knowledge arcana": 4,
   "knowledge dungeoneering": 14,
   "knowledge engineering": 3,
-  "knowledge geography": 8,
-  "knowledge history": 9,
-  "knowledge local": 9,
+  "knowledge geography": 5,
+  "knowledge history": 10,
+  "knowledge local": 11,
   "knowledge nature": 0,
   "knowledge nobility": 3,
   "knowledge planes": 0,
-  "knowledge religion": 10,
+  "knowledge religion": 8,
   "linguistics": 1,
-  "perception": 11,
+  "perception": 14,
   "perform": 2,
-  "profession": 4,
+  "profession": 1,
   "ride": 3,
   "sense motive": 5,
-  "sleight of hand": 15,
+  "sleight of hand": 14,
   "spellcraft": 0,
   "stealth": 9,
   "survival": 1,
@@ -1569,16 +1571,16 @@
   "use magic device": 5
  },
  "skill_unlock": {
-  "base_skill": "sense motive",
-  "ranks": 5,
-  "skill": "Sense Motive",
+  "base_skill": "survival",
+  "ranks": 1,
+  "skill": "Survival",
   "unlock": {
-   "10": "After conversing for 1 minute, you can read a creature's surface thoughts at a -20 penalty opposed by its Bluff (as detect thoughts).",
-   "15": "You can read surface thoughts after 1 round, and when attacked may attempt an immediate-action Sense Motive check to gain a +2 insight bonus to AC against that foe.",
-   "20": "You can read surface thoughts as a standard action, and a successful insight-bonus check negates the triggering attack.",
-   "5": "If aware of an opponent before initiative, you can attempt a Sense Motive check as part of initiative to gain a scaling initiative bonus."
+   "10": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
+   "15": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
+   "20": "You take only a -10 penalty when tracking creatures that leave no tracks.",
+   "5": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
   },
-  "unlock_html": "<h2>Sense Motive</h2><p><strong>5 Ranks</strong>: If aware of an opponent before initiative, you can attempt a Sense Motive check as part of initiative to gain a scaling initiative bonus.</p><p><strong>10 Ranks</strong>: After conversing for 1 minute, you can read a creature's surface thoughts at a -20 penalty opposed by its Bluff (as detect thoughts).</p><p><strong>15 Ranks</strong>: You can read surface thoughts after 1 round, and when attacked may attempt an immediate-action Sense Motive check to gain a +2 insight bonus to AC against that foe.</p><p><strong>20 Ranks</strong>: You can read surface thoughts as a standard action, and a successful insight-bonus check negates the triggering attack.</p>"
+  "unlock_html": "<h2>Survival</h2><p><strong>5 Ranks</strong>: Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks.</p><p><strong>10 Ranks</strong>: You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.</p><p><strong>15 Ranks</strong>: Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.</p><p><strong>20 Ranks</strong>: You take only a -10 penalty when tracking creatures that leave no tracks.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1615,20 +1617,12 @@
   "Kraken's Coils",
   "Insatiable Warpath"
  ],
- "story_feat_tax_dict": {
-  "Shield Proficiency": [
-   "improved shield bash",
-   "saving shield",
-   "shield focus",
-   "shield specialization",
-   "shield wall"
-  ]
- },
+ "story_feat_tax_dict": {},
  "story_feats": [
-  "Precise Strike",
-  "Shield Proficiency",
-  "Dark Presence",
-  "Improved Implantation"
+  "Woodland Sage",
+  "Distance Thrower",
+  "Plunge Anything",
+  "Night Dweller"
  ],
  "str": 19,
  "teamwork_feat_labels": [],
@@ -1642,18 +1636,10 @@
   "(Trainer 1)",
   "(Trainer 1)"
  ],
- "trainer_feat_tax_dict": {
-  "Blind-Fight": [
-   "improved blind-fight",
-   "greater blind-fight"
-  ],
-  "Furious Focus": [
-   "dreadful carnage"
-  ]
- },
+ "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Furious Focus",
-  "Blind-Fight"
+  "Martial Charge",
+  "Bloody Assault"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [
@@ -1661,7 +1647,7 @@
  ],
  "weapon_material": "",
  "weapon_material_damage": 0,
- "weapon_name": "Rapier",
+ "weapon_name": "Combat scabbard, sharpened",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,

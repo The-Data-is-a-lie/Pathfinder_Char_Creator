@@ -613,21 +613,65 @@
   "profession": 2,
   "story": 4,
   "teamwork": 0,
-  "trainer": 9
+  "trainer": 17
  },
  "feat_changes_dict": {
-  "Harrowed": {
+  "Careful Speaker": {
    "changes": [],
    "contextNotes": [
     {
      "target": "will",
-     "text": "+1 on all Will saves made to resist enchantment effects."
+     "text": "+2 on Will saves against attempts to scry on you or read your mind; +2 on Bluff to fool someone or pass secret messages (not to feint in combat)."
     }
    ]
+  },
+  "Coordinated Maneuvers": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "cmb",
+     "text": "While adjacent to an ally who also has this feat: +2 competence bonus on all combat maneuver checks (+4 to break free from a grapple)."
+    }
+   ]
+  },
+  "Demon Hunter": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "skill.kpl",
+     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
+    }
+   ]
+  },
+  "Deny the Reaper": {
+   "changes": [
+    {
+     "formula": "ifelse(gte(@skills.hea.rank,10),4,2)",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.hea",
+     "type": "untyped"
+    }
+   ],
+   "contextNotes": []
   }
  },
  "feat_conditionals_dict": {
-  "Harrowed": {
+  "Champion": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Champion: Swift action to declare single combat on one foe within 50 ft: +1 on attack rolls and +1 dodge AC against that foe (only while no one else threatens it). If another combatant attacks you or that foe, the challenge ends and you tak"
+  },
+  "Demon Hunter": {
    "default": false,
    "modifiers": [
     {
@@ -636,10 +680,38 @@
      "formula": "2",
      "subTarget": "allAttack",
      "target": "attack",
+     "type": "morale"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "morale"
+    }
+   ],
+   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
+  },
+  "Hammer the Gap": {
+   "default": false,
+   "modifiers": [],
+   "name": "Hammer the Gap: Effect: each consecutive hit against the same target this turn deals extra damage equal to the number of prior consecutive hits you have made against it this turn (multiplied on a critical hit); apply manually per attack",
+   "tier": "A"
+  },
+  "Whip-Slinger": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "-4",
+     "subTarget": "allAttack",
+     "target": "attack",
      "type": "untyped"
     }
    ],
-   "name": "Harrowed: Cost: [[1]]/day (Harrow card draw); Activation: applied after the roll but before the result is known; Effect: +[[2]] bonus to the attack roll if the drawn card's suit matches",
+   "name": "Whip-Slinger: Effect: attack of opportunity with an unloaded sling, double sling, or halfling sling staff takes a -[[4]] penalty on this attack roll",
    "tier": "A"
   }
  },
@@ -652,24 +724,23 @@
   "Sphere 3",
   "Sphere 4",
   "Sphere 5",
-  "Sphere 6",
-  "Profession 1",
-  "Profession 2"
+  "Sphere 6"
  ],
  "feats": [
-  "Saving Shield",
-  "Life's Blood",
-  "Voice of the Sibyl",
+  "Deft Hands",
+  "Diving Strike",
+  "Lost Legacy",
   "Extra Combat Talent (Leaping Rider / Two As One)",
   "Extra Combat Talent (Wild Rider / Faithful Friend)",
   "Extra Combat Talent (Accomplice / Armored Mount)",
   "Extra Combat Talent (Bee Keeper / Defensive Rider)",
   "Extra Combat Talent (Acrobatic Mount / Barding Expertise)",
-  "Extra Combat Talent (Hands-on Handler / Call Beast)",
-  "Multi Talented",
-  "True Calling"
+  "Extra Combat Talent (Hands-on Handler / Call Beast)"
  ],
  "feats_feat_tax_dict": {
+  "Deft Hands": [
+   "close call"
+  ],
   "Extra Combat Talent (Accomplice / Armored Mount)": [
    "Extra Combat Talent"
   ],
@@ -691,7 +762,7 @@
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Firebrand"
+  "Careful Speaker"
  ],
  "flaw": [
   "Fussy Eater",
@@ -729,21 +800,12 @@
    "tier": "major"
   }
  },
- "flaw_feat_tax_dict": {
-  "Combat Reflexes": [
-   "bodyguard",
-   "in harm's way",
-   "pin down",
-   "porcupine defense",
-   "stand still",
-   "steady engagement"
-  ]
- },
+ "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Combat Reflexes",
-  "Enforcer"
+  "Dastardly Finish",
+  "Amateur Gunslinger"
  ],
- "formatted_bio": "Caroline Landry\n- Alignment: Chaotic Neutral\n- Deity: Calistria\n- Race: Halfling\n- Class: Level 18 Rogue\n- Archetype: Trickster\n- Tactics: Fights only on its own terms: opens from hiding or a flank, lands precision damage into a flat-footed target, then repositions before the enemy orients. Denied its setup, it feints, hides, or withdraws until the window reopens.\n- Stat Focus: Dex\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ranger (rank 15)\n- Profession: Centaur Cavalier (rank 10)\n- Profession: Kraken Wrangler (rank 8)\n- Known for: Clockwork\n- Training: An average trainer who taught them Dark Embrace, Equipment Trick\n- Training: An excellent trainer who taught them Harrowed, Martial Training I, Uncanny Activation\n- Training: An average trainer who taught them Discipline Expertise, Dreadforger\n- Training: An average trainer who taught them Hellcat Stealth, Iron Will\n\nFamily\n- Dead Mother\n- Dead Father\n- Raised In An Orphanage\n- 3 Younger Brothers\n\nPersonality\n- Personality: Punctual, Prudent, Enchanted, Intentional, Joyful\n- Mannerisms: Glances at watch, Crosses arms, Thumbs through a book\n- Flaws: Fussy Eater, Pranked\n\nAppearance\n- Hair: Bald Blond\n- Eyes: Blue\n- Build: Beautiful",
+ "formatted_bio": "Caroline Landry\n- Alignment: Chaotic Neutral\n- Deity: Calistria\n- Race: Halfling\n- Class: Level 18 Rogue\n- Archetype: Trickster\n- Tactics: Fights only on its own terms: opens from hiding or a flank, lands precision damage into a flat-footed target, then repositions before the enemy orients. Denied its setup, it feints, hides, or withdraws until the window reopens.\n- Stat Focus: Dex\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ranger (rank 15)\n- Profession: Centaur Cavalier (rank 10)\n- Profession: Kraken Wrangler (rank 8)\n- Known for: Clockwork\n- Training: A mythical trainer who taught them Artifact Hunter, Fortunate Ruler, Demon Hunter, Improved Day Job\n- Training: An average trainer who taught them Hammer the Gap, Equipment Trick\n- Training: An average trainer who taught them Opening Volley, Celestial Obedience\n- Training: An average trainer who taught them Sensory Shift, Stout Maneuvers\n- Training: An average trainer who taught them Whip-Slinger, Trapper's Setup\n- Training: An average trainer who taught them Fortunate Manager, Blind Warrior\n- Training: An excellent trainer who taught them Champion, Deny the Reaper, Cautious Fighter\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Poor Household\n- 1 Younger Brother\n\nPersonality\n- Personality: Punctual, Prudent, Enchanted, Intentional, Joyful\n- Mannerisms: Glances at watch, Crosses arms, Thumbs through a book\n- Flaws: Fussy Eater, Pranked\n\nAppearance\n- Hair: Bald Blond\n- Eyes: Blue\n- Build: Beautiful\n\nStory Hooks\n- Lost Legacy: Has a family with claim to an inherited title or position that no longer belongs to them, or has the Dishonored Family background\n- Artifact Hunter: You must have come within sight of a legendary artifact at some point in your past\n- Fortunate Ruler: Holds the Ruler leadership role for a kingdom\n- Fortunate Manager: Owns at least one building\n- Champion: Has defeated a single challenging foe without aid, or has the Champion of a God, Champion of the People, Competition Champion, or Gladiator background\n- Deny the Reaper: Witnessed the death of a close companion in battle, a death that could have been prevented, or has the Death in the Family or The War background",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 4003,
@@ -758,16 +820,21 @@
  "height_number": "3'4\"",
  "hero_points": 0,
  "homebrew_feat_desc_dict": {
-  "Ancestral Scorn": "The fury you harbor for your fiendish ancestors gives evil outsiders great reason to fear you",
-  "Combat Reflexes": "You can make additional attacks of opportunity",
-  "Dark Embrace": "Shadows magically ward you, shielding you from harm. while in dim light, darkness, or supernatural darkness, you gain a +1 bonus to all saving throws. this is a supernatural effect.",
-  "Death From Below": "You have been trained to fight flying creatures",
-  "Discipline Expertise": "You are quite adept at the use of your available disciplines associated skills. choose a class you have at least one level in. you gain a +2 competence bonus on checks with the associated skills of your available disciplines in that class.",
-  "Distance Thrower": "You are accurate with thrown weapons at longer ranges than normal",
-  "Dreadforger": "With a little extra effort, you can make your concoctions a lot more deadly when creating a non-magical trap, item, or other device, you may increase the craft dc to up to twice your character level. for every two points by which you increase the craft dc, the save dc of your creation increases by 1. using this ability does not increase the cost of your creation.",
-  "Enforcer": "You are skilled at causing fear in those you brutalize",
+  "Amateur Gunslinger": "Although you are not a gunslinger, you have and can use grit",
+  "Artifact Hunter": "You seek an artifact-either a specific one or merely any item of legendary prowess-with dogged tenacity",
+  "Blind Warrior": "Without sight, youve learned to perceive the environment through heightened senses and dedicated training. Special Upon selecting this feat, you are permanently blinded (if you werent previously blind). If you would somehow regain your sight, you immediately lose this feat, and must retrain it instantly. If a player has chosen to play a blind character via either backstory or taking the Blind Warrior feat, the GM should allow players to stop playing a blind character during the campaign if a player already is or becomes uncomfortable with the concept. Flavour it as magic, a miracle, a result of training, or any other suitable excuse that seems fitting. On the other hand, dont force a cure on the players if they dont want one, whether through in-game actions or out-of-game decrees. If a player is uncomfortable with another persons depiction of a blind character, err on the side of deferring to them and asking the player of the blind character to stop. Blind people are the authorities on how to respect blindness. As a team with disabled members, we encourage you to play blind characters with maturity and to explore the realities of living with blindness. When treated with respect towards blind people, exploring blind characters can be a rewarding learning experience and add gravity to your roleplaying. If you yourself are blind, we hope that we made representing disability positively at the table easier for you. you gain blindsense 30 feet and blindsight 5 feet as long as you are unable to see. for every three hit dice you possess, your blindsense increases by 5 feet. for every six hit dice you possess, your blindsight increases by 5 feet.",
+  "Careful Speaker": "The paranoid terror that comes from living in a region with a dangerous government (such as Cheliax or Galt) has made you unusually aware of what you say",
+  "Cautious Fighter": "You care more about survival than victory",
+  "Celestial Obedience": "Your reverence for an empyreal lord is so great that daily prayer and minor sacrifices grant you special boons",
+  "Champion": "You must prove yourself through single combat",
+  "Coordinated Maneuvers": "You are skilled at working with your allies to perform dangerous combat maneuvers",
+  "Dastardly Finish": "You can take advantage of an enemy's debilitated state to attempt a coup de grace",
+  "Deft Hands": "You have exceptional manual dexterity",
+  "Demon Hunter": "You are well-versed in demonic lore",
+  "Deny the Reaper": "The lives you could not save stay with you to your final breath",
+  "Dirgesinger": "You have learned to affect the undead with your bardic power. you may affect undead with your bardic performances as though they were not immune to mind-affecting abilities. mindless undead remain immune to your performances.",
+  "Diving Strike": "With a tremendous dive, you can both move and attack your foe. when you charge, you may make both a bull rush and a basic melee attack, in that order.",
   "Equipment Trick": "Choose one piece of equipment, such as boots, a cloak, rope, a shield, or a heavy blade scabbard You understand how to use that item in combat",
-  "Exploit Schema": "You can act in such a way that you seem so out of place that people just fail to notice you. as a standard action, you may adjust your personage to become so outlandish that those who witness your actions are convinced they are seeing things. creatures must make a will save (dc = 10 + 1/2 ranks in perform or bluff + charisma modifier), or fail to notice you, treating you as invisible. you must spend a standard action each round to maintain the personage, and creatures receive a new save each round to recognize your presence. if you attempt any overtly hostile action (draw a weapon, attack someone) the effect immediately ends. creatures with an intelligence score of 3 or less, without an intelligence score, or with the animal type are immune to this effect, and any interaction between you and the subject ends the effect. this is a mind-affecting supernatural effect.",
   "Extra Combat Talent": "Your knowledge of combat is easily expanded.\n\nBenefit: Gain an additional sphere or a talent from a combat sphere you possess.\n\nSpecial: You may take this feat multiple times. The effects stack.",
   "Extra Combat Talent (Accomplice / Armored Mount)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Accomplice (Beastmastery): While within the threatened area of an animal ally, when you or the animal ally performs a combat maneuver, the other may make an aid another check to boost the combat maneuver check as an immediate action.\n- Armored Mount (Beastmastery): Any creature you are mounted on gains a competence bonus to armor class and combat maneuver defense equal to 1/2 your ranks in Ride (rounded down, minimum +1). In addition, your mount gains a pool of temporary hit points that regenerate at a rate of 1 per minute up to a maximum amount equal to your ",
   "Extra Combat Talent (Acrobatic Mount / Barding Expertise)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Acrobatic Mount (Beastmastery): While mounted, you may substitute a Ride skill check in place of an Acrobatics skill check for you and your mount when moving through a threatened square.\n- Barding Expertise (Beastmastery): Any creature you are mounted on is considered proficient with all armors you are proficient with. If you fail the Ride check granted by the Defensive Rider talent by 5 or less while your mount is wearing barding that it is proficient with, the attack damages your mount's barding instead of your moun",
@@ -775,17 +842,20 @@
   "Extra Combat Talent (Hands-on Handler / Call Beast)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Hands-on Handler (Beastmastery): Whenever you take an action that is similar to a Handle Animal trick, the next time you handle or push your animal allies to perform that trick before the end of your next turn, reduce the time required to handle or push those animal allies by 1 step. This reduction stacks with the Rapid Handle tale\n- Call Beast (Beastmastery): As a swift action, you may call all of your animal allies to your side. They must be within 1 mile per rank in Handle Animal and come at their best speed, avoiding apparent hazards and danger to the best of their ability. This movement takes place using the creature's normal actions on its turn. At ",
   "Extra Combat Talent (Leaping Rider / Two As One)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Leaping Rider (Beastmastery): You can fluidly mount and dismount, transitioning from mounted to unmounted combat with ease.  You gain the following abilities:  Leaping Charge: You may use the leaping dismount ability granted by this talent during a mounted charge attack. If you move at least 10 feet towards the target of your ch\n- Two As One (Beastmastery): While in this stance, you may occupy the same square(s) as your animal allies at no penalty. Whenever you occupy the same square as an animal ally during this stance, you may expend an attack of opportunity to change the target of an attack targeting that animal ally to you as a free action that can",
   "Extra Combat Talent (Wild Rider / Faithful Friend)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Wild Rider (Beastmastery): Any creature serving as your mount counts as tame and an animal ally and as having been combat trained per the Handle Animal skill. This does not allow you to handle or push a creature of greater than animal Intelligence (Intelligence 3 or higher), but does allow them to benefit from some talents, s\n- Faithful Friend (Beastmastery): Whenever you use the aid another action to assist an animal ally or an animal ally uses the aid another action to assist you, the aid another bonus increases by +1 + 1 per 5 ranks in Handle Animal or Ride you possess.",
-  "Firebrand": "You can make use of a torch as a deadly, macelike weapon",
-  "Harrowed": "Numerous Harrow readings early in your life seem to have hit the mark precisely, increasing your belief that you are destined for a specific purpose in life",
-  "Hellcat Stealth": "You are difficult to see in the light",
-  "Iron Will": "You are more resistant to mental effects",
-  "Life's Blood": "Your blood flows with eternal life, and its healing powers allow you use your blood to heal others",
-  "Martial Training I": "Youve learned the basics in a martial discipline Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead",
+  "Fortunate Manager": "Your good luck helps you and your business persevere even during the most troublesome times",
+  "Fortunate Ruler": "Your good luck shines on your people, even in the most trying times",
+  "Hammer the Gap": "You repeatedly strike the same location, causing increasing amounts of damage",
+  "Improved Day Job": "You learned the importance of an honest day's work while training as an initiate of the Pathf inder Society",
+  "Lost Legacy": "What once belonged to your family shall be yours again",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Saving Shield": "You deflect attacks that could mean your ally's death",
+  "Opening Volley": "Your ranged assault leaves your foe disoriented and vulnerable to your melee attack",
+  "School Friend": "You are skilled at blending into schools of fish without disrupting them. you may make a dc 20 handle animal skill check to enter into a school of fish. while within a school of fish you gain concealment. the school must be larger than you for you to receive any , and any sudden or violent movements on your part will cause the school to scatter.",
+  "Sensory Shift": "In melee, every time you miss because of concealment, you can reroll your miss chance percentile roll one time to see if you actually hit. An invisible attacker gets no advantages related to hitting you in melee. That is, you dont lose your Dexterity bonus to Armor Class, and the attacker doesnt get the usual +2 bonus for being invisible. The invisible attackers bonuses do still apply for ranged attacks, however. You take only half the usual penalty to speed for being unable to see. Darkness and poor visibility in general reduces your speed to three-quarters normal, instead of one-half. Special At 3 Shifting feats, you gain scent. When making a one minute shift, you gain blindsense out to 5ft per Shifting feat you possess At 5 Shifting feats, you only take half the normal penalty to Perception checks from distance. When making a one minute shift, you gain uncanny dodge. you gain a +1 bonus on perception checks for each shifting feat you possess. this shift lasts for 1 hour. however, if you reduce the duration to one minute, you also gain the following .",
+  "Stout Maneuvers": "Normal You add your Strength modifier to CMB checks. you can add your constitution modifier to cmb checks in place of your strength modifier.",
+  "Trapper's Setup": "You have an instinct for waiting until just the right moment to spring a hazard or trap",
   "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
-  "Uncanny Activation": "You can coax greater power out of magical devices",
-  "Voice of the Sibyl": "Your voice is strangely compelling"
+  "Weapon Proficiency (packs)": "When in trouble, a backpack full of bricks makes a surprisingly effective flail you make attack rolls with pack weapons normally and treat them as martial weapons.",
+  "Whip-Slinger": "You can use your sling as a sap to make attacks of opportunity"
  },
  "inherents": {
   "cha": 3,
@@ -1131,7 +1201,7 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "dead mother, dead father, raised in an orphanage",
+ "parents": "loving mother, loving father, raised in a poor household",
  "personality_traits": [
   "Punctual",
   "Prudent",
@@ -1250,6 +1320,7 @@
     "Knowledge (local)",
     "Profession"
    ],
+   "buff_ranks": 15,
    "cap": 15,
    "name": "Ranger",
    "rank15_abilities": [
@@ -1319,7 +1390,8 @@
     }
    ],
    "ranks": 15,
-   "skill_label": "Profession (Ranger)"
+   "skill_label": "Profession (Ranger)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1330,6 +1402,7 @@
     "Diplomacy",
     "Appraise"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Centaur Cavalier",
    "rank15_abilities": [],
@@ -1370,7 +1443,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Centaur Cavalier)"
+   "skill_label": "Profession (Centaur Cavalier)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "skill",
@@ -1380,6 +1454,7 @@
     "Craft",
     "Diplomacy"
    ],
+   "buff_ranks": 8,
    "cap": 10,
    "name": "Kraken Wrangler",
    "rank15_abilities": [],
@@ -1423,7 +1498,8 @@
     }
    ],
    "ranks": 8,
-   "skill_label": "Profession (Kraken Wrangler)"
+   "skill_label": "Profession (Kraken Wrangler)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1625,10 +1701,10 @@
  "stances_chosen": [],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Death From Below",
-  "Exploit Schema",
-  "Distance Thrower",
-  "Ancestral Scorn"
+  "Weapon Proficiency (packs)",
+  "School Friend",
+  "Coordinated Maneuvers",
+  "Dirgesinger"
  ],
  "str": 13,
  "teamwork_feat_labels": [],
@@ -1636,44 +1712,59 @@
  "total_level": 18,
  "total_rolled_hp": 136,
  "trainer_calibers": [
+  4,
   2,
-  3,
   2,
-  2
+  2,
+  2,
+  2,
+  3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
-  "(Trainer 2)",
+  "(Trainer 1)",
+  "(Trainer 1)",
   "(Trainer 2)",
   "(Trainer 2)",
   "(Trainer 3)",
   "(Trainer 3)",
   "(Trainer 4)",
-  "(Trainer 4)"
+  "(Trainer 4)",
+  "(Trainer 5)",
+  "(Trainer 5)",
+  "(Trainer 6)",
+  "(Trainer 6)",
+  "(Trainer 7)",
+  "(Trainer 7)",
+  "(Trainer 7)"
  ],
  "trainer_feat_tax_dict": {
-  "Iron Will": [
-   "courage in numbers",
-   "improved iron will",
-   "stoic",
-   "witchbreaker",
-   "exorcist's rebuttal"
-  ],
-  "Martial Training I": [
-   "martial training ii"
+  "Cautious Fighter": [
+   "blundering defense",
+   "desperate swing",
+   "surprise strike",
+   "uncanny defense"
   ]
  },
  "trainer_feats": [
-  "Dark Embrace",
+  "Artifact Hunter",
+  "Fortunate Ruler",
+  "Demon Hunter",
+  "Improved Day Job",
+  "Hammer the Gap",
   "Equipment Trick",
-  "Harrowed",
-  "Martial Training I",
-  "Uncanny Activation",
-  "Discipline Expertise",
-  "Dreadforger",
-  "Hellcat Stealth",
-  "Iron Will"
+  "Opening Volley",
+  "Celestial Obedience",
+  "Sensory Shift",
+  "Stout Maneuvers",
+  "Whip-Slinger",
+  "Trapper's Setup",
+  "Fortunate Manager",
+  "Blind Warrior",
+  "Champion",
+  "Deny the Reaper",
+  "Cautious Fighter"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [
@@ -1690,6 +1781,6 @@
  "weapon_size_steps": 0,
  "weight_number": 30,
  "wis": 17,
- "younger_brothers": " you have 3 younger brothers",
+ "younger_brothers": " you have 1 younger brothers",
  "younger_sisters": " you have 0 younger sisters"
 }

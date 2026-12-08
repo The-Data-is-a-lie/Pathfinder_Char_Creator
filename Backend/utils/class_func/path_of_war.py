@@ -226,6 +226,14 @@ def choose_path_of_war_attr(character, max_chains=None):
     bundle['maneuvers_readied_list'] = [len(lvl) for lvl in bundle['maneuvers_readied_names']]
     bundle['stances_chosen'] = [m[0] for m in chosen_stances]
     bundle['maneuvers_desc_dict'] = {m[0]: _desc_entry(m) for m in chosen + chosen_stances}
+    # What a requirement asks about ("two Mithral Current maneuvers known", "initiator level
+    # 3rd"), read by requirements.Facts: per discipline, the maneuvers known -- stances count as
+    # maneuvers known, per PoW -- and the stances.
+    knowledge = {'maneuvers': {}, 'stances': {}, 'initiator_level': il}
+    for kind, picks in (('maneuvers', list(chosen) + list(chosen_stances)), ('stances', list(chosen_stances))):
+        for m in picks:
+            knowledge[kind][_dnorm(m[4])] = knowledge[kind].get(_dnorm(m[4]), 0) + 1
+    character.martial_knowledge = knowledge
 
     # Initiators always pick up 1..len(specialized) discipline style chains (base paid like a
     # Martial Training pick, followers always free). MT users already have their labeled feat

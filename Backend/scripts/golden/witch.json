@@ -262,8 +262,8 @@
   }
  ],
  "buff_gaps": [],
- "build_archetype": "Magic Battlefield Controller",
- "build_tactics": "Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.",
+ "build_archetype": "Debuffer",
+ "build_tactics": "Targets the enemy's weakest save and stacks penalties until failure is arithmetic -- then the hold, hex, or curse ends that combatant without a damage roll. Spreads afflictions wide when no single target dominates the fight.",
  "c_class": "witch",
  "c_class_2": "",
  "c_class_display": "Witch",
@@ -628,46 +628,80 @@
   "profession": 1,
   "story": 3,
   "teamwork": 0,
-  "trainer": 0
+  "trainer": 6
  },
  "feat_changes_dict": {
-  "Necromantic Affinity": {
+  "Swarm Scatter": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "allSavingThrows",
-     "text": "+2 bonus on saving throws to resist spells/effects that use negative energy, cause negative levels, or cause ability damage/drain/penalties."
+     "target": "ac",
+     "text": "+1 circumstance bonus to AC for each adjacent ally who also has this feat."
     }
    ]
-  },
-  "Sea Legs": {
-   "changes": [
+  }
+ },
+ "feat_conditionals_dict": {
+  "Fearless Zeal": {
+   "default": false,
+   "modifiers": [
     {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.acr",
-     "type": "untyped"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.clm",
-     "type": "untyped"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.swm",
+     "critical": "normal",
+     "damageType": [],
+     "formula": "ifelse(gte(@attributes.hd.total,10),4,2)",
+     "subTarget": "allAttack",
+     "target": "attack",
      "type": "untyped"
     }
    ],
-   "contextNotes": []
+   "name": "Fearless Zeal: Cost: [[1]]/day; Activation: applied after the attack roll but before the result is known; Effect: +[[2]] bonus to the attack roll (+[[4]] at [[10]] or more Hit Dice)",
+   "tier": "A"
+  },
+  "Legacy of Ozem": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allDamage",
+     "target": "damage",
+     "type": "sacred"
+    }
+   ],
+   "name": "Legacy of Ozem: +1 sacred bonus on weapon damage rolls when using good-aligned weapons (including those affected by bless weapon)."
+  },
+  "Object of Legend": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "10",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Object Of Legend: Cost: [[1]] use per day; Activation: announce after threatening a critical hit, before the confirmation roll; Effect: applies only against a foe who specifically aims to stop you from completing your quest; does not stack with other confirmation-roll bonuses such as Critical Focus",
+   "tier": "A"
+  },
+  "Redemption": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Redemption: Cost: become shaken for [[1]] minute; Activation: immediate action, chosen before the result is revealed; Effect: gain a bonus on this attack roll you have just made",
+   "tier": "A"
   }
  },
- "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
   "Creation 1",
@@ -675,36 +709,27 @@
   "Feat 1",
   "Feat 3",
   "Feat 5",
-  "Feat 7",
   "Martial Training 1",
-  "Profession 1"
+  "Feat 7"
  ],
  "feats": [
-  "Disruptive Spell",
-  "Gunsmithing",
-  "Selective Spell",
-  "Flaring Spell",
-  "Sea Legs",
-  "Outer Planes Traveler",
-  "Wild Talent",
+  "Object of Legend",
+  "Mechanical Magician",
+  "Totem Spirit",
+  "Explorer",
+  "Expert Trainer",
+  "Hard to Fool",
   "Martial Training I (Primal Fury)",
-  "Multi Talented"
+  "Eagle Knight Candidate"
  ],
  "feats_feat_tax_dict": {
   "Martial Training I (Primal Fury)": [
    "Martial Training II (Primal Fury)"
   ]
  },
- "flavor_feat_tax_dict": {
-  "Spell Focus": [
-   "greater spell focus",
-   "spell specialization",
-   "varisian tattoo",
-   "greater spell specialization"
-  ]
- },
+ "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Spell Focus"
+  "Fire Music"
  ],
  "flaw": [
   "Rain Confounded",
@@ -736,10 +761,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Celestial Obedience",
-  "Arcane Vendetta"
+  "Dazing Spell",
+  "Blighted Critical"
  ],
- "formatted_bio": "Lucie Giguère\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 12 Witch\n- Archetype: Magic Battlefield Controller\n- Tactics: Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.\n- Stat Focus: Int\n- Disciplines: Primal Fury\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ship's Clerk (rank 10)\n- Profession: Clerk (rank 7)\n- Profession: Friar (rank 10)\n- Known for: Winemaking\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Compassionate, Cordial, Intentional, Realistic\n- Mannerisms: Rests hand on hip, Peers over glasses, Winks, Lifts chin\n- Flaws: Rain Confounded, Haunted\n\nAppearance\n- Hair: Bald Black\n- Eyes: Amber\n- Build: Squat",
+ "formatted_bio": "Lucie Giguère\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 12 Witch\n- Archetype: Debuffer\n- Tactics: Targets the enemy's weakest save and stacks penalties until failure is arithmetic -- then the hold, hex, or curse ends that combatant without a damage roll. Spreads afflictions wide when no single target dominates the fight.\n- Stat Focus: Int\n- Disciplines: Primal Fury\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ship's Clerk (rank 10)\n- Profession: Clerk (rank 7)\n- Profession: Friar (rank 10)\n- Known for: Winemaking\n- Training: An excellent trainer who taught them Fleet, Potent Holy Symbol, Ostentatious Display\n- Training: An excellent trainer who taught them Quicken Spell, Fearless Zeal, Legacy of Ozem\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Compassionate, Cordial, Intentional, Realistic\n- Mannerisms: Rests hand on hip, Peers over glasses, Winks, Lifts chin\n- Flaws: Rain Confounded, Haunted\n\nAppearance\n- Hair: Bald Black\n- Eyes: Amber\n- Build: Squat\n\nStory Hooks\n- Object of Legend: Has a highly personal stake in attaining the object of their quest, such as needing an ancestral weapon to exact revenge on a known betrayer, seeking to destroy the artifact that caused their family's downfall generations ago, or attempting to behead a monster that ravaged their homeland in their youth\n- Totem Spirit: Is a member of a Shoanti tribe\n- Explorer: You must have crossed at least 30 miles of wilderness without map\n- Eagle Knight Candidate: Has convinced four different Eagle Knights and either a member of the People's Council or an Andoran town mayor to write letters of commendation on their behalf\n- Redemption: You must have lost class features by violating the code of conduct of a class that possesses such a code\n- Fearless Zeal: Was ordained a sacred (or profane) champion of their faith by a high-ranking member of its clergy, or has the Devoted, Faith-Bringer, or Moral Debt background",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 9101,
@@ -754,22 +779,28 @@
  "height_number": "5'7\"",
  "hero_points": 3,
  "homebrew_feat_desc_dict": {
-  "Antagonize": "Whether with biting remarks or hurtful words, you are adept at making creatures angry with you",
-  "Arcane Vendetta": "The mistreatment of your people by an arcane society (such as Numeria's Technic League or the White Witches of Irrisen) has made you particularly eager to inf lict harm on those who use arcane magic",
-  "Celestial Obedience": "Your reverence for an empyreal lord is so great that daily prayer and minor sacrifices grant you special boons",
-  "Disruptive Spell": "Your magical energies cling to enemies, interfering with their spellcasting",
-  "Flaring Spell": "You dazzle creatures when you affect them with a spell that has the fire, light, or electricity descriptor",
-  "Gunsmithing": "You know the secrets of repairing and restoring firearms",
-  "Lastwall Phalanx": "When battling the terrifying hordes of Belkzen, you find strength in your shield brothers and sisters",
+  "Athletic": "You possess inherent physical prowess",
+  "Blighted Critical": "With a critical hit from a spell or spell-like ability, you give the target a minor spellblight",
+  "Dazing Spell": "You can daze creatures with the power of your spells",
+  "Eagle Knight Candidate": "You have proven your courage and skill to both the Eagle Knights and the leaders of Andoran",
+  "Expert Trainer": "You have a special knack for a certain profession and take to it with ease",
+  "Explorer": "You dream of discovering new vistas",
+  "Fearless Zeal": "You're willing to lay down your life for your faith",
+  "Fire Music": "Your ability to command fire and bardic music has created a strange blend of both magics",
+  "Fleet": "You are faster than most",
+  "Hard to Fool": "You treat strange sights with healthy skepticism. Upon reaching 10 ranks in Perception, the distance you can see through illusions increases to 20 feet. At 15 ranks in Perception, it increases to 30 feet. Normal You only get a saving throw against many illusion effects if you directly interact with that effect. when you come within 10 feet of an active illusion effect that would require you to interact with it to disbelieve the effect, you automatically get a saving throw (as if you interacted with it). the gm should make your saving throw in secret.",
+  "Legacy of Ozem": "Your purity is so great that the blades and bows of long-forgotten heroes sing to you as if they had been made for your righteous hands",
   "Martial Training I (Primal Fury)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
   "Martial Training II (Primal Fury)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Mechanical Magician": "You understand magic much as you would science. you may make knowledge (engineering) checks in place of use magic device checks.",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Necromantic Affinity": "Long exposure to necromantic energies has granted you a small measure of resistance against them",
-  "Outer Planes Traveler": "You have seen the outer reaches of the multiverse, and have gleaned knowledge from these alien realms You have a special affinity for one of these realms in particular, and carry some of that plane's power within you",
-  "Sea Legs": "You have a sailor's instincts for moving about while aboard seagoing vessels",
-  "Selective Spell": "Your allies need not fear friendly fire",
-  "Spell Focus": "Choose a school of magic Any spells you cast of that school are more difficult to resist",
-  "Wild Talent": "Your mind wakes to a previously unrealized talent for psionics. your latent power of psionics flares to life, conferring upon you the designation of a psionic character. as a psionic character, you gain a reserve of 2 power points and can take psionic feats, metapsionic feats, and psionic item creation feats. you do not, however, gain the ability to manifest powers simply by virtue of having this feat."
+  "Object of Legend": "The object of your quest drives you ever forward",
+  "Ostentatious Display": "Your extravagant jewelry and accessories give you an air of importance you can use to your advantage in many social situations",
+  "Potent Holy Symbol": "In your pious hands, your holy symbol is a shining light of faith",
+  "Quicken Spell": "You can cast spells in a fraction of the normal time",
+  "Redemption": "Your past failure haunts you and drives you on",
+  "Swarm Scatter": "You have studied the habits of swarming rats for defensive tactics",
+  "Totem Spirit": "You are mystically tied to your tribe's sacred totem"
  },
  "inherents": {
   "cha": 0,
@@ -1048,7 +1079,7 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "dead mother, loving father, raised in a middle income household",
+ "parents": "loving mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Compassionate",
   "Cordial",
@@ -1139,6 +1170,7 @@
     "Appraise",
     "Sleight of Hand"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Ship's Clerk",
    "rank15_abilities": [],
@@ -1190,7 +1222,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Ship's Clerk)"
+   "skill_label": "Profession (Ship's Clerk)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "scholar",
@@ -1200,6 +1233,7 @@
     "Knowledge (local)",
     "Perception"
    ],
+   "buff_ranks": 7,
    "cap": 10,
    "name": "Clerk",
    "rank15_abilities": [],
@@ -1225,7 +1259,8 @@
     }
    ],
    "ranks": 7,
-   "skill_label": "Profession (Clerk)"
+   "skill_label": "Profession (Clerk)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "divine",
@@ -1236,6 +1271,7 @@
     "Diplomacy",
     "Use Magic Device"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Friar",
    "rank15_abilities": [],
@@ -1264,7 +1300,8 @@
     }
    ],
    "ranks": 10,
-   "skill_label": "Profession (Friar)"
+   "skill_label": "Profession (Friar)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1959,19 +1996,36 @@
  ],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Necromantic Affinity",
-  "Antagonize",
-  "Lastwall Phalanx"
+  "Swarm Scatter",
+  "Athletic",
+  "Redemption"
  ],
  "str": 12,
  "teamwork_feat_labels": [],
  "teamwork_feats": 0,
  "total_level": 12,
  "total_rolled_hp": 66,
- "trainer_calibers": [],
- "trainer_feat_labels": [],
+ "trainer_calibers": [
+  3,
+  3
+ ],
+ "trainer_feat_labels": [
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 2)"
+ ],
  "trainer_feat_tax_dict": {},
- "trainer_feats": [],
+ "trainer_feats": [
+  "Fleet",
+  "Potent Holy Symbol",
+  "Ostentatious Display",
+  "Quicken Spell",
+  "Fearless Zeal",
+  "Legacy of Ozem"
+ ],
  "weapon_enhancement_bonus": 2,
  "weapon_enhancement_chosen_list": [],
  "weapon_material": "darkwood",

@@ -98,4 +98,9 @@ def choose_skill_unlock(character, skill_ranks):
         "unlock_html": _render_html(display, entry),
     }
     character.skill_unlock = result
+    # The unlock is written for the ranks this skill has NOW: it neither gives ranks up to a
+    # feat's commitment nor takes more (skill_ranks.settle_skill_commitments).
+    fixed = getattr(character, 'skill_ranks_fixed', None)
+    if isinstance(fixed, set):
+        fixed.add(skill_name)
     return result

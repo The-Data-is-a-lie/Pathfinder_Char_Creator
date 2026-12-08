@@ -274,18 +274,51 @@ def test_always_improving_gate():
     check(sum(ranks.values()) == withfeat.skill_rank_budget,
           "exact spend broken when Profession is selectable")
 
-    # fold-back: ordinary ranks land on the True Calling profession, capped at character level
+    # fold-back: ordinary ranks land on the True Calling profession ONLY, capped at character
+    # level. Nothing spills onto another profession -- every other one stops at its cap of 10,
+    # with or without the feat (ruled 2026-11-17; this used to assert a spill to 12).
+    def professions():
+        return [
+            {"name": "Smith", "skill_label": "Profession (Smith)", "ranks": 15, "buff_ranks": 15,
+             "skill_ranks": 0, "cap": 15, "associate_skills": []},
+            {"name": "Cook", "skill_label": "Profession (Cook)", "ranks": 8, "buff_ranks": 8,
+             "skill_ranks": 0, "cap": 10, "associate_skills": []},
+        ]
+
     folded = FakeCharacter([('rogue', 20)])
-    folded.profession_data = [
-        {"name": "Smith", "skill_label": "Profession (Smith)", "ranks": 15, "cap": 15, "associate_skills": []},
-        {"name": "Cook", "skill_label": "Profession (Cook)", "ranks": 8, "cap": 10, "associate_skills": []},
-    ]
+    folded.profession_data = professions()
+    check(pc.always_improving_room(folded) == 5,
+          f"a level-20 character's 15-rank profession has room for 5, got {pc.always_improving_room(folded)}")
     placed = pc.apply_always_improving_ranks(folded, {'profession': 9})
-    check(placed == 9, f"expected 9 ranks folded, got {placed}")
-    check(folded.profession_data[0]['ranks'] == 20,
-          f"True Calling profession should cap at character level 20, got {folded.profession_data[0]['ranks']}")
-    check(folded.profession_data[1]['ranks'] == 12,
-          f"spillover expected 8+4=12, got {folded.profession_data[1]['ranks']}")
+    check(placed == 5, f"expected the 5 ranks there is room for to be folded, got {placed}")
+    smith, cook = folded.profession_data
+    check(smith['ranks'] == 20 and smith['buff_ranks'] == 15 and smith['skill_ranks'] == 5,
+          f"True Calling profession should read 15 pool + 5 ordinary = 20, got {smith}")
+    check(cook['ranks'] == 8 and cook['skill_ranks'] == 0,
+          f"a 10-cap profession took ordinary ranks: {cook}")
+    check(pc.always_improving_room(folded) == 0, "room left after the profession reached the level cap")
+
+    # No room at all: the profession pool has not reached 15, or no True Calling profession.
+    short = FakeCharacter([('rogue', 20)])
+    short.profession_data = professions()
+    short.profession_data[0].update(ranks=12, buff_ranks=12)
+    check(pc.always_improving_room(short) == 0, "ordinary ranks before the True Calling profession reached 15")
+    plain = FakeCharacter([('rogue', 20)])
+    plain.profession_data = professions()[1:]
+    check(pc.always_improving_room(plain) == 0, "ordinary ranks on a character with no True Calling profession")
+
+    # And the allocator asks first: with the feat, Profession is never handed more than the room,
+    # so in a real run nothing is ever left over for the fold to refuse.
+    for seed in range(40):
+        roomy = FakeCharacter([('rogue', 20)], stats={'int': 20, 'wis': 10, 'cha': 10})
+        roomy.profession_feats = ["Multi Talented", "True Calling", "Always Improving"]
+        roomy.profession_data = professions()
+        random.seed(SEED + seed)
+        ranks = sr.skills_selector(roomy, 'skills', 0)
+        check(ranks.get('profession', 0) <= 5,
+              f"Profession was handed {ranks.get('profession')} ordinary ranks with room for 5 (seed {seed})")
+        check(sum(ranks.values()) == roomy.skill_rank_budget,
+              f"exact spend broken with a capped Profession skill (seed {seed})")
 
     check(pc.apply_always_improving_ranks(FakeCharacter([('rogue', 5)]), {'profession': 4}) == 0,
           "fold-back should be a no-op with no professions")

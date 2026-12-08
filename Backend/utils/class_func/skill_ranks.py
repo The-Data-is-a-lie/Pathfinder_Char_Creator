@@ -82,6 +82,15 @@ def has_always_improving(character):
     return any(str(f).startswith("Always Improving") for f in feats)
 
 
+def skill_cap(character, skill, max_skill_ranks):
+    """Max ranks ``skill`` can hold. Every skill takes ``max_skill_ranks`` except Profession, which
+    takes only what Always Improving has room for (profession_chooser.always_improving_room)."""
+    if skill == 'profession':
+        from utils.class_func.profession_chooser import always_improving_room
+        return min(max_skill_ranks, always_improving_room(character))
+    return max_skill_ranks
+
+
 def skill_rank_budget(character, skill_ranks_level):
     """TOTAL skill ranks the character is owed.
 
@@ -178,7 +187,10 @@ def get_selectable_skills(character,all_skills, skill_ranks_level):
 
     # Professions run on their own homebrew rank pool (profession_chooser), so ordinary ranks may only
     # be spent there with the 'Always Improving' feat.
-    pool = [s for s in all_skills if s != 'profession' or has_always_improving(character)]
+    max_skill_ranks = per_skill_cap(character)
+    pool = [s for s in all_skills
+            if s != 'profession' or (has_always_improving(character)
+                                     and skill_cap(character, s, max_skill_ranks) > 0)]
 
     # breadth of distinct skills keys off the primary class's per-level rate (house floor included)
     primary = character.classes[character.primary_class_index]
@@ -192,14 +204,13 @@ def get_selectable_skills(character,all_skills, skill_ranks_level):
     # Capacity guarantee: a narrow sample can't hold a big budget (each skill caps at per_skill_cap),
     # and the leftover used to be dropped on the floor. Widen the sample ONLY when it's actually short,
     # so focused characters stay focused.
-    max_skill_ranks = per_skill_cap(character)
-    capacity = len(selectable_skills) * max_skill_ranks
+    capacity = sum(skill_cap(character, s, max_skill_ranks) for s in selectable_skills)
     if capacity < budget:
         spare = [s for s in pool if s not in selectable_skills]
         random.shuffle(spare)
         while spare and capacity < budget:
             selectable_skills.append(spare.pop())
-            capacity += max_skill_ranks
+            capacity += skill_cap(character, selectable_skills[-1], max_skill_ranks)
         if capacity < budget:
             # Every skill in the game maxed and still short -- clamp loudly rather than silently.
             print(f"skill_ranks: budget {budget} exceeds max capacity {capacity} "
@@ -233,15 +244,92 @@ def assign_skill_ranks(character, selectable_skills, not_selectable_skills, budg
 
     while remaining > 0 and open_skills:
         skill = random.choice(open_skills)
-        room = max_skill_ranks - skill_ranks.get(skill, 0)
+        cap = skill_cap(character, skill, max_skill_ranks)
+        room = cap - skill_ranks.get(skill, 0)
         ranks_to_assign = min(random.randint(1, 3), remaining, room)
         if ranks_to_assign <= 0:
             open_skills.remove(skill)
             continue
         skill_ranks[skill] = skill_ranks.get(skill, 0) + ranks_to_assign
         remaining -= ranks_to_assign
-        if skill_ranks[skill] >= max_skill_ranks:
+        if skill_ranks[skill] >= cap:
             open_skills.remove(skill)
+
+# --------------------------------------------------------------------------- #
+# Commitments: ranks a held feat needs, moved to where it needs them.
+#
+# The skill step runs before feats and spends its budget to zero, so "this feat needs Bluff 6
+# ranks" cannot be honoured by RESERVING ranks: they are already placed. It is honoured by MOVING
+# them. `requirements.Facts.can_have_ranks` answers, pick by pick, whether the move is still
+# possible; `settle_skill_commitments` makes it. Nothing is created: the total is the budget
+# before and after.
+# --------------------------------------------------------------------------- #
+def note_assigned(character, skill_ranks):
+    """Put the assigned ranks where the requirement checker can read them, and name the skills
+    that neither give ranks up nor take more because another step reads them as they are now."""
+    character.skill_ranks_assigned = skill_ranks          # the SAME dict the payload exports
+    # Linguistics: the languages are chosen from its ranks. Profession: ranks there are Always
+    # Improving's, folded onto the professions already.
+    character.skill_ranks_fixed = {'linguistics', 'profession'}
+    character.skill_rank_floors = {}
+    role = getattr(character, 'role', None)
+    if role and 'ac_combat' in (role.get('primaries') or []):
+        # The optimizer banked Acrobatics for the fighting-defensively unlock; it keeps them.
+        character.skill_rank_floors['acrobatics'] = min(3, int(skill_ranks.get('acrobatics', 0) or 0))
+
+
+def hold_named_skills(character, feat_names):
+    """A feat that NAMES a skill -- "Skill Focus (Stealth)" -- was pointed at it for the ranks it
+    has now (its bonus doubles at 10). Those ranks stay where they are."""
+    ranks = getattr(character, 'skill_ranks_assigned', None)
+    if not isinstance(ranks, dict):
+        return
+    from utils.class_func import names
+    floors = character.skill_rank_floors
+    for feat in feat_names or []:
+        inner = re.search(r'\((.*)\)\s*$', str(feat))
+        for piece in re.split(r',', inner.group(1)) if inner else []:
+            keys = names.skill_keys(piece)
+            if len(keys) == 1 and keys[0] in ranks:
+                floors[keys[0]] = max(floors.get(keys[0], 0), int(ranks[keys[0]] or 0))
+
+
+def settle_skill_commitments(character, feat_names):
+    """Move ranks so every held feat that rests on skill ranks has them on the sheet.
+
+    One rank at a time, from the skill with the most to spare (ties by name), so the cost is
+    spread and no dice are rolled: a character that holds no such feat is untouched, RNG included.
+    Returns the shortfalls `[(skill, needed, has)]` -- empty when every promise was kept, which
+    is always unless a feat reached the sheet without going through the checker.
+    """
+    ranks = getattr(character, 'skill_ranks_assigned', None)
+    if not isinstance(ranks, dict):
+        return []
+    from utils.class_func import requirements
+    facts = requirements.Facts(character)
+    # The feats NAMED, and the skills held where they are: not the whole held-names pool, which
+    # also carries the feats a chain hands over free (their requirements are waived, so no ranks
+    # are moved for them). The checker counted those conservatively while feats were being
+    # chosen, so what is asked for here always fits in what it promised.
+    floors = dict(getattr(character, 'skill_rank_floors', None) or {})
+    for skill, floor in requirements.skill_floors(feat_names or [], facts).items():
+        floors[skill] = max(floors.get(skill, 0), floor)
+    fixed = facts.skill_fixed
+    moved = character.__dict__.setdefault('skill_ranks_moved', [])
+    short = []
+    for skill in sorted(floors):
+        while int(ranks.get(skill, 0) or 0) < floors[skill]:
+            donors = [(ranks[name] - floors.get(name, 0), name) for name in ranks
+                      if name != skill and name not in fixed and ranks[name] - floors.get(name, 0) > 0]
+            if skill in fixed or not donors:
+                short.append((skill, floors[skill], int(ranks.get(skill, 0) or 0)))
+                break
+            _spare, donor = max(donors)
+            ranks[donor] -= 1
+            ranks[skill] = int(ranks.get(skill, 0) or 0) + 1
+            moved.append((donor, skill))
+    return short
+
 
 def assign_dummy_zeroes(not_selectable_skills, skill_ranks):
     for unassigned_skill in not_selectable_skills:

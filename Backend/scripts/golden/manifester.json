@@ -350,62 +350,17 @@
   "profession": 1,
   "story": 3,
   "teamwork": 0,
-  "trainer": 12
+  "trainer": 2
  },
  "feat_changes_dict": {
-  "Focused Discipline": {
+  "Demon Hunter": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "allSavingThrows",
-     "text": "+2 on all saving throws against fear effects."
+     "target": "skill.kpl",
+     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
     }
    ]
-  },
-  "Improved Bull Rush": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "cmb",
-     "text": "+2 on combat maneuver checks made to bull rush a foe."
-    },
-    {
-     "target": "cmd",
-     "text": "+2 to CMD when an opponent tries to bull rush you."
-    }
-   ]
-  },
-  "Improved Drag": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "cmb",
-     "text": "+2 on combat maneuver checks made to drag a foe."
-    },
-    {
-     "target": "cmd",
-     "text": "+2 to CMD when an opponent tries to drag you."
-    }
-   ]
-  },
-  "Prodigy (Profession (Coin-Picker), Profession (Squire-at-Arms))": {
-   "changes": [
-    {
-     "formula": "4",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.pro",
-     "type": "untyped"
-    },
-    {
-     "formula": "4",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.pro",
-     "type": "untyped"
-    }
-   ],
-   "contextNotes": []
   },
   "Reach Defense": {
    "changes": [],
@@ -415,23 +370,10 @@
      "text": "+2 dodge bonus to AC against attacks of opportunity from opponents that are not adjacent to you."
     }
    ]
-  },
-  "Weather Eye": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skills",
-     "text": "+4 on Survival checks made to predict the weather."
-    },
-    {
-     "target": "allSavingThrows",
-     "text": "+1 on saving throws to avoid the effects of extreme weather."
-    }
-   ]
   }
  },
  "feat_conditionals_dict": {
-  "Focused Discipline": {
+  "Demon Hunter": {
    "default": false,
    "modifiers": [
     {
@@ -451,7 +393,7 @@
      "type": "morale"
     }
    ],
-   "name": "Focused Discipline: +2 morale on attack rolls, weapon damage, and CMB vs a creature whose fear effect you just resisted (1 round)."
+   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
   }
  },
  "feat_labels": [
@@ -463,25 +405,23 @@
   "Feat 5",
   "Feat 7",
   "Feat 9",
-  "Feat 11",
-  "Profession 1"
+  "Feat 11"
  ],
  "feats": [
-  "Arcane Weaponry (combat)",
-  "Swarm Strike",
-  "Raging Leaper",
-  "Auspicious Mark",
-  "Weather Eye",
-  "Prodigy (Profession (Coin-Picker), Profession (Squire-at-Arms))",
-  "Liquid Courage",
-  "Martial Training I",
-  "Critical Focus",
-  "Multi Talented"
+  "Artifact Hunter",
+  "Totemic Mettle",
+  "Basic Kinetic Training",
+  "Surprise Accuracy",
+  "Demon Hunter",
+  "Quick Reflexes",
+  "Reach Defense",
+  "Psicrystal Affinity",
+  "Exotic Weapon Proficiency"
  ],
  "feats_feat_tax_dict": {},
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Dark Embrace"
+  "Dirty Fighting"
  ],
  "flaw": [
   "Motion Sickness",
@@ -533,10 +473,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Linnorm Death Curse, Crag",
-  "Reach Defense"
+  "Psionic Awakening",
+  "Trapper's Setup"
  ],
- "formatted_bio": "Émilie Daviau\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 5 Psion / Aegis And Barbarian\n- Archetype: Generalist\n- Tactics: Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Coin-Picker (rank 10)\n- Profession: Squire-at-Arms (rank 10)\n- Profession: Trader (rank 9)\n- Known for: Bricklaying\n- Training: An average trainer who taught them Focused Discipline, Catch Off-Guard\n- Training: An average trainer who taught them Siphon Poison, Deadly Finish\n- Training: An average trainer who taught them Cleave, Jaguar Pounce\n- Training: A mythical trainer who taught them Bloodletting, Surprise Accuracy, Mind Trick, Coordinated Charge\n- Training: An average trainer who taught them Improved Bull Rush, Quick Bull Rush\n\nFamily\n- Absent Mother\n- Loving Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Lazy, Realistic, Guarded, Polite, Relaxed, Controlling\n- Mannerisms: Laughs at own jokes, Furrows brow, Plays with sleeves, Drops head\n- Flaws: Motion Sickness, Shattered Psyche, Illiterate\n\nAppearance\n- Hair: Wavy Black\n- Eyes: Blue\n- Build: Nose Ring",
+ "formatted_bio": "Émilie Daviau\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 5 Psion / Aegis And Barbarian\n- Archetype: Generalist\n- Tactics: Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Coin-Picker (rank 10)\n- Profession: Squire-at-Arms (rank 10)\n- Profession: Trader (rank 9)\n- Known for: Bricklaying\n- Training: An average trainer who taught them Moment of Clarity, Brawler\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Lazy, Realistic, Guarded, Polite, Relaxed, Controlling\n- Mannerisms: Laughs at own jokes, Furrows brow, Plays with sleeves, Drops head\n- Flaws: Motion Sickness, Shattered Psyche, Illiterate\n\nAppearance\n- Hair: Wavy Black\n- Eyes: Blue\n- Build: Nose Ring\n\nStory Hooks\n- Artifact Hunter: You must have come within sight of a legendary artifact at some point in your past",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 8194,
@@ -551,34 +491,24 @@
  "height_number": "5'0\"",
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
-  "Arcane Weaponry (combat)": "You force additional power from your magical weapons. increase the dc of any weapon special properties that require a saving throw by +1. this bonus increases by +1 upon reaching a base attack bonus of +8 and for every four base attack bonus gained thereafter. this cannot cause the dc of any effect to exceed 10 + your base attack bonus. this only applies to weapons you are wielding (and applies for up to 1 round after leaving your grip or being fired, in the case of thrown weapons or ammunition, respectively).",
-  "Armor Ripper": "",
-  "Auspicious Mark": "",
-  "Bloodletting": "When you attack with a piercing or slashing weapon, the wounds you cause bleed profusely",
-  "Catch Off-Guard": "Foes are surprised by your skilled use of unorthodox and improvised weapons",
-  "Cleave": "You can strike two adjacent foes with a single swing",
-  "Combat Medic": "You know the urgency of treating wounds in the heat of battle, applying first aid to your allies with such speed that you assure no one gets left behind",
-  "Coordinated Charge": "You are an expert at leading your allies into the fray",
+  "Artifact Hunter": "You seek an artifact-either a specific one or merely any item of legendary prowess-with dogged tenacity",
+  "Athletic": "You possess inherent physical prowess",
+  "Basic Kinetic Training": "you gain the basic utility wild talent for any one element. if you later gain a level in the kineticist class, you can immediately exchange this basic utility wild talent for a 1st-level utility wild talent for which you qualify unless you possess a wild talent which requires the basic utility you wish to replace. you cannot gain utility wild talents that would replace a basic utility wild talent (such as basic electrokinesis) this way.",
+  "Brawler": "",
   "Critical Focus": "You are trained in the art of causing pain",
-  "Dark Embrace": "Shadows magically ward you, shielding you from harm. while in dim light, darkness, or supernatural darkness, you gain a +1 bonus to all saving throws. this is a supernatural effect.",
-  "Deadly Finish": "Your attacks don't just fell your opponents-they kill them outright",
-  "Focused Discipline": "Familiarity with the military traditions of your homeland inspires uncommon valor in you",
-  "Improved Bull Rush": "You are skilled at pushing your foes around",
-  "Improved Drag": "You are skilled at dragging foes around the battlefield",
-  "Jaguar Pounce": "Your ambushes are especially lethal",
-  "Linnorm Death Curse, Crag": "",
-  "Liquid Courage": "",
-  "Martial Training I": "Youve learned the basics in a martial discipline Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead",
-  "Mind Trick": "This is not the one you are looking for. Special You can take this feat multiple times. Its effects do not stack; you must select a different class skill each time you take this feat. select 1 class skill which uses dexterity as its associated ability score, such as sleight of hand or stealth. you can use charisma as its associated ability score instead (this allows you to ignore armor check penalty for the chosen skill). in addition, when you use the aid another action to provide a bonus to another creature attempting a check with the selected skill, increase that bonus by your charisma modifier.",
+  "Demon Hunter": "You are well-versed in demonic lore",
+  "Dirty Fighting": "You make the most of a foe whose attention is divided",
+  "Enlarge Power": "You can manifest powers farther than normal. Using this feat does not increase the power point cost of the power. You can triple the range of a power. Normal An enlarged power with a range of close has a range of 50 ft. + 5 ft./level, while medium-range powers have a range of 200 ft. + 20 ft./level and longrange powers have a range of 800 ft. + 80 ft./level. to use this feat, you must expend your psionic focus. you can alter a power with a range of close, medium, or long to increase its range by 100%. an enlarged power with a range of close has a range of 50 feet + 5 feet per level, a medium-range power has a range of 200 feet + 20 feet per level, and a long-range power has a range of 800 feet + 80 feet per level. powers whose ranges are not defined by distance, as well as powers whose ranges are not close, medium, or long, are not affected. using this feat does not increase the power point cost of the power.",
+  "Exotic Weapon Proficiency": "Choose one type of exotic weapon, such as the spiked chain or whip You understand how to use that type of exotic weapon in combat, and can utilize any special tricks or qualities that exotic weapon might allow",
+  "Moment of Clarity": "",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Prodigy (Profession (Coin-Picker), Profession (Squire-at-Arms))": "",
-  "Quick Bull Rush": "You can barrel into your opponent and follow this with an attack",
-  "Raging Leaper": "",
+  "Psicrystal Affinity": "You have created a psicrystal. Special For the purposes of this feat, all feats that depend on it and all abilities that stem from it, all psionic class levels count as manifester levels. Your psicrystal is infused with your mythic power. this feat allows you to gain a psicrystal. should your psicrystal be destroyed, you gain a new one after 24 hours. a new psicrystal must have the same personality as the original.",
+  "Psionic Awakening": "You have a strong spark of psionic talent. Special You can take this feat multiple times. Each time you do, you choose a different power from the above list. choose inertial armor, mindlink, or vigor. you can use that power as a psi-like ability once per day, with a manifester level equal to your character level. at character level 4th and every four levels thereafter, you can use the chosen power one additional time per day.",
+  "Quick Reflexes": "",
   "Reach Defense": "You are prof icient at avoiding polearms and long-limbed creatures",
-  "Siphon Poison": "You can remove poison from afflicted creatures",
   "Surprise Accuracy": "",
-  "Swarm Strike": "You and your allies have trained to overwhelm foes like a swarm of rodents",
-  "Weather Eye": "Your constant attention to the natural order and your place in it has given you a keen sense for the ebb and flow of the seasons"
+  "Totemic Mettle": "",
+  "Trapper's Setup": "You have an instinct for waiting until just the right moment to spring a hazard or trap"
  },
  "inherents": {
   "cha": 4,
@@ -906,7 +836,7 @@
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "absent mother, loving father, raised in a middle income household",
+ "parents": "loving mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Lazy",
   "Realistic",
@@ -1197,6 +1127,7 @@
     "Knowledge (local)",
     "Perception"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Coin-Picker",
    "rank15_abilities": [],
@@ -1233,13 +1164,8 @@
     }
    ],
    "ranks": 10,
-   "skill_focus_bonuses": [
-    {
-     "bonus": 4,
-     "feat": "Prodigy"
-    }
-   ],
-   "skill_label": "Profession (Coin-Picker)"
+   "skill_label": "Profession (Coin-Picker)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "martial",
@@ -1250,6 +1176,7 @@
     "Sleight of Hand",
     "Profession"
    ],
+   "buff_ranks": 10,
    "cap": 10,
    "name": "Squire-at-Arms",
    "rank15_abilities": [],
@@ -1283,13 +1210,8 @@
     }
    ],
    "ranks": 10,
-   "skill_focus_bonuses": [
-    {
-     "bonus": 4,
-     "feat": "Prodigy"
-    }
-   ],
-   "skill_label": "Profession (Squire-at-Arms)"
+   "skill_label": "Profession (Squire-at-Arms)",
+   "skill_ranks": 0
   },
   {
    "ability_theme": "trade",
@@ -1299,6 +1221,7 @@
     "Handle Animal",
     "Diplomacy"
    ],
+   "buff_ranks": 9,
    "cap": 10,
    "name": "Trader",
    "rank15_abilities": [],
@@ -1335,7 +1258,8 @@
     }
    ],
    "ranks": 9,
-   "skill_label": "Profession (Trader)"
+   "skill_label": "Profession (Trader)",
+   "skill_ranks": 0
   }
  ],
  "professions": [
@@ -1435,8 +1359,8 @@
   "knowledge history": 0,
   "knowledge local": 9,
   "knowledge nature": 0,
-  "knowledge nobility": 21,
-  "knowledge planes": 5,
+  "knowledge nobility": 20,
+  "knowledge planes": 6,
   "knowledge religion": 0,
   "linguistics": 6,
   "perception": 8,
@@ -1503,16 +1427,11 @@
  ],
  "spheres_chosen": [],
  "stances_chosen": [],
- "story_feat_tax_dict": {
-  "Improved Drag": [
-   "greater drag",
-   "quick drag"
-  ]
- },
+ "story_feat_tax_dict": {},
  "story_feats": [
-  "Improved Drag",
-  "Combat Medic",
-  "Armor Ripper"
+  "Enlarge Power",
+  "Critical Focus",
+  "Athletic"
  ],
  "str": 16,
  "teamwork_feat_labels": [],
@@ -1520,57 +1439,16 @@
  "total_level": 14,
  "total_rolled_hp": 122,
  "trainer_calibers": [
-  2,
-  2,
-  2,
-  4,
   2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
-  "(Trainer 1)",
-  "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 4)",
-  "(Trainer 4)",
-  "(Trainer 4)",
-  "(Trainer 4)",
-  "(Trainer 5)",
-  "(Trainer 5)"
+  "(Trainer 1)"
  ],
- "trainer_feat_tax_dict": {
-  "Cleave": [
-   "cleaving finish",
-   "great cleave",
-   "improved cleaving finish",
-   "surprise follow-through",
-   "improved surprise follow-through"
-  ],
-  "Improved Bull Rush": [
-   "greater bull rush",
-   "bull rush strike",
-   "merciless rush",
-   "quick bull rush",
-   "raging throw",
-   "rebuffing reduction",
-   "rhino charge"
-  ]
- },
+ "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Focused Discipline",
-  "Catch Off-Guard",
-  "Siphon Poison",
-  "Deadly Finish",
-  "Cleave",
-  "Jaguar Pounce",
-  "Bloodletting",
-  "Surprise Accuracy",
-  "Mind Trick",
-  "Coordinated Charge",
-  "Improved Bull Rush",
-  "Quick Bull Rush"
+  "Moment of Clarity",
+  "Brawler"
  ],
  "weapon_enhancement_bonus": 1,
  "weapon_enhancement_chosen_list": [],

@@ -208,7 +208,17 @@ def profession_chooser(character, professions, truly_random_feats="Y"):
     # 1. Profession feats. ONLY Multi Talented buys ranks (+10 each); True Calling grants the 15-cap
     #    and Always Improving opens the profession to ordinary skill ranks.
     level = getattr(character, "level", 0) or 0
-    feats, mt_count = _pick_profession_feats(_roll_profession_feat_count(truly_random_feats, level), level)
+    rolled = _roll_profession_feat_count(truly_random_feats, level)
+    # SELECTION MODE: a pinned feat is a guarantee, and each profession feat takes one of the
+    # ordinary feat slots a pin sits in. So the roll gives way: never more profession feats than
+    # leave every pin its slot. (A 1st-level character that rolled three profession feats had no
+    # ordinary slot left, and every feat the user asked for was dropped.) Capped AFTER the roll,
+    # so a character with no pinned feat draws exactly what it always drew.
+    from utils.class_func import selection
+    pins = len(selection.pinned_feats(character) or [])
+    if pins:
+        rolled = min(rolled, max(0, int(getattr(character, "normal_feat_amount", 0) or 0) - pins))
+    feats, mt_count = _pick_profession_feats(rolled, level)
     feat_names = [name for name, _desc in feats]
     has_true_calling = "True Calling" in feat_names
 
@@ -232,7 +242,14 @@ def profession_chooser(character, professions, truly_random_feats="Y"):
         profession_data.append({
             "name": name,
             "skill_label": f"Profession ({name})",
+            # `ranks` is the profession's TOTAL and is what every rank threshold reads. It is the
+            # sum of two things a sheet must keep apart: `buff_ranks`, bought from the profession
+            # rank pool and shown on the permanent Professions buff (never in the Skills list), and
+            # `skill_ranks`, ordinary skill ranks that only Always Improving can put here
+            # (apply_always_improving_ranks).
             "ranks": ranks,
+            "buff_ranks": ranks,
+            "skill_ranks": 0,
             "cap": _cap_for(idx, has_true_calling),
             "associate_skills": _pick_associate_skills(ranks),
         })
@@ -256,31 +273,50 @@ def profession_chooser(character, professions, truly_random_feats="Y"):
     return character.profession_chosen
 
 
+def always_improving_room(character):
+    """How many ORDINARY skill ranks the character may still put into a profession.
+
+    Always Improving opens exactly one profession to ordinary ranks: the True Calling one, once
+    its pool ranks have reached the 15 cap (the feat's own text -- "Requires True Calling and 15
+    ranks"). Every other profession stops at 10, with or without the feat. The total on that one
+    profession stays within the character level, as it always has here.
+
+    ``skill_ranks`` asks this BEFORE it distributes, so the Profession skill is only ever handed
+    ranks that have somewhere to go. It used to be handed any number, and the surplus spilled onto
+    the next profession -- which is how a 10-cap profession came out at 11.
+    """
+    prof_data = getattr(character, "profession_data", None) or []
+    if not prof_data:
+        return 0
+    primary = prof_data[0]
+    pool_ranks = int(primary.get("buff_ranks", primary.get("ranks", 0)) or 0)
+    if int(primary.get("cap", 0) or 0) < _TRUE_CALLING_CAP or pool_ranks < _TRUE_CALLING_CAP:
+        return 0
+    level = getattr(character, "level", 0) or 0
+    return max(0, level - int(primary.get("ranks", 0) or 0))
+
+
 def apply_always_improving_ranks(character, skill_ranks):
     """Fold ordinary Profession skill ranks into ``character.profession_data`` (Always Improving only).
 
     ``skills_selector`` only puts ranks in "profession" when the character has the Always Improving
-    feat, so this is a no-op otherwise. Ranks land on the True Calling profession first (index 0 --
-    the feat says "your chosen profession"), capped at character level per the PF1 max-ranks rule,
-    spilling to the next profession. Returns the number of ranks placed.
+    feat AND the True Calling profession has room (``always_improving_room``), so this is a no-op
+    otherwise. Every rank lands on the True Calling profession (index 0 -- the feat says "your
+    chosen profession"); nothing spills onto another one. Returns the number of ranks placed.
     """
     prof_data = getattr(character, "profession_data", None) or []
     extra = int((skill_ranks or {}).get("profession", 0) or 0)
     if extra <= 0 or not prof_data:
         return 0
 
-    level = getattr(character, "level", 0) or 0
     placed = 0
-    for prof in prof_data:
-        if placed >= extra:
-            break
-        room = max(0, level - int(prof.get("ranks", 0) or 0))
-        take = min(extra - placed, room)
-        if take <= 0:
-            continue
+    take = min(extra, always_improving_room(character))
+    if take > 0:
+        prof = prof_data[0]
         prof["ranks"] = int(prof.get("ranks", 0) or 0) + take
+        prof["skill_ranks"] = int(prof.get("skill_ranks", 0) or 0) + take
         prof["associate_skills"] = _pick_associate_skills(prof["ranks"])
-        placed += take
+        placed = take
 
     if placed:
         # Ranks may have crossed the rank-5 / rank-15 ability thresholds; the assigner overwrites the

@@ -52,7 +52,7 @@ import main_test
 # the prose is disabled in the generator anyway.
 _BASE = dict(
     create_new_char='Y', userInput_region='Tal-Falko', chosen_caster_level='random',
-    deity_flag='asdfasd', truly_random_feats='Y', inherents='Y', modded_char_sheet='n',
+    deity_flag='', truly_random_feats='Y', inherents='Y', modded_char_sheet='n',
     homebrew_feat_amount='Y', num_dice='4', num_sides='6', gold_num=10000,
     use_backstory_api='N', spheres_flag='N',
 )

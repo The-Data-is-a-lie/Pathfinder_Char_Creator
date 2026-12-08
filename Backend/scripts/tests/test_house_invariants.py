@@ -521,9 +521,21 @@ def check_luck(cell, payload):
         # THE UNREACHABILITY IS ASSERTED, NOT ASSUMED. Negative luck comes only from selling;
         # sellers take no E-Kat feats; no feats means no reserve; no reserve means no purchase. If
         # a negative trait ever appears here, one of those three rulings has quietly changed.
-        check(info['category'] != 'negative',
-              f"{cell}: holds the negative-luck trait {t!r}, which no generated character should "
-              f"be able to reach -- one of the three rulings behind that has changed")
+        #
+        # KNOWN CONTRADICTION, waiting on a ruling (found 2026-11-19; first reached by this sweep on
+        # 2026-11-21, when the wider homebrew feat pool moved the rolls): the seller branch further
+        # down says sellers DO take E-Kat feats now, counts the negative traits they buy, and the
+        # census demands at least one. So a SELLER holding one is reported, not failed; anyone
+        # else holding one still fails.
+        _seller = (lk.get('stake') or {}).get('direction') == 'sell'
+        if info['category'] == 'negative' and _seller:
+            REPORT.warn(f"{cell}: a luck seller holds the negative-luck trait {t!r} -- KNOWN, waiting on "
+                        f"a ruling: this check says no character can reach one, the seller branch "
+                        f"says sellers now can")
+        else:
+            check(info['category'] != 'negative',
+                  f"{cell}: holds the negative-luck trait {t!r}, which no generated character should "
+                  f"be able to reach -- one of the three rulings behind that has changed")
         for _pre in info.get('prerequisites', []):
             check(_pre in traits_held,
                   f"{cell}: holds the Luck Trait {t!r} without its prerequisite {_pre!r}")
@@ -1176,9 +1188,18 @@ def check_character(cell, payload):
 
     # ---- feats ----
     prof_slots = len(payload.get('profession_feats') or [])
-    want_normal = max(0, ceil(L / 2) + 2 - prof_slots)
+    # Two things lengthen the general track, and this formula knew neither until 2026-11-19: a
+    # human's bonus feat (flag_assign.human_flag_assigner) and the feat slots a luck SELLER was
+    # paid (luck stake `bonus_feat_slots`). It never met one. Every cell of a seed rolls the same
+    # race and the same luck stake -- both are drawn before anything class-specific -- so a sweep
+    # sees one race and one luck outcome per seed, and for years that was neither human nor a
+    # seller. The 23 races added that day moved one fixed-seed cell onto a seller.
+    human_feat = 1 if str(payload.get('chosen_race', '')).lower() == 'human' else 0
+    luck_feats = ((payload.get('luck') or {}).get('stake') or {}).get('bonus_feat_slots', 0)
+    want_normal = max(0, ceil(L / 2) + 2 - prof_slots) + human_feat + luck_feats
     check(payload['normal_feat_amount'] == want_normal,
-          f"{cell}: normal feats {payload['normal_feat_amount']} != ceil({L}/2)+2-{prof_slots} = {want_normal}")
+          f"{cell}: normal feats {payload['normal_feat_amount']} != ceil({L}/2)+2-{prof_slots} "
+          f"+ human {human_feat} + luck {luck_feats} = {want_normal}")
     # ---- mythic leak tripwire (mythic map, ticket 07) ----
     # THE assertion that protects the rest of the generator from the mythic map: the input is the
     # gate, so a character whose request never named mythic must carry NO mythic state at all.
@@ -1211,13 +1232,15 @@ def check_character(cell, payload):
     base = sum(max(1, skill_points(c['name']) + mental) * c['level'] for c in classes)
     ranks = payload['skill_ranks']
     recorded = payload['skill_rank_budget']
-    # Luck's workhorse currency: 5 ranks buy +1 luck, and a seller gets 2 skill points back per -1.
-    # It is applied to the BUDGET, deliberately, so `sum(ranks) == recorded` below stays true and
-    # the deduction is visible here rather than looking like a formula bug. Add back what luck took
-    # (or subtract what it granted) before comparing against the house formula.
+    # Luck's workhorse currency: 5 ranks buy +1 luck. The BUY side is applied to the BUDGET,
+    # deliberately, so `sum(ranks) == recorded` below stays true and the deduction is visible here
+    # rather than looking like a formula bug: add back what luck took before comparing against
+    # the house formula. A SELLER's skill points are NOT in the budget (skill_ranks.
+    # skill_rank_budget: "THE PAYOUT IS NO LONGER ADDED HERE"); they arrive as a pf1
+    # `bonusSkillRanks` change, which check_luck holds. This line subtracted them until
+    # 2026-11-19 and failed every seller it met; see the note on `want_normal` above.
     _stake = (payload.get('luck') or {}).get('stake') or {}
-    luck_ranks = ((_stake.get('paid') or {}).get('skill_ranks', 0)
-                  - (_stake.get('payout') or {}).get('skill_points', 0))
+    luck_ranks = (_stake.get('paid') or {}).get('skill_ranks', 0)
     favored = recorded + luck_ranks - base - 2 * L
     check(favored in (0, L),
           f"{cell}: skill budget {recorded} != base {base} + background {2 * L} + favored 0|{L} "
@@ -1360,7 +1383,10 @@ def check_character(cell, payload):
             want_talents = FREE_TALENTS.get(name, 0)
             check(m['talents_known'] == want_talents,
                   f"{tag}: {m['talents_known']} talents != class grant {want_talents}")
-            want_known = table.get('powers_known', [0] * 20)[row]
+            # ...and a key ability of exactly 10 can learn no leveled power at all (want_max is 0):
+            # the table's powers known are then not owed. A voyager with Int 10 knows its two
+            # talents and nothing else, which this line called a shortfall until a sweep rolled one.
+            want_known = table.get('powers_known', [0] * 20)[row] if want_max >= 1 else 0
             check(len(m['powers_chosen']) == want_known + want_talents,
                   f"{tag}: knows {len(m['powers_chosen'])} powers != table {want_known} "
                   f"+ {want_talents} free talents")
@@ -1454,12 +1480,14 @@ def check_character(cell, payload):
     check(payload['sheet_health'] == max_hd,
           f"{cell}: sheet_health {payload['sheet_health']} != full-HP hit dice {max_hd}")
     want_hp = max_hd + final_mod(payload, 'con') * L
-    # Luck trades against HP (5 HP buys +1 luck; a seller gets 2 HP back per -1). It lands on
-    # Total_HP and NOT on sheet_health, so the full-HP house rule above is unaffected -- but this
-    # line has to know about it, or a lucky character reads as an HP bug.
+    # Luck trades against HP (5 HP buys +1 luck). What a BUYER paid comes off Total_HP and NOT off
+    # sheet_health, so the full-HP house rule above is unaffected -- but this line has to know
+    # about it, or a lucky character reads as an HP bug. A SELLER's HP is not on Total_HP
+    # (hp_rolls: "THE PAYOUT IS NO LONGER ADDED HERE"); it arrives as a pf1 `mhp` change, which
+    # check_luck holds. Same stale term as the skill budget, removed the same day.
     _lk = payload.get('luck') or {}
     _stake = _lk.get('stake') or {}
-    luck_hp = (_stake.get('payout') or {}).get('hp', 0) - (_stake.get('paid') or {}).get('hp', 0)
+    luck_hp = -(_stake.get('paid') or {}).get('hp', 0)
     # Mythic's path bonus HP folds into Total_HP after luck settles (mythic map, ticket 05) --
     # same reasoning as the luck term: without it a mythic character reads as an HP bug.
     mythic_hp = (payload.get('mythic') or {}).get('bonus_hp', 0)

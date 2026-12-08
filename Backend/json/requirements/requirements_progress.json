@@ -1,0 +1,4 @@
+{
+ "_doc": "How much prerequisite prose is still unread. Rewritten by `validate_requirements.py --accept`; see that gate's docstring.",
+ "feats_unread_fragments": 271
+}

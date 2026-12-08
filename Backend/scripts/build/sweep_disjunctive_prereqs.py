@@ -169,8 +169,8 @@ def run_generations(classes, levels, seeds, capture=False):
 
     original_loop = generic_func.no_prereq_loop
 
-    def spy(character, dataset):
-        result = original_loop(character, dataset)
+    def spy(character, dataset, *args, **kwargs):
+        result = original_loop(character, dataset, *args, **kwargs)
         current = set(character.chooseable)
         if len(current) > len(biggest['set']):
             biggest['set'] = current

@@ -1,0 +1,241 @@
+{
+ "_doc": "Named reasons for every option the reachability census reports as unreachable or unchecked. Counts are rewritten by `validate_reachability.py --accept`; the reasons are written by hand. See the gate's docstring.",
+ "reasons": {
+  "Metzofitz_Feats.csv: *": "Only rows typed exactly \"General\" or \"Combat\" join the pool (feats._METZ_TYPES). Every other type, and every multi-typed row, is left out -- including whole subsystems the generator does not build with yet (psionic, akashic, kineticist, Cerulean Seas).",
+  "Metzofitz_Feats.csv: General": "Typed General and still never handed to the chooser (Pale Theologian). Not traced yet.",
+  "ability score": "A score no character in the census population reached. Re-check against a wider census before treating as a dead end.",
+  "alignment": "Feats read this as a typed requirement since 2026-11-18. A remainder is an alignment written in prose the reader does not take yet. (In the catalogues still on the text matcher -- talent pools, sphere talents: no alignment word is seeded. Closes in stage B4.)",
+  "another option by name (feat / talent)": "Names a feat or option that is itself unreachable (the root of the chain is counted under its own blocker), or one no character in the census population happened to hold. For talent pools also a spelling the option does not use (\"lesser ancestor totem\" against \"Ancestor Totem, Lesser\"). Closes as the roots do, and with the alias table in stage B3.",
+  "base attack bonus": "A base attack bonus no character in the census population reached. Re-check against a wider census before treating as a dead end.",
+  "bonded creature": "Bond words are seeded only for the bonds a character holds (animal_companions.BOND_PREREQS); these name a specific kind of companion or one of its features. Closes with the typed requirement checker (plan: hard requirements, part B).",
+  "caster level": "An UNREAD fragment containing \"caster level\" (written in a form the reader does not take) still falls back to the text matcher, where \"cast\" is a filter word; and the catalogues still on the text matcher wave every caster level through. Feats whose caster level is read are checked. Closes in stages B3 and B4.",
+  "character level": "Feats read this as a typed requirement since 2026-11-18. Any remainder is a level above the census population's. (In the catalogues still on the text matcher -- talent pools, sphere talents: no character-level word is seeded. Closes in stage B4.)",
+  "class feature": "A class feature is still matched by NAME against the class_data keys the character holds (typed or text, the data is the same): a feature named differently from its data key, or granted by an archetype, never matches. Closes with the class-feature alias table, stage B3.",
+  "class level": "Feats read this as a typed requirement since 2026-11-18. What remains names a class the character would need levels in that no sampled character had at that level; re-check on a wider census. (In the catalogues still on the text matcher -- talent pools, sphere talents: the pool holds no \"<class> level N\" word, and the skald rolls the barbarian's rage powers, whose requirements name barbarian levels. Closes in stage B4.)",
+  "craft / profession": "\"craft\" and \"profession\" are filter words; a Craft or Profession requirement is waved through unread. Closes with the typed requirement checker (plan: hard requirements, part B).",
+  "deity": "Feats read this as a typed requirement since 2026-11-18. A feat still blocked here names a deity no character in the census population worshipped (89 deities, 408 characters), or a deity written in a form the reader does not take; the three-deity-feats report is closed for feats. (In the catalogues still on the text matcher -- talent pools, sphere talents: \"worship\" is a filter word and the requirement is waved through unread. Closes in stage B4.)",
+  "feat-tax waiver (Combat Expertise / Power Attack / Piranha Strike)": "A deliberate house rule hidden in the filter list: a feat that requires one of these three is treated as if the character had it. It applies to every character today; it becomes an explicit named waiver that is on only with the house rules (ruled 2026-11-17).",
+  "feats.csv: Armor": "A type the general chooser is never asked for (Strength of a Warrior). Not traced yet.",
+  "feats.csv: General": "Typed General and still never handed to the chooser (False Focus, Theurgy). Not traced yet.",
+  "feats.csv: Grit": "A type the general chooser is never asked for (Deft Shootist Deed); grit feats arrive through the gunslinger path. Not traced yet.",
+  "feats.csv: Monster*": "Monster feats are written for creatures and are not in any of the feat types the general chooser is asked for.",
+  "feats.csv: Mythic": "Mythic feats are chosen by mythic.choose_mythic_feats, not by the general chooser; the census does not read that chooser yet (see pending: mythic).",
+  "level (unspecified class)": "A bare level (\"15th level\", \"1st level only\") has no word in the pool. Closes with the typed requirement checker (plan: hard requirements, part B).",
+  "membership / attunement": "\"member\" and \"attuned\" are filter words; an organisation or attunement requirement is waved through unread. These are story requirements and will be marked as such.",
+  "no deity grants it": "In cleric_domains.json and on no deity's Domains list in deity.json, so a cleric, whose domains are two of the deity's own, can never roll it.",
+  "no single character met every requirement": "Every fragment was met by someone in the census population and never all by one character: a narrow combination, or a miss of the sample. Not yet shown to be a dead end; re-run the census wider (--levels, --seeds) before treating it as one.",
+  "on no rollable class list at a castable level": "On spells.csv only at a spell level its class can never cast, or only on the list of a class that is not rollable. Spells granted by a domain or bloodline are not followed by the census.",
+  "proficiency": "No proficiency is recorded on the character before feats are chosen, so the requirement is not answered by the checker and falls back to the text matcher: \"proficiency\" is a filter word and is waved through, \"proficient with ...\" is not and blocks. Closes when proficiencies are read off the class data, stage B3.",
+  "prose / other": "Free prose the text matcher has no word for: story requirements, racial traits, archetype names, sphere packages, clauses joined by \";\" or \"and\". Each is to be read into a typed requirement, or marked a story requirement, which never blocks (ruled 2026-11-17).",
+  "race": "Feats read this as a typed requirement since 2026-11-18. A feat still blocked here names only races the generator cannot roll (undine, vampire, werebat-kin, duergar, ...), which is a true reason and stays until that race is playable. (In the catalogues still on the text matcher -- talent pools, sphere talents: chooseable_list_race adds the race as the data spells it (\"Human\") and prerequisites are compared lower-cased, so no character meets a requirement for its own race. Closes when those pools move onto the checker, stage B4.)",
+  "size": "Feats read this as a typed requirement since 2026-11-18. A remainder is a size no playable race has. (In the catalogues still on the text matcher -- talent pools, sphere talents: no size word is seeded. Closes in stage B4.)",
+  "skill ranks": "In the catalogues still on the text matcher, \"rank\", \"ranks\" and \"skill\" are filter words: a rank requirement is waved through unread. Closes in stage B4.",
+  "skill ranks (possible at this level; not yet committed)": "Feats check that the character could ever hold the ranks (they fit under its per-skill cap) and nothing more: skill ranks are spent after feats, and nothing yet makes the skill step spend them where a feat needs them. Closes with the commitment ledger, stage B2.",
+  "spellcasting": "Feats read this as a typed requirement since 2026-11-18. A remainder is spellcasting phrased in prose the reader does not take yet (\"arcane caster level 5th\", a named spell). (In the catalogues still on the text matcher -- talent pools, sphere talents: no word in the pool matches. Closes in stages B3 and B4.)",
+  "spellcasting (\"cast\", \"ability to\")": "An unread fragment containing \"cast\" or \"ability to\" still falls back to the text matcher and is waved through; \"ability to cast Nth-level spells\" itself is read and checked for feats. Closes as the fragments are read (stage B3) and the other catalogues move (stage B4)."
+ },
+ "group_reasons": {
+  "archetypes: Monk (Unchained)": "createACharacter.archetype_data strips \" (unchained)\" before the lookup, so an unchained monk rolls the base monk's archetypes and this list is never read.",
+  "archetypes: Stalker": "The stalker is held out of the rollable pool (data.pow_classes_pending_foundry) until pf1-pow ships a class item for it.",
+  "archetypes: Summoner (Unchained)": "createACharacter.archetype_data strips \" (unchained)\" before the lookup, so an unchained summoner rolls the base summoner's archetypes and this list is never read.",
+  "archetypes: Zealot": "The zealot is held out of the rollable pool (data.pow_classes_pending_foundry) until pf1-pow ships a class item for it.",
+  "cleric_subdomains: subdomains": "Nothing reads cleric_domains.json[\"subdomains\"]: a cleric's domains are two of the deity's Domains, and the deity's Subdomains list is ignored."
+ },
+ "pending": {
+  "path_of_war": "maneuvers and stances: legality is code in path_of_war._maneuver_pool / _prereq_count, including the \"prereq bootstrap\" relaxation",
+  "mythic": "mythic feats and path abilities: mythic._namesakes_held and _ability_prereq_ok, which is fail-open for anything it cannot read",
+  "psionics": "powers known per manifester class",
+  "companions": "companion and familiar feats: companion_feats.legal_for_companion (already fail-closed)",
+  "traits_and_flaws": "traits and mechanical flaws"
+ },
+ "proof_counts": {
+  "proven": 2132,
+  "race not playable": 260,
+  "class not in the generator": 146,
+  "for creatures, not characters": 53,
+  "subsystem not modelled": 279,
+  "prerequisite lost in the data": 81,
+  "unread": 74,
+  "unproven": 9
+ },
+ "proof_reasons": {
+  "race not playable": "Every race the feat names, or every race with the racial trait it names, is one the generator cannot roll (undine, grippli, duergar, the Cerulean Seas peoples, ...). Closes for the races the Foundry dialog already offers when they are added (plan stage R6); a race in no rulebook the campaign uses stays here by choice.",
+  "class not in the generator": "The feat needs levels in a class, or a class feature of a class, that there is no class data for. Listed for Daniel in docs/classes_not_in_generator.md (plan decision 27) before any class is added; leaving a class out is a valid answer.",
+  "for creatures, not characters": "The feat needs a size, a creature type, a natural attack or a monster ability that no playable race has. It is written for monsters and companions.",
+  "unread": "The witness was stopped by a prerequisite phrase nobody has read yet, which keeps the text matcher's answer until it is read (decision 24). Closes with the reading ledger (plan stage R4), phrase family by phrase family.",
+  "unproven": "A requirement the witness did not meet and that is not one of the states above. Each family has a stage that closes it: a parent FEAT that is not in the pool because only homebrew rows typed exactly General / Combat are pooled (stage B5), and requirements the witness cannot yet ask for by name (a named spell, a class option) until the picks of part D exist. docs/reachability_proof.md lists them by family.",
+  "subsystem not modelled": "The feat needs something the generator does not build at all: today that is akashic veilweaving (no akashic class exists), plus a few rows of the homebrew feat file that are not feats. Each reading is listed in docs/requirements_review.md under OUTSIDE THE MODEL.",
+  "prerequisite lost in the data": "The homebrew feat file holds rules text (\"Benefit: you gain ...\") where this feat's prerequisite should be, so what it really requires is unknown. Not granted until the row is repaired from the source library; the rows are listed in docs/classes_not_in_generator.md."
+ },
+ "counts": {
+  "class_options:alchemist:discoveries": {
+   "unreachable": {
+    "another option by name (feat / talent)": 21,
+    "prose / other": 6,
+    "race": 5,
+    "no single character met every requirement": 2,
+    "class level": 1
+   }
+  },
+  "class_options:barbarian:rage_powers": {
+   "unreachable": {
+    "another option by name (feat / talent)": 43,
+    "prose / other": 19,
+    "race": 2,
+    "class feature": 1,
+    "class level": 1
+   }
+  },
+  "class_options:hunter:animal_focus": {
+   "unreachable": {
+    "prose / other": 63
+   }
+  },
+  "class_options:investigator:investigator_talents": {
+   "unreachable": {
+    "prose / other": 4,
+    "class level": 2
+   },
+   "unchecked": {
+    "skill ranks": 1
+   }
+  },
+  "class_options:magus:arcana": {
+   "unreachable": {
+    "prose / other": 12,
+    "class level": 8,
+    "race": 5,
+    "spellcasting": 4,
+    "another option by name (feat / talent)": 2,
+    "size": 1
+   },
+   "unchecked": {
+    "spellcasting (\"cast\", \"ability to\")": 2,
+    "craft / profession": 2
+   }
+  },
+  "class_options:ninja:ninja_talents": {
+   "unreachable": {
+    "another option by name (feat / talent)": 18,
+    "prose / other": 10,
+    "level (unspecified class)": 1,
+    "class level": 1,
+    "alignment": 1
+   },
+   "unchecked": {
+    "spellcasting (\"cast\", \"ability to\")": 1,
+    "craft / profession": 1
+   }
+  },
+  "class_options:rogue:rogue_talents": {
+   "unreachable": {
+    "another option by name (feat / talent)": 11,
+    "prose / other": 5,
+    "level (unspecified class)": 1,
+    "alignment": 1
+   },
+   "unchecked": {
+    "spellcasting (\"cast\", \"ability to\")": 1,
+    "craft / profession": 1
+   }
+  },
+  "class_options:shifter:shifter_aspects": {
+   "unreachable": {
+    "prose / other": 2
+   }
+  },
+  "class_options:skald:rage_powers": {
+   "unreachable": {
+    "class level": 108,
+    "another option by name (feat / talent)": 65,
+    "prose / other": 21,
+    "race": 2,
+    "alignment": 1,
+    "class feature": 1,
+    "level (unspecified class)": 1,
+    "spellcasting": 1
+   }
+  },
+  "class_options:slayer:slayer_talents": {
+   "unreachable": {
+    "another option by name (feat / talent)": 15,
+    "prose / other": 14,
+    "class level": 2,
+    "level (unspecified class)": 1,
+    "race": 1,
+    "alignment": 1
+   },
+   "unchecked": {
+    "spellcasting (\"cast\", \"ability to\")": 1,
+    "craft / profession": 1
+   }
+  },
+  "class_options:vigilante:social_talents": {
+   "unreachable": {
+    "prose / other": 4,
+    "class level": 2,
+    "race": 1,
+    "level (unspecified class)": 1,
+    "spellcasting": 1
+   }
+  },
+  "class_options:vigilante:vigilante_talents": {},
+  "sphere_talents": {
+   "unreachable": {
+    "prose / other": 247,
+    "another option by name (feat / talent)": 43,
+    "spellcasting": 11,
+    "no single character met every requirement": 6,
+    "bonded creature": 5,
+    "size": 4,
+    "base attack bonus": 3,
+    "alignment": 2,
+    "level (unspecified class)": 1
+   },
+   "unchecked": {
+    "caster level": 226,
+    "skill ranks": 86,
+    "spellcasting (\"cast\", \"ability to\")": 3,
+    "craft / profession": 2,
+    "proficiency": 2
+   }
+  },
+  "archetypes": {
+   "groups": [
+    "Monk (Unchained)",
+    "Stalker",
+    "Summoner (Unchained)",
+    "Zealot"
+   ]
+  },
+  "cleric_domains": {
+   "unreachable": {
+    "no deity grants it": 2
+   }
+  },
+  "cleric_subdomains": {
+   "groups": [
+    "subdomains"
+   ]
+  },
+  "druid_domains": {},
+  "uniform_class_options": {},
+  "spells": {
+   "unreachable": {
+    "on no rollable class list at a castable level": 8
+   }
+  },
+  "feat rows never handed to the chooser": {
+   "unreachable": {
+    "feats.csv: Mythic": 15,
+    "feats.csv: Monster": 9,
+    "feats.csv: Monster, Combat": 2,
+    "feats.csv: General": 2,
+    "feats.csv: Armor": 2,
+    "feats.csv: Grit": 1,
+    "Metzofitz_Feats.csv: General, Metaconstruction": 1,
+    "Metzofitz_Feats.csv: General": 1
+   }
+  }
+ }
+}
