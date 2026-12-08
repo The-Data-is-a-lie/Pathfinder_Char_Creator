@@ -40,7 +40,9 @@ Highest-value, most generation-relevant first:
 1. ~~**Wire homebrew feats**~~ — DONE 2026-07-30: `feats.py::metzofitz_feat_frame` joins the
    General/Combat rows of `data/Metzofitz_Feats.csv` into `generic_feat_chooser`'s pool behind the
    homebrew flag (AoN wins name collisions; descriptions via `metzofitz_description`); swept by
-   `scripts/tests/test_house_invariants.py`.
+   `scripts/tests/test_house_invariants.py`. Since 2026-11-21 EVERY row is joined, not only the
+   General/Combat ones: who may take a feat is decided by the requirement table (see
+   `changelog.md`, "The whole homebrew feat library is offered").
 2. ~~**Homebrew feat counts**~~ — DONE 2026-07-30: +2 creation feats (folded into the normal
    bucket) and the diminishing flaw-feat schedule (first 2 flaws +1 each, 4th grants the 3rd;
    0 flaws → 0; behind `misc_homebrew_rules`) in `level_and_bab.py::update_level`; swept by

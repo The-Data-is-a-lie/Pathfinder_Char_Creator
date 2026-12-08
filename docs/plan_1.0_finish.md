@@ -69,7 +69,8 @@ Grilling settled what "finish" means and what's in/out:
 - [x] Metzofitz selection wired (2026-07-30): `feats.py::metzofitz_feat_frame` concats the
       General/Combat rows (~490 of 1,735 — subsystem/style rows excluded by the chooser's exact
       type match; styles keep coming via Martial Training) into `generic_feat_chooser` behind the
-      homebrew flag.
+      homebrew flag. 2026-11-21: all 1,735 rows are joined; the requirement table decides who
+      may take each (`changelog.md`, "The whole homebrew feat library is offered").
 - [x] Prereqs go through the existing `get_feats_without_prerequisites` loop; name collisions
       resolve to AoN (`drop_duplicates(keep='first')` after concat); no new label needed — picks
       render like normal feats, with rules text from `metzofitz_description` (the module's

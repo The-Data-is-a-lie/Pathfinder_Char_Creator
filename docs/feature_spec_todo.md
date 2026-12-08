@@ -895,9 +895,9 @@ covering Loxo/Kalyptran/Dolistani too, because `PlayableRaces.json` is walked *p
 `race_func.py::race_traits_chooser` and psionic Duergar collides with core Duergar · the six v2
 classes (Genesis, Skipper, Thug, Warpmind, psionic Zealot — note `zealot` is taken by the PoW class —
 Soulknife (High Psionics)) and the Gifted NPC class · the **psicrystal**, structurally a companion
-(see `tickets: feature/companions`) · turning on the **311 psionic feats already in
-`data/Metzofitz_Feats.csv`** (gated by `_METZ_TYPES` in `feats.py`; the data is there, the eligibility
-rules are not decided) · power **conditionals** on the main weapon, mirroring §4/§7 · psionic items
+(see `tickets: feature/companions`) · ~~turning on the psionic feats already in
+`data/Metzofitz_Feats.csv`~~ (DONE 2026-11-21: offered to psionic characters and holders of Wild
+Talent, see `changelog.md`) · power **conditionals** on the main weapon, mirroring §4/§7 · psionic items
 (cognizance crystals, dorjes, power stones) in the gear chooser · multiclass manifester-level
 stacking · reporting upstream's incomplete §15 and placeholder class fields to SoxMax and the wiki
 editors.
