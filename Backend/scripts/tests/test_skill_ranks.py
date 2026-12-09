@@ -325,6 +325,28 @@ def test_always_improving_gate():
 
 
 # --------------------------------------------------------------------------------------------
+# 6b. Associate skills: one per rank threshold, the fifth at 15, never the profession itself, and
+#     a profession that gains ranks keeps the skills it had.
+# --------------------------------------------------------------------------------------------
+def test_associate_skills():
+    for ranks, owed in ((0, 0), (1, 1), (3, 1), (4, 2), (7, 3), (9, 3), (10, 4), (14, 4), (15, 5), (20, 5)):
+        for _ in range(20):
+            skills = pc._pick_associate_skills(ranks)
+            check(len(skills) == owed, f"{ranks} profession ranks gave {len(skills)} associate skills, not {owed}")
+            check(len(set(skills)) == len(skills), f"an associate skill was unlocked twice: {skills}")
+            check('Profession' not in skills, "a profession unlocked Profession as its own associate skill")
+    for _ in range(40):
+        had = pc._pick_associate_skills(10)
+        grown = pc._pick_associate_skills(15, had)
+        check(grown[:4] == had and len(grown) == 5,
+              f"gaining ranks traded associate skills instead of adding one: {had} -> {grown}")
+    # A skill no longer on the list (an older payload's "Profession") is dropped, and replaced.
+    mended = pc._pick_associate_skills(4, ['Profession', 'Craft'])
+    check('Profession' not in mended and mended[0] == 'Craft' and len(mended) == 2,
+          f"a stale associate skill was kept or not replaced: {mended}")
+
+
+# --------------------------------------------------------------------------------------------
 # 7. House rules (homebrew flag on): 2->4 rank floor, 3x-level cap, +2/level background ranks.
 # --------------------------------------------------------------------------------------------
 def test_house_rank_floor():
@@ -441,7 +463,8 @@ def test_determinism(iterations=40):
 
 def main():
     for test in (test_canonical_list, test_exact_spend, test_min_rank_floor, test_capacity_topup,
-                 test_profession_pool, test_always_improving_gate, test_house_rank_floor,
+                 test_profession_pool, test_always_improving_gate, test_associate_skills,
+                 test_house_rank_floor,
                  test_house_cap_and_exact_spend, test_background_ranks_pool, test_favored_class,
                  test_determinism):
         # Seeded per test, not once for the file: a test that reseeds internally (test_capacity_topup

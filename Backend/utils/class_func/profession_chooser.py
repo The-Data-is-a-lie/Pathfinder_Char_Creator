@@ -14,7 +14,7 @@ absorb it (primary first). Profession feats (homebrew; not in any feat CSV):
     - Always Improving: you may spend ordinary skill ranks in your chosen profession.
 When the character's feats are NOT randomized (curated build), we take at least two profession feats.
 
-Ranks unlock benefits (homebrew doc): associate skills at ranks 1/4/7/10, a set of tiered abilities at
+Ranks unlock benefits (homebrew doc): associate skills at ``ASSOCIATE_SKILL_RANKS``, a set of tiered abilities at
 rank 5, and a stronger set at rank 15 (only the True Calling profession reaches it). The abilities are
 assigned by ``profession_abilities.assign_profession_abilities`` — tier is fixed by the profession's
 name-prestige, theme by the same name (or the character's class for high/top tiers).
@@ -43,11 +43,16 @@ PROFESSION_FEATS = [
 ]
 _MULTI_TALENTED = PROFESSION_FEATS[0][0]
 
-# Generic associate skills a profession can unlock at ranks 1/4/7/10 (themed loosely; the GM refines).
+# Generic associate skills a profession can unlock (themed loosely; the GM refines). "Profession"
+# was in this list until 2026-12-08: a profession is not its own associate skill, and the sheet's
+# Associate Skills buff adds half the profession's ranks to each skill named here.
 _ASSOCIATE_SKILLS = [
     "Appraise", "Craft", "Diplomacy", "Knowledge (local)", "Perception",
-    "Profession", "Sense Motive", "Sleight of Hand", "Use Magic Device", "Handle Animal",
+    "Sense Motive", "Sleight of Hand", "Use Magic Device", "Handle Animal",
 ]
+# The profession ranks at which an associate skill is gained (Sieg's Skills doc: 1, 4, 7 and 10,
+# "and one more at 15" -- the fifth was never granted, so a True Calling profession showed four).
+ASSOCIATE_SKILL_RANKS = (1, 4, 7, 10, 15)
 
 _BASE_CAP = 10          # every profession caps here ...
 _TRUE_CALLING_CAP = 15  # ... except the one True Calling profession
@@ -194,12 +199,18 @@ def _themed_profession_names(character, count):
     return chosen[:count]
 
 
-def _pick_associate_skills(ranks):
-    """Associate skills unlocked so far: one per rank threshold (1/4/7/10) reached."""
-    count = sum(1 for threshold in (1, 4, 7, 10) if ranks >= threshold)
-    if not count:
-        return []
-    return random.sample(_ASSOCIATE_SKILLS, k=min(count, len(_ASSOCIATE_SKILLS)))
+def _pick_associate_skills(ranks, have=()):
+    """Associate skills unlocked so far: one per ``ASSOCIATE_SKILL_RANKS`` threshold reached.
+
+    ``have`` are the skills the profession already unlocked. They are KEPT and only the shortfall
+    is drawn: a profession that gains ranks later (Always Improving) gains a skill, it does not
+    trade the ones it had for a fresh set -- which is what re-drawing the whole list used to do.
+    """
+    count = sum(1 for threshold in ASSOCIATE_SKILL_RANKS if ranks >= threshold)
+    kept = [skill for skill in have if skill in _ASSOCIATE_SKILLS][:count]
+    spare = [skill for skill in _ASSOCIATE_SKILLS if skill not in kept]
+    more = min(count - len(kept), len(spare))
+    return kept + (random.sample(spare, k=more) if more > 0 else [])
 
 
 def profession_chooser(character, professions, truly_random_feats="Y"):
@@ -324,7 +335,7 @@ def apply_always_improving_ranks(character, skill_ranks):
         prof = prof_data[0]
         prof["ranks"] = int(prof.get("ranks", 0) or 0) + take
         prof["skill_ranks"] = int(prof.get("skill_ranks", 0) or 0) + take
-        prof["associate_skills"] = _pick_associate_skills(prof["ranks"])
+        prof["associate_skills"] = _pick_associate_skills(prof["ranks"], prof.get("associate_skills") or ())
         placed = take
 
     if placed:
