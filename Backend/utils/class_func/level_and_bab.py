@@ -157,11 +157,6 @@ def _sync_legacy_class_aliases(character):
         character.capped_level_2 = 0
 
 
-# The house feat economy's creation feats (oks/pathfinder/house-rules/feat-economy.md: "+2 at
-# character creation"). Named because feat_sources.py labels those two slots on the sheet.
-CREATION_FEATS = 2
-
-
 def level_feat_count(level):
     """How many feats a character has from its levels alone: PF1's one at every odd level."""
     return ceil(level / 2)
@@ -172,9 +167,15 @@ def update_level(character, level, flaw_amount=None):
     """House feat economy (oks/pathfinder/house-rules/feat-economy.md): on top of the PF1 odd-level
     feats, flaw feats DIMINISH -- the first 2 flaws grant 1 feat each, the 4th grants the 3rd
     (0->0, 1->1, 2->2, 3->2, 4->3), zero at zero flaws, and the whole grant sits behind the
-    misc_homebrew_rules catch-all flag; homebrew additionally grants +2 creation feats (folded
-    into the normal bucket, they carry no label), the story cadence 1 + level//5, and the
-    backstory flavor feat."""
+    misc_homebrew_rules catch-all flag; homebrew additionally grants the story cadence
+    1 + level//5 and the backstory flavor feat.
+
+    THERE ARE NO SEPARATE "CREATION FEATS" (ruled with Daniel 2026-12-07). Sieg's Character
+    Building doc lists "Two bonus Feats. (Character Creation Feats)" under "If you did everything
+    above you have" -- and what is above is the minor flaw ("get a free feat") and the major flaw
+    ("a second feat can be obtained"). They ARE the first two flaw feats. This function used to
+    add two to the normal bucket as well, so a character with a minor and a major flaw had four
+    feats where the table gives two."""
     character.level = level
     flaws = flaw_amount or 0
 
@@ -184,7 +185,6 @@ def update_level(character, level, flaw_amount=None):
     character.story_feat_amount = 0
     character.flavor_feat_amount = 0
     if character.homebrew_feat_amount not in ('N', 'n'):
-        character.normal_feat_amount += CREATION_FEATS
         character.story_feat_amount = 1 + floor(character.level / 5)
         character.flavor_feat_amount = 1
 

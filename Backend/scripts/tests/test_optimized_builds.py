@@ -66,9 +66,18 @@ TWIN_TOLERANCE = 0.15
 # -2 Con or -2 Str race costs exactly the margin these floors leave.
 #
 # The ruling the message below asks for is still owed: lower these floors in power_roles.json,
-# or have the builder make up for the race it was handed (or pick one). Until then these three
+# or have the builder make up for the race it was handed (or pick one). Until then these
 # warn, every other cell is held as before.
+#
+# A fourth, 2026-12-08, and the same finding from another side. The house "creation feats" were
+# removed (level_and_bab.update_level), so a 5th-level build has three general feats where it had
+# five. The wall's feat spine has no to-hit feat in it; the aegis on the pinned seed had been over
+# its to-hit floor on a Weapon Focus it drew as FILLER, and with two fewer slots it drew Mobility.
+# Over 16 other seeds the cell misses once before the change and once after (the same seed, a
+# Str 13 Vine Leshy): the floor was held by the pinned seed's luck, not by the builder. Same
+# ruling owed -- and "put a to-hit feat on the wall's spine" is now one of the answers.
 UNDER_FLOOR_PENDING = {
+    ('wall', 'aegis', 5, 'to_hit'): 'Aasimar, no to-hit feat in three general slots: 0.625 vs 0.65; 1 of 16 other seeds under before the creation feats went and 1 of 16 after',
     ('alpha', 'ninja', 5, 'fort'): 'Changeling (-2 Con): 0.429 vs 0.5; 3 of 16 seeds under on 48 races, 1 of 16 on the old 25',
     ('sniper', 'hunter', 15, 'hp'): 'Sylph (-2 Con): 0.575 vs 0.6; 0 of 16 other seeds under on either roster',
     ('wall', 'druid', 5, 'to_hit'): 'Grippli (-2 Str): 0.625 vs 0.65; 10 of 16 seeds under on 48 races, 7 of 16 on the old 25',

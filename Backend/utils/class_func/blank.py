@@ -32,7 +32,7 @@ THE COUNTS ARE NOT RESTATED. Each slot count is read from its owner: the feat ec
 ``level_and_bab.update_level``, class bonus and teamwork feats from ``extra_combat_feats``, class
 choices from ``class_choice_schedule.json`` through ``generic_func.levels_for``, traits from
 ``traits.TRAIT_COUNT``, trainers from ``trainers.max_trainer_slots``. House-rule slots (story,
-flavor and flaw feats, the two creation feats, the flaws themselves, trainers) appear exactly when
+flavor and flaw feats, the flaws themselves, trainers) appear exactly when
 those owners grant them.
 
 WHAT IS DELIBERATELY NOT A SLOT (ruled 2026-11-16, after the first sheets were looked at): ability
@@ -41,8 +41,8 @@ character records its ability increases on (the ``level_up_stats`` buff, here wi
 and the other two are the sheet's own Spells and Skills tabs -- a placeholder for them was clutter.
 
 A ROW'S LABEL IS A BARE TAG ("Fighter 4", "Trainer 1", "Flaw, Minor"), which the FoundryVTT module
-wraps as "(Fighter 4)". A general feat row is tagged with its SOURCE -- "Human", "Creation 1",
-"Feat 5" (``feat_sources.general_slot_labels``), the names a generated character's ``feat_labels``
+wraps as "(Fighter 4)". A general feat row is tagged with its SOURCE -- "Human",
+"Level 5" (``feat_sources.general_slot_labels``), the names a generated character's ``feat_labels``
 carry too. The story, flavor and flaw feats the module numbers itself, as it always has.
 """
 import re
@@ -175,7 +175,7 @@ def slots(character, trainers_enabled=False, professions_enabled=False):
 
     The story, flavor and flaw feat rows carry only their tag word as a label: the client numbers
     those rows itself, the way it numbers a generated character's. A general feat row's label is
-    its source -- "Human", "Creation 1", "Feat 5" -- from ``feat_sources.general_slot_labels``,
+    its source -- "Human", "Level 5" -- from ``feat_sources.general_slot_labels``,
     the same names a generated character's ``feat_labels`` use.
     """
     rows = []
@@ -191,7 +191,7 @@ def slots(character, trainers_enabled=False, professions_enabled=False):
     human_flag_assigner(character)
 
     # The general track, one row per slot, each named for where it comes from: "Human",
-    # "Creation 1", "Feat 5" (feat_sources.py). On a blank sheet no slot has been spent on a
+    # "Level 5" (feat_sources.py). On a blank sheet no slot has been spent on a
     # profession or a martial path, so every slot is still there.
     for label in general_slot_labels(character):
         add('feats', 'feat', label)

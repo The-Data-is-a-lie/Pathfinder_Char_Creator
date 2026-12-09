@@ -43,8 +43,9 @@ Highest-value, most generation-relevant first:
    `scripts/tests/test_house_invariants.py`. Since 2026-11-21 EVERY row is joined, not only the
    General/Combat ones: who may take a feat is decided by the requirement table (see
    `changelog.md`, "The whole homebrew feat library is offered").
-2. ~~**Homebrew feat counts**~~ — DONE 2026-07-30: +2 creation feats (folded into the normal
-   bucket) and the diminishing flaw-feat schedule (first 2 flaws +1 each, 4th grants the 3rd;
+2. ~~**Homebrew feat counts**~~ — DONE 2026-07-30: the diminishing flaw-feat schedule. (It also
+   added "+2 creation feats" to the normal bucket; REMOVED 2026-12-07 -- the doc's "Character
+   Creation Feats" ARE the first two flaw feats, so that was the same grant twice.) The schedule (first 2 flaws +1 each, 4th grants the 3rd;
    0 flaws → 0; behind `misc_homebrew_rules`) in `level_and_bab.py::update_level`; swept by
    `scripts/tests/test_house_invariants.py`.
 3. **Verify every sphere's advanced talents are labelled** — UNVERIFIED, and the §8 hard gate
@@ -72,7 +73,7 @@ Highest-value, most generation-relevant first:
 
    | value | is | homebrew adds |
    |---|---|---|
-   | `normal_feat_amount` | `ceil(level/2)` — the guarantee target the final trim at `main_test.py` enforces exactly | **+2 creation feats, folded in unlabelled** |
+   | `normal_feat_amount` | `ceil(level/2)` — the guarantee target the final trim at `main_test.py` enforces exactly | nothing (the two "creation feats" are the first two flaw feats, below) |
    | `flaw_feat_amount` | 0 | diminishing flaw grant (0→0, 1→1, 2→2, 3→2, 4→3) |
    | `story_feat_amount` | 0 | `1 + level//5` |
    | `flavor_feat_amount` | 0 | 1 (backstory) |

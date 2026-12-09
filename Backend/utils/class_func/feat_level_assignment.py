@@ -43,11 +43,10 @@ _HD_RE = re.compile(r'(\d+)\s*(?:hd|hit dice)')                                 
 def normal_feat_slot_levels(character, count):
     """The acquisition levels of a character's `count` NORMAL feat slots, ascending.
 
-    PF1 grants a feat at every odd level, so the schedule is 1, 3, 5, ... -- but a character always
-    holds MORE normal feats than that ladder has rungs. The house feat economy adds two creation
-    feats (`level_and_bab.update_level`), humans add a racial bonus feat, and a negative-luck seller
-    can add up to ten more ("a feat for -5 luck"). Those are all granted AT CREATION or by a trade,
-    not earned at a level the character has yet to reach.
+    PF1 grants a feat at every odd level, so the schedule is 1, 3, 5, ... -- but a character can
+    hold MORE normal feats than that ladder has rungs. Humans add a racial bonus feat, and a
+    negative-luck seller can add up to ten more ("a feat for -5 luck"). Those are all granted AT
+    CREATION or by a trade, not earned at a level the character has yet to reach.
 
     Walking the ladder positionally -- `[2 * i + 1 for i in range(len(feats))]`, which is what every
     call site used to do -- therefore ran off the end of the character: a 20th-level wizard with 12

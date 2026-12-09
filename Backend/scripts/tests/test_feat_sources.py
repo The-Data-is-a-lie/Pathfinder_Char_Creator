@@ -4,16 +4,16 @@
 
 WHAT THIS ASSERTS
 -----------------
-The general feat list mixes sources -- level feats, the house creation feats, the human bonus
+The general feat list mixes sources -- level feats, the human bonus
 feat, and slots spent on a martial path -- and ``feat_labels`` (built by
 utils/class_func/feat_sources.py) names each row. Three bugs sat behind the old positional
 numbering, so each has a check of its own, on generated characters:
 
 1. **The labels are parallel and true.** One label per feat; the free-choice rows carry the slot
-   names in order (Human, Creation 1, Creation 2, then Feat 1, 3, 5 ... never past the character's
+   names in order (Human, then Level 1, 3, 5 ... never past the character's
    level); a profession feat is NOT a row of this list (it is exported under
    ``profession_feats`` and filed with the professions).
-2. **The track is the size its sources add up to.** Level feats + creation feats + the human feat:
+2. **The track is the size its sources add up to.** Level feats + the human feat:
    the rows that are not bought with luck or granted for gear, PLUS the slots spent on profession
    feats (which cost a general slot each and are listed elsewhere), number exactly that. This is
    the check that fails if a human's bonus feat is drawn and trimmed away again, which it was.
@@ -68,10 +68,10 @@ def generate(seed, cls, level, race, **overrides):
 
 def expected_slots(level, human, house):
     """The general track's slots, worked out here from the rules rather than from the code."""
+    # `house` no longer adds slots: the house rule's "creation feats" are the first two flaw
+    # feats, a list of their own (level_and_bab.update_level, ruled 2026-12-07).
     slots = ['Human'] if human else []
-    if house:
-        slots += ['Creation 1', 'Creation 2']
-    return slots + [f'Feat {at}' for at in range(1, level + 1, 2)]
+    return slots + [f'Level {at}' for at in range(1, level + 1, 2)]
 
 
 def cases():
@@ -101,7 +101,7 @@ def check_labels(report):
                                 f'{where}: {len(labels)} feat_labels for {len(feats)} feats'):
                 continue
             slots = expected_slots(level, human, house)
-            free = [label for label in labels if label in slots or label.startswith(('Feat ', 'Creation ', 'Bonus '))
+            free = [label for label in labels if label in slots or label.startswith(('Level ', 'Bonus '))
                     or label == 'Human']
             report.check(free == slots[:len(free)],
                          f'{where}: the free-choice rows are {free}, not the first {len(free)} of {slots}')
@@ -111,7 +111,7 @@ def check_labels(report):
                          f'{where}: the general track has {len(on_track)} rows and {len(profession_feats)} '
                          f'slot(s) went to profession feats; its sources add up to '
                          f'{len(slots)} ({ceil(level / 2)} level feats'
-                         f'{" + 2 creation" if house else ""}{" + 1 human" if human else ""})')
+                         f'{" + 1 human" if human else ""})')
             report.check(labels.count('Human') == (1 if human and free else 0),
                          f'{where}: {labels.count("Human")} Human row(s) on a {race.lower()}')
             professions = {str(name).lower() for name in profession_feats}

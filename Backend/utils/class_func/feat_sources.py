@@ -1,9 +1,9 @@
 """Where each feat row comes from: the source labels for the general feat track.
 
 A character's general feats are not one kind of thing. Ten of a 20th-level character's come from
-its levels (1st, 3rd, 5th ... 19th); the house feat economy adds two at creation; a human has one
-more for being human; and several rows of the same list are not free choices at all but slots the
-character SPENT -- on a Martial Training chain, a sphere talent, an E-Kat feat.
+its levels (1st, 3rd, 5th ... 19th); a human has one more for being human; and several rows of
+the same list are not free choices at all but slots the character SPENT -- on a Martial Training
+chain, a sphere talent, an E-Kat feat.
 
 The sheet used to number the whole list by position in twos, so a 20th-level character showed
 "(Feat 21)" and "(Feat 23)", a human's racial feat was an anonymous "(Feat 1)", and nothing said
@@ -11,8 +11,7 @@ which rows had been spent on what. This module names each row by its source inst
 2026-11-16):
 
     (Human)                      the human bonus feat
-    (Creation 1), (Creation 2)   the house feat economy's two creation feats
-    (Feat 1), (Feat 3), ...      a level feat, numbered by the level it is gained at
+    (Level 1), (Level 3), ...    a level feat, numbered by the level it is gained at
     (Martial Training N)         a slot spent on a Martial Training or style feat
     (Sphere N)                   a slot spent on a sphere talent's tracking feat
     (E-Kat N)                    a slot reserved for an E-Kat feat
@@ -34,9 +33,15 @@ slot -- which is why a character with two of them shows two fewer free-choice ro
 ``general_slot_labels`` has slots -- but they are exported under ``profession_feats`` and filed
 with the professions, where the sheets tag them "(Profession N)" themselves.
 
+THE WORD IS "Level" AND THERE ARE NO "Creation" ROWS (ruled with Daniel 2026-12-07, from the
+playtest notes). A level feat read "(Feat 5)"; the table reads the row as the level it is gained
+at, so it is "(Level 5)". And the two "(Creation N)" rows are gone with the grant they named: the
+house rule's "character creation feats" are the first two FLAW feats, which have a list and a
+"(Flaw N)" label of their own (``level_and_bab.update_level``).
+
 THE COUNTS ARE NOT RESTATED: the level ladder is ``feat_level_assignment.normal_feat_slot_levels``,
-the level-feat and creation-feat counts are ``level_and_bab.level_feat_count`` and
-``CREATION_FEATS``, and the human feat is ``character.human_flag``.
+the level-feat count is ``level_and_bab.level_feat_count``, and the human feat is
+``character.human_flag``.
 """
 from collections import Counter
 
@@ -44,15 +49,12 @@ from .class_specific_feats import ranger_style_feat_levels
 from .extra_combat_feats import class_bonus_feat_levels
 from .feat_level_assignment import normal_feat_slot_levels
 from .generic_func import class_entry_for
-from .level_and_bab import CREATION_FEATS, level_feat_count
-from .skill_ranks import homebrew_enabled
+from .level_and_bab import level_feat_count
 
-# What a slot gained at 1st level outside the level ladder is called, in the order the sheet lists
-# them. The human feat first: it is the one a player looks for.
+# What the one slot gained at 1st level outside the level ladder is called.
 HUMAN = 'Human'
-CREATION = 'Creation'
-# What a level feat is called -- "(Feat 5)". The module's own word for the row.
-LEVEL = 'Feat'
+# What a level feat is called -- "(Level 5)": the level it is gained at.
+LEVEL = 'Level'
 # A slot the track should not have had (more free choices than slots). Never seen; named so that
 # if it ever happens the sheet says something true rather than inventing a level.
 EXTRA = 'Bonus'
@@ -60,10 +62,8 @@ EXTRA = 'Bonus'
 
 def general_slot_labels(character):
     """The general feat track's slots, in sheet order: the 1st-level sources, then the level
-    ladder. ``["Human", "Creation 1", "Creation 2", "Feat 1", "Feat 3", ...]``."""
+    ladder. ``["Human", "Level 1", "Level 3", ...]``."""
     extras = [HUMAN] if getattr(character, 'human_flag', False) else []
-    if homebrew_enabled(character):
-        extras += [f'{CREATION} {n}' for n in range(1, CREATION_FEATS + 1)]
     total = level_feat_count(character.level) + len(extras)
     # The owner seats the surplus at level 1 and stops the ladder at the character's level; the
     # surplus is exactly the extras named above, so only the ladder rungs are read from it.

@@ -9,7 +9,7 @@ Asserts the house-rule FORMULAS (oks/pathfinder/house-rules/), not pinned sheets
 payload test owns exact-output regression. Per generated character (homebrew flag on, the
 generator's default):
 
-  * feats   -- normal == max(0, ceil(L/2) + 2 creation - profession-feat slots);
+  * feats   -- normal == max(0, ceil(L/2) - profession-feat slots);
                story == 1 + L//5; flavor == 1; flaw feats diminish: min(flaws//2 + 1, 3), 0 at 0
                (first 2 flaws grant 1 each, the 4th grants the 3rd; behind misc_homebrew_rules,
                the generator's default)
@@ -1196,9 +1196,9 @@ def check_character(cell, payload):
     # seller. The 23 races added that day moved one fixed-seed cell onto a seller.
     human_feat = 1 if str(payload.get('chosen_race', '')).lower() == 'human' else 0
     luck_feats = ((payload.get('luck') or {}).get('stake') or {}).get('bonus_feat_slots', 0)
-    want_normal = max(0, ceil(L / 2) + 2 - prof_slots) + human_feat + luck_feats
+    want_normal = max(0, ceil(L / 2) - prof_slots) + human_feat + luck_feats
     check(payload['normal_feat_amount'] == want_normal,
-          f"{cell}: normal feats {payload['normal_feat_amount']} != ceil({L}/2)+2-{prof_slots} "
+          f"{cell}: normal feats {payload['normal_feat_amount']} != ceil({L}/2)-{prof_slots} "
           f"+ human {human_feat} + luck {luck_feats} = {want_normal}")
     # ---- mythic leak tripwire (mythic map, ticket 07) ----
     # THE assertion that protects the rest of the generator from the mythic map: the input is the

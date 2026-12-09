@@ -209,15 +209,24 @@ def profession_chooser(character, professions, truly_random_feats="Y"):
     #    and Always Improving opens the profession to ordinary skill ranks.
     level = getattr(character, "level", 0) or 0
     rolled = _roll_profession_feat_count(truly_random_feats, level)
-    # SELECTION MODE: a pinned feat is a guarantee, and each profession feat takes one of the
-    # ordinary feat slots a pin sits in. So the roll gives way: never more profession feats than
-    # leave every pin its slot. (A 1st-level character that rolled three profession feats had no
-    # ordinary slot left, and every feat the user asked for was dropped.) Capped AFTER the roll,
-    # so a character with no pinned feat draws exactly what it always drew.
-    from utils.class_func import selection
-    pins = len(selection.pinned_feats(character) or [])
-    if pins:
-        rolled = min(rolled, max(0, int(getattr(character, "normal_feat_amount", 0) or 0) - pins))
+    # EACH PROFESSION FEAT COSTS A GENERAL FEAT SLOT, so the roll gives way to the slots there
+    # are: never more profession feats than the character has general feats, less the ones a
+    # pinned feat sits in (a pin is a guarantee). The cap used to apply only when something was
+    # pinned, because the two house "creation feats" always left room. Those were never a separate
+    # grant (level_and_bab.update_level, ruled 2026-12-07), and without them a 1st-level character
+    # has ONE general slot: a roll of two or three profession feats handed it feats it could not
+    # pay for. Capped AFTER the roll, so a character with room draws exactly what it always drew.
+    # A character whose general feats have not been counted (`update_level` has not run: a unit
+    # test's stand-in) has no budget to give way to, and keeps its roll.
+    # A FEAT BOUGHT BY SELLING LUCK is spoken for in the same way: `phase_luck_stake` has already
+    # added its slot to the count read here, and the sale has to produce that feat. Counting it as
+    # room let two profession feats take the slots a 1st-level seller had sold 10 luck for.
+    from utils.class_func import luck, selection
+    budget = getattr(character, "normal_feat_amount", None)
+    if budget is not None:
+        pins = len(selection.pinned_feats(character) or [])
+        sold = int((luck.stake_of(character) or {}).get("bonus_feat_slots", 0) or 0)
+        rolled = min(rolled, max(0, int(budget or 0) - pins - sold))
     feats, mt_count = _pick_profession_feats(rolled, level)
     feat_names = [name for name, _desc in feats]
     has_true_calling = "True Calling" in feat_names
