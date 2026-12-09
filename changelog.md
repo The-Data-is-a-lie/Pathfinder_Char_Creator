@@ -19,6 +19,58 @@ On release: rename "[Unreleased]" to "[x.y.z] - YYYY-MM-DD" and start a fresh Un
 ## [Unreleased]
 
 ### Added
+- **Domains and a bloodline can be pinned in a build concept** *(2026-12-08; backend
+  `selection` key `domains`, `selection.take_pinned_domains`, `domain_inquisition.domain_chooser`;
+  FoundryVTT module `scripts/selection-concepts.js`)*. Playtest note: the "focus stuff" -- paths,
+  spheres, domains, bloodlines, schools -- should be pickable on a random character. Schools,
+  spheres and Path of War already were; these two were not.
+  - *Domains:* a new `domains` key, a list of names. A cleric's two domains (a druid's one) are the
+    pinned ones first and the rest rolled. An inquisitor, who takes a domain one time in ten, takes
+    a pinned one.
+  - *One god governs it:* the pool a pin is taken from is the deity's own domain list, so a pin
+    chooses AMONG a deity's domains and never adds to them. A domain the deity does not grant, a
+    domain on a class that takes none, and a malformed pin are each reported in `selection_report`.
+  - *Bloodlines:* already pinnable through `class_options`; what was missing was a list for a
+    picker. `GET /selection_options` now answers `bloodlines` (per class) and `domains` (cleric,
+    druid, and `by_deity`), and advertises `domain_pins` / `bloodline_options` under `features`.
+  - *Where it is picked:* the module's concept editor, two new sections. **Decided:** the
+    2026-11-17 ruling stands -- the main dialog has class rows only. *Rejected:* focus picks on the
+    main dialog (it would have to know the class before it could offer anything), and deferring.
+  - *An older backend:* the module now sends only the selection keys the backend lists in `keys`,
+    and names the ones it left out. An unknown key used to be reported as a mistake on every
+    character.
+  - Held by `tests/test_domain_pins.py` (proven by ignoring the pins) and the module's
+    `tools/selection_concepts.test.mjs`.
+- **Associate skills are tabulated, and a synergy buff is laid out at +0** *(2026-12-08;
+  FoundryVTT module `scripts/build/buffs.js`, `build/professions.js`, `custom_buffs.json`)*.
+  Playtest note: "since professions are in there may as well tabulate associate skills and their
+  buffs, assume no synergy bonus but create a buff for it anyway with 0's". A character with
+  professions now gets three permanent buffs instead of one:
+  - **Associate Skills** -- a table (profession, ranks, the skills it has opened up) and one bonus
+    line per skill, worth half that profession's ranks rounded down. *Two judgement calls, both
+    mine and both easy to reverse in `buffs.js`:* a skill two professions share takes the BETTER
+    half, not both (sharing is what a synergy is for), and "the profession's ranks" is all of them,
+    pool ranks plus the ordinary ranks Always Improving adds -- the same total every rank threshold
+    in the backend reads. The buff is always on, so it overstates a skill whose own bonus is lower
+    than the profession's (the rule there is to roll the profession instead); the description
+    states the rule, and the buff can be switched off.
+  - **Skill Synergies** -- was an empty buff. It now has a +0 trait line for each profession and a
+    +0 line for each associate skill. No synergy is assumed; granting one is typing a number.
+  - **Decided:** a separate Associate Skills buff. *Rejected:* putting the lines on the Professions
+    buff (profession ranks and skill bonuses are different things to switch off), and a table with
+    no lines.
+  - A blank character gets both with empty +0 lines to aim at the skills it chooses (an empty
+    target is the row pf1's own "add change" button makes). Companions carry the empty buff with the
+    rest of the basic set.
+- **A fifth associate skill at 15 profession ranks** *(2026-12-08;
+  `profession_chooser.ASSOCIATE_SKILL_RANKS`)*. Sieg's Skills doc grants one at 1, 4, 7 and 10 "and
+  one more at 15"; the fifth was never granted, so a True Calling profession showed four.
+- **A gate and a sweep for the one-god rule** *(2026-12-08; `gates/validate_one_deity.py`,
+  `tests/test_one_deity.py`, `json/requirements/faith_unplaced.json`)*. See "One god" under Changed.
+  The gate holds the data the rule reads (every trait faith is one deity's or is recorded as
+  unplaced; every deity grants a warpriest two blessings; every unread worship prerequisite is one
+  the gate reads). The test generates characters and looks for a second god in traits, blessings,
+  domains and feats, and is proven by switching the gate off.
 - **Up to four classes, each with a level, straight from the Character Generator dialog**
   *(2026-11-17; FoundryVTT module `scripts/class-rows.js`, backend `selection.roll_open_classes`)*.
   The dialog's one class dropdown and its Multiclass Yes/No are replaced by four class rows. A row
@@ -961,6 +1013,75 @@ On release: rename "[Unreleased]" to "[x.y.z] - YYYY-MM-DD" and start a fresh Un
   two-weapon character scores its TWD honestly too.
 
 ### Changed
+- **Creation feats are the flaw feats: the separate +2 is gone** *(ruled 2026-12-07;
+  `level_and_bab.update_level`, `feat_sources.general_slot_labels`)*. Playtest question: why are
+  there "Creation" feats when every other feat is accounted for? They were a double count. Sieg's
+  Character Building doc ends its flaw section with "If you did everything above you have: Two
+  bonus Feats. (Character Creation Feats)" -- the feat from a minor flaw and the feat from a major
+  flaw. The generator granted those as flaw feats AND added two more to the general track.
+  - **Decided:** remove the +2. *Rejected:* keeping it on top of the flaw feats.
+  - *What changes on a sheet:* under house rules a character has two fewer general feats at every
+    level, and the `Creation 1` / `Creation 2` rows are gone from `feat_labels` and from a blank
+    character's slots. The flaw feats are where they always were (`flaw_feats`, `(Flaw N)`).
+  - *A consequence worth knowing:* each profession feat costs a general feat slot, and the two
+    creation feats had been paying for them at low level. A 1st-level character has one general
+    slot, so it now gets at most one profession feat; the roll is capped at the slots there are
+    (`profession_chooser`), where it used to be capped only when a feat was pinned. A slot bought
+    by selling luck is not room either: the sale has to produce its feat.
+  - *What it looks like at the table:* profession, Martial Training and E-Kat feats all come out of
+    the general track, so a low-level house-rules character can now have NO ordinary feat left.
+    Of 16 optimized 5th-level aegis builds, 4 had none (the fewest before was two). That is the
+    rule as written -- three level feats, up to three profession feats -- but it is a visible
+    change, and whether professions should cost a level feat at all is a ruling, not a bug.
+  - *One optimized-build floor now misses on its pinned seed* (wall / aegis / 5th, to-hit 0.625
+    against 0.65): the build had cleared it on a Weapon Focus drawn as filler. Measured over 16
+    other seeds the cell misses once before and once after, so it is recorded with the other
+    floors waiting on a ruling (`test_optimized_builds.UNDER_FLOOR_PENDING`), not tuned away.
+  - Goldens re-recorded. The OKF bundle's `house-rules/feat-economy.md` is corrected to match.
+- **A level feat's row reads `Level N`** *(2026-12-08; `feat_sources.LEVEL`; module
+  `build/feats.js::FEAT_ROW_NUMBERING`)*. Playtest note: the Feats page "should be (Level 1)
+  (Level 3) (Level 5) (Level 7)". The row read `Feat 5`; the number was always the level the feat is
+  gained at. **Decided:** rename the level rows only. *Rejected:* a level on every row -- `Human`,
+  `Martial Training 1`, `Sphere 2` and the class rows already say where they come from. The web
+  sheet does not read `feat_labels` for this list and still counts `(Feat N)` by position.
+- **One god: traits, prose prerequisites and a warpriest's blessings are held to the character's
+  own deity** *(ruled 2026-12-07; `utils/class_func/faith.py`)*. Playtest report: a character who
+  picked a deity came out with "feats and abilities for 3-4 other gods"; the ruling is to assume
+  only one god can ever be expressed. Feats that name a deity outright were already refused
+  (2026-11-18). Three things still got through:
+  - *Traits.* `data/traits.csv` has a `requirement_faith` column the selector never read, so 119
+    faith traits were dealt to anybody. The column holds the god's PORTFOLIO as Archive of Nethys
+    prints it ("Sun, redemption, honesty, healing" is Sarenrae), so a trait is matched to a deity by
+    that list. 35 of the 58 faiths (41 traits) match no deity in `deity.json` -- demon lords,
+    empyreal lords, "any elven deity", gods the table does not have -- and are now dealt to nobody;
+    they are listed in `faith_unplaced.json` so that is a recorded answer, not a silent one.
+  - *Prose prerequisites.* "Must worship a demon lord", "worshiper of a good deity", "worshiper of
+    the Fire God" could not be typed, and an unread phrase fell back to the old text matcher, whose
+    filter word "worship" granted every one of them to everybody. `faith.phrase` is now asked
+    first: "a good deity" is read off the deity table's alignment, and a kind of god the table
+    cannot vouch for is refused.
+  - *Blessings.* A warpriest's two blessings were drawn from all 42. They come from the deity's
+    domains, as a cleric's domains always have.
+  - **Decided:** one gate, asked everywhere. *Rejected:* traits and feats only; traits only.
+  - *Not decided here:* a philosophy is not a god -- "follower of the Green Faith" and "must
+    worship nature" stay story requirements. Deity-specific spells, archetypes and items are not
+    swept.
+  - *Reachability:* three feats move from proven to unread in the reachability proof -- Celestial
+    Obedience, Demonic Obedience and Fire God's Blessing -- because no character the generator makes
+    worships an empyreal lord, a demon lord or the Fire God. They were "proven" only by the filter
+    word. 2,129 of 3,034 feats are proven (was 2,132); the proof and census are re-taken and the
+    recorded counts accepted. The census's sphere-talent counts also moved by a few either way:
+    it measures a sampled population, and removing the creation feats changed what was rolled.
+- **The Death HP Pool adds only the extenders the character has** *(2026-12-08; FoundryVTT module
+  `scripts/build/death-hp.js`)*. Playtest note: "Death HP assumes all extenders -- should compute
+  base, then look for extenders". Its maximum was `2 x Con + 4 x HD` for everybody, which is the
+  number for a mythic character with Greater Diehard, Toughness and Improved Toughness at once.
+  - **Decided:** the base is the Constitution score (PF1e). *Rejected:* Con + level.
+  - Mythic counts Con a second time (Hard to Kill); Greater Diehard adds Hit Dice and the hit
+    points of the character's Toughness feats; Toughness without Greater Diehard adds nothing.
+  - The description lists the base and every extender and marks the ones applied, so a hand-built
+    sheet can extend it. Greater Diehard is not in the takeable feat data, so today it is only
+    found when a feat by that name is on the sheet some other way.
 - **Feats are granted on their real requirements** *(2026-11-18; `generic_func.no_prereq_loop`
   with `catalogue='feats'`, `utils/class_func/requirements.py`)*. The feat choosers now decide
   through the typed requirement checker. What that changes on a generated character:
@@ -1084,6 +1205,25 @@ On release: rename "[Unreleased]" to "[x.y.z] - YYYY-MM-DD" and start a fresh Un
   per-run progress feedback for a request that can take a minute, not a standing warning.
 
 ### Fixed
+- **A feat that takes ranks in either of two skills could come out a rank short** *(2026-12-08;
+  `requirements.skill_leaves_rested_on`)*. "Knowledge (arcana) 5 ranks or Knowledge (nature) 5
+  ranks" was let through on whichever skill could still take ranks, and then settled against
+  whichever was written first. When that one had already been read by a skill unlock it could not
+  move, so the sheet showed the feat with 4 ranks under it and spare ranks everywhere else. The
+  settlement now rests the feat on the alternative whose ranks can move, as the checker does.
+  Found when the follow-up changes shifted a seed onto it; the case is in
+  `tests/test_skill_commitments.py` (seen failing first).
+- **A profession that gained ranks traded its associate skills for a new set** *(2026-12-08;
+  `profession_chooser._pick_associate_skills`)*. Always Improving re-drew the whole list when it
+  added ranks. The skills a profession has are now kept and only the shortfall is drawn.
+  "Profession" is also no longer one of the skills a profession can unlock: a profession is not
+  its own associate skill.
+- **The reachability gate failed on a fresh checkout of unchanged data** *(2026-12-08;
+  `scripts/_harness.py::data_hash`)*. The census and the proof recorded a hash of their input
+  files' raw bytes. On Windows a checkout with `core.autocrlf` rewrites line endings, so the same
+  commit hashed differently in a new worktree than in the one the measurement was taken in, and
+  the gate reported "different data". The fingerprint has one owner now and folds line endings
+  before hashing. Both measurements are re-taken.
 - **68 psionic feats could never be taken: the file held their mythic versions** *(2026-11-21;
   `data/Metzofitz_Feats.csv`)*. Extend Power, Psionic Body, Psionic Talent, Deep Focus, Psionic
   Weapon and 63 more were stored with the MYTHIC feat's prerequisite and benefit, so each one
