@@ -1,5 +1,5 @@
 from utils import data
-from utils.class_func import selection
+from utils.class_func import faith, selection
 import random, re
 from math import floor, ceil
 import pandas as pd
@@ -99,7 +99,14 @@ def class_entry_for(character, class_1):
 
 
 # Start of Generic class options chooser
-def generic_class_option_chooser(character, class_1,  dataset_name, dataset_name_2 = None, dataset_name_3 = None, multiple = None, level=None, level_2 = None, alternate_dataset = False, dict_name="Talents") :
+def generic_class_option_chooser(character, class_1,  dataset_name, dataset_name_2 = None, dataset_name_3 = None, multiple = None, level=None, level_2 = None, alternate_dataset = False, dict_name="Talents", allow=None) :
+    """Pick `class_1`'s option(s) from `dataset_name` and file them under `dict_name`.
+
+    `allow(name) -> bool`, when given, narrows a MULTIPLE pick to the options it accepts before
+    anything is drawn or pinned. It is how a warpriest's blessings are held to its deity's domains
+    (`faith.grants_blessing`): an option outside it is not in the pool, so neither a random draw
+    nor a pin can take it, and a pin it refuses is reported as unmet like any other.
+    """
     class_entry = class_entry_for(character, class_1)
     if class_entry is not None:
         class_level = class_entry['level']
@@ -155,6 +162,8 @@ def generic_class_option_chooser(character, class_1,  dataset_name, dataset_name
                 
 
             dataset_list = list(dataset.keys())
+            if allow is not None:
+                dataset_list = [name for name in dataset_list if allow(name)]
             chosen_set = set()
             i = 0
 
@@ -344,9 +353,18 @@ def text_matches(character, info):
     # Split by comma and strip each part. filter_pattern runs BEFORE the disjunction split in
     # prereq_part_satisfied, so a fragment already treated as auto-satisfied is dropped whole
     # rather than resurrected as two branches.
+    parts = [part.strip() for part in prerequisites_clean.split(",") if part.strip()]
+
+    # ONE GOD. A fragment about who is worshipped is answered by the character's own deity BEFORE
+    # the filter words are consulted: "worship" is one of them, and it waved "must worship a demon
+    # lord" through for everybody. `faith.phrase` is None for every other fragment.
+    worship = [faith.phrase(character, part) for part in parts]
+    if any(verdict is False for verdict in worship):
+        return False
+
     prereq_parts = [
-        part.strip() for part in prerequisites_clean.split(",")
-        if part.strip() and not character.filter_pattern.search(part.strip())
+        part for part, verdict in zip(parts, worship)
+        if verdict is None and not character.filter_pattern.search(part)
     ]
 
     # Every part must be met, but a part with alternatives needs only one of them. This ran in
@@ -363,7 +381,12 @@ def fragment_text_matches(character, fragment):
     """The text matcher's answer for ONE fragment: waved through by a filter word, or present in
     the pool. What an unread leaf of a typed requirement falls back to (see no_prereq_loop)."""
     fragment = str(fragment).lower().strip()
-    if not fragment or character.filter_pattern.search(fragment):
+    if not fragment:
+        return True
+    worship = faith.phrase(character, fragment)      # one god: asked before the filter words
+    if worship is not None:
+        return worship
+    if character.filter_pattern.search(fragment):
         return True
     return prereq_part_satisfied(fragment, character.chooseable)
 

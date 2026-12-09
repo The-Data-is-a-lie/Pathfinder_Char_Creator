@@ -1,4 +1,5 @@
 import pandas as pd
+from utils.class_func import faith
 from utils.paths import repo_path
 
 _TRAIT_DATA = None
@@ -66,8 +67,14 @@ def trait_selector_limits(character, trait_data):
                 (trait_data['requirement_race'].isnull()) &
                 (trait_data['requirement_class'].isnull())
                 )
-                #   trait_data['requirement_faith'] == ,
                 #   trait_data['requirement_alignment'] == character.alignment
+
+    # ONE GOD (ruled 2026-12-07). A faith trait is for the character's own deity or for nobody:
+    # this column was never read, so a worshipper of Sarenrae could be dealt Calistria's trait and
+    # Zon-Kuthon's on the same sheet. `faith.serves` owns what the column means (it is the deity's
+    # portfolio, not its name).
+    conditions &= trait_data['requirement_faith'].map(
+        lambda wanted: pd.isna(wanted) or faith.serves(character, wanted))
 
     # NOTE for anyone tempted to add Luck Traits here: they do not belong in this pool. The Luck doc
     # is explicit -- "Luck Traits may only be purchased with E-Kats" -- so they are not character

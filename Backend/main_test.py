@@ -128,6 +128,7 @@ from utils.class_func.stats 						import roll_stats, assign_stats, calc_ability_
 from utils.class_func.separate_feats_func 			import separate_feats_func
 from utils.class_func.feat_level_assignment import assign_feats_to_levels, normal_feat_slot_levels
 from utils.class_func.traits 						import trait_selector, TRAIT_COUNT
+from utils.class_func 								import faith
 from utils.class_func.versatile_performance 		import versatile_perfomance
 from utils.class_func.wizard_school 				import wizard_school_chooser, wizard_opposing_school
 
@@ -781,7 +782,10 @@ def phase_class_options(character):
 
 	generic_class_option_chooser(character,"cavalier", "orders")
 	generic_class_option_chooser(character,"samurai", "orders")
-	generic_class_option_chooser(character,"warpriest", "blessing", multiple='yes', alternate_dataset=True)
+	# ONE GOD: a warpriest's blessings come from its deity's domains, as a cleric's domains do.
+	# They were drawn from all of them, so a warpriest of Sarenrae could carry Charm and Trickery.
+	generic_class_option_chooser(character,"warpriest", "blessing", multiple='yes', alternate_dataset=True,
+								 allow=lambda blessing: faith.grants_blessing(character, blessing))
 	generic_class_option_chooser(character,"inquisitor", "inquisitions", multiple='yes', alternate_dataset=True)
 	# Need to add revelations to oracle
 
