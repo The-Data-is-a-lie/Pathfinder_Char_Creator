@@ -43,7 +43,6 @@ Writes `Backend/json/requirements/reachability_proof.json` and `docs/reachabilit
 (both GENERATED).
 """
 import argparse
-import hashlib
 import io
 import json
 import sys
@@ -54,7 +53,7 @@ from math import ceil
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from _harness import BACKEND, REPO, SCRIPTS                                          # noqa: E402
+from _harness import BACKEND, REPO, SCRIPTS, data_hash                                          # noqa: E402
 
 sys.path.insert(0, str(BACKEND))
 sys.path.insert(0, str(SCRIPTS / 'tests'))
@@ -92,12 +91,6 @@ _ALIGNMENT_INPUT = {'lg': 'LG', 'ng': 'NG', 'cg': 'CG', 'ln': 'LN', 'n': 'TN', '
                     'le': 'LE', 'ne': 'NE', 'ce': 'CE'}
 
 
-def data_hash():
-    digest = hashlib.sha256()
-    for rel in INPUT_FILES:
-        digest.update(rel.encode())
-        digest.update((REPO / rel).read_bytes())
-    return digest.hexdigest()[:16]
 
 
 class World:
@@ -630,7 +623,7 @@ def main():
     counts = Counter(row['state'] for row in feats.values())
     proof = {
         'generated_by': 'Backend/scripts/build/prove_reachability.py',
-        'input_files': list(INPUT_FILES), 'data_hash': data_hash(),
+        'input_files': list(INPUT_FILES), 'data_hash': data_hash(INPUT_FILES),
         'generations': generations, 'seconds': round(time.time() - started),
         'counts': {state: counts.get(state, 0) for state in STATES},
         'feats': feats,

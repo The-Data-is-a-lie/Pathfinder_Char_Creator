@@ -47,7 +47,6 @@ deities' feats.
 NOT YET CENSUSED, named so their absence is not read as "clean": see `PENDING` below.
 """
 import argparse
-import hashlib
 import io
 import json
 import re
@@ -57,7 +56,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from _harness import BACKEND, REPO, SCRIPTS                                          # noqa: E402
+from _harness import BACKEND, REPO, SCRIPTS, data_hash                                          # noqa: E402
 
 sys.path.insert(0, str(BACKEND))
 sys.path.insert(0, str(SCRIPTS / 'tests'))
@@ -130,12 +129,6 @@ _PROFICIENCY = re.compile(r'proficien')
 _BOND = re.compile(r'companion|familiar|mount|eidolon|phantom')
 
 
-def data_hash():
-    digest = hashlib.sha256()
-    for rel in INPUT_FILES:
-        digest.update(rel.encode())
-        digest.update((REPO / rel).read_bytes())
-    return digest.hexdigest()[:16]
 
 
 def race_names():
@@ -678,7 +671,7 @@ def main():
     census = {
         'generated_by': 'Backend/scripts/build/census_reachability.py',
         'input_files': list(INPUT_FILES),
-        'data_hash': data_hash(),
+        'data_hash': data_hash(INPUT_FILES),
         'population': {'classes': classes, 'levels': levels, 'seeds': seeds, 'generated': generated,
                        'errors': len(errors), 'error_examples': errors[:5]},
         'catalogues': catalogues,

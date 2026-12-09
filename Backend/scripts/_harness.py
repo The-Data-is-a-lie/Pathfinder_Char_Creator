@@ -41,6 +41,7 @@ It also exports the four directories a gate actually needs -- `REPO`, `BACKEND`,
 `DATA_DIR`, `GOLDEN_DIR` -- resolved by searching upward for the repo's markers rather than by
 counting parent directories. See `_find_repo_root`.
 """
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -255,6 +256,24 @@ def schedule_levels(table, class_name, bucket, class_level):
             out.append(nxt)
             nxt += row['then_every']
     return out
+
+
+def data_hash(files):
+    """A fingerprint of data files that is the same on every checkout of the same commit.
+
+    What a generated measurement (the reachability census, the reachability proof) records, so its
+    gate can say "this was taken from other data than is on disk now".
+
+    LINE ENDINGS ARE FOLDED before hashing. The raw bytes were hashed until 2026-12-08, and a
+    Windows checkout with ``core.autocrlf`` rewrites them: the same commit hashed differently in a
+    fresh worktree than in the one the measurement was taken in, and the gate failed on data
+    nobody had touched.
+    """
+    digest = hashlib.sha256()
+    for rel in files:
+        digest.update(str(rel).encode())
+        digest.update((REPO / rel).read_bytes().replace(b'\r\n', b'\n'))
+    return digest.hexdigest()[:16]
 
 
 def read_json(path):

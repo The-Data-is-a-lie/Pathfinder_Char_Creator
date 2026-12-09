@@ -45,14 +45,13 @@ alters what is reachable passes here until someone re-runs the census. Re-run it
 to prerequisite handling.
 """
 import argparse
-import hashlib
 import json
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
-from _harness import BACKEND, REPO, Report                                           # noqa: E402
+from _harness import BACKEND, REPO, Report, data_hash                                           # noqa: E402
 
 CENSUS = BACKEND / 'json' / 'requirements' / 'reachability_census.json'
 PROOF = BACKEND / 'json' / 'requirements' / 'reachability_proof.json'
@@ -72,12 +71,6 @@ DOC = ('Named reasons for every option the reachability census reports as unreac
        'See the gate\'s docstring.')
 
 
-def data_hash(files):
-    digest = hashlib.sha256()
-    for rel in files:
-        digest.update(rel.encode())
-        digest.update((REPO / rel).read_bytes())
-    return digest.hexdigest()[:16]
 
 
 def measured(census):
