@@ -4,7 +4,7 @@
  "alignment": "Lawful Good",
  "animal_companion": null,
  "appearance": [
-  "Defined cheekbones"
+  "Muscular"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"Eldritch Guardian\": {\n        \"source\": \"Familiar Folio pg. 7 Eldritch guardians are trained to detect and give warning about magic threats to the people and places they protect.\",\n        \"class skills\": \"  The eldritch guardian adds Perception, Spellcraft, and Use Magic Device to his list of class skills, but does not gain Intimidate, Ride, or Swim as class skills.\",\n        \"familiar (ex)\": \"  At 1st level, an eldritch guardian gains a familiar, treating his fighter level as his effective wizard level for the purpose of this ability. This ability replaces the bonus feat gained at 1st level.\",\n        \"share training (ex)\": \"  At 2nd level, when the familiar can see and hear its master, it can use any combat feat possessed by the eldritch guardian. The familiar doesn't have to meet the feat's prerequisites, but at the GM's discretion may be precluded from using certain combat feats due to its physical form. For example, an eldritch guardian's pig familiar with access to Exotic Weapon Proficiency (spiked chain) would not gain the ability to use spiked chains, since it doesn't have any limbs capable of properly handling them. This ability replaces the bonus feat gained at 2nd level.\",\n        \"steel will (ex)\": \"  At 2nd level, the eldritch guardian gains a +1 bonus on Will saves against fear and mind-affecting effects. This bonus increases by 1 for every 4 levels beyond 2nd. This ability replaces bravery.\"\n    }\n}",
@@ -28,55 +28,38 @@
  "bloodline_feats": [],
  "bonded_creatures": [],
  "buff_gaps": [],
- "build_archetype": "Bruiser",
- "build_tactics": "Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.",
+ "build_archetype": "Archer",
+ "build_tactics": "Full-attacks from range every round, focusing fire on whatever its party marks. Keeps thirty feet of buffer at all times and shoots the ones who try to take it away.",
  "c_class": "fighter",
  "c_class_2": "",
  "c_class_display": "Fighter",
  "casting_level_str_foundry": "None",
  "casting_tradition": {
-  "bonus_spell_points": 0,
+  "bonus_spell_points": 1,
   "boons": [
-   "Easy Focus",
-   "Fortified Casting"
+   "Overcharge"
   ],
   "boons_detail": [
    {
-    "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
-    "name": "Easy Focus"
-   },
-   {
-    "description": "(Pairs with Draining Casting) You shore up your lifeforce against draining magic; you may use Constitution as your casting ability modifier if it is higher than your usual one.",
-    "name": "Fortified Casting"
+    "description": "You can push your magic harder, taking +2 caster level on a sphere ability but becoming fatigued (then exhausted, then unconscious) afterward.",
+    "name": "Overcharge"
    }
   ],
   "casting_ability_modifier": "Charisma",
   "drawbacks": [
-   "Somatic Casting",
-   "Material Casting",
-   "Painful Magic",
-   "Prepared Caster"
+   "Extended Casting",
+   "Wild Magic"
   ],
   "drawbacks_detail": [
    {
-    "counts_as": 1,
-    "description": "Your magic requires elaborate gestures; you need a free hand and suffer arcane-style spell failure in armor heavier than light. May be taken twice (no armor or shield at all without failure).",
-    "name": "Somatic Casting"
+    "counts_as": 2,
+    "description": "Every sphere ability takes one step longer to activate than normal (swift to move, move to standard, standard to full-round, etc.).",
+    "name": "Extended Casting"
    },
    {
     "counts_as": 1,
-    "description": "Your magic requires expending consumable materials/components worth roughly 1 sp per caster level each time you use a sphere ability.",
-    "name": "Material Casting"
-   },
-   {
-    "counts_as": 1,
-    "description": "Spending a spell point forces a Fortitude save (DC 10 + 1/2 caster level) or you become sickened (then nauseated, then stunned on repeated failures).",
-    "name": "Painful Magic"
-   },
-   {
-    "counts_as": 1,
-    "description": "After resting you must pre-assign your spell points to specific spheres you possess; you may only spend points on the spheres you prepared until you next rest.",
-    "name": "Prepared Caster"
+    "description": "Whenever you spend a spell point there is a base 10% chance (modified by caster level) to trigger an unexpected wild-magic event, rolled on the rod of wonder table.",
+    "name": "Wild Magic"
    }
   ]
  },
@@ -102,11 +85,11 @@
   "weapon_training": "fighter"
  },
  "class features": {
-  "Skill Unlock: Acrobatics": {
-   "10 Ranks": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
-   "15 Ranks": "You do not provoke attacks of opportunity when standing up from prone.",
-   "20 Ranks": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
-   "5 Ranks": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
+  "Skill Unlock: Sleight Of Hand": {
+   "10 Ranks": "The penalty for a Sleight of Hand check (including drawing a hidden weapon) as a move action is reduced to -10.",
+   "15 Ranks": "You can attempt a Sleight of Hand check (including drawing a hidden weapon) as a swift action at a -20 penalty.",
+   "20 Ranks": "You take no penalty for using Sleight of Hand as a move action, and only a -10 penalty when using it as a swift action.",
+   "5 Ranks": "A successful Sleight of Hand check against a target's CMD grants a +2 circumstance bonus on your disarm or steal combat maneuver check."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -155,19 +138,22 @@
   "Fighter 14"
  ],
  "class_feat_tax_dict": {
-  "Martial Training V (Radiant Dawn)": [
-   "Martial Training VI (Radiant Dawn)"
+  "Improved Initiative": [
+   "surprising combatant"
+  ],
+  "Second Chance": [
+   "improved second chance"
   ]
  },
  "class_feats": [
-  "Fortunate Manager",
-  "Esoteric Advantage",
-  "Martial Training V (Radiant Dawn)",
-  "Necromantic Affinity",
-  "Shadow Strike",
-  "Dragonheart",
-  "Pikemans Training",
-  "Punch Through"
+  "Surge of Success",
+  "Improved Initiative",
+  "Truth-Seeker",
+  "Magnum Opus",
+  "Powerful Throw",
+  "Einhander",
+  "True Love",
+  "Second Chance"
  ],
  "class_feature_changes_dict": {
   "armored confidence (ex)": {
@@ -215,11 +201,11 @@
   "weapon_training": "fighter"
  },
  "class_features": {
-  "Skill Unlock: Acrobatics": {
-   "10 Ranks": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
-   "15 Ranks": "You do not provoke attacks of opportunity when standing up from prone.",
-   "20 Ranks": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
-   "5 Ranks": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
+  "Skill Unlock: Sleight Of Hand": {
+   "10 Ranks": "The penalty for a Sleight of Hand check (including drawing a hidden weapon) as a move action is reduced to -10.",
+   "15 Ranks": "You can attempt a Sleight of Hand check (including drawing a hidden weapon) as a swift action at a -20 penalty.",
+   "20 Ranks": "You take no penalty for using Sleight of Hand as a move action, and only a -10 penalty when using it as a swift action.",
+   "5 Ranks": "A successful Sleight of Hand check against a target's CMD grants a +2 circumstance bonus on your disarm or steal combat maneuver check."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -262,9 +248,9 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "Allies within range of this tactic are granted a +1 morale bonus on Fortitude saving throws, +1 for every 4 ranks in Diplomacy you possess, as long as they are within the natural reach of at least one other ally affected by this tactic. Once per round when an ally affected by this tactic fails a Fortitude saving throw, you may spend an immediate action to allow them to reroll the save.",
-   "name": "Fortifying Phalanx",
-   "sphere": "Warleader",
+   "description": "Whenever you deal bleed damage to a creature, you may cause them to take a penalty on all weapon attack rolls equal to the amount of bonus bleed damage granted to you by blooded strike for as long as the bleed is in effect. Any healing or other ability that ends the bleed also ends this penalty.",
+   "name": "Debilitating Injuries",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -273,9 +259,9 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "You can spur your allies into action to react faster to imminent threats. For the duration of this shout, you and your allies are immune to sleep and fascinated. In addition, when first affected by this shout, any sleeping allies immediately wake up, fascinated allies automatically break free of the fascinate effect, flat-footed allies no longer count as flat-footed even if they have not acted yet, and allies lying prone may stand up as an immediate action, provoking attacks of opportunity as normal.",
-   "name": "Invigorating Call",
-   "sphere": "Warleader",
+   "description": "Whenever you use the attack action or an attack of opportunity to attack or disarm a creature, you deal an additional 1 point of bleed damage to the target on a successful attempt, +1 for every 3 points of base attack bonus you possess; this stacks with any other bleed damage you are capable of dealing. Practitioners of the Duelist sphere never provoke attacks of opportunity when attempting combat maneuvers against a target currently taking bleed damage.\n\nBleed: Some talents have the (bleed) descriptor; these talents are triggered when you deal bleed damage to a creature using your blooded strike. You may only apply the effects of a single (bleed) talent to a given attack. A target that is immune to bleed damage is also immune to all other effects of talents with this descriptor. For the purpose of these talents, only bleed damage you deal with your blooded strike is considered when determining their effects.\n\nDisarm: Some talents have the (disarm) descriptor; these talents trigger whenever you succeed at a disarm attempt against a creature. You may only apply the effects of a single (disarm) talent to a given disarm attempt. (Disarm) talents cannot be applied to maneuvers performed as a free action.",
+   "name": "Blooded Strike",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -284,9 +270,9 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "When you use this shout, your opponents' attention is drawn to you for its duration, making it hard for them to focus on your allies. Allies within the shout's affected area may make a Stealth check to hide even if they do not have cover or concealment for the duration of the shout, but you automatically fail any Stealth checks for the shout's duration.",
-   "name": "Call Attention",
-   "sphere": "Warleader",
+   "description": "Whenever you succeed at a disarm attempt, you may immediately sheathe your weapon as a free action.\n\nIn addition, you may threaten with a sheathed or carried weapon as long as you have enough free hands to wield it, drawing the weapon as part of any attack of opportunity a creature may provoke from you.",
+   "name": "Whirlwind Draw",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -295,9 +281,9 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "You warn your allies easier and quicker before shouting, preventing your enemies from reacting. You may warn your allies as part of a shout, rather than spending a move action. Nearby enemies do not receive a bonus on their save against your shouts when you warn your allies.",
-   "name": "Advanced Notice",
-   "sphere": "Warleader",
+   "description": "You may ready an attack action to attack a creature with a sheathed weapon, drawing the weapon as part of the triggered action. If the attack is successful, in addition to its normal effects you may perform a single disarm, sunder, or feint attempt against the target as an attack of opportunity.\n\nWiki Note: This talent can be used with the Counter Punch ability of the Boxing sphere as long as all other criteria are met. (Source: Author comment)",
+   "name": "Draw Cut",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -306,9 +292,9 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "When using a shout, you may center your shout inside any square of an ongoing tactic you are maintaining, treating that square as the point of origin for that shout. If you have Breath Support or another talent or effect which would allow you to change the shape of your shout (such as into a line or cone), you choose the direction of your shout as normal from that square.",
-   "name": "Projecting Voice",
-   "sphere": "Warleader",
+   "description": "Whenever you deal bleed damage to a creature in the same round you drew the weapon used to deal that damage, you may expend any amount of attacks of opportunity as a free action to compare the same attack roll against the AC (or your maneuver check against their disarm CMD) of a different enemy within reach for each attack of opportunity. If your attack roll is greater than a creature's AC, you quickly strike that creature and cause them to suffer from your blooded strike (this does not allow you to apply additional (bleed) talents).\n\nAdditionally, whenever you deal bleed damage to a creature already suffering from your blooded strike, or an enemy suffering from your blooded strike's bleed is reduced to 0 or fewer hit points, you may sheathe your weapon as a free action.",
+   "name": "Iai Slash",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -317,9 +303,113 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "You may expend your martial focus to cause all affected enemies to attempt a Will saving throw. On a failed save, the creature loses their martial focus. This is an instantaneous effect.",
-   "name": "Disarming Roar",
-   "sphere": "Warleader",
+   "description": "You are able to deal bleed damage to behemoths, constructs, elementals, and undead, bypassing their normal immunity, though all bleed damage you deal to such creatures is reduced to half of what it would normally be, to a minimum of 1 point of bleed damage whenever you would successfully deal bleed damage to such a creature.\n\nBlood Sphere note: The Duelist sphere Ooze Ichor talent allows the user to deal bleed damage to creature types that are normally immune, but does not by itself make them susceptible to blood control.",
+   "name": "Ooze Ichor",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Blood you spill tends to splatter. Creatures suffering from your bleed damage spill blood into any squares they occupy at the beginning of their turns, causing it to become slick and slippery. Moving into a square with slippery terrain requires a Reflex save to move at more than half speed for that action. Failure causes the creature to become flat-footed until the end of their turn, and stops their movement for that action. Failure by 5 or more causes the creature to fall prone and be considered flat-footed until the start of their next turn. Slippery terrain created by this talent dries up and becomes normal terrain after 10 minutes.",
+   "name": "Blood Fountain",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "As a special attack action, you may expend your martial focus to deal an additional 1d4 bleed damage to your target, + 1d4 for every 3 points of base attack bonus you possess. This stacks with other bleed damage granted by the Duelist sphere.",
+   "name": "Open Vein",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Whenever you deal bleed damage to a creature, you may slice a vulnerable point in their legs. The creature must succeed at a Fortitude saving throw or fall prone.",
+   "name": "Leg Cutter",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Whenever you would fail a disarm combat maneuver check against a creature that is being threatened by an ally, as an immediate action, your ally can attempt a disarm attempt against that foe. This does not provoke attacks of opportunity.\n\nAssociated Feat: Disarm Partner.",
+   "name": "Tandem Disarm",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "Limited scent (detects bleeding or badly-wounded creatures, ≤50% HP). On detection you may expend martial focus to enter a blood frenzy for practitioner-modifier rounds. During the frenzy you gain a +[[1+floor(@attributes.bab.total/6)]] morale bonus on attack and damage rolls against bleeding/badly-wounded creatures, but suffer an equal penalty on attack and damage rolls against all other creatures."
+    }
+   ],
+   "description": "You channel the shark, harnessing your bloodlust.\n\nYou gain a limited scent ability (which functions both inside and outside of water) that can only be used to detect creatures that are suffering bleed damage or are badly wounded (50% or fewer hit points).\n\nWhenever you detect a creature using the scent ability granted by this talent, you may expend your martial focus as a free action to enter a blood frenzy for a number of rounds equal to your practitioner modifier (minimum 1). During a blood frenzy, you gain a +1 morale bonus on attack and damage rolls against bleeding or badly wounded creatures but suffer an equal penalty on attack and damage rolls against all other creatures. This bonus and penalty increases by 1 for every 6 points of base attack bonus you possess.",
+   "name": "Bloodied Shark’s Frenzy",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Whenever you succeed at a disarm attempt against a creature, as long as you have at least one free hand you may immediately catch the disarmed weapon and make a single attack with it against any creature within reach as an immediate action. If your base attack bonus is +10 or higher, you may instead make the granted attack as a free action that can be taken once per round, even if it's not your turn.",
+   "name": "Traitorous Blade",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Whenever you deal bleed damage as part of an attack action to a creature who is already suffering bleed damage from your blooded strike, you deal an amount of bleed damage equal to 1 + 1 for every 3 points of base attack bonus you possess. This bleed damage stacks with other bleed damage granted by the Duelist sphere. You can stack this bleed damage with itself once for every 6 points of base attack bonus you possess. This bleed damage is separate from your blooded strike, and does not affect other abilities that scale off of your blooded strike's bleed damage.",
+   "name": "Perforating Wounds",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "When a ranged attack is made against you or a creature within your reach (except for unusually massive ranged weapons and ranged attacks generated by spell effects), you may cut the weapon (or ammunition) out of the air, deflecting the attack so the target takes no damage. As an attack of opportunity, make a melee attack roll at your highest bonus. If the result is greater than the attack roll total of the ranged attack, the attack is deflected. You must be aware of the attack and not flat-footed. Associated Feat: Cut from the Air.\n\nAddendum [Apoc]: You may take Defensive Slice a second time. If you do, whenever you use Defensive Slice, you may instead expend two attacks of opportunity when making the attack roll. If you succeed, you send the projectile back to the creature that made the attack, using your defensive slice's attack roll. You may only use this ability once per round. Source: Spheres Apocrypha: Swashbucklers",
+   "name": "Defensive Slice",
+   "sphere": "Duelist",
+   "system": "Spheres of Might",
+   "type": "base",
+   "uses": null
+  },
+  {
+   "advanced": false,
+   "changes": [],
+   "contextNotes": [],
+   "description": "Whenever you use an attack action to deal bleed damage to a creature, one creature that is grappled, pinned, impaled, or swallowed whole by the target may make an immediate check to escape (such as a combat maneuver or Escape Artist check) with a bonus equal to the amount of bleed damage the target is taking (this may include yourself if you are restrained in such a way). A creature that is no longer impaled takes bleed damage as normal. Other conditions may be negated by this talent at GM discretion.",
+   "name": "Cut Free",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -328,9 +418,9 @@
    "advanced": true,
    "changes": [],
    "contextNotes": [],
-   "description": "Whenever you would be affected by a magic effect that would make you unable to speak (such as the silence option of the Suppression Illusion talent), the caster must first attempt a magic skill check against a DC equal to 10 + 1/2 your Diplomacy ranks + your practitioner modifier (minimum 1). If the caster fails, your voice is not affected by the magic effect, allowing you to speak, use shouts, tactics with verbal components, etc. If the caster succeeds, your voice is completely silenced and affected by the effect normally. If the effect would suppress other forms of noise (such as moving), they still remain suppressed even if the caster fails.\n\nAdditionally, whenever the effects of your shouts would be either reduced in range or completely negated with a solid barrier or wall, they instead carry through the obstruction without interruption.",
-   "name": "Piercing Voice",
-   "sphere": "Warleader",
+   "description": "When your natural dice roll for a disarm attempt falls within your weapon's natural critical threat range (for example, when you roll a natural 18, 19, or 20 while attempting to disarm a creature with a rapier), you can choose to expend your martial focus as an immediate action; the target must pass a Reflex save or have one hand used to wield the weapon severed. Abilities such as the keen weapon enhancement or the Improved Critical feat do not modify the threat range for this ability. The target takes 1d6 points of bleed damage from the wound, +1d6 for every 4 points of base attack bonus you possess; this stacks with bleed damage granted by the Duelist sphere's blooded strike.\n\nWith the exception of the bleed damage (which may be stopped as normal), there are many permanent penalties associated with losing a hand that can only be removed by a spell capable of restoring the severed limb, such as a regeneration or restoration spell, natural regeneration, or the Regeneration advanced talent from the Life sphere. These include:\n\n-5 penalty on Climb, Craft, Disable Device, Sleight of Hand, and Use Magic Device skill checks;\n\n-4 penalty on grapple checks;\n\nMust make a caster level check to cast spells with somatic components;\n\nUnable to wield two-handed weapons, make two-weapon attacks, or wield a tool in the missing hand, but may still wear a shield on the affected arm;\n\nCarrying capacity is not reduced. However, the maximum weight a character can lift over head or off the ground is reduced by one third.\n\nA character who has lost both hands, or one hand and one arm, cannot use any of the listed skills, make attacks, cast spells with somatic components, or handle objects, without the aid of prosthetics or magic. A severed hand counts as an object three size categories smaller than the creature it came from.",
+   "name": "Sever",
+   "sphere": "Duelist",
    "system": "Spheres of Might",
    "type": "base",
    "uses": null
@@ -352,62 +442,68 @@
  "enhancement_effects_dict": {},
  "equip_descrip": {
   "belts": {
-   "description": " long believed to have been gnome in origin, this stately\r cummerbund features a number of dancing dolphins\r embroidered on its deep blue material. The cummerbund grants\r its wearer a +4 competence bonus on swim checks, and allows\r her to take 10 on such checks even if distracted or endangered. ",
-   "item_name": "Aquatic Cummerbund"
+   "description": " this belt grants its wearer a +2\r enhancement bonus to constitution. \r treat this as a temporary ability\r bonus for the first 24 hours the belt\r is worn. Also, as an immediate action three times per day, \r the wearer can call upon the belt to reroll a saving throw\r made to resist a disease or poison. The wearer must use the\r second roll, even if it is worse. ",
+   "item_name": "Plague Rat Belt"
   },
   "body": {
-   "description": " this warm outfit consists of a woolen coat and pants, boots, gloves, and a heavy fur cloak with a leather hood. The habit of the winter explorer provides a constant endure elements effect in cold weather (it has no effect in warm weather), and the wearer gains a +2 bonus on saving throws against magic cold effects and spells with the cold descriptor. When the hood of the habit is drawn up around the head, the wearer's eyes turn a piercing sky blue color. The wearer becomes immune to snow blindness and gains the ability to see through natural or magical fog, sleet, snow, and other similar weather conditions with a range of 60 feet. The habit of the winter explorer also grants its wearer a +4 competence bonus on stealth checks made in cold weather (temperatures below 40 f). In addition, once per day in cold weather, the wearer may turn invisible for 3 rounds as the vanish spell (pathfinder rpg advanced player's guide 253). All pieces of the habit of the winter explorer must be worn for the item to function. ",
-   "item_name": "Habit of the Winter Explorer"
+   "description": " this sleeveless white tabard, worn over armor or other clothing, prominently bears the symbol of the glorious reclamation and can be used as a divine focus by members of the glorious reclamation who are followers of iomedae. Once per day, the wearer of a lesser glorious tabard can activate the tabard to gain a +2 sacred bonus to her ac and on saving throws for 10 minutes. Both bonuses apply only against attacks made or effects created by outsiders with the evil subtype or creatures with an evil aura. A greater glorious tabard bears the symbol of the glorious reclamation in gold. It has all the powers of a lesser glorious tabard but can be used twice per day. In addition, whenever a greater glorious tabard is activated, all longswords within 20 feet shed light as per a torch and ignore the dr of evil creatures (except dr/epic) for 3 rounds. When a greater glorious tabard is used as a divine focus to cast a spell, the wearer does not need any material components that cost more than 5. A glorious tabard functions only for wearers who are both members of the glorious reclamation and followers of iomedae. ",
+   "item_name": "Glorious Tabard, Lesser"
   },
   "chest": {
-   "description": " this black linen tunic has simple brass buttons. Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. This damage cannot be reduced or redirected, and if the wielder is incapable of sacrificing hit points, the damage to the ally cannot be prevented. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement. ",
-   "item_name": "Shadowbond Tunic"
+   "description": " this simple robe automatically shifts color and style to match the signature colors, fabrics, and symbols of the wearer's faith (if any) when she dons it. When the wearer channels energy, any creatures healed by the energy gain the benefits of bless for 1 minute, and any creatures harmed by the energy are subjected to bane (will dc 11 negates) for 1 minute. The wearer adds her mythic tier to the damage dealt or healed when she channels energy. ",
+   "item_name": "Mantle of the Faithful Vessel"
   },
   "eyes": {
-   "description": " these circular prisms let their wearer\r detect minute details, gaining a +5\r competence bonus on perception\r checks. It also aids in tracking, adding\r a +5 competence bonus on survival\r checks when tracking. ",
-   "item_name": "Lenses of Detection"
+   "description": " a solid gold band encircles this intricate convex glass lens. Three times per day as a standard action, the wearer can attempt an appraise check against a creature within 60 feet (dc = 10 + target's hit dice + target's wisdom bonus). With a successful check, the wearer knows the amount of currency the creature is carrying, as well as the number of valuable objects (with a price greater than 20) the target carries (though the wearer doesn't know which items qualify, or the exact value of the objects). In addition, once per day, the wearer of a marker's monocle can mark one creature with a melee touch attack, allowing up to 3 allies within 30 feet to track the marked creature for 30 minutes, as if the wearer's allies had the scent ability. ",
+   "item_name": "Marker's Monocle"
   },
   "feet": {
-   "description": " slippers of scampering function in almost every way like slippers of spider climbing , except the slippers can be used for 10 rounds per day, split up as the wearer chooses (minimum 1 round per use). ",
-   "item_name": "Slippers of Scampering"
+   "description": " these boots appear to be ordinary footgear. On command, \r they sprout wings at the heel and let the wearer fly, without\r having to maintain concentration, as if affected by a fly spell\r (including a +4 bonus on fly skill checks). The wearer can fly\r three times per day for up to 5 minutes per flight. ",
+   "item_name": "Winged Boots"
   },
   "hands": {
-   "description": " these rough leather gloves grant an enhancement bonus of +1 to +5 on attack and damage rolls with improvised weapons. Alternatively, the gloves can grant melee weapon special abilities, so long as they can be applied to melee or thrown weapons (see pages 136 137 of pathfinder rpg ultimate equipment for a list of abilities). Special abilities count as additional bonuses for determining the market value of the item, but do not modify attack or damage bonuses. Gloves of improvised might cannot have a modified bonus (enhancement bonus plus special ability bonus equivalents) higher than +5. Unlike an amulet of mighty fists , gloves of improvised might must have a +1 enhancement bonus to grant a melee weapon special ability. Normal weapons are unaffected by gloves of improvised might except when used as an improvised weapon in a way specifically permitted by the weapon such as using an arrow or bolt as a melee weapon (or if the user has an ability that allows the use of normal weapons as improvised weapons). The wearer still takes a 4 nonproficiency penalty on attack rolls with improvised weapons, as normal, unless he has the catch off-guard feat or a similar ability. ",
-   "item_name": "Gloves of Improvised Might +1"
+   "description": " the wearer of these simple gloves can\r speak a command word create a glowing\r disembodied hand. As a swift action, the\r wearer can have the hand assist him with\r a task as if using the aid another action. \r the hand uses the wearer's base attack\r bonus or skill ranks when making the check to see if aid another is\r successful (it does not gain the benefit of the wearer's ability scores\r or other bonuses). The hand remains until it has attempted one\r action or until 1 minute passes, whichever comes first, at which\r time the gloves become nonmagical. ",
+   "item_name": "Assisting Gloves"
   },
   "head": {
-   "description": " like a hat of disguise , this garment allows its wearer to alter her appearance. It functions as an alter self spell (as opposed to disguise self). The hat becomes a part of the disguise and can be a hat, a helmet, a headscarf, and so forth. ",
-   "item_name": "Greater Hat of Disguise"
+   "description": " this simple, hand-painted party mask emanates no magical aura. Its true usefulness is revealed only when it's worn. When a person dons the mask, she instantly assumes the appearance of single specific small or medium humanoid creature. Each mask has a single face that can't be changed once the item is created. This effect otherwise works as disguise self ",
+   "item_name": "False Face"
   },
   "headband": {
-   "description": " adorned with stylized bronze feathers, these headbands are prized by treacherous nobles who fear an assassin's dagger in the back. While worn, an imperious headband grants its wearer a +4 deflection bonus to his ac against any attack made by a hireling, a slave, a servant, or any other sentient creature in his employ. In addition, such creatures must succeed at a dc 13 will save or treat their master as if he were affected by a sanctuary spell. If such creatures are subject to magical compulsion to attack the wearer, they must roll all attack rolls and checks to overcome spell resistance against the wearer twice and take the lower result. ",
-   "item_name": "Imperious Headband"
+   "description": " this metal headband grants a +5\r insight bonus on spellcraft checks\r made to identify a spell as it is\r being cast. Furthermore, once per\r day the wearer can attempt to counter a spell by casting the\r appropriate spell as an immediate action instead of doing so\r with a readied action. The wearer must first identify the spell\r being cast before countering a spell with this headband. ",
+   "item_name": "Headband of Counterspelling"
   },
   "neck": {
-   "description": " the iron road is a melancholic talisman (pathfinder campaign setting: princes of darkness, book of the damned, volume 1 40), a potent magic item that contains a bound hellmouth devil (a portal to hell crafted from a devil). Once per day the wearer can activate the talisman to summon a hellmouth, which takes the form of jyangzipao, an eyeless, amphisbaenic underworld dragon with corroded iron scales. Each of jyangzipao's two mouths forms a 10-foot portal to hell; one connects to avernus and the other to dis. Only one portal can be used each time the talisman is activated, remaining open for 10 minutes (or until the wearer dismisses it) and functioning as the spell gate . The portal cannot connect to any other locations, so should the wearer of the iron road pass through the gate and linger in hell for more than 10 minutes, the hellmouth closes behind him and traps him in hell. Jyangzipao currently exists only as a portal, and is not an independent creature with his own desires or needs. The hellmouth maw that connects to dis always connects to the souk sinister, an auction house in the city of dis operated by hasharizi, a heavily tattooed contract devil (pathfinder rpg bestiary 3 76). Hasharizi happily offers her services as a fence for stolen goods, and she is willing to search the markets of dis for rare treasures for a commission (typically 10% of the item's cost), providing the talisman's wearer a portable means of liquidating wealth and securing otherwise unavailable goods. It usually takes at least a day for the devil to fence or find the requested items. For those requiring more immediate boons, hasharizi is always willing to tailor an infernal contract to meet her patron's needs. Jyangzipao's other maw opens just outside seventh spire, a lead-brick fortress surrounded by a moat of rusty quicksand in avernus. The ambitious cornugon ulkruoth commands the keep and its ever-growing garrison of warmonger devils (princes of darkness 60) and bearded devils. For a fair price much as though the wearer had cast planar ally he sells his troops' services as mercenaries. For particularly glorious assignments likely to hasten his eventual transformation into a malebranche, ulkruoth is known to halve his price or waive it entirely. ",
-   "item_name": "Iron Road"
+   "description": " mothmen sometimes create these tokens when they know their powers won't be needed for a long period of time or they are close to death and wish to preserve their legacies. A mothman memento can be any item that is worn around the neck, such as an amulet or pendant. As a full-round action while wearing a mothman memento , a mothman can simultaneously kill itself and inject its soul into the item. A mothman memento can lie untouched for years or even decades before it winds up in the hands of another creature. Any humanoid or monstrous humanoid that wears the memento gains the ability to cast modify memory as a spell-like ability three times per day (caster level 12th). If a creature goes to sleep or falls unconscious while wearing a mothman memento , the wearer must succeed at a dc 19 will save or be affected as though by a nightmare spell (no modifiers due to knowledge or physical connection; caster level 12th). A creature can be affected by this nightmare effect only once every 24 hours. After the first time the wearer is affected by the nightmare effect, the memento can only be removed by means of a remove curse spell. A creature that dies from the nightmare effect rises as a mothman the next morning. ",
+   "item_name": "Mothman Memento"
+  },
+  "rings": {
+   "description": "These rings are said to have first been forged in Rahadoum by the Council of Elders to help root out the hidden faithful and other practitioners of the divine. A ring of the godless grants a luck bonus on saving throws against divine spells. This bonus does not apply to spell-like or supernatural abilities unless they are class abilities of a divine spellcasting class, such as channel energy or domain powers, or unless they are used by a creature that has been called, created, or summoned by divine magic. The wearer's spell resistance (if any) increases by an amount equal to the ring's luck bonus, though this increase applies only against divine spells (and spell-like abilities as described above). A ring of the godless also allows the wearer to use detect magic at will, though it detects only divine magic. In addition, the wearer can use a specialized form of arcane sight a number of times per day equal to the ring's luck bonus. This ability can be activated as a swift action, its effect lasts until the end of the wearer's turn, and it detects only divine magic or divine spellcasting ability.",
+   "item_name": "Ring of the Godless +1"
   },
   "shoulders": {
-   "description": " these black iron pauldrons are studded with jagged spikes\r of various lengths. Demonspike pauldrons act as +2 armor\r spikes and also deal 1d2 bleed damage on a successful\r grapple attack or melee attack made with the pauldrons. If\r these pauldrons are worn with normal armor spikes, increase\r the damage done by the armor spikes to 1d6 (small) or 1d8\r (medium), and use the greater of the two enhancement\r bonuses to attack and damageeither from the armor spikes\r (if any) or the demonspike pauldrons ",
-   "item_name": "Demonspike Pauldrons"
+   "description": " this magical shawl is woven from silken, diaphanous material. \r once per day, the wearer can speak a command word to transfer\r some of her life energy into the shawl (up to 10 hit points). If she\r is wearing the shawl and is reduced to 1 hit points or below, the\r shawl immediately heals her an amount equal to the number of\r hit points stored in the shawl. This healing cannot prevent the\r wearer from being killed. The life energy stored in the shawl\r lasts for 24 hours or until it heals the wearer, whichever comes\r first. If the shawl is destroyed, the stored life energy is lost. While the shawl is storing a creature's life energy, it\r retains a connection to that creature. If another creature\r holds the shawl in its hand, the creature whose life energy\r is stored in the shawl takes a 2 penalty on fortitude and\r reflex saving throws against all effects from the current\r bearer of the shawl. ",
+   "item_name": "Shawl of Life-Keeping"
   },
   "wrist": {
-   "description": " these scarred and worn armbands have clearly seen rough\r use, and are constructed out of coarse leather and fastened\r with thick leather straps. They grant their wearer a +1\r competence bonus on grapple checks and checks to break\r a grapple. ",
-   "item_name": "Armbands of the Brawler"
+   "description": " these thick brass and leather bracers allow the wearer\r to tear through bone and muscle like paper. Once per\r day, as part of a melee attack, the wearer can activate\r the bracers to inflict a horrific injury on an opponent. If\r the attack hits, the target must make a dc 14 will save. \r if the save fails, the wand reduces the target's strength, \r dexterity, or constitution (wearer's choice) by 6. This\r penalty cannot reduce the target's ability score below 1. \r the injury heals over time, reducing the penalty by 1 for\r each day that passes since the time of the injury, and is\r immediately removed by heal , regenerate , restoration , or\r any magic that can break a curse. ",
+   "item_name": "Bonebreaker Bracers"
   }
  },
  "equipment_list": [
-  "Aquatic Cummerbund",
-  "Habit of the Winter Explorer",
-  "Shadowbond Tunic",
-  "Slippers of Scampering",
-  "Gloves of Improvised Might +1",
-  "Greater Hat of Disguise",
-  "Imperious Headband",
-  "Iron Road",
-  "Demonspike Pauldrons",
-  "Lenses of Detection",
-  "Armbands of the Brawler"
+  "Plague Rat Belt",
+  "Glorious Tabard, Lesser",
+  "Mantle of the Faithful Vessel",
+  "Marker's Monocle",
+  "Winged Boots",
+  "Assisting Gloves",
+  "Headband of Counterspelling",
+  "Mothman Memento",
+  "Shawl of Life-Keeping",
+  "Bonebreaker Bracers",
+  "False Face",
+  "Decoy Ring",
+  "Ring of the Godless +1"
  ],
  "eye_color": [
   "Grey"
@@ -417,121 +513,95 @@
   "class": 8,
   "flavor": 1,
   "flaw": 2,
-  "normal": 3,
+  "normal": -3,
   "profession": 4,
   "story": 4,
   "teamwork": 0,
-  "trainer": 3
+  "trainer": 10
  },
  "feat_changes_dict": {
-  "Coordinated Defense": {
+  "Stone Read": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "cmd",
-     "text": "While adjacent to an ally who also has this feat: +2 competence bonus to CMD (+4 if the creature attempting the maneuver is larger than both you and your ally)."
+     "target": "skills",
+     "text": "+2 on Perception checks while in a primarily underground or mountainous environment (+4 with 10+ ranks in Knowledge (dungeoneering))."
     }
    ]
   },
-  "Dragonheart": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "allSavingThrows",
-     "text": "+1 on all saving throws against auras, breath weapons, SLAs, spells, supernatural abilities, and other special attacks of creatures with the dragon type."
-    }
-   ]
-  },
-  "Improved Bull Rush": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "cmb",
-     "text": "+2 on combat maneuver checks made to bull rush a foe."
-    },
-    {
-     "target": "cmd",
-     "text": "+2 to CMD when an opponent tries to bull rush you."
-    }
-   ]
-  },
-  "Jackal Heritage": {
+  "True Love": {
    "changes": [
     {
-     "formula": "2",
+     "formula": "ifelse(gte(@skills.sen.rank,10),4,2)",
      "operator": "add",
      "priority": 0,
-     "target": "skill.per",
-     "type": "racial"
+     "target": "skill.sen",
+     "type": "untyped"
     }
    ],
-   "contextNotes": [
-    {
-     "target": "allSavingThrows",
-     "text": "+2 racial bonus on saving throws against mind-affecting effects."
-    }
-   ]
-  },
-  "Necromantic Affinity": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "allSavingThrows",
-     "text": "+2 bonus on saving throws to resist spells/effects that use negative energy, cause negative levels, or cause ability damage/drain/penalties."
-    }
-   ]
+   "contextNotes": []
   }
  },
- "feat_conditionals_dict": {},
+ "feat_conditionals_dict": {
+  "Surge of Success": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "circumstance"
+    }
+   ],
+   "name": "Surge of Success: Cost: expend the bonus gained by confirming a critical hit or rolling a natural [[20]] on a saving throw this round; Effect: +[[2]] circumstance bonus on this attack roll",
+   "tier": "A"
+  }
+ },
  "feat_labels": [
-  "Martial Training 1",
-  "Martial Training 2",
-  "Human",
   "Sphere 1",
   "Sphere 2",
   "Sphere 3",
-  "Sphere 4"
+  "Sphere 4",
+  "Sphere 5"
  ],
  "feats": [
-  "Martial Training I (Radiant Dawn)",
-  "Martial Training III (Radiant Dawn)",
-  "Improved Bull Rush",
-  "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)",
-  "Extra Combat Talent (Call Attention / Advanced Notice)",
-  "Extra Combat Talent (Projecting Voice / Disarming Roar)",
-  "Extra Combat Talent (Piercing Voice)"
+  "Extra Combat Talent (Debilitating Injuries / Blooded Strike)",
+  "Extra Combat Talent (Whirlwind Draw / Draw Cut)",
+  "Extra Combat Talent (Iai Slash / Ooze Ichor)",
+  "Extra Combat Talent (Blood Fountain / Open Vein)",
+  "Extra Combat Talent (Leg Cutter / Tandem Disarm)"
  ],
  "feats_feat_tax_dict": {
-  "Extra Combat Talent (Call Attention / Advanced Notice)": [
+  "Extra Combat Talent (Blood Fountain / Open Vein)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)": [
+  "Extra Combat Talent (Bloodied Shark’s Frenzy / Traitorous Blade)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Piercing Voice)": [
+  "Extra Combat Talent (Cut Free / Sever)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Projecting Voice / Disarming Roar)": [
+  "Extra Combat Talent (Debilitating Injuries / Blooded Strike)": [
    "Extra Combat Talent"
   ],
-  "Improved Bull Rush": [
-   "greater bull rush",
-   "bull rush strike",
-   "merciless rush",
-   "quick bull rush",
-   "rhino charge",
-   "squash flat"
+  "Extra Combat Talent (Iai Slash / Ooze Ichor)": [
+   "Extra Combat Talent"
   ],
-  "Martial Training I (Radiant Dawn)": [
-   "Martial Training II (Radiant Dawn)"
+  "Extra Combat Talent (Leg Cutter / Tandem Disarm)": [
+   "Extra Combat Talent"
   ],
-  "Martial Training III (Radiant Dawn)": [
-   "Martial Training IV (Radiant Dawn)"
+  "Extra Combat Talent (Perforating Wounds / Defensive Slice)": [
+   "Extra Combat Talent"
+  ],
+  "Extra Combat Talent (Whirlwind Draw / Draw Cut)": [
+   "Extra Combat Talent"
   ]
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Ready Response"
+  "Flanking Foil"
  ],
  "flaw": [
   "Illiterate",
@@ -561,63 +631,64 @@
    "tier": "minor"
   }
  },
- "flaw_feat_tax_dict": {
-  "Extra Readied Maneuver": [
-   "extra readied maneuver"
-  ]
- },
+ "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Hustle Power",
-  "Extra Social Talent"
+  "Team Pickpocketing",
+  "Fearsome Barricade"
  ],
- "formatted_bio": "Charles Coulombe\n- Alignment: Lawful Good\n- Deity: Apsu\n- Race: Human\n- Class: Level 15 Fighter\n- Archetype: Bruiser\n- Tactics: Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.\n- Stat Focus: Str\n- Disciplines: Radiant Dawn\n- Homeland: Tal-falko\n\nVocation\n- Profession: Legend of the Uncharted (rank 15)\n- Profession: Dentist (rank 10)\n- Profession: Master-at-Arms (rank 5)\n- Profession: Upholsterer (rank 10)\n- Known for: Basketweaving\n- Training: An excellent trainer who taught them Broken Wing Gambit, Jackal Heritage, Plunge Anything\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Reverent, Analytical, Doubtful\n- Mannerisms: Combs mustache, Bites lower lip\n- Flaws: Illiterate, Alcoholic\n\nAppearance\n- Hair: Unkempt Red\n- Eyes: Grey\n- Build: Defined Cheekbones\n\nStory Hooks\n- Fortunate Manager: Owns at least one building\n- Jackal Heritage: This was taken at 1st level, as part of who the character already was",
+ "formatted_bio": "Charles Coulombe\n- Alignment: Lawful Good\n- Deity: Apsu\n- Race: Human\n- Class: Level 15 Fighter\n- Archetype: Archer\n- Tactics: Full-attacks from range every round, focusing fire on whatever its party marks. Keeps thirty feet of buffer at all times and shoots the ones who try to take it away.\n- Stat Focus: Str\n- Homeland: Tal-falko\n\nVocation\n- Profession: Legend of the Uncharted (rank 15)\n- Profession: Dentist (rank 10)\n- Profession: Master-at-Arms (rank 5)\n- Profession: Upholsterer (rank 10)\n- Known for: Basketweaving\n- Training: An excellent trainer who taught them Dark Presence, Great Fortitude, Extend the Bulwark\n- Training: An average trainer who taught them Lunge, Trade Blows\n- Training: An average trainer who taught them Totem Spirit, Fortunate Manager\n- Training: An excellent trainer who taught them Exploit Schema, Stone Read, Improved Trip\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- 1 Younger Brother\n\nPersonality\n- Personality: Reverent, Analytical, Doubtful\n- Mannerisms: Combs mustache, Bites lower lip\n- Flaws: Illiterate, Alcoholic\n\nAppearance\n- Hair: Flowing Grey\n- Eyes: Grey\n- Build: Muscular\n\nStory Hooks\n- Fearsome Barricade: Has earned standing 20 with the Ulfen Guard\n- Truth-Seeker: You must have visited a ruin or forgotten place that has been abandoned for at least five times as long as you've been alive\n- Magnum Opus: Has sold five or more self-created works of art worth at least 5,000 gp, has given at least five acclaimed performances for audiences of 50 or more, or has the Virtuoso background\n- True Love: Has found love with a person they cannot be with, has a current lover, or has the Current Lover, For Love, or The Lover background\n- Totem Spirit: Is a member of a Shoanti tribe\n- Fortunate Manager: Owns at least one building",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 6009,
  "generator_version": "2026-07-15 racial-stats",
- "gold": 470,
+ "gold": 3220,
  "hair_color": [
-  "Red"
+  "Grey"
  ],
  "hair_type": [
-  "Unkempt"
+  "Flowing"
  ],
  "height_number": "5'7\"",
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
-  "Broken Wing Gambit": "You feign weakness, making yourself a tempting and distracting target",
-  "Coordinated Defense": "You are adept at working with allies to avoid being tripped, grappled, and subjected to other maneuvers",
-  "Dragonheart": "Your familiarity with dragonkind makes you less susceptible to their abilities",
-  "Druidic Decoder": "You have a natural understanding of the Druidic language",
-  "Esoteric Advantage": "You're able to discern subtle and ineffable flaws in a creature's defenses",
+  "Dark Presence": "Those you have Claimed cannot escape your malice. creatures claimed by you provoke an attack of opportunity from you whenever they make a 5-foot step into or out of one of your threatened squares.",
+  "Einhander": "With grace, you sweep through your enemies with a single blade. In addition, once per round when a creature within your weapons reach misses you with a melee attack while you are wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you may make an attack of opportunity against that creature. as long as you are only wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you gain a +2 dodge bonus to your armor class.",
+  "Exploit Schema": "You can act in such a way that you seem so out of place that people just fail to notice you. as a standard action, you may adjust your personage to become so outlandish that those who witness your actions are convinced they are seeing things. creatures must make a will save (dc = 10 + 1/2 ranks in perform or bluff + charisma modifier), or fail to notice you, treating you as invisible. you must spend a standard action each round to maintain the personage, and creatures receive a new save each round to recognize your presence. if you attempt any overtly hostile action (draw a weapon, attack someone) the effect immediately ends. creatures with an intelligence score of 3 or less, without an intelligence score, or with the animal type are immune to this effect, and any interaction between you and the subject ends the effect. this is a mind-affecting supernatural effect.",
+  "Extend the Bulwark": "You can bolster a trained ally's defenses by interposing your own armored body",
   "Extra Combat Talent": "Your knowledge of combat is easily expanded.\n\nBenefit: Gain an additional sphere or a talent from a combat sphere you possess.\n\nSpecial: You may take this feat multiple times. The effects stack.",
-  "Extra Combat Talent (Call Attention / Advanced Notice)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Call Attention (Warleader): When you use this shout, your opponents' attention is drawn to you for its duration, making it hard for them to focus on your allies. Allies within the shout's affected area may make a Stealth check to hide even if they do not have cover or concealment for the duration of the shout, but you automati\n- Advanced Notice (Warleader): You warn your allies easier and quicker before shouting, preventing your enemies from reacting. You may warn your allies as part of a shout, rather than spending a move action. Nearby enemies do not receive a bonus on their save against your shouts when you warn your allies.",
-  "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Fortifying Phalanx (Warleader): Allies within range of this tactic are granted a +1 morale bonus on Fortitude saving throws, +1 for every 4 ranks in Diplomacy you possess, as long as they are within the natural reach of at least one other ally affected by this tactic. Once per round when an ally affected by this tactic fails a For\n- Invigorating Call (Warleader): You can spur your allies into action to react faster to imminent threats. For the duration of this shout, you and your allies are immune to sleep and fascinated. In addition, when first affected by this shout, any sleeping allies immediately wake up, fascinated allies automatically break free of the",
-  "Extra Combat Talent (Piercing Voice)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Piercing Voice (Warleader): Whenever you would be affected by a magic effect that would make you unable to speak (such as the silence option of the Suppression Illusion talent), the caster must first attempt a magic skill check against a DC equal to 10 + 1/2 your Diplomacy ranks + your practitioner modifier (minimum 1). If the",
-  "Extra Combat Talent (Projecting Voice / Disarming Roar)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Projecting Voice (Warleader): When using a shout, you may center your shout inside any square of an ongoing tactic you are maintaining, treating that square as the point of origin for that shout. If you have Breath Support or another talent or effect which would allow you to change the shape of your shout (such as into a line or\n- Disarming Roar (Warleader): You may expend your martial focus to cause all affected enemies to attempt a Will saving throw. On a failed save, the creature loses their martial focus. This is an instantaneous effect.",
-  "Extra Social Talent": "Special You can select this feat multiple times, each time selecting a different social talent. you gain a social talent. if you do not have the dual identity class feature or another class feature which gives you a second identity, you cannot select social talents which require a second identity. if you do not have a second identity, you are always treated as though in your social identity for the purpose of social talents, although you cannot select the social grace social talent.",
-  "Fast Crawl": "You are skilled at moving while prone",
+  "Extra Combat Talent (Blood Fountain / Open Vein)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Blood Fountain (Duelist): Blood you spill tends to splatter. Creatures suffering from your bleed damage spill blood into any squares they occupy at the beginning of their turns, causing it to become slick and slippery. Moving into a square with slippery terrain requires a Reflex save to move at more than half speed for that \n- Open Vein (Duelist): As a special attack action, you may expend your martial focus to deal an additional 1d4 bleed damage to your target, + 1d4 for every 3 points of base attack bonus you possess. This stacks with other bleed damage granted by the Duelist sphere.",
+  "Extra Combat Talent (Bloodied Shark’s Frenzy / Traitorous Blade)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Bloodied Shark’s Frenzy (Duelist): You channel the shark, harnessing your bloodlust.  You gain a limited scent ability (which functions both inside and outside of water) that can only be used to detect creatures that are suffering bleed damage or are badly wounded (50% or fewer hit points).  Whenever you detect a creature using the s\n- Traitorous Blade (Duelist): Whenever you succeed at a disarm attempt against a creature, as long as you have at least one free hand you may immediately catch the disarmed weapon and make a single attack with it against any creature within reach as an immediate action. If your base attack bonus is +10 or higher, you may instead",
+  "Extra Combat Talent (Cut Free / Sever)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Cut Free (Duelist): Whenever you use an attack action to deal bleed damage to a creature, one creature that is grappled, pinned, impaled, or swallowed whole by the target may make an immediate check to escape (such as a combat maneuver or Escape Artist check) with a bonus equal to the amount of bleed damage the target \n- Sever (Duelist): When your natural dice roll for a disarm attempt falls within your weapon's natural critical threat range (for example, when you roll a natural 18, 19, or 20 while attempting to disarm a creature with a rapier), you can choose to expend your martial focus as an immediate action; the target must pass",
+  "Extra Combat Talent (Debilitating Injuries / Blooded Strike)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Debilitating Injuries (Duelist): Whenever you deal bleed damage to a creature, you may cause them to take a penalty on all weapon attack rolls equal to the amount of bonus bleed damage granted to you by blooded strike for as long as the bleed is in effect. Any healing or other ability that ends the bleed also ends this penalty.\n- Blooded Strike (Duelist): Whenever you use the attack action or an attack of opportunity to attack or disarm a creature, you deal an additional 1 point of bleed damage to the target on a successful attempt, +1 for every 3 points of base attack bonus you possess; this stacks with any other bleed damage you are capable of deal",
+  "Extra Combat Talent (Iai Slash / Ooze Ichor)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Iai Slash (Duelist): Whenever you deal bleed damage to a creature in the same round you drew the weapon used to deal that damage, you may expend any amount of attacks of opportunity as a free action to compare the same attack roll against the AC (or your maneuver check against their disarm CMD) of a different enemy with\n- Ooze Ichor (Duelist): You are able to deal bleed damage to behemoths, constructs, elementals, and undead, bypassing their normal immunity, though all bleed damage you deal to such creatures is reduced to half of what it would normally be, to a minimum of 1 point of bleed damage whenever you would successfully deal bleed ",
+  "Extra Combat Talent (Leg Cutter / Tandem Disarm)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Leg Cutter (Duelist): Whenever you deal bleed damage to a creature, you may slice a vulnerable point in their legs. The creature must succeed at a Fortitude saving throw or fall prone.\n- Tandem Disarm (Duelist): Whenever you would fail a disarm combat maneuver check against a creature that is being threatened by an ally, as an immediate action, your ally can attempt a disarm attempt against that foe. This does not provoke attacks of opportunity.  Associated Feat: Disarm Partner.",
+  "Extra Combat Talent (Perforating Wounds / Defensive Slice)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Perforating Wounds (Duelist): Whenever you deal bleed damage as part of an attack action to a creature who is already suffering bleed damage from your blooded strike, you deal an amount of bleed damage equal to 1 + 1 for every 3 points of base attack bonus you possess. This bleed damage stacks with other bleed damage granted by \n- Defensive Slice (Duelist): When a ranged attack is made against you or a creature within your reach (except for unusually massive ranged weapons and ranged attacks generated by spell effects), you may cut the weapon (or ammunition) out of the air, deflecting the attack so the target takes no damage. As an attack of opportunit",
+  "Extra Combat Talent (Whirlwind Draw / Draw Cut)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Whirlwind Draw (Duelist): Whenever you succeed at a disarm attempt, you may immediately sheathe your weapon as a free action.  In addition, you may threaten with a sheathed or carried weapon as long as you have enough free hands to wield it, drawing the weapon as part of any attack of opportunity a creature may provoke from \n- Draw Cut (Duelist): You may ready an attack action to attack a creature with a sheathed weapon, drawing the weapon as part of the triggered action. If the attack is successful, in addition to its normal effects you may perform a single disarm, sunder, or feint attempt against the target as an attack of opportunity.  Wi",
+  "Fearsome Barricade": "Your wrath is as potent a barrier as your blades",
+  "Flanking Foil": "Fighting multiple foes is easy for you",
   "Fortunate Manager": "Your good luck helps you and your business persevere even during the most troublesome times",
-  "Hustle Power": "You can hasten the manifesting time of some powers. Using this feat increases the power point cost of the power by 4. The powers total cost cannot exceed your manifester level. Manifesting a hustled power still provokes attacks of opportunity. Special This feat cannot be used on powers that cannot be quickened. to use this feat, you must expend your psionic focus. you may manifest a power with a manifesting time of one standard action as a move action instead. powers with manifesting times other than one standard action may not be affected by this feat. you can perform another action, even manifest another power, in the same round that you manifest a hustled power.",
-  "Improved Bull Rush": "You are skilled at pushing your foes around",
-  "Jackal Heritage": "A jackalwere crouches somewhere in your family tree",
-  "Martial Training I (Radiant Dawn)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
-  "Martial Training II (Radiant Dawn)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training III (Radiant Dawn)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training IV (Radiant Dawn)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training V (Radiant Dawn)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training VI (Radiant Dawn)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
+  "Great Fortitude": "You are resistant to poisons, diseases, and other maladies",
+  "Improved Initiative": "Your quick ref lexes allow you to react rapidly to danger",
+  "Improved Trip": "You are skilled at sending your opponents to the ground",
+  "Large Target": "The larger a creature is, the easier you find it to strike a vulnerable spot when attacking with a sling",
+  "Lunge": "You can strike foes that would normally be out of reach",
+  "Magnum Opus": "You seek to create a true masterpiece",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
-  "Necromantic Affinity": "Long exposure to necromantic energies has granted you a small measure of resistance against them",
-  "Pikemans Training": "Militaries across the land rely on lines of pikemen carrying both their long spears and a shield. You are familiar with this fighting style. you can wield a normally two-handed polearm or spear in one hand, provided you are wielding a light or heavy shield in your other hand. when wielding a weapon in this manner, you treat it in all ways as being a one-handed weapon, rather than a weapon of its normal handedness.",
-  "Plunge Anything": "You are a master at using buoyancy to attack with whatever you have on hand. Normal You take a -4 penalty on attack rolls made with an improvised weapon. you do not suffer any penalties for using an improvised plunging weapon. you receive a +1 circumstance bonus on attack rolls made with plunging splash weapons.",
-  "Punch Through": "You and your allies are adept at bypassing enemy defenses",
-  "Ready Response": "You can move yourself more quickly through sheer willpower. Normal A character that is allowed to act in a surprise round can take only a standard action or a move action, not both. at the beginning of a surprise round, if you would not normally take an action, you can expend your psionic focus to roll initiative and take a standard action or a move action. if you do move normally in a surprise round, you can expend your psionic focus to take a full-round of action, rather than only a standard or move action.",
-  "Shadow Strike": "You accurately strike even those you cannot clearly see",
+  "Night Dweller": "Your long time spent in darkness has made you accustomed to its terrors. you gain a +4 bonus on saving throws against fear, phantasm, darkness, shadow, and shadowmorph effects. the dc of intimidate checks made to demoralize you increases by 5.",
+  "Powerful Throw": "You can leverage your great strength to control the flight of your thrown weapons. Normal Power Attack cannot be used with thrown weapons, and Dexterity, not Strength, is used for ranged attack rolls. you may use your strength modifier in place of your dexterity modifier for your attack rolls when making a ranged attack with thrown weapons. you may also use the power attack feat instead of the deadly aim feat when attacking with thrown weapons.",
+  "Resist Kindred": "You know how to defend against those like yourself. you gain a +1 competence bonus to armor class and saving throws against creatures that share a type or subtype with you.",
+  "Second Chance": "Quick ref lexes turn missed strikes into second chances",
+  "Stone Read": "Even the faint movement and vibrations of stone can alert you to trouble",
+  "Surge of Success": "Your success drives your further actions",
+  "Team Pickpocketing": "You distract a mark with friendly conversation while your partner robs the victim blind",
+  "Totem Spirit": "You are mystically tied to your tribe's sacred totem",
+  "Trade Blows": "You can react and exchange a series of blows with enemies when they strike at you. Normal You can only ready a standard action, a move action, a swift action, or a free action. After taking a readied full attack, you can spend 5 stamina points to act immediately ahead of the character whose action triggered your readied action, even if you made attacks after the other character finished acting. as a full round action, you can ready a full attack. if your readied action interrupts another characters turn, then when it triggers, you can take the first attack of your full attack, and then the character whose turn you interrupted can continue to act. during that characters interrupted turn, each time that character takes a move or standard action or makes an attack, you can interrupt with the next attack in your full attack. if you still have attacks remaining from your full attack after the other character finishes acting, you can complete your full attack, but if you do so then your initiative result changes so that you act immediately after the character whose action triggered your readied action, rather than immediately ahead of that character.",
   "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
-  "Wild Talent": "Your mind wakes to a previously unrealized talent for psionics. your latent power of psionics flares to life, conferring upon you the designation of a psionic character. as a psionic character, you gain a reserve of 2 power points and can take psionic feats, metapsionic feats, and psionic item creation feats. you do not, however, gain the ability to manifest powers simply by virtue of having this feat."
+  "True Love": "You found love, only to have it denied by the cruelty of fate",
+  "Truth-Seeker": "A tantalizing secret from the past calls to you, and you intend to discover it",
+  "Wingclipper": "Your attacks can prevent winged opponents from flying"
  },
  "inherents": {
   "cha": 10,
@@ -628,129 +699,115 @@
   "wis": 0
  },
  "initiation_stat": "cha",
- "initiator_level": 7,
+ "initiator_level": 0,
  "int": 13,
  "item_changes_dict": {
-  "Aquatic Cummerbund": {
+  "Assisting Gloves": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The wearer of these simple gloves can speak a command word create a glowing disembodied hand. As a swift action, the wearer can have the hand assist him with a task as if using the aid another action. The hand remains until it has attempted one action or until 1 minute passes, whichever comes first, at which time the gloves become nonmagical."
+   ]
+  },
+  "Bonebreaker Bracers": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "skill.swm",
-     "text": "The cummerbund grants its wearer a +[[4]] competence bonus on swim checks, and allows her to take 10 on such checks even if distracted or endangered."
+     "target": "allSavingThrows",
+     "text": "Once per day, as part of a melee attack, the wearer can activate the bracers to inflict a horrific injury on an opponent. If the attack hits, the target must make a dc [[14]] will save. If the save fails, the wand reduces the target's strength, dexterity, or constitution (wearer's choice) by 6. This penalty cannot reduce the target's ability score below 1. The injury heals over time, reducing the penalty by 1 for each day that passes since the time of the injury, and is immediately removed by heal , regenerate , restoration , or any magic that can break a curse."
     }
    ]
   },
-  "Armbands of the Brawler": {
-   "changes": [
-    {
-     "formula": "1",
-     "operator": "add",
-     "priority": 0,
-     "target": "cmb",
-     "type": "competence"
-    }
-   ],
-   "contextNotes": []
-  },
-  "Demonspike Pauldrons": {
+  "Decoy Ring": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "attack",
-     "text": "Demonspike pauldrons act as +[[2]] armor spikes and also deal [[1d2]] bleed damage on a successful grapple attack or melee attack made with the pauldrons. If these pauldrons are worn with normal armor spikes, increase the damage done by the armor spikes to [[1d6]] (small) or [[1d8]] (medium), and use the greater of the two enhancement bonuses to attack and damageeither from the armor spikes (if any) or the demonspike pauldrons"
+     "target": "ac",
+     "text": "Whenever the wearer of this ring takes the withdraw action or becomes helpless (including falling unconscious), it instantly makes her invisible for [[3]] rounds and creates four illusory duplicates that either run off in opposite directions or perform other plausible actions that could draw enemy attention away from her. The duplicates last for [[3]] rounds before disappearing, but they instantly pop out of existence if struck by an attack (ac 10) and can be disbelieved (will dc [[19]])."
     }
    ]
   },
-  "Gloves of Improvised Might +1": {
+  "Glorious Tabard, Lesser": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "ac",
+     "text": "Once per day, the wearer of a lesser glorious tabard can activate the tabard to gain a +[[2]] sacred bonus to her ac and on saving throws for [[10]] minutes. In addition, whenever a greater glorious tabard is activated, all longswords within [[20]] feet shed light as per a torch and ignore the dr of evil creatures (except dr/epic) for [[3]] rounds. When a greater glorious tabard is used as a divine focus to cast a spell, the wearer does not need any material components that cost more than 5."
+    }
+   ]
+  },
+  "Headband of Counterspelling": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "skill.spl",
+     "text": "This metal headband grants a +[[5]] insight bonus on spellcraft checks made to identify a spell as it is being cast. Furthermore, once per day the wearer can attempt to counter a spell by casting the appropriate spell as an immediate action instead of doing so with a readied action."
+    }
+   ]
+  },
+  "Mantle of the Faithful Vessel": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "When the wearer channels energy, any creatures healed by the energy gain the benefits of bless for 1 minute, and any creatures harmed by the energy are subjected to bane (will dc 11 negates) for 1 minute."
+   ]
+  },
+  "Marker's Monocle": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Three times per day as a standard action, the wearer can attempt an appraise check against a creature within 60 feet (dc = 10 + target's hit dice + target's wisdom bonus). With a successful check, the wearer knows the amount of currency the creature is carrying, as well as the number of valuable objects (with a price greater than 20) the target carries (though the wearer doesn't know which items qualify, or the exact value of the objects)."
+   ]
+  },
+  "Mothman Memento": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "As a full-round action while wearing a mothman memento , a mothman can simultaneously kill itself and inject its soul into the item. Any humanoid or monstrous humanoid that wears the memento gains the ability to cast modify memory as a spell-like ability three times per day (caster level 12th). If a creature goes to sleep or falls unconscious while wearing a mothman memento , the wearer must succeed at a dc [[19]] will save or be affected as though by a nightmare spell (no modifiers due to knowledge or physical connection; Caster level 12th)."
+    }
+   ]
+  },
+  "Plague Rat Belt": {
    "changes": [
     {
-     "formula": "1",
+     "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "damage",
+     "target": "con",
      "type": "enh"
     }
    ],
    "contextNotes": [
     {
-     "target": "attack",
-     "text": "Alternatively, the gloves can grant melee weapon special abilities, so long as they can be applied to melee or thrown weapons (see pages 136 137 of pathfinder rpg ultimate equipment for a list of abilities). Gloves of improvised might cannot have a modified bonus (enhancement bonus plus special ability bonus equivalents) higher than +[[5]]. The wearer still takes a 4 nonproficiency penalty on attack rolls with improvised weapons, as normal, unless he has the catch off-guard feat or a similar ability."
+     "target": "allSavingThrows",
+     "text": "Treat this as a temporary ability bonus for the first [[24]] hours the belt is worn. Also, as an immediate action three times per day, the wearer can call upon the belt to reroll a saving throw made to resist a disease or poison."
     }
    ]
   },
-  "Greater Hat of Disguise": {
+  "Ring of the Godless +1": {
    "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "It functions as an alter self spell (as opposed to disguise self)."
-   ]
-  },
-  "Habit of the Winter Explorer": {
-   "changes": [
-    {
-     "formula": "4",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.ste",
-     "type": "competence"
-    }
-   ],
    "contextNotes": [
     {
      "target": "allSavingThrows",
-     "text": "The habit of the winter explorer provides a constant endure elements effect in cold weather (it has no effect in warm weather), and the wearer gains a +[[2]] bonus on saving throws against magic cold effects and spells with the cold descriptor. The wearer becomes immune to snow blindness and gains the ability to see through natural or magical fog, sleet, snow, and other similar weather conditions with a range of [[60]] feet. In addition, once per day in cold weather, the wearer may turn invisible for [[3]] rounds as the vanish spell (pathfinder rpg advanced player's guide 253)."
+     "text": "+[[1]] luck bonus on saving throws against divine spells (and divine spell-like/supernatural class abilities); spell resistance (if any) +[[1]] against the same; detect magic (divine only) at will; [[1]]/day swift-action arcane sight (divine only) until end of turn."
     }
    ]
   },
-  "Imperious Headband": {
+  "Shawl of Life-Keeping": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Once per day, the wearer can speak a command word to transfer some of her life energy into the shawl (up to 10 hit points). If she is wearing the shawl and is reduced to 1 hit points or below, the shawl immediately heals her an amount equal to the number of hit points stored in the shawl. The life energy stored in the shawl lasts for 24 hours or until it heals the wearer, whichever comes first."
+   ]
+  },
+  "Winged Boots": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "ac",
-     "text": "An imperious headband grants its wearer a +[[4]] deflection bonus to his ac against any attack made by a hireling, a slave, a servant, or any other sentient creature in his employ."
-    },
-    {
-     "target": "allSavingThrows",
-     "text": "In addition, such creatures must succeed at a dc [[13]] will save or treat their master as if he were affected by a sanctuary spell. If such creatures are subject to magical compulsion to attack the wearer, they must roll all attack rolls and checks to overcome spell resistance against the wearer twice and take the lower result."
+     "target": "skill.fly",
+     "text": "On command, they sprout wings at the heel and let the wearer fly, without having to maintain concentration, as if affected by a fly spell (including a +[[4]] bonus on fly skill checks). The wearer can fly three times per day for up to [[5]] minutes per flight."
     }
-   ]
-  },
-  "Iron Road": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "The iron road is a melancholic talisman (pathfinder campaign setting: princes of darkness, book of the damned, volume 1 40), a potent magic item that contains a bound hellmouth devil (a portal to hell crafted from a devil). Once per day the wearer can activate the talisman to summon a hellmouth, which takes the form of jyangzipao, an eyeless, amphisbaenic underworld dragon with corroded iron scales. Each of jyangzipao's two mouths forms a 10-foot portal to hell;"
-   ]
-  },
-  "Lenses of Detection": {
-   "changes": [
-    {
-     "formula": "5",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.per",
-     "type": "competence"
-    }
-   ],
-   "contextNotes": [
-    {
-     "target": "skill.sur",
-     "text": "It also aids in tracking, adding a +[[5]] competence bonus on survival checks when tracking."
-    }
-   ]
-  },
-  "Shadowbond Tunic": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement."
-   ]
-  },
-  "Slippers of Scampering": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "Slippers of scampering function in almost every way like slippers of spider climbing , except the slippers can be used for 10 rounds per day, split up as the wearer chooses (minimum 1 round per use)."
    ]
   }
  },
@@ -795,7 +852,7 @@
    "hardness": 20,
    "hardness_lines": [
     [
-     "Two-Handed Hafted",
+     "Projectile",
      5
     ],
     [
@@ -807,11 +864,11 @@
      10
     ]
    ],
-   "hp": 70,
+   "hp": 65,
    "hp_lines": [
     [
-     "Two-Handed Hafted",
-     10
+     "Projectile",
+     5
     ],
     [
      "Wood",
@@ -832,12 +889,16 @@
  "land_speed": 30,
  "language_text": [
   "Common",
+  "Giant",
+  "Auran",
   "Sphinx",
   "Infernal",
   "Goblin",
   "Halfling",
   "Ignan",
-  "Protean"
+  "Grippli",
+  "Gnoll",
+  "Elven"
  ],
  "level": 15,
  "level_up_stats": {
@@ -916,210 +977,32 @@
  },
  "magic_talent_items": [],
  "main_stat": "str",
- "maneuvers_choose_from": [
-  [
-   "Staunching Strike",
-   "Dismiss"
-  ],
-  [
-   "Curate's Strike",
-   "Healer's Bane"
-  ],
-  [
-   "Lifeburst Strike",
-   "Disrupt Essence"
-  ],
-  [
-   "Decree of Silence"
-  ],
-  [
-   "Divide and Conquer"
-  ],
-  [
-   "King's Castle"
-  ]
- ],
- "maneuvers_desc_dict": {
-  "Armaments of the Empire": {
-   "action": "1 swift action",
-   "description": "A thin layer of akasha ows forth from you and covers your and your allies weapons. While you maintain this stance, you empower a number of weapons including natural weapons within close range 25 feet + 5 feet per 2 initiator levels up to your initiation modifier. Each empowered weapon gains the benefit of a weapon special ability with a market price of +1 bonus. This ability must be chosen from the list of weapon special abilities you could normally place on a mind blade see the enhanced mind blade class feature in Chapter 3 of Ultimate Psionics or in the Reference Materials section at the end of this book. At initiator 10th and every five levels thereafter, the market price of the weapon special ability you can grant a weapon increases to +2 bonus, then +3 bonus, and so on. A weapon can only gain a single ability through this stance, though you need not grant the same ability to each aected weapon. A weapon retains its new ability for as long as it remains within close range. You choose which weapons are empowered when you enter this stance, and you can change which weapons within range are empowered as a swift action or as part of reallocating essence.",
-   "discipline": "Radiant Dawn",
-   "duration": "Stance",
-   "level": 3,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Battle Against the Sun": {
-   "action": "1 swift action",
-   "description": "To challenge you is to challenge the sun itself: An exercise in futility. While you maintain this stance, you shed bright light, as if by a daylight spell, out to close range 25 feet + 5 feet per 2 levels. Once per round, as a free action that can be taken at any time including when it is not your turn, you may create a line with a length of 20 feet that originates anywhere within this light. Unlike normal line attacks, this line attack does not need to fire away from you; it may travel in any direction so long as the origin point is within your daylight range. Enemies within the area take damage equal to your initiator level. A successful Reflex save DC 16 + initiation modifier halves this damage. Allies caught within the line are instead healed for a number of hit points equal to your initiator level.",
-   "discipline": "Radiant Dawn",
-   "duration": "Stance",
-   "level": 6,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Curate's Strike": {
-   "action": "1 standard action",
-   "description": "This strike was created by a kobold leader to fight both controlling magics and vicious wounds. Make an attack. If it hits, it deals weapon damage as normal, and you can heal yourself and allies within close range 25 feet + 5 feet per 2 initiator levels for a total number of hit points equal to twice your initiation modifier, divided as you choose between you and your allies. Alternatively, you may choose to grant a single ally within close range a saving throw against an ongoing effect on them that offers multiple saving throws over time to negate, or has its duration measured in rounds at the effects original DC, at the effects original DC. If it succeeds, the effect ends. This does not progress poison, diseases, or similar effects on a failed saving throw.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 2,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Decree of Silence": {
-   "action": "1 immediate action",
-   "description": "Your presence demands silence. Only those who you allow to speak may do so. You may initiate this counter in response to a creature within close range 25 feet + 5 feet per 2 initiator levels manifesting a power, casting a spell, or using a spell-like or psi-like ability. Roll damage as if youd made a successful attack with a weapon youre wielding; you dont deal this damage, but the target of this counter must succeed at a concentration check DC 10 + damage that would be dealt by this attack + the level of the spell being cast or power being manifested or lose the power, psi-like ability, spell, or spell-like ability as if it had been disrupted.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 4,
-   "range": "Close 25 ft. + 5 ft./2 levels",
-   "type": "counter"
-  },
-  "Dismiss": {
-   "action": "1 standard action",
-   "description": "This attack softly removes an enemy from your presence. Make an attack. If it hits, you deal damage as normal, and you can make a trip attempt against the target. If your trip attempt succeeds, the target is also pushed away as if you had successfully bull rushed them, using the same result as your trip attempt. You may not move with the target with this bull rush. Neither the trip attempt nor the targets movement during the bull rush provoke attacks of opportunity. When determining your combat maneuver bonus for this strike, you may use your initiator level in place of your base attack bonus, and may choose to use your Dexterity or initiation modifer in place of your Strength modifer.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 1,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Disrupt Essence": {
-   "action": "1 standard action",
-   "description": "A powerful blow that disrupts ones essence, inhibiting the use of abilities. Make an attack. If it hits, the target must make a Will save DC 10 + your initiation level + your initiation modifier or have a single Extraordinary Ex or supernatural Su ability that requires an action to activate, special sense, or special movement type of your choice disabled for rounds equal to your initiation modifier. You must be aware of the ability in order to disable it Such as a successful knowledge check, or having seen it in action.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous; see text",
-   "level": 3,
-   "range": "Melee or ranged attack.",
-   "type": "strike"
-  },
-  "Divide and Conquer": {
-   "action": "1 standard action",
-   "description": "This strike pulls essence from the target, creating an effigy of the creature. When the essence returns to its creature, it brings its wounds with it. Make an attack. If it hits, it deals an additional 3d6 points of damage, and the target must make a Will save DC 15 + initiation modifier or have its essence drawn into one effigy until the end of your next turn. This translucent effigy appears within close range 25 feet plus 5 feet per 2 levels of you. The effigy is the size of the target of this maneuver, but otherwise does not block movement or occupy spaces, and may be targeted by attacks, spells, or other abilities. Any attack, spell, or other ability used against the effigy or including it in its aected area is redirected against the target of this maneuver as if they were the original target regardless of range, and the target may defend themselves normally against these attacks.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous; see text",
-   "level": 5,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Healer's Bane": {
-   "action": "1 immediate action",
-   "description": "Made to combat other practitioners of the Radiant Dawn discipline, this maneuver hijacks healing for ones own purpose. You may initiate this counter in response to a target within range healing hit point damage. The target must make a will save DC 12 + initiation modifier or have their healing stolen. Instead of the target and any other creatures aected by that instance of the eect being healed, you draw the total amount of healing done into a pool, and may redistribute this pool of healing to allies within close range 25 feet + 5 feet per 2 initiator levels, divided as you choose between you and your allies. Targets that would have been healed by the healing then take damage equal to half of the healing stolen.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 2,
-   "range": "Close 25 ft. + 5 ft./2 levels",
-   "type": "counter"
-  },
-  "King's Castle": {
-   "action": "1 immediate action",
-   "description": "Your faithful respond to your call for help. You may initiate this counter in response to being attacked. One willing ally other than you teleports to a space adjacent to you and gains temporary hit points equal to your initiator level, as well as DR/ equal to your initiation modifier, both of which last for 1 round. Resolve the attack against the teleported ally instead of yourself. After the attack is resolved, the ally teleported may make a single melee or ranged attack at their highest base attack bonus against the creature that attacked you. This attack does not provoke attacks of opportunity.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 6,
-   "range": "Close 25 ft. + 5 ft./2 levels",
-   "type": "counter"
-  },
-  "Lifeburst Strike": {
-   "action": "1 standard action",
-   "description": "You strike out with a simple blow with an uncanny power to heal and harm. Make an attack. If it hits, it deals weapon damage as normal plus an additional 1d6 points of damage, and you can heal yourself and allies within close range 25 feet + 5 feet per 2 initiator levels for a total number of hit points equal to three times your initiation modifier, divided as you choose between you and your allies. Alternatively, you may choose to grant a single ally within close range a saving throw against an ongoing eect on them that oers a saving throw to negate, at the eects original DC. If it succeeds, the eect ends. This does not progress poison, diseases, or similar eects on a failed saving throw.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 3,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Stance of the Sunlight Shield": {
-   "action": "1 swift action",
-   "description": "This stance sits halfway between martial form and magic prowess, conjuring shields of light to defend yourself and others. While you maintain this stance, you may create sunlight shields. Creating a single sunlight shield is done as free action that can be done once per round, and is done automatically when you enter this stance. A sunlight shield can be created anywhere within close range 25 feet plus 5 feet per 2 levels of you to include in the air, where they oat until destroyed, dismissed, or removed. Treat a sunlight shield as a 10ft by 10ft by 1 inch thick wall of force, but with hardness equal to your initiator level plus your initiation modifier, and 1 hit point. They may be made smaller at the initiators discretion. You may have a number of sunlight shields equal to your initiation modifier, and these shields last indefinitely, or until they are no longer within close range of you, you dismiss them as a free action, or you leave this stance. These sunlight shields can be made at any angle, and are treated as normal terrain when stepped on. You may command these shields to y an amount of feet equal to your movement speed as a move action. You may also create a sunlight shield as an immediate action, but doing so is dangerous as the hasty construction leaves your essence tied to it. Until the start of your next turn, any damage that the shield takes before hardness is taken into account, or any spell that would fail because of the shields sudden appearance between its caster and its target is also inicted on you, regardless of distance. Creatures can attack other creatures on the other side of these shields, dealing damage to the shield first. If an attack would break the shield, the remainder of the damage is dealt to the creature if the original attack would have hit. When you enter this stance, you may designate any number of allies. These allies attacks and abilities are not impeded by your sunlight shields.",
-   "discipline": "Radiant Dawn",
-   "duration": "Stance",
-   "level": 5,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Staunching Strike": {
-   "action": "1 standard action",
-   "description": "To help your allies and harm your enemies is the most basic tenet of the Radiant Dawn discipline. Make an attack. If it hits, it deals weapon damage as normal, and you can heal yourself and allies within close range 25 feet + 5 feet per 2 initiator levels for a total number of hit points equal to your initiation modifier, divided as you choose between you and your allies.",
-   "discipline": "Radiant Dawn",
-   "duration": "Instantaneous",
-   "level": 1,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "The Caged Sun": {
-   "action": "1 swift action",
-   "description": "If you have 50% or fewer hit points, entering this stance can be done as a free action instead of a swift. While you maintain this stance, you cannot heal creatures other than yourself, but any healing you receive is increased by 50%. If you would be healed for more than your maximum amount of hit points, you instead gain an amount of temporary hit points equal to the excess healing. These temporary hit points stack with other temporary hit points granted by you, up to a maximum of your maximum hit points, and last for one minute, until initiative is rolled, or you abandon this stance.",
-   "discipline": "Radiant Dawn",
-   "duration": "Stance",
-   "level": 1,
-   "range": "Personal",
-   "type": "stance"
-  }
- },
- "maneuvers_known_list": [
-  2,
-  2,
-  2,
-  1,
-  1,
-  1
- ],
- "maneuvers_readied_list": [
-  0,
-  1,
-  2,
-  1,
-  1,
-  1
- ],
- "maneuvers_readied_names": [
-  [],
-  [
-   "Healer's Bane"
-  ],
-  [
-   "Lifeburst Strike",
-   "Disrupt Essence"
-  ],
-  [
-   "Decree of Silence"
-  ],
-  [
-   "Divide and Conquer"
-  ],
-  [
-   "King's Castle"
-  ]
- ],
+ "maneuvers_choose_from": [],
+ "maneuvers_desc_dict": {},
+ "maneuvers_known_list": [],
+ "maneuvers_readied_list": [],
+ "maneuvers_readied_names": [],
  "manifesters": [],
  "mannerisms": [
   "Combs mustache",
   "Bites lower lip"
  ],
- "martial_disciplines": [
-  "Radiant Dawn"
- ],
+ "martial_disciplines": [],
  "mini_alignment": "lg",
  "mod_char_sheet_var": false,
- "mt_feats": [
-  "Martial Training I (Radiant Dawn)",
-  "Martial Training III (Radiant Dawn)",
-  "Martial Training V (Radiant Dawn)"
- ],
+ "mt_feats": [],
  "mythic": null,
- "normal_feat_amount": 7,
+ "normal_feat_amount": 5,
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "dead mother, loving father, raised in a middle income household",
+ "parents": "loving mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Reverent",
   "Analytical",
   "Doubtful"
  ],
- "platnium": 47.0,
+ "platnium": 322.0,
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
@@ -1134,41 +1017,20 @@
    ],
    "contextNotes": [
     {
+     "target": "damage",
+     "text": "+2d6 damage on a charge"
+    },
+    {
      "target": "allSavingThrows",
      "text": "+2 morale vs fear from your banner"
     }
    ],
-   "description": "<p><em>Profession (Legend of the Uncharted) - rank 15/15. Associate skills (ranks 1/4/7/10): Profession, Sleight of Hand, Perception, Appraise.</em></p><hr><p><strong>Martial Flexibility (Ex)</strong></p><p>You adapt mid-fight like a brawler. As a swift action you gain the benefit of one combat feat for 1 minute (or two feats as a move action). You can use this a number of times per day equal to 3 + half your level, and the chosen feats can satisfy each other's prerequisites.</p><hr><p><strong>Banner of the Vanguard (Ex)</strong></p><p>Your standard rallies those who follow you. Allies within 60 feet who can see your banner gain a +2 morale bonus on saving throws against fear and a +1 morale bonus on attack rolls made while charging; you yourself gain the same benefit.</p><hr><p><strong>Armor Training (Ex)</strong></p><p>You wear armor like a second skin. Reduce your armor check penalty by 2 (minimum 0) and increase your armor's maximum Dexterity bonus by 2. The campaign treats your armor training as eight levels higher, and you move at full speed in medium armor.</p>",
+   "description": "<p><em>Profession (Legend of the Uncharted) - rank 15/15. Associate skills (ranks 1/4/7/10): Sense Motive, Use Magic Device, Diplomacy, Appraise, Knowledge (local).</em></p><hr><p><strong>Unstoppable Onslaught (Ex)</strong></p><p>You crash through the line like a war engine. When you charge you ignore difficult terrain and the first creature in your path, and your charge attack deals an extra 2d6 damage and gains a +4 bonus to its combat maneuver check to overrun or bull rush.</p><hr><p><strong>Banner of the Vanguard (Ex)</strong></p><p>Your standard rallies those who follow you. Allies within 60 feet who can see your banner gain a +2 morale bonus on saving throws against fear and a +1 morale bonus on attack rolls made while charging; you yourself gain the same benefit.</p><hr><p><strong>Armor Training (Ex)</strong></p><p>You wear armor like a second skin. Reduce your armor check penalty by 2 (minimum 0) and increase your armor's maximum Dexterity bonus by 2. The campaign treats your armor training as eight levels higher, and you move at full speed in medium armor.</p>",
    "name": "Profession Rank 5: (Legend of the Uncharted)",
-   "uses": {
-    "maxFormula": "3 + floor(@attributes.hd.total / 2)",
-    "per": "day",
-    "value": null
-   }
+   "uses": null
   },
   {
    "changes": [
-    {
-     "formula": "3",
-     "operator": "add",
-     "priority": 0,
-     "target": "attack",
-     "type": "untyped"
-    },
-    {
-     "formula": "3",
-     "operator": "add",
-     "priority": 0,
-     "target": "damage",
-     "type": "untyped"
-    },
-    {
-     "formula": "3",
-     "operator": "add",
-     "priority": 0,
-     "target": "ac",
-     "type": "dodge"
-    },
     {
      "formula": "4",
      "operator": "add",
@@ -1189,27 +1051,55 @@
      "priority": 0,
      "target": "ac",
      "type": "dodge"
-    }
-   ],
-   "contextNotes": [
+    },
     {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
      "target": "damage",
-     "text": "+2d6 damage on a charge"
+     "type": "untyped"
+    },
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "ac",
+     "type": "dodge"
     }
    ],
-   "description": "<p><em>Profession (Legend of the Uncharted) - rank 15/15.</em></p><hr><p><strong>Warlord's Mastery (Ex)</strong></p><p>You are a living legend of the battlefield whose every blow finds its mark. You gain an additional attack at your full base attack bonus on any full attack, a +3 untyped bonus on all attack and damage rolls, and a +3 dodge bonus to AC. Allies within 30 feet gain a +2 morale bonus on attack rolls so long as you fight.</p><hr><p><strong>Peerless Warrior (Ex)</strong></p><p>You fight as a legend of the battlefield. You gain a +4 bonus on attack and damage rolls and a +2 dodge bonus to AC. Once per round when you confirm a critical hit, the target must succeed at a Fortitude save (DC 10 + half your level + your Strength modifier) or be staggered for 1 round. You treat every weapon you wield as though it had a +2 enhancement bonus.</p><hr><p><strong>Martial Training (initiator)</strong></p><p>A master-at-arms taught you the secrets of a martial discipline. You become an initiator: you learn three maneuvers and one stance from a single Path of War discipline, with an initiator level equal to half your character level. You ready and recover these maneuvers as a martial adept.</p><hr><p><strong>Unstoppable Onslaught (Ex)</strong></p><p>You crash through the line like a war engine. When you charge you ignore difficult terrain and the first creature in your path, and your charge attack deals an extra 2d6 damage and gains a +4 bonus to its combat maneuver check to overrun or bull rush.</p>",
+   "contextNotes": [],
+   "description": "<p><em>Profession (Legend of the Uncharted) - rank 15/15.</em></p><hr><p><strong>Peerless Warrior (Ex)</strong></p><p>You fight as a legend of the battlefield. You gain a +4 bonus on attack and damage rolls and a +2 dodge bonus to AC. Once per round when you confirm a critical hit, the target must succeed at a Fortitude save (DC 10 + half your level + your Strength modifier) or be staggered for 1 round. You treat every weapon you wield as though it had a +2 enhancement bonus.</p><hr><p><strong>Warlord's Mastery (Ex)</strong></p><p>You are a living legend of the battlefield whose every blow finds its mark. You gain an additional attack at your full base attack bonus on any full attack, a +3 untyped bonus on all attack and damage rolls, and a +3 dodge bonus to AC. Allies within 30 feet gain a +2 morale bonus on attack rolls so long as you fight.</p><hr><p><strong>Martial Training (initiator)</strong></p><p>A master-at-arms taught you the secrets of a martial discipline. You become an initiator: you learn three maneuvers and one stance from a single Path of War discipline, with an initiator level equal to half your character level. You ready and recover these maneuvers as a martial adept.</p><hr><p><strong>Martial Flexibility (Ex)</strong></p><p>You adapt mid-fight like a brawler. As a swift action you gain the benefit of one combat feat for 1 minute (or two feats as a move action). You can use this a number of times per day equal to 3 + half your level, and the chosen feats can satisfy each other's prerequisites.</p>",
    "name": "Profession Rank 15: (Legend of the Uncharted)",
-   "uses": null
+   "uses": {
+    "maxFormula": "3 + floor(@attributes.hd.total / 2)",
+    "per": "day",
+    "value": null
+   }
   },
   {
-   "changes": [],
+   "changes": [
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.hea",
+     "type": "competence"
+    }
+   ],
    "contextNotes": [
     {
      "target": "fort",
      "text": "+2 vs disease, poison, and nausea"
     }
    ],
-   "description": "<p><em>Profession (Dentist) - rank 10/10. Associate skills (ranks 1/4/7/10): Sense Motive, Appraise, Craft, Handle Animal.</em></p><hr><p><strong>Disease Ward (Ex)</strong></p><p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p><hr><p><strong>Battlefield Surgeon (Ex)</strong></p><p>You work fast under fire. You can treat deadly wounds or stabilize a dying creature as a standard action rather than a full round, and on a successful Heal check a creature you stabilize regains 1 hit point.</p>",
+   "description": "<p><em>Profession (Dentist) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Craft, Sleight of Hand, Sense Motive.</em></p><hr><p><strong>Steady Hands (Ex)</strong></p><p>Years of delicate work have given you unflinching control. You gain a +3 competence bonus on Heal checks, and you never take a penalty on Heal checks for working in poor conditions or under duress.</p><hr><p><strong>Disease Ward (Ex)</strong></p><p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p>",
    "name": "Profession Rank 5: (Dentist)",
    "uses": null
   },
@@ -1243,7 +1133,7 @@
      "text": "+2 to attack on a whirlwind sweep of all foes in reach"
     }
    ],
-   "description": "<p><em>Profession (Master-at-Arms) - rank 5/10. Associate skills (ranks 1/4/7/10): Perception, Sleight of Hand.</em></p><hr><p><strong>Weapon Training (Ex)</strong></p><p>Like a veteran fighter, you have mastered a whole group of weapons. You gain a +2 bonus on attack and damage rolls with weapons of your trained group; the campaign treats your effective training as eight levels higher than normal, so this bonus is already strong for your level.</p><hr><p><strong>Whirlwind Reach (Ex)</strong></p><p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p><hr><p><strong>Battle Hardened (Ex)</strong></p><p>Countless campaigns have toughened you against punishment. You gain damage reduction 2/&mdash; against weapon attacks and a +2 bonus to your CMD against all combat maneuvers.</p>",
+   "description": "<p><em>Profession (Master-at-Arms) - rank 5/10. Associate skills (ranks 1/4/7/10): Perception, Use Magic Device.</em></p><hr><p><strong>Whirlwind Reach (Ex)</strong></p><p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p><hr><p><strong>Weapon Training (Ex)</strong></p><p>Like a veteran fighter, you have mastered a whole group of weapons. You gain a +2 bonus on attack and damage rolls with weapons of your trained group; the campaign treats your effective training as eight levels higher than normal, so this bonus is already strong for your level.</p><hr><p><strong>Battle Hardened (Ex)</strong></p><p>Countless campaigns have toughened you against punishment. You gain damage reduction 2/&mdash; against weapon attacks and a +2 bonus to your CMD against all combat maneuvers.</p>",
    "name": "Profession Rank 5: (Master-at-Arms)",
    "uses": null
   },
@@ -1258,9 +1148,13 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Upholsterer) - rank 10/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Perception, Appraise, Profession.</em></p><hr><p><strong>Master Craftsman (Ex)</strong></p><p>You can use your Craft or Profession ranks in place of the caster-level prerequisite for item creation feats, and you craft masterwork goods in half the normal time and cost.</p><hr><p><strong>Sturdy Workbench (Ex)</strong></p><p>With a proper bench, vise, and your own tools, you work without error. You gain a +2 competence bonus on Craft checks, and whenever you fail a Craft check by less than 5 while at your workbench, you do not ruin the raw materials.</p>",
+   "description": "<p><em>Profession (Upholsterer) - rank 10/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Perception, Sense Motive, Use Magic Device.</em></p><hr><p><strong>Sturdy Workbench (Ex)</strong></p><p>With a proper bench, vise, and your own tools, you work without error. You gain a +2 competence bonus on Craft checks, and whenever you fail a Craft check by less than 5 while at your workbench, you do not ruin the raw materials.</p><hr><p><strong>Honest Materials (Ex)</strong></p><p>Objects you craft gain hardness equal to half your ranks in the relevant Craft skill (minimum +1) and +2 hit points per inch of thickness. Once per day you can spend 1 minute reinforcing a held object to grant it this same benefit for 24 hours.</p>",
    "name": "Profession Rank 5: (Upholsterer)",
-   "uses": null
+   "uses": {
+    "maxFormula": "1",
+    "per": "day",
+    "value": null
+   }
   }
  ],
  "profession_feat_desc": {
@@ -1281,44 +1175,16 @@
    "ability_theme": "martial",
    "ability_tier": "top",
    "associate_skills": [
-    "Profession",
-    "Sleight of Hand",
-    "Perception",
-    "Appraise"
+    "Sense Motive",
+    "Use Magic Device",
+    "Diplomacy",
+    "Appraise",
+    "Knowledge (local)"
    ],
    "buff_ranks": 15,
    "cap": 15,
    "name": "Legend of the Uncharted",
    "rank15_abilities": [
-    {
-     "changes": [
-      {
-       "formula": "3",
-       "operator": "add",
-       "priority": 0,
-       "target": "attack",
-       "type": "untyped"
-      },
-      {
-       "formula": "3",
-       "operator": "add",
-       "priority": 0,
-       "target": "damage",
-       "type": "untyped"
-      },
-      {
-       "formula": "3",
-       "operator": "add",
-       "priority": 0,
-       "target": "ac",
-       "type": "dodge"
-      }
-     ],
-     "contextNotes": [],
-     "desc": "<p>You are a living legend of the battlefield whose every blow finds its mark. You gain an additional attack at your full base attack bonus on any full attack, a +3 untyped bonus on all attack and damage rolls, and a +3 dodge bonus to AC. Allies within 30 feet gain a +2 morale bonus on attack rolls so long as you fight.</p>",
-     "name": "Warlord's Mastery (Ex)",
-     "uses": null
-    },
     {
      "changes": [
       {
@@ -1349,12 +1215,54 @@
      "uses": null
     },
     {
+     "changes": [
+      {
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "attack",
+       "type": "untyped"
+      },
+      {
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "damage",
+       "type": "untyped"
+      },
+      {
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "ac",
+       "type": "dodge"
+      }
+     ],
+     "contextNotes": [],
+     "desc": "<p>You are a living legend of the battlefield whose every blow finds its mark. You gain an additional attack at your full base attack bonus on any full attack, a +3 untyped bonus on all attack and damage rolls, and a +3 dodge bonus to AC. Allies within 30 feet gain a +2 morale bonus on attack rolls so long as you fight.</p>",
+     "name": "Warlord's Mastery (Ex)",
+     "uses": null
+    },
+    {
      "changes": [],
      "contextNotes": [],
      "desc": "<p>A master-at-arms taught you the secrets of a martial discipline. You become an initiator: you learn three maneuvers and one stance from a single Path of War discipline, with an initiator level equal to half your character level. You ready and recover these maneuvers as a martial adept.</p>",
      "name": "Martial Training (initiator)",
      "uses": null
     },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>You adapt mid-fight like a brawler. As a swift action you gain the benefit of one combat feat for 1 minute (or two feats as a move action). You can use this a number of times per day equal to 3 + half your level, and the chosen feats can satisfy each other's prerequisites.</p>",
+     "name": "Martial Flexibility (Ex)",
+     "uses": {
+      "maxFormula": "3 + floor(@attributes.hd.total / 2)",
+      "per": "day",
+      "value": null
+     }
+    }
+   ],
+   "rank5_abilities": [
     {
      "changes": [],
      "contextNotes": [
@@ -1366,19 +1274,6 @@
      "desc": "<p>You crash through the line like a war engine. When you charge you ignore difficult terrain and the first creature in your path, and your charge attack deals an extra 2d6 damage and gains a +4 bonus to its combat maneuver check to overrun or bull rush.</p>",
      "name": "Unstoppable Onslaught (Ex)",
      "uses": null
-    }
-   ],
-   "rank5_abilities": [
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You adapt mid-fight like a brawler. As a swift action you gain the benefit of one combat feat for 1 minute (or two feats as a move action). You can use this a number of times per day equal to 3 + half your level, and the chosen feats can satisfy each other's prerequisites.</p>",
-     "name": "Martial Flexibility (Ex)",
-     "uses": {
-      "maxFormula": "3 + floor(@attributes.hd.total / 2)",
-      "per": "day",
-      "value": null
-     }
     },
     {
      "changes": [],
@@ -1416,16 +1311,31 @@
    "ability_theme": "medical",
    "ability_tier": "average",
    "associate_skills": [
-    "Sense Motive",
     "Appraise",
     "Craft",
-    "Handle Animal"
+    "Sleight of Hand",
+    "Sense Motive"
    ],
    "buff_ranks": 10,
    "cap": 10,
    "name": "Dentist",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [
+      {
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.hea",
+       "type": "competence"
+      }
+     ],
+     "contextNotes": [],
+     "desc": "<p>Years of delicate work have given you unflinching control. You gain a +3 competence bonus on Heal checks, and you never take a penalty on Heal checks for working in poor conditions or under duress.</p>",
+     "name": "Steady Hands (Ex)",
+     "uses": null
+    },
     {
      "changes": [],
      "contextNotes": [
@@ -1436,13 +1346,6 @@
      ],
      "desc": "<p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p>",
      "name": "Disease Ward (Ex)",
-     "uses": null
-    },
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You work fast under fire. You can treat deadly wounds or stabilize a dying creature as a standard action rather than a full round, and on a successful Heal check a creature you stabilize regains 1 hit point.</p>",
-     "name": "Battlefield Surgeon (Ex)",
      "uses": null
     }
    ],
@@ -1455,13 +1358,25 @@
    "ability_tier": "high",
    "associate_skills": [
     "Perception",
-    "Sleight of Hand"
+    "Use Magic Device"
    ],
    "buff_ranks": 5,
    "cap": 10,
    "name": "Master-at-Arms",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [],
+     "contextNotes": [
+      {
+       "target": "attack",
+       "text": "+2 to attack on a whirlwind sweep of all foes in reach"
+      }
+     ],
+     "desc": "<p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p>",
+     "name": "Whirlwind Reach (Ex)",
+     "uses": null
+    },
     {
      "changes": [
       {
@@ -1482,18 +1397,6 @@
      "contextNotes": [],
      "desc": "<p>Like a veteran fighter, you have mastered a whole group of weapons. You gain a +2 bonus on attack and damage rolls with weapons of your trained group; the campaign treats your effective training as eight levels higher than normal, so this bonus is already strong for your level.</p>",
      "name": "Weapon Training (Ex)",
-     "uses": null
-    },
-    {
-     "changes": [],
-     "contextNotes": [
-      {
-       "target": "attack",
-       "text": "+2 to attack on a whirlwind sweep of all foes in reach"
-      }
-     ],
-     "desc": "<p>You sweep your weapon in a controlled arc that few can slip past. As a standard action you can make a single melee attack against every foe within reach, and you gain a +2 untyped bonus on those attack rolls.</p>",
-     "name": "Whirlwind Reach (Ex)",
      "uses": null
     },
     {
@@ -1522,21 +1425,14 @@
    "associate_skills": [
     "Knowledge (local)",
     "Perception",
-    "Appraise",
-    "Profession"
+    "Sense Motive",
+    "Use Magic Device"
    ],
    "buff_ranks": 10,
    "cap": 10,
    "name": "Upholsterer",
    "rank15_abilities": [],
    "rank5_abilities": [
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You can use your Craft or Profession ranks in place of the caster-level prerequisite for item creation feats, and you craft masterwork goods in half the normal time and cost.</p>",
-     "name": "Master Craftsman (Ex)",
-     "uses": null
-    },
     {
      "changes": [
       {
@@ -1551,6 +1447,17 @@
      "desc": "<p>With a proper bench, vise, and your own tools, you work without error. You gain a +2 competence bonus on Craft checks, and whenever you fail a Craft check by less than 5 while at your workbench, you do not ruin the raw materials.</p>",
      "name": "Sturdy Workbench (Ex)",
      "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>Objects you craft gain hardness equal to half your ranks in the relevant Craft skill (minimum +1) and +2 hit points per inch of thickness. Once per day you can spend 1 minute reinforcing a held object to grant it this same benefit for 24 hours.</p>",
+     "name": "Honest Materials (Ex)",
+     "uses": {
+      "maxFormula": "1",
+      "per": "day",
+      "value": null
+     }
     }
    ],
    "ranks": 10,
@@ -1580,47 +1487,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "River Rat",
-  "Ruin Raider",
-  "Deft Dodger",
-  "Bloody-Minded",
-  "Vindictive Strike",
-  "Osirionologist",
-  "Lastwall Cavalry Rider",
-  "Sword Scion"
+  "Larger Than Life",
+  "Privileged Slave",
+  "Trap Finder",
+  "Precise Treatment",
+  "Black Sheep",
+  "Issian",
+  "Scholar of the Great Beyond",
+  "Militia Veteran"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus to damage dealt with a dagger and a +1 trait bonus to Swim checks. Swim is always a class skill for you.",
-   "name": "River Rat"
+   "description": "When you use the Intimidate skill on a creature while wielding a firearm, you are considered one size category larger than your actual size.",
+   "name": "Larger Than Life"
   },
   {
-   "description": "You gain a +1 trait bonus on Appraise checks. Additionally, you gain a +4 bonus on Perception checks made to distinguish statue-like creatures (like caryatid columns and gargoyles) from actual sculptures.",
-   "name": "Ruin Raider"
+   "description": "You gain a +1 trait bonus on Bluff checks, and Bluff becomes a class skill for you.",
+   "name": "Privileged Slave"
   },
   {
-   "description": "You gain a +1 trait bonus on Reflex saving throws.",
-   "name": "Deft Dodger"
+   "description": "You gain a +1 trait bonus on Disable Device checks, and that skill is always a class skill for you. In addition, you can use Disable Device to disarm magic traps, like a rogue.",
+   "name": "Trap Finder"
   },
   {
-   "description": "You gain a +1 trait bonus on initiative and Intimidate checks.",
-   "name": "Bloody-Minded"
+   "description": "You gain a +1 trait bonus on all Heal checks, and you may use your Intelligence modifier when making Heal checks instead of your Wisdom modifier.",
+   "name": "Precise Treatment"
   },
   {
-   "description": "Once per day during a combat encounter, you can choose to gain a +1 trait bonus on a single attack roll against the creature that last hit you.",
-   "name": "Vindictive Strike"
+   "description": "You gain a +1 trait bonus on Knowledge (local) checks, and Knowledge (local) is always a class skill for you. In addition, you can choose any one notorious citizen from below as an ally; depending on the person you pick, you’ll get different benefits:",
+   "name": "Black Sheep"
   },
   {
-   "description": "You gain a +1 trait bonus on Knowledge (engineering) and Knowledge (history) checks, and one of them is always a class skill for you. In addition, you may choose an ancient language as one of your bonus languages.",
-   "name": "Osirionologist"
+   "description": "You gain a +1 trait bonus on all Will saves made to resist mind-affecting effects.",
+   "name": "Issian"
   },
   {
-   "description": "You gain a +1 trait bonus on Ride checks, and Ride is always a class skill for you.",
-   "name": "Lastwall Cavalry Rider"
+   "description": "You gain a +1 trait bonus on Knowledge (history) and Knowledge (planes) checks, and one of these skills (your choice) is always a class skill for you.",
+   "name": "Scholar of the Great Beyond"
   },
   {
-   "description": "You begin play with a longsword or dueling sword and gain a +1 trait bonus on all attacks and combat maneuvers made with such weapons.",
-   "name": "Sword Scion"
+   "description": "Select Profession (soldier), Ride, or Survival. You gain a +2 trait bonus on that skill, and it is always a class skill for you.",
+   "name": "Militia Veteran"
   }
  ],
  "selection_report": [],
@@ -1636,53 +1543,53 @@
  "shield_weight": " ",
  "skill_rank_budget": 195,
  "skill_ranks": {
-  "acrobatics": 15,
-  "appraise": 13,
-  "bluff": 5,
+  "acrobatics": 6,
+  "appraise": 2,
+  "bluff": 1,
   "climb": 0,
-  "craft": 0,
-  "diplomacy": 6,
-  "disable device": 0,
+  "craft": 9,
+  "diplomacy": 4,
+  "disable device": 12,
   "disguise": 0,
-  "escape artist": 5,
+  "escape artist": 9,
   "fly": 0,
-  "handle animal": 5,
-  "heal": 10,
-  "intimidate": 6,
-  "knowledge arcana": 3,
-  "knowledge dungeoneering": 0,
-  "knowledge engineering": 17,
-  "knowledge geography": 15,
-  "knowledge history": 17,
-  "knowledge local": 0,
+  "handle animal": 1,
+  "heal": 0,
+  "intimidate": 17,
+  "knowledge arcana": 8,
+  "knowledge dungeoneering": 6,
+  "knowledge engineering": 4,
+  "knowledge geography": 10,
+  "knowledge history": 12,
+  "knowledge local": 5,
   "knowledge nature": 0,
-  "knowledge nobility": 2,
+  "knowledge nobility": 11,
   "knowledge planes": 0,
-  "knowledge religion": 0,
-  "linguistics": 5,
-  "perception": 0,
-  "perform": 16,
+  "knowledge religion": 10,
+  "linguistics": 9,
+  "perception": 9,
+  "perform": 10,
   "profession": 0,
   "ride": 0,
   "sense motive": 5,
   "sleight of hand": 14,
-  "spellcraft": 13,
-  "stealth": 10,
-  "survival": 7,
-  "swim": 6,
+  "spellcraft": 5,
+  "stealth": 11,
+  "survival": 0,
+  "swim": 5,
   "use magic device": 0
  },
  "skill_unlock": {
-  "base_skill": "acrobatics",
-  "ranks": 15,
-  "skill": "Acrobatics",
+  "base_skill": "sleight of hand",
+  "ranks": 14,
+  "skill": "Sleight Of Hand",
   "unlock": {
-   "10": "You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.",
-   "15": "You do not provoke attacks of opportunity when standing up from prone.",
-   "20": "Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.",
-   "5": "You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed)."
+   "10": "The penalty for a Sleight of Hand check (including drawing a hidden weapon) as a move action is reduced to -10.",
+   "15": "You can attempt a Sleight of Hand check (including drawing a hidden weapon) as a swift action at a -20 penalty.",
+   "20": "You take no penalty for using Sleight of Hand as a move action, and only a -10 penalty when using it as a swift action.",
+   "5": "A successful Sleight of Hand check against a target's CMD grants a +2 circumstance bonus on your disarm or steal combat maneuver check."
   },
-  "unlock_html": "<h2>Acrobatics</h2><p><strong>5 Ranks</strong>: You can move at normal speed through a threatened square without provoking an attack of opportunity by increasing the DC of the check by 5 (instead of moving at half speed).</p><p><strong>10 Ranks</strong>: You can use your Acrobatics modifier as your CMD against trip maneuvers, use an Acrobatics check in place of a Reflex save to avoid falling, and reduce falling damage.</p><p><strong>15 Ranks</strong>: You do not provoke attacks of opportunity when standing up from prone.</p><p><strong>20 Ranks</strong>: Double your Acrobatics result when jumping, and you never fall prone from falls as long as you are conscious.</p>"
+  "unlock_html": "<h2>Sleight Of Hand</h2><p><strong>5 Ranks</strong>: A successful Sleight of Hand check against a target's CMD grants a +2 circumstance bonus on your disarm or steal combat maneuver check.</p><p><strong>10 Ranks</strong>: The penalty for a Sleight of Hand check (including drawing a hidden weapon) as a move action is reduced to -10.</p><p><strong>15 Ranks</strong>: You can attempt a Sleight of Hand check (including drawing a hidden weapon) as a swift action at a -20 penalty.</p><p><strong>20 Ranks</strong>: You take no penalty for using Sleight of Hand as a move action, and only a -10 penalty when using it as a swift action.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1696,69 +1603,74 @@
  "spellbooks": [],
  "spells_prepared_per_level": [],
  "sphere_boons": [
-  "Easy Focus",
-  "Fortified Casting"
+  "Overcharge"
  ],
  "sphere_counts": {
-  "Warleader": {
+  "Duelist": {
    "advanced": 1,
    "feats": 0,
-   "normal": 6
+   "normal": 15
   }
  },
  "sphere_drawbacks": [
-  "Somatic Casting",
-  "Material Casting",
-  "Painful Magic",
-  "Prepared Caster"
+  "Extended Casting",
+  "Wild Magic"
  ],
  "sphere_feat_tax": {
-  "Extra Combat Talent (Call Attention / Advanced Notice)": [
+  "Extra Combat Talent (Blood Fountain / Open Vein)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)": [
+  "Extra Combat Talent (Bloodied Shark’s Frenzy / Traitorous Blade)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Piercing Voice)": [
+  "Extra Combat Talent (Cut Free / Sever)": [
    "Extra Combat Talent"
   ],
-  "Extra Combat Talent (Projecting Voice / Disarming Roar)": [
+  "Extra Combat Talent (Debilitating Injuries / Blooded Strike)": [
+   "Extra Combat Talent"
+  ],
+  "Extra Combat Talent (Iai Slash / Ooze Ichor)": [
+   "Extra Combat Talent"
+  ],
+  "Extra Combat Talent (Leg Cutter / Tandem Disarm)": [
+   "Extra Combat Talent"
+  ],
+  "Extra Combat Talent (Perforating Wounds / Defensive Slice)": [
+   "Extra Combat Talent"
+  ],
+  "Extra Combat Talent (Whirlwind Draw / Draw Cut)": [
    "Extra Combat Talent"
   ]
  },
  "sphere_feats": [
-  "Extra Combat Talent (Fortifying Phalanx / Invigorating Call)",
-  "Extra Combat Talent (Call Attention / Advanced Notice)",
-  "Extra Combat Talent (Projecting Voice / Disarming Roar)",
-  "Extra Combat Talent (Piercing Voice)"
+  "Extra Combat Talent (Debilitating Injuries / Blooded Strike)",
+  "Extra Combat Talent (Whirlwind Draw / Draw Cut)",
+  "Extra Combat Talent (Iai Slash / Ooze Ichor)",
+  "Extra Combat Talent (Blood Fountain / Open Vein)",
+  "Extra Combat Talent (Leg Cutter / Tandem Disarm)",
+  "Extra Combat Talent (Bloodied Shark’s Frenzy / Traitorous Blade)",
+  "Extra Combat Talent (Perforating Wounds / Defensive Slice)",
+  "Extra Combat Talent (Cut Free / Sever)"
  ],
  "sphere_mana_pool": 0,
  "sphere_traits": [
-  "Somatic Casting",
-  "Material Casting",
-  "Painful Magic",
-  "Prepared Caster",
-  "Easy Focus",
-  "Fortified Casting"
+  "Extended Casting",
+  "Wild Magic",
+  "Overcharge"
  ],
  "spheres_chosen": [
   {
-   "sphere": "Warleader",
+   "sphere": "Duelist",
    "system": "might"
   }
  ],
- "stances_chosen": [
-  "The Caged Sun",
-  "Armaments of the Empire",
-  "Stance of the Sunlight Shield",
-  "Battle Against the Sun"
- ],
+ "stances_chosen": [],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Wild Talent",
-  "Coordinated Defense",
-  "Fast Crawl",
-  "Druidic Decoder"
+  "Wingclipper",
+  "Large Target",
+  "Night Dweller",
+  "Resist Kindred"
  ],
  "str": 23,
  "teamwork_feat_labels": [],
@@ -1766,30 +1678,63 @@
  "total_level": 15,
  "total_rolled_hp": 140,
  "trainer_calibers": [
+  3,
+  2,
+  2,
   3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
-  "(Trainer 1)"
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 3)",
+  "(Trainer 3)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 4)"
  ],
- "trainer_feat_tax_dict": {},
+ "trainer_feat_tax_dict": {
+  "Great Fortitude": [
+   "improved great fortitude"
+  ],
+  "Improved Trip": [
+   "greater trip",
+   "drag down",
+   "felling escape",
+   "felling smash",
+   "fury's fall",
+   "fury's snare",
+   "topple foe"
+  ],
+  "Lunge": [
+   "monkey lunge"
+  ]
+ },
  "trainer_feats": [
-  "Broken Wing Gambit",
-  "Jackal Heritage",
-  "Plunge Anything"
+  "Dark Presence",
+  "Great Fortitude",
+  "Extend the Bulwark",
+  "Lunge",
+  "Trade Blows",
+  "Totem Spirit",
+  "Fortunate Manager",
+  "Exploit Schema",
+  "Stone Read",
+  "Improved Trip"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [],
  "weapon_material": "",
  "weapon_material_damage": 0,
- "weapon_name": "Greataxe",
+ "weapon_name": "Composite shortbow",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,
  "weapon_size_steps": 0,
  "weight_number": 206,
  "wis": 13,
- "younger_brothers": " you have 0 younger brothers",
+ "younger_brothers": " you have 1 younger brothers",
  "younger_sisters": " you have 0 younger sisters"
 }

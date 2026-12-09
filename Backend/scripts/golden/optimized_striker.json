@@ -31,8 +31,8 @@
  "bloodline_feats": [],
  "bonded_creatures": [],
  "buff_gaps": [],
- "build_archetype": "Keep Away Fighter",
- "build_tactics": "Holds the edge of its threatened area and makes entering it cost an attack -- or a trip, with more attacks when the target stands. Generates most of its damage off-turn, converting enemy movement into free hits while allies shoot over its zone.",
+ "build_archetype": "Bruiser",
+ "build_tactics": "Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.",
  "c_class": "fighter",
  "c_class_2": "",
  "c_class_display": "Fighter",
@@ -124,7 +124,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
+    "Optimal Allocation": "Choose the allocation for 1 earned inherent roll for 10 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
@@ -216,15 +216,15 @@
   ]
  },
  "class_feats": [
-  "Dirgesinger",
-  "Explorer",
+  "Shamed",
+  "Feral Combat Training",
   "Martial Training I (Roaring Mouse)",
   "Martial Training III (Roaring Mouse)",
   "Martial Training V (Roaring Mouse)",
   "Great Fortitude",
   "Run",
-  "Vital Strike",
-  "Blinding Critical"
+  "Protean Technique (combat, Technique)",
+  "Vital Strike"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -258,7 +258,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
+    "Optimal Allocation": "Choose the allocation for 1 earned inherent roll for 10 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
@@ -434,13 +434,22 @@
   "class": 9,
   "flavor": 1,
   "flaw": 2,
-  "normal": 5,
+  "normal": 3,
   "profession": 1,
   "story": 4,
   "teamwork": 0,
-  "trainer": 7
+  "trainer": 6
  },
  "feat_changes_dict": {
+  "Fey Foundling": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "+2 on all saving throws against death effects (also: +1 damage taken from cold iron; +2/die from magical healing)."
+    }
+   ]
+  },
   "Mobility": {
    "changes": [],
    "contextNotes": [
@@ -485,45 +494,51 @@
    ],
    "name": "Furious Focus: Effect: negate the Power Attack penalty on your first attack this turn (requires a two-handed weapon or two hands on a one-handed weapon)",
    "tier": "A"
+  },
+  "Shamed": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Shamed: +1 on attack rolls and skill checks while in a conflict observed by uninvolved others"
   }
  },
  "feat_labels": [
-  "Human",
   "E-Kat 1",
   "E-Kat 2",
   "E-Kat 3",
   "E-Kat 4",
   "E-Kat 5",
-  "Creation 1",
-  "Creation 2",
-  "Feat 1",
-  "Feat 3"
+  "Human",
+  "Level 1",
+  "Level 3"
  ],
  "feats": [
-  "Endurance",
   "Ass Pull",
   "Lucky Boy",
   "Middle Finger",
   "It Just Works",
   "Very Lucky Boy",
   "Lightning Reflexes",
-  "Combat Reflexes",
-  "Lunge",
-  "Deflect Arrows"
+  "Accursed",
+  "Lunge"
  ],
  "feats_feat_tax_dict": {
-  "Combat Reflexes": [
-   "bodyguard"
-  ],
-  "Endurance": [
-   "altitude affinity",
-   "cold celerity",
-   "diehard",
-   "drunken brawler",
-   "fast healer",
-   "stalwart",
-   "survivor"
-  ],
   "Lightning Reflexes": [
    "improved lightning reflexes"
   ],
@@ -587,9 +602,9 @@
  },
  "flaw_feats": [
   "Iron Will",
-  "Prone Shooter"
+  "Stealth Synergy"
  ],
- "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Torag\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: Keep Away Fighter\n- Tactics: Holds the edge of its threatened area and makes entering it cost an attack -- or a trip, with more attacks when the target stands. Generates most of its damage off-turn, converting enemy movement into free hits while allies shoot over its zone.\n- Stat Focus: Str\n- Disciplines: Roaring Mouse\n- Homeland: Tal-falko\n\nVocation\n- Profession: Master Enchanter (rank 10)\n- Profession: Lamp Lighter (rank 10)\n- Profession: Grand Lorekeeper (rank 3)\n- Profession: Watch Underling (rank 8)\n- Known for: Cooking\n- Training: A terrible trainer who taught them Recover Senses\n- Training: An excellent trainer who taught them Accursed, Wind Stance, Exotic Weapon Proficiency\n- Training: An excellent trainer who taught them Shield Wall, Fearsome Barricade, Two-Handed Thrower\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Middle Income Household\n- 2 Older Brothers\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Touseled Blond\n- Eyes: Hazel\n- Build: Gap-toothed\n\nStory Hooks\n- Explorer: You must have crossed at least 30 miles of wilderness without map\n- Accursed: You must carry a curse that can be lifted only by a quest or similar great undertaking\n- Fearsome Barricade: Has earned standing 20 with the Ulfen Guard",
+ "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Torag\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: Bruiser\n- Tactics: Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.\n- Stat Focus: Str\n- Disciplines: Roaring Mouse\n- Homeland: Tal-falko\n\nVocation\n- Profession: Master Enchanter (rank 10)\n- Profession: Lamp Lighter (rank 10)\n- Profession: Grand Lorekeeper (rank 3)\n- Profession: Watch Underling (rank 8)\n- Known for: Cooking\n- Training: An excellent trainer who taught them Heavy Armor Proficiency, Fey Foundling, Coordinated Distraction\n- Training: An excellent trainer who taught them Esoteric Advantage, Mocking Dance, Belier's Bite\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Poor Household\n- No Siblings\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Touseled Blond\n- Eyes: Hazel\n- Build: Gap-toothed\n\nStory Hooks\n- Accursed: You must carry a curse that can be lifted only by a quest or similar great undertaking\n- Shamed: Was publicly embarrassed to the significant harm of their honor or social standing, or has the Bastard Born background\n- Fey Foundling: This was taken at 1st level, as part of who the character already was",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 3002,
@@ -606,16 +621,15 @@
  "homebrew_feat_desc_dict": {
   "Accursed": "Your curse weighs down your soul like a millstone around your neck",
   "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-  "Blinding Critical": "Your critical hits blind your opponents",
-  "Combat Reflexes": "You can make additional attacks of opportunity",
-  "Deflect Arrows": "You can knock arrows and other projectiles off course, preventing them from hitting you",
-  "Dirgesinger": "You have learned to affect the undead with your bardic power. you may affect undead with your bardic performances as though they were not immune to mind-affecting abilities. mindless undead remain immune to your performances.",
-  "Endurance": "Harsh conditions or long exertions do not easily tire you",
-  "Exotic Weapon Proficiency": "Choose one type of exotic weapon, such as the spiked chain or whip You understand how to use that type of exotic weapon in combat, and can utilize any special tricks or qualities that exotic weapon might allow",
-  "Explorer": "You dream of discovering new vistas",
-  "Fearsome Barricade": "Your wrath is as potent a barrier as your blades",
+  "Belier's Bite": "Your unarmed strikes cause your opponent to bleed",
+  "Biomech Pilot": "Your mech incorporates many biological parts, offering it versatility not seen in other machines. The following mech enhancements can be selected by a mech pilot with this feat in addition to regular mech enhancements Special If you possess this feat as well as the ability to craft constructs, you may craft constructs with the biomech template and create mechs that use the mech enhancements listed above. your mech is at least partially biological, if not completely so, and as a result has access to many additional abilities. such entities are known as biomechs and possess the biomech template.",
+  "Coordinated Distraction": "When working in tandem, you can make it difficult for foes to use their magical abilities",
+  "Esoteric Advantage": "You're able to discern subtle and ineffable flaws in a creature's defenses",
+  "Feral Combat Training": "You were taught a style of martial arts that relies on the natural weapons from your racial ability or class feature",
+  "Fey Foundling": "You were found in the wilds as a child, bearing a mark of the First World",
   "Furious Focus": "Even in the midst of fierce and furious blows, you can find focus in the carnage and your seemingly wild blows strike home",
   "Great Fortitude": "You are resistant to poisons, diseases, and other maladies",
+  "Heavy Armor Proficiency": "You are skilled at wearing heavy armor",
   "Improved Critical": "Attacks made with your chosen weapon are quite deadly",
   "Iron Will": "You are more resistant to mental effects",
   "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
@@ -630,17 +644,15 @@
   "Martial Training VI (Roaring Mouse)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
   "Middle Finger": "Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
   "Mobility": "You can easily move through a dangerous melee",
+  "Mocking Dance": "You do a little dance that mocks your foe and entertains the crowd",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Prone Shooter": "While prone, you use the ground to stabilize your aim while using a crossbow or firearm",
-  "Reckless Offense": "You can shift your focus from defense to offense. when you use the attack action or full attack action in melee, you can take a penalty of 4 to your armor class and add a +2 bonus on your melee attack roll. the bonus on attack rolls and penalty to armor class last until the beginning of your next turn.",
-  "Recover Senses": "You quickly regain your senses when they are attacked. when you fail a save against an effect that causes you to become blinded, dazzled, deafened, or otherwise hinders your sense of sight or hearing, you can make a second save to negate the effect at the start of your next turn. only one additional save is allowed. if the effect does not allow a saving throw, its duration is halved instead (minimum of 1 round). this only applies to the effects that hinder your senses; any other effects such as damage, fear, or a different condition that accompanies the effect remain.",
+  "Protean Technique (combat, Technique)": "You strike in a chaotic and unpredictable fashion, using your momentum to both strike and deflect. whenever you make an attack roll and the result of the die is a natural roll of a 19 or 20, you gain a +1 dodge bonus to ac. whenever you make an attack roll and the result of the die is a natural roll of a 1 or 2, you gain a +1 bonus to attack rolls. these bonuses stack, up to +2 each. you must move at least 10 feet or make at least one attack each round to maintain these bonuses, otherwise both of the bonuses reset to +0 and must be gained again.",
   "Run": "You are swift of foot",
-  "Shield Wall": "You form a unified defense with those around you",
-  "Two-Handed Thrower": "You hurl weapons with both hands and with great force, sometimes using a whirling technique to send your weapon flying through the air at tremendous speeds",
+  "Shamed": "A past humiliation haunts you to this day",
+  "Stealth Synergy": "Working closely with an ally, you are able to move like twin shadows",
   "Very Lucky Boy": "E-Kat (roll based) bonuses are increased to triple.",
   "Vital Strike": "You make a single attack that deals significantly more damage than normal",
-  "Weapon Focus": "Choose one type of weapon You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for the purposes of this feat",
-  "Wind Stance": "Your erratic movements make it difficult for enemies to pinpoint your location"
+  "Weapon Focus": "Choose one type of weapon You can also choose unarmed strike or grapple (or ray, if you are a spellcaster) as your weapon for the purposes of this feat"
  },
  "inherents": {
   "cha": 0,
@@ -972,11 +984,11 @@
    "target": 6
   },
   "trait_benefits": {
-   "E-Kat Exchange: Convenient Failure": "Instant fail a skill check, save, or attack of your choice for a cost of 1 E-Kat."
+   "E-Kat Exchange: Optimal Allocation": "Choose the allocation for 1 earned inherent roll for 10 E-Kats."
   },
   "trait_changes": {},
   "traits": [
-   "E-Kat Exchange: Convenient Failure"
+   "E-Kat Exchange: Optimal Allocation"
   ],
   "twist_fate_per_day": 0,
   "type": "Default",
@@ -1184,11 +1196,11 @@
   "Martial Training V (Roaring Mouse)"
  ],
  "mythic": null,
- "normal_feat_amount": 10,
- "older_brothers": " you have 2 older brothers",
+ "normal_feat_amount": 8,
+ "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, dead father, raised in a middle income household",
+ "parents": "loving mother, loving father, raised in a poor household",
  "personality_traits": [
   "Fervent",
   "Rebellious",
@@ -1209,33 +1221,19 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Master Enchanter) - rank 10/10. Associate skills (ranks 1/4/7/10): Sleight of Hand, Perception, Craft, Appraise.</em></p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Fighter can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Fighter's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
+   "description": "<p><em>Profession (Master Enchanter) - rank 10/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Perception, Appraise, Sleight of Hand.</em></p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Fighter's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Fighter can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
    "name": "Profession Rank 5: (Master Enchanter)",
    "uses": null
   },
   {
    "changes": [],
    "contextNotes": [],
-   "description": "<p><em>Profession (Lamp Lighter) - rank 10/10. Associate skills (ranks 1/4/7/10): Sense Motive, Knowledge (local), Profession, Craft.</em></p><hr><p><strong>Tireless Drudge (Ex)</strong></p><p>Endless labor has hardened you. You ignore fatigue caused by physical work, gain a +4 bonus on saves and checks to resist exhaustion, and can carry 25% more weight before becoming encumbered.</p><hr><p><strong>Beast of Burden (Ex)</strong></p><p>You haul loads that would break a lesser back. You treat your Strength as <strong>+4</strong> higher for determining carrying capacity, and you take no penalty to speed while carrying a medium load.</p>",
+   "description": "<p><em>Profession (Lamp Lighter) - rank 10/10. Associate skills (ranks 1/4/7/10): Sleight of Hand, Knowledge (local), Diplomacy, Craft.</em></p><hr><p><strong>Beast of Burden (Ex)</strong></p><p>You haul loads that would break a lesser back. You treat your Strength as <strong>+4</strong> higher for determining carrying capacity, and you take no penalty to speed while carrying a medium load.</p><hr><p><strong>Tireless Drudge (Ex)</strong></p><p>Endless labor has hardened you. You ignore fatigue caused by physical work, gain a +4 bonus on saves and checks to resist exhaustion, and can carry 25% more weight before becoming encumbered.</p>",
    "name": "Profession Rank 5: (Lamp Lighter)",
    "uses": null
   },
   {
    "changes": [
-    {
-     "formula": "1",
-     "operator": "add",
-     "priority": 0,
-     "target": "ac",
-     "type": "dodge"
-    },
-    {
-     "formula": "1",
-     "operator": "add",
-     "priority": 0,
-     "target": "cmd",
-     "type": "dodge"
-    },
     {
      "formula": "2",
      "operator": "add",
@@ -1244,8 +1242,13 @@
      "type": "competence"
     }
    ],
-   "contextNotes": [],
-   "description": "<p><em>Profession (Watch Underling) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Sleight of Hand, Profession.</em></p><hr><p><strong>Drilled Footwork (Ex)</strong></p><p>Endless drilling keeps you balanced and ready. You gain a +1 dodge bonus to AC and to CMD whenever you are not flat-footed.</p><hr><p><strong>Parade Bearing (Ex)</strong></p><p>Years on the muster ground taught you to stand tall and look the part. You gain a +2 competence bonus on Intimidate checks made to demoralize foes.</p>",
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "+2 to confirm critical hits"
+    }
+   ],
+   "description": "<p><em>Profession (Watch Underling) - rank 8/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Sense Motive, Diplomacy.</em></p><hr><p><strong>Parade Bearing (Ex)</strong></p><p>Years on the muster ground taught you to stand tall and look the part. You gain a +2 competence bonus on Intimidate checks made to demoralize foes.</p><hr><p><strong>Quartermaster's Eye (Ex)</strong></p><p>You know good steel from scrap at a glance. You gain a +2 competence bonus on attack rolls made to confirm critical hits, the small edge of a soldier who keeps a keen edge.</p>",
    "name": "Profession Rank 5: (Watch Underling)",
    "uses": null
   }
@@ -1262,10 +1265,10 @@
    "ability_theme": "arcane",
    "ability_tier": "good",
    "associate_skills": [
-    "Sleight of Hand",
+    "Use Magic Device",
     "Perception",
-    "Craft",
-    "Appraise"
+    "Appraise",
+    "Sleight of Hand"
    ],
    "buff_ranks": 10,
    "cap": 10,
@@ -1275,10 +1278,10 @@
     {
      "changes": [],
      "contextNotes": [],
-     "desc": "<p>Once per day the Fighter can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
-     "name": "Mage Armor (Sp)",
+     "desc": "<p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
+     "name": "Apprentice Spellcasting (Sp)",
      "uses": {
-      "maxFormula": "1",
+      "maxFormula": "4",
       "per": "day",
       "value": null
      }
@@ -1301,10 +1304,10 @@
     {
      "changes": [],
      "contextNotes": [],
-     "desc": "<p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
-     "name": "Apprentice Spellcasting (Sp)",
+     "desc": "<p>Once per day the Fighter can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
+     "name": "Mage Armor (Sp)",
      "uses": {
-      "maxFormula": "4",
+      "maxFormula": "1",
       "per": "day",
       "value": null
      }
@@ -1318,9 +1321,9 @@
    "ability_theme": "menial",
    "ability_tier": "average",
    "associate_skills": [
-    "Sense Motive",
+    "Sleight of Hand",
     "Knowledge (local)",
-    "Profession",
+    "Diplomacy",
     "Craft"
    ],
    "buff_ranks": 10,
@@ -1331,15 +1334,15 @@
     {
      "changes": [],
      "contextNotes": [],
-     "desc": "<p>Endless labor has hardened you. You ignore fatigue caused by physical work, gain a +4 bonus on saves and checks to resist exhaustion, and can carry 25% more weight before becoming encumbered.</p>",
-     "name": "Tireless Drudge (Ex)",
+     "desc": "<p>You haul loads that would break a lesser back. You treat your Strength as <strong>+4</strong> higher for determining carrying capacity, and you take no penalty to speed while carrying a medium load.</p>",
+     "name": "Beast of Burden (Ex)",
      "uses": null
     },
     {
      "changes": [],
      "contextNotes": [],
-     "desc": "<p>You haul loads that would break a lesser back. You treat your Strength as <strong>+4</strong> higher for determining carrying capacity, and you take no penalty to speed while carrying a medium load.</p>",
-     "name": "Beast of Burden (Ex)",
+     "desc": "<p>Endless labor has hardened you. You ignore fatigue caused by physical work, gain a +4 bonus on saves and checks to resist exhaustion, and can carry 25% more weight before becoming encumbered.</p>",
+     "name": "Tireless Drudge (Ex)",
      "uses": null
     }
    ],
@@ -1351,7 +1354,7 @@
    "ability_theme": "martial",
    "ability_tier": "high",
    "associate_skills": [
-    "Handle Animal"
+    "Knowledge (local)"
    ],
    "buff_ranks": 3,
    "cap": 10,
@@ -1366,37 +1369,15 @@
    "ability_theme": "martial",
    "ability_tier": "bad",
    "associate_skills": [
-    "Knowledge (local)",
-    "Sleight of Hand",
-    "Profession"
+    "Use Magic Device",
+    "Sense Motive",
+    "Diplomacy"
    ],
    "buff_ranks": 8,
    "cap": 10,
    "name": "Watch Underling",
    "rank15_abilities": [],
    "rank5_abilities": [
-    {
-     "changes": [
-      {
-       "formula": "1",
-       "operator": "add",
-       "priority": 0,
-       "target": "ac",
-       "type": "dodge"
-      },
-      {
-       "formula": "1",
-       "operator": "add",
-       "priority": 0,
-       "target": "cmd",
-       "type": "dodge"
-      }
-     ],
-     "contextNotes": [],
-     "desc": "<p>Endless drilling keeps you balanced and ready. You gain a +1 dodge bonus to AC and to CMD whenever you are not flat-footed.</p>",
-     "name": "Drilled Footwork (Ex)",
-     "uses": null
-    },
     {
      "changes": [
       {
@@ -1410,6 +1391,18 @@
      "contextNotes": [],
      "desc": "<p>Years on the muster ground taught you to stand tall and look the part. You gain a +2 competence bonus on Intimidate checks made to demoralize foes.</p>",
      "name": "Parade Bearing (Ex)",
+     "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [
+      {
+       "target": "attack",
+       "text": "+2 to confirm critical hits"
+      }
+     ],
+     "desc": "<p>You know good steel from scrap at a glance. You gain a +2 competence bonus on attack rolls made to confirm critical hits, the small edge of a soldier who keeps a keen edge.</p>",
+     "name": "Quartermaster's Eye (Ex)",
      "uses": null
     }
    ],
@@ -1440,47 +1433,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Talented",
-  "Seasoned Climber",
-  "Younger Sibling",
-  "Rescued",
-  "Viking Blood",
-  "Adopted",
-  "Uskwood Hunter",
-  "Isger Fixer"
+  "Heirloom Weapon",
+  "Planar Scholar (Plane of Air)",
+  "Broken Mind",
+  "Axe to Grind",
+  "A Sure Thing",
+  "Infernal Bastard",
+  "Mordant Heritage",
+  "Citizen of Kalabuto"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus on checks with a single Perform skill (your choice), and all Perform skills are always class skills for you.",
-   "name": "Talented"
+   "description": "Choose a non-masterwork simple or martial weapon and one of the following benefits: a) You gain proficiency with that specific weapon; b) You gain a +1 trait bonus on attacks of opportunity with that specific weapon; or c) You gain a +2 trait bonus on one kind of combat maneuver when using that specific weapon. Note: This trait does not give you that item, it must still be purchased normally.",
+   "name": "Heirloom Weapon"
   },
   {
-   "description": "You gain a +1 trait bonus on Climb checks, and Climb becomes a class skill for you.",
-   "name": "Seasoned Climber"
+   "description": "You gain a +1 trait bonus on Knowledge (planes) checks and checks made with one other Knowledge skill of your choice. This bonus increases to +3 when used to identify a creature with the air subtype. Knowledge (planes) becomes a class skill for you, and your bonus language options at 1st level include Auran. This choice is in addition to the bonus languages available to the character because of her race.",
+   "name": "Planar Scholar (Plane of Air)"
   },
   {
-   "description": "You gain a +1 trait bonus on all attack rolls against foes that threaten your older sibling as well as one of the following: You gain a +1 trait bonus on Will saving throws or you gain a +1 trait bonus on all Fortitude saving throws. If you’re the younger sibling of a specific NPC (consult your GM), your quick reflexes give you a +1 trait bonus on all Reflex saving throws.",
-   "name": "Younger Sibling"
+   "description": "You gain a +2 trait bonus on saving throws against madness and confusion effects.",
+   "name": "Broken Mind"
   },
   {
-   "description": "You gain a +1 trait bonus on all attack rolls against foes that threaten your savior as well as one of the following: You gain a +2 trait bonus whenever you use cure spells to heal damage or you gain a +1 trait bonus on Acrobatics checks and Acrobatics is always a class skill for you.",
-   "name": "Rescued"
+   "description": "You gain a +1 trait bonus on damage against foes who are threatened by only you.",
+   "name": "Axe to Grind"
   },
   {
-   "description": "You gain a +1 trait bonus on Intimidate checks, and Intimidate is always a class skill for you.",
-   "name": "Viking Blood"
+   "description": "Once per day, you gain a +2 bonus on a single attack against an evil-aligned creature. If the creature is not evil-aligned, this ability is wasted with no benefit.",
+   "name": "A Sure Thing"
   },
   {
-   "description": "You may select a race trait from your adoptive parents’ race.",
-   "name": "Adopted"
+   "description": "You are a tiefling but you lack a tiefling’s standard resistances to cold, electricity, and fire—instead, you merely have a +2 bonus on all saving throws made against these effects. Likewise, you do not have the ability to use darkness as a spell-like ability once per day—instead, you may choose any one 0-level spell that you can instead use at will as a spell-like ability.",
+   "name": "Infernal Bastard"
   },
   {
-   "description": "You gain a +1 trait bonus on Stealth checks, and Stealth is always a class skill for you.",
-   "name": "Uskwood Hunter"
+   "description": "You gain a +1 trait bonus on Swim checks and a +1 trait bonus on saving throws against enchantment effects.",
+   "name": "Mordant Heritage"
   },
   {
-   "description": "Once per day, you can tinker with a broken object to allow anyone who uses it to ignore the penalties for its broken condition for 24 hours (this does not affect the object’s hit points). At the end of this time, it regains the broken condition (but you can use this trait on it over and over again).",
-   "name": "Isger Fixer"
+   "description": "You gain a +1 trait bonus on all Knowledge (local) and Knowledge (history) checks regarding the chosen region.",
+   "name": "Citizen of Kalabuto"
   }
  ],
  "selection_report": [],
@@ -1496,8 +1489,8 @@
  "shield_weight": " ",
  "skill_rank_budget": 113,
  "skill_ranks": {
-  "acrobatics": 0,
-  "appraise": 17,
+  "acrobatics": 4,
+  "appraise": 16,
   "bluff": 0,
   "climb": 0,
   "craft": 3,
@@ -1508,8 +1501,8 @@
   "fly": 10,
   "handle animal": 3,
   "heal": 0,
-  "intimidate": 5,
-  "knowledge arcana": 0,
+  "intimidate": 0,
+  "knowledge arcana": 3,
   "knowledge dungeoneering": 0,
   "knowledge engineering": 10,
   "knowledge geography": 0,
@@ -1527,7 +1520,7 @@
   "sense motive": 0,
   "sleight of hand": 3,
   "spellcraft": 3,
-  "stealth": 17,
+  "stealth": 16,
   "survival": 0,
   "swim": 0,
   "use magic device": 0
@@ -1600,7 +1593,7 @@
   "Weapon Focus",
   "Furious Focus",
   "Improved Critical",
-  "Reckless Offense"
+  "Biomech Pilot"
  ],
  "str": 19,
  "teamwork_feat_labels": [],
@@ -1608,32 +1601,25 @@
  "total_level": 16,
  "total_rolled_hp": 150,
  "trainer_calibers": [
-  1,
   3,
   3
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 1)",
   "(Trainer 2)",
   "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 3)"
+  "(Trainer 2)"
  ],
- "trainer_feat_tax_dict": {
-  "Wind Stance": [
-   "lightning stance"
-  ]
- },
+ "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Recover Senses",
-  "Accursed",
-  "Wind Stance",
-  "Exotic Weapon Proficiency",
-  "Shield Wall",
-  "Fearsome Barricade",
-  "Two-Handed Thrower"
+  "Heavy Armor Proficiency",
+  "Fey Foundling",
+  "Coordinated Distraction",
+  "Esoteric Advantage",
+  "Mocking Dance",
+  "Belier's Bite"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [

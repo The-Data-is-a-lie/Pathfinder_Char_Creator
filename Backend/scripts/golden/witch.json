@@ -624,112 +624,41 @@
   "class": 0,
   "flavor": 1,
   "flaw": 2,
-  "normal": 8,
+  "normal": 6,
   "profession": 1,
   "story": 3,
   "teamwork": 0,
-  "trainer": 6
+  "trainer": 2
  },
- "feat_changes_dict": {
-  "Swarm Scatter": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "ac",
-     "text": "+1 circumstance bonus to AC for each adjacent ally who also has this feat."
-    }
-   ]
-  }
- },
- "feat_conditionals_dict": {
-  "Fearless Zeal": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "ifelse(gte(@attributes.hd.total,10),4,2)",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "untyped"
-    }
-   ],
-   "name": "Fearless Zeal: Cost: [[1]]/day; Activation: applied after the attack roll but before the result is known; Effect: +[[2]] bonus to the attack roll (+[[4]] at [[10]] or more Hit Dice)",
-   "tier": "A"
-  },
-  "Legacy of Ozem": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "1",
-     "subTarget": "allDamage",
-     "target": "damage",
-     "type": "sacred"
-    }
-   ],
-   "name": "Legacy of Ozem: +1 sacred bonus on weapon damage rolls when using good-aligned weapons (including those affected by bless weapon)."
-  },
-  "Object of Legend": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "10",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "untyped"
-    }
-   ],
-   "name": "Object Of Legend: Cost: [[1]] use per day; Activation: announce after threatening a critical hit, before the confirmation roll; Effect: applies only against a foe who specifically aims to stop you from completing your quest; does not stack with other confirmation-roll bonuses such as Critical Focus",
-   "tier": "A"
-  },
-  "Redemption": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "1",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "untyped"
-    }
-   ],
-   "name": "Redemption: Cost: become shaken for [[1]] minute; Activation: immediate action, chosen before the result is revealed; Effect: gain a bonus on this attack roll you have just made",
-   "tier": "A"
-  }
- },
+ "feat_changes_dict": {},
+ "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
-  "Creation 1",
-  "Creation 2",
-  "Feat 1",
-  "Feat 3",
-  "Feat 5",
+  "Level 1",
+  "Level 3",
+  "Level 5",
   "Martial Training 1",
-  "Feat 7"
+  "Level 7"
  ],
  "feats": [
-  "Object of Legend",
-  "Mechanical Magician",
-  "Totem Spirit",
-  "Explorer",
-  "Expert Trainer",
-  "Hard to Fool",
+  "Ominous Mien",
+  "Merciful Spell",
+  "Toughness",
+  "Eclectic",
   "Martial Training I (Primal Fury)",
-  "Eagle Knight Candidate"
+  "Quicken Spell"
  ],
  "feats_feat_tax_dict": {
+  "Extra Cantrips Or Orisons": [
+   "extra cantrips or orisons"
+  ],
   "Martial Training I (Primal Fury)": [
    "Martial Training II (Primal Fury)"
   ]
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Fire Music"
+  "Flaring Spell"
  ],
  "flaw": [
   "Rain Confounded",
@@ -761,10 +690,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Dazing Spell",
+  "Death's Suitor",
   "Blighted Critical"
  ],
- "formatted_bio": "Lucie Giguère\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 12 Witch\n- Archetype: Debuffer\n- Tactics: Targets the enemy's weakest save and stacks penalties until failure is arithmetic -- then the hold, hex, or curse ends that combatant without a damage roll. Spreads afflictions wide when no single target dominates the fight.\n- Stat Focus: Int\n- Disciplines: Primal Fury\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ship's Clerk (rank 10)\n- Profession: Clerk (rank 7)\n- Profession: Friar (rank 10)\n- Known for: Winemaking\n- Training: An excellent trainer who taught them Fleet, Potent Holy Symbol, Ostentatious Display\n- Training: An excellent trainer who taught them Quicken Spell, Fearless Zeal, Legacy of Ozem\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Compassionate, Cordial, Intentional, Realistic\n- Mannerisms: Rests hand on hip, Peers over glasses, Winks, Lifts chin\n- Flaws: Rain Confounded, Haunted\n\nAppearance\n- Hair: Bald Black\n- Eyes: Amber\n- Build: Squat\n\nStory Hooks\n- Object of Legend: Has a highly personal stake in attaining the object of their quest, such as needing an ancestral weapon to exact revenge on a known betrayer, seeking to destroy the artifact that caused their family's downfall generations ago, or attempting to behead a monster that ravaged their homeland in their youth\n- Totem Spirit: Is a member of a Shoanti tribe\n- Explorer: You must have crossed at least 30 miles of wilderness without map\n- Eagle Knight Candidate: Has convinced four different Eagle Knights and either a member of the People's Council or an Andoran town mayor to write letters of commendation on their behalf\n- Redemption: You must have lost class features by violating the code of conduct of a class that possesses such a code\n- Fearless Zeal: Was ordained a sacred (or profane) champion of their faith by a high-ranking member of its clergy, or has the Devoted, Faith-Bringer, or Moral Debt background",
+ "formatted_bio": "Lucie Giguère\n- Alignment: Neutral Good\n- Deity: Kurgess\n- Race: Human\n- Class: Level 12 Witch\n- Archetype: Debuffer\n- Tactics: Targets the enemy's weakest save and stacks penalties until failure is arithmetic -- then the hold, hex, or curse ends that combatant without a damage roll. Spreads afflictions wide when no single target dominates the fight.\n- Stat Focus: Int\n- Disciplines: Primal Fury\n- Homeland: Tal-falko\n\nVocation\n- Profession: Ship's Clerk (rank 10)\n- Profession: Clerk (rank 7)\n- Profession: Friar (rank 10)\n- Known for: Winemaking\n- Training: An average trainer who taught them Deathsting Shift, Master Alchemist\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Poor Household\n- 2 Younger Sisters\n\nPersonality\n- Personality: Compassionate, Cordial, Intentional, Realistic\n- Mannerisms: Rests hand on hip, Peers over glasses, Winks, Lifts chin\n- Flaws: Rain Confounded, Haunted\n\nAppearance\n- Hair: Bald Black\n- Eyes: Amber\n- Build: Squat\n\nStory Hooks\n- Ominous Mien: Holds a place among the Hellknights\n- Ominous Mien: Has earned standing with a faction (hellknight 10 tpa: total prestige award)\n- Death's Suitor: Has earned standing with a faction (risen guard 20 tpa: total prestige award)",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 9101,
@@ -781,26 +710,20 @@
  "homebrew_feat_desc_dict": {
   "Athletic": "You possess inherent physical prowess",
   "Blighted Critical": "With a critical hit from a spell or spell-like ability, you give the target a minor spellblight",
-  "Dazing Spell": "You can daze creatures with the power of your spells",
-  "Eagle Knight Candidate": "You have proven your courage and skill to both the Eagle Knights and the leaders of Andoran",
-  "Expert Trainer": "You have a special knack for a certain profession and take to it with ease",
-  "Explorer": "You dream of discovering new vistas",
-  "Fearless Zeal": "You're willing to lay down your life for your faith",
-  "Fire Music": "Your ability to command fire and bardic music has created a strange blend of both magics",
-  "Fleet": "You are faster than most",
-  "Hard to Fool": "You treat strange sights with healthy skepticism. Upon reaching 10 ranks in Perception, the distance you can see through illusions increases to 20 feet. At 15 ranks in Perception, it increases to 30 feet. Normal You only get a saving throw against many illusion effects if you directly interact with that effect. when you come within 10 feet of an active illusion effect that would require you to interact with it to disbelieve the effect, you automatically get a saving throw (as if you interacted with it). the gm should make your saving throw in secret.",
-  "Legacy of Ozem": "Your purity is so great that the blades and bows of long-forgotten heroes sing to you as if they had been made for your righteous hands",
+  "Death's Suitor": "You have died and returned so often that even Pharasma now deems it part of your fate",
+  "Deathsting Shift": "Special At 3 Shifting feats, your tail grows more powerful, functioning as a third arm in many ways. You can use your tail to grab unattended items within 5 feet as a swift action as well as to grab stowed objects carried on your person; you can hold such objects with your tail, though you cannot manipulate or wield them with your tail (other than to put them in your hand). When making a 2 round shift, you may use your sting attack against enemies 5 feet further away. You may still use it to attack adjacent enemies. Additionally, your poison now deals 2d2 Str damage per round. At 5 Shifting feats, your tail acts as third hand that you can use for anything a normal hand could be used for. This does not give you any extra attacks or actions per round, though it can wield weapons and make attacks as part of your attack routines just like a normal hand (you merely cannot attack with a third weapon). The hand can manipulate or hold items just as well as your normal hands (for example, allowing you to use one hand to wield a weapon, another hand to hold a potion, and the third hand to hold a shield). When making a 2 round shift, when you hit an opponent with your sting, you may attempt a reposition combat maneuver as a free action without provoking an attack of opportunity, but you must reposition the target closer to you than where they were when you started the reposition maneuver. Additionally, your poison now deals 3d2 Str damage. you grow a tail , aiding in your balance. you gain a +2 bonus on acrobatics checks for each shifting feat you possess. this shift lasts for 1 hour. however, if you reduce the duration to 2 rounds you gain a sting attack, which functions as a primary natural attack dealing 1d4 damage for a medium creature. the stinger contains a poison that deals 1d2 points of strength damage once per round for 6 rounds. the fortitude save dc is 10 + 1/2 your character level + your constitution modifier +1 per shifting feat you possess. this shift lasts for 2 rounds.",
+  "Eclectic": "You have a talent for picking up different vocations",
+  "Flaring Spell": "You dazzle creatures when you affect them with a spell that has the fire, light, or electricity descriptor",
   "Martial Training I (Primal Fury)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
   "Martial Training II (Primal Fury)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Mechanical Magician": "You understand magic much as you would science. you may make knowledge (engineering) checks in place of use magic device checks.",
+  "Master Alchemist": "Your mastery of alchemy is nearly supernatural",
+  "Merciful Spell": "Your damaging spells subdue rather than kill",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Object of Legend": "The object of your quest drives you ever forward",
-  "Ostentatious Display": "Your extravagant jewelry and accessories give you an air of importance you can use to your advantage in many social situations",
-  "Potent Holy Symbol": "In your pious hands, your holy symbol is a shining light of faith",
+  "Ominous Mien": "Your walk, stance, and voice all amplify your status as a Hellknight when you cast spells or use spell-like abilities against opponents",
   "Quicken Spell": "You can cast spells in a fraction of the normal time",
-  "Redemption": "Your past failure haunts you and drives you on",
-  "Swarm Scatter": "You have studied the habits of swarming rats for defensive tactics",
-  "Totem Spirit": "You are mystically tied to your tribe's sacred totem"
+  "Renown": "Word of your pre-Pathf inder accomplishments precedes you, and you know how to make the most of your previous reputation",
+  "Swift Crafting": "You can create items faster than most artisans. it takes you half as long to make non-magical items using craft skills, and you treat magic items as being 20% cheaper for the purpose of determining how long it will take to create. apply this reduction before any other reduction in crafting time, such as a vanguards rapid construction ability.",
+  "Toughness": "You have enhanced physical stamina"
  },
  "inherents": {
   "cha": 0,
@@ -1075,11 +998,11 @@
   "Martial Training I (Primal Fury)"
  ],
  "mythic": null,
- "normal_feat_amount": 8,
+ "normal_feat_amount": 6,
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, loving father, raised in a wealthy household",
+ "parents": "loving mother, loving father, raised in a poor household",
  "personality_traits": [
   "Compassionate",
   "Cordial",
@@ -1095,6 +1018,13 @@
      "formula": "2",
      "operator": "add",
      "priority": 0,
+     "target": "skill.lin",
+     "type": "competence"
+    },
+    {
+     "formula": "2",
+     "operator": "add",
+     "priority": 0,
      "target": "skill.khi",
      "type": "competence"
     },
@@ -1104,17 +1034,10 @@
      "priority": 0,
      "target": "skill.klo",
      "type": "competence"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.lin",
-     "type": "competence"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Ship's Clerk) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Sense Motive, Appraise, Sleight of Hand.</em></p><hr><p><strong>Idle Speculation (Ex)</strong></p><p>Your endless musing about history and rumor makes you a font of half-remembered lore. You gain a +2 competence bonus on Knowledge (history) and Knowledge (local) checks, and once per day you may make a Knowledge check to recall a relevant fact even for a topic in which you have no ranks, treating it as a trained check.</p><hr><p><strong>Footnote Hoarder (Ex)</strong></p><p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p>",
+   "description": "<p><em>Profession (Ship's Clerk) - rank 10/10. Associate skills (ranks 1/4/7/10): Sense Motive, Sleight of Hand, Appraise, Use Magic Device.</em></p><hr><p><strong>Footnote Hoarder (Ex)</strong></p><p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p><hr><p><strong>Idle Speculation (Ex)</strong></p><p>Your endless musing about history and rumor makes you a font of half-remembered lore. You gain a +2 competence bonus on Knowledge (history) and Knowledge (local) checks, and once per day you may make a Knowledge check to recall a relevant fact even for a topic in which you have no ranks, treating it as a trained check.</p>",
    "name": "Profession Rank 5: (Ship's Clerk)",
    "uses": null
   },
@@ -1129,7 +1052,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Clerk) - rank 7/10. Associate skills (ranks 1/4/7/10): Sleight of Hand, Knowledge (local), Perception.</em></p><hr><p><strong>Bookish (Ex)</strong></p><p>Years buried in dusty tomes let you read and write any language you know and grant a +2 competence bonus on Linguistics checks and on any one Knowledge skill in which you have at least 1 rank. Once per day you may take 20 on a Knowledge or Linguistics check made to research a written record without spending extra time.</p>",
+   "description": "<p><em>Profession (Clerk) - rank 7/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Knowledge (local), Perception.</em></p><hr><p><strong>Bookish (Ex)</strong></p><p>Years buried in dusty tomes let you read and write any language you know and grant a +2 competence bonus on Linguistics checks and on any one Knowledge skill in which you have at least 1 rank. Once per day you may take 20 on a Knowledge or Linguistics check made to research a written record without spending extra time.</p>",
    "name": "Profession Rank 5: (Clerk)",
    "uses": {
     "maxFormula": "1",
@@ -1148,7 +1071,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Friar) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Handle Animal, Diplomacy, Use Magic Device.</em></p><hr><p><strong>Whispered Litany (Ex)</strong></p><p>Witch murmurs the rote prayers of the faith without fail, earning the trust of the devout. Grants a +1 <strong>circumstance</strong> bonus on Diplomacy checks made with co-religionists.</p><hr><p><strong>Orisons (Sp)</strong></p><p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p>",
+   "description": "<p><em>Profession (Friar) - rank 10/10. Associate skills (ranks 1/4/7/10): Perception, Appraise, Use Magic Device, Craft.</em></p><hr><p><strong>Orisons (Sp)</strong></p><p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p><hr><p><strong>Whispered Litany (Ex)</strong></p><p>Witch murmurs the rote prayers of the faith without fail, earning the trust of the devout. Grants a +1 <strong>circumstance</strong> bonus on Diplomacy checks made with co-religionists.</p>",
    "name": "Profession Rank 5: (Friar)",
    "uses": null
   }
@@ -1165,16 +1088,35 @@
    "ability_theme": "scholar",
    "ability_tier": "bad",
    "associate_skills": [
-    "Profession",
     "Sense Motive",
+    "Sleight of Hand",
     "Appraise",
-    "Sleight of Hand"
+    "Use Magic Device"
    ],
    "buff_ranks": 10,
    "cap": 10,
    "name": "Ship's Clerk",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [
+      {
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.lin",
+       "type": "competence"
+      }
+     ],
+     "contextNotes": [],
+     "desc": "<p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p>",
+     "name": "Footnote Hoarder (Ex)",
+     "uses": {
+      "maxFormula": "1",
+      "per": "day",
+      "value": null
+     }
+    },
     {
      "changes": [
       {
@@ -1200,25 +1142,6 @@
       "per": "day",
       "value": null
      }
-    },
-    {
-     "changes": [
-      {
-       "formula": "2",
-       "operator": "add",
-       "priority": 0,
-       "target": "skill.lin",
-       "type": "competence"
-      }
-     ],
-     "contextNotes": [],
-     "desc": "<p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p>",
-     "name": "Footnote Hoarder (Ex)",
-     "uses": {
-      "maxFormula": "1",
-      "per": "day",
-      "value": null
-     }
     }
    ],
    "ranks": 10,
@@ -1229,7 +1152,7 @@
    "ability_theme": "scholar",
    "ability_tier": "bad",
    "associate_skills": [
-    "Sleight of Hand",
+    "Use Magic Device",
     "Knowledge (local)",
     "Perception"
    ],
@@ -1266,16 +1189,23 @@
    "ability_theme": "divine",
    "ability_tier": "bad",
    "associate_skills": [
+    "Perception",
     "Appraise",
-    "Handle Animal",
-    "Diplomacy",
-    "Use Magic Device"
+    "Use Magic Device",
+    "Craft"
    ],
    "buff_ranks": 10,
    "cap": 10,
    "name": "Friar",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p>",
+     "name": "Orisons (Sp)",
+     "uses": null
+    },
     {
      "changes": [
       {
@@ -1289,13 +1219,6 @@
      "contextNotes": [],
      "desc": "<p>Witch murmurs the rote prayers of the faith without fail, earning the trust of the devout. Grants a +1 <strong>circumstance</strong> bonus on Diplomacy checks made with co-religionists.</p>",
      "name": "Whispered Litany (Ex)",
-     "uses": null
-    },
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p>",
-     "name": "Orisons (Sp)",
      "uses": null
     }
    ],
@@ -1325,47 +1248,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Savanna Hunter",
-  "Aballonian Resilience",
-  "Hunter's Blood",
-  "Suspicious",
-  "Horrifying Mind",
-  "Dungeon Dweller",
-  "Long Jumper",
-  "River Rat"
+  "Confidante to the Oppressed",
+  "Foreign Opportunist",
+  "Chosen Child",
+  "Shiv",
+  "Citizen of Kalabuto",
+  "Indomitable Faith",
+  "Treerazer’s Bane",
+  "Desert Child"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus on attacks of opportunity attack rolls made with a shortspear, as well as a +1 racial bonus on Constitution checks to continue running and avoid nonlethal damage from a forced march.",
-   "name": "Savanna Hunter"
+   "description": "You gain a +2 trait bonus on Diplomacy checks to improve the attitude of oppressed, enslaved, or imprisoned subjects, and unless they have reason to distrust you, their starting attitude toward you is at least indifferent, if not better.",
+   "name": "Confidante to the Oppressed"
   },
   {
-   "description": "You gain a +4 trait bonus on saves to avoid nonlethal damage from cold environments. In addition, you begin play with a cold-weather outfit at no cost.",
-   "name": "Aballonian Resilience"
+   "description": "You gain a +2 trait bonus on Appraise checks, and Appraise is always a class skill for you. In addition, your contacts in the antiquities markets allow you to sell relics for 60% of their listed price, rather than the normal 50% value. What is considered an ancient relic is left to the GM's discretion.",
+   "name": "Foreign Opportunist"
   },
   {
-   "description": "You gain a +1 trait bonus on Diplomacy checks to gather information, to Knowledge (religion) checks, and to Survival checks to track undead. Choose one as these as a class skill. Undead gain a +1 bonus on any rolls made to determine if they know anything about you.",
-   "name": "Hunter's Blood"
+   "description": "Your starting money increases by 900 gp.",
+   "name": "Chosen Child"
   },
   {
-   "description": "You gain a +1 trait bonus on Sense Motive checks, and Sense Motive is always a class skill for you.",
-   "name": "Suspicious"
+   "description": "You gain a +1 trait bonus on damage rolls made with one- handed piercing or slashing weapons in a surprise round.",
+   "name": "Shiv"
   },
   {
-   "description": "When a non-evil humanoid attempts to read your mind via a magical effect, the reader must attempt a Will save opposed by your Wisdom or Charisma check (your choice). If the reader fails this save, she is shaken for 1 round. If she fails by 10 or more, she is instead frightened for 1 round, then shaken for 1 round.",
-   "name": "Horrifying Mind"
+   "description": "You gain a +1 trait bonus on all Knowledge (local) and Knowledge (history) checks regarding the chosen region.",
+   "name": "Citizen of Kalabuto"
   },
   {
-   "description": "You start with one additional language chosen from the following list: Aklo, Dark Folk, Draconic, Goblin, Necril, Orc, or Undercommon. In addition, whenever you must attempt a Survival check to avoid getting lost in a dungeon, you may roll the check twice and take the better result.",
-   "name": "Dungeon Dweller"
+   "description": "You gain a +1 trait bonus on Will saving throws.",
+   "name": "Indomitable Faith"
   },
   {
-   "description": "When using the Acrobatics skill to make a long jump, you treat the DC of the skill check as if the distance being jumped were 5 feet shorter than it actually is.",
-   "name": "Long Jumper"
+   "description": "You gain a +2 trait bonus on weapon damage against demons, evil fey, and plants and animals corrupted by evil.",
+   "name": "Treerazer’s Bane"
   },
   {
-   "description": "You gain a +1 trait bonus to damage dealt with a dagger and a +1 trait bonus to Swim checks. Swim is always a class skill for you.",
-   "name": "River Rat"
+   "description": "You gain a +4 trait bonus on saving throws made to resist the effects of hot conditions, and a +1 trait bonus on all saving throws against fire effects.",
+   "name": "Desert Child"
   }
  ],
  "selection_report": [],
@@ -1383,9 +1306,9 @@
  "skill_ranks": {
   "acrobatics": 6,
   "appraise": 14,
-  "bluff": 16,
+  "bluff": 14,
   "climb": 0,
-  "craft": 2,
+  "craft": 5,
   "diplomacy": 6,
   "disable device": 3,
   "disguise": 6,
@@ -1410,7 +1333,7 @@
   "profession": 0,
   "ride": 9,
   "sense motive": 6,
-  "sleight of hand": 14,
+  "sleight of hand": 13,
   "spellcraft": 11,
   "stealth": 7,
   "survival": 0,
@@ -1996,9 +1919,9 @@
  ],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Swarm Scatter",
+  "Swift Crafting",
   "Athletic",
-  "Redemption"
+  "Renown"
  ],
  "str": 12,
  "teamwork_feat_labels": [],
@@ -2006,25 +1929,16 @@
  "total_level": 12,
  "total_rolled_hp": 66,
  "trainer_calibers": [
-  3,
-  3
+  2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
-  "(Trainer 1)",
-  "(Trainer 1)",
-  "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 2)"
+  "(Trainer 1)"
  ],
  "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Fleet",
-  "Potent Holy Symbol",
-  "Ostentatious Display",
-  "Quicken Spell",
-  "Fearless Zeal",
-  "Legacy of Ozem"
+  "Deathsting Shift",
+  "Master Alchemist"
  ],
  "weapon_enhancement_bonus": 2,
  "weapon_enhancement_chosen_list": [],
@@ -2038,5 +1952,5 @@
  "weight_number": 219,
  "wis": 15,
  "younger_brothers": " you have 0 younger brothers",
- "younger_sisters": " you have 0 younger sisters"
+ "younger_sisters": " you have 2 younger sisters"
 }

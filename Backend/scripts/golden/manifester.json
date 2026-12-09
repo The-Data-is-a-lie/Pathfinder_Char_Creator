@@ -346,82 +346,134 @@
   "class": 0,
   "flavor": 1,
   "flaw": 2,
-  "normal": 9,
+  "normal": 7,
   "profession": 1,
   "story": 3,
   "teamwork": 0,
-  "trainer": 2
+  "trainer": 11
  },
  "feat_changes_dict": {
-  "Demon Hunter": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skill.kpl",
-     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
-    }
-   ]
-  },
-  "Reach Defense": {
+  "Town Tamer": {
    "changes": [],
    "contextNotes": [
     {
      "target": "ac",
-     "text": "+2 dodge bonus to AC against attacks of opportunity from opponents that are not adjacent to you."
+     "text": "In your chosen settlement: +1 dodge bonus to AC against undesirable elements (criminals/ruffians)."
+    }
+   ]
+  },
+  "Vengeance": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "+1 on saving throws against your chosen foe and its known minions."
     }
    ]
   }
  },
  "feat_conditionals_dict": {
-  "Demon Hunter": {
+  "Bloodstone Manhunter": {
    "default": false,
    "modifiers": [
     {
      "critical": "normal",
      "damageType": [],
-     "formula": "2",
+     "formula": "1",
      "subTarget": "allAttack",
      "target": "attack",
-     "type": "morale"
+     "type": "untyped"
     },
     {
      "critical": "crit",
      "damageType": [],
-     "formula": "2",
+     "formula": "1",
      "subTarget": "allAttack",
      "target": "attack",
-     "type": "morale"
+     "type": "untyped"
     }
    ],
-   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
+   "name": "Bloodstone Manhunter: +1 on weapon attack and damage rolls and on Bluff/Knowledge/Perception/Sense Motive/Survival checks against humans (does not stack with a favored enemy bonus vs humans)."
+  },
+  "Town Tamer": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Town Tamer: In your chosen settlement: +1 on attack rolls and +2 on combat maneuver checks against undesirable elements (criminals/ruffians)."
+  },
+  "Vengeance": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allDamage",
+     "target": "damage",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Vengeance: +1 on attack rolls against your chosen foe and its known minions. +1 on weapon damage rolls against your chosen foe and its known minions."
   }
  },
  "feat_labels": [
   "Human",
-  "Creation 1",
-  "Creation 2",
-  "Feat 1",
-  "Feat 3",
-  "Feat 5",
-  "Feat 7",
-  "Feat 9",
-  "Feat 11"
+  "Level 1",
+  "Level 3",
+  "Level 5",
+  "Level 7",
+  "Level 9",
+  "Level 11"
  ],
  "feats": [
-  "Artifact Hunter",
-  "Totemic Mettle",
-  "Basic Kinetic Training",
-  "Surprise Accuracy",
-  "Demon Hunter",
-  "Quick Reflexes",
-  "Reach Defense",
-  "Psicrystal Affinity",
-  "Exotic Weapon Proficiency"
+  "Knockback",
+  "Strength Surge",
+  "Chain Power",
+  "Armor Ripper",
+  "Town Tamer",
+  "Back to Back",
+  "Swift Aid"
  ],
- "feats_feat_tax_dict": {},
+ "feats_feat_tax_dict": {
+  "Back to Back": [
+   "improved back to back"
+  ]
+ },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Dirty Fighting"
+  "Fleet"
  ],
  "flaw": [
   "Motion Sickness",
@@ -473,10 +525,10 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Psionic Awakening",
-  "Trapper's Setup"
+  "Powerful Blow",
+  "Ammo Drop"
  ],
- "formatted_bio": "Émilie Daviau\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 5 Psion / Aegis And Barbarian\n- Archetype: Generalist\n- Tactics: Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Coin-Picker (rank 10)\n- Profession: Squire-at-Arms (rank 10)\n- Profession: Trader (rank 9)\n- Known for: Bricklaying\n- Training: An average trainer who taught them Moment of Clarity, Brawler\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Lazy, Realistic, Guarded, Polite, Relaxed, Controlling\n- Mannerisms: Laughs at own jokes, Furrows brow, Plays with sleeves, Drops head\n- Flaws: Motion Sickness, Shattered Psyche, Illiterate\n\nAppearance\n- Hair: Wavy Black\n- Eyes: Blue\n- Build: Nose Ring\n\nStory Hooks\n- Artifact Hunter: You must have come within sight of a legendary artifact at some point in your past",
+ "formatted_bio": "Émilie Daviau\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 5 Psion / Aegis And Barbarian\n- Archetype: Generalist\n- Tactics: Reads the fight and slots in wherever the line is thinnest -- second rank one round, flank the next. Beats specialists only when the fight refuses to stay in anyone's lane.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Coin-Picker (rank 10)\n- Profession: Squire-at-Arms (rank 10)\n- Profession: Trader (rank 9)\n- Known for: Bricklaying\n- Training: An average trainer who taught them Auspicious Mark, Inquisitor (feat)\n- Training: An excellent trainer who taught them Lesser Spire Totem, Dodge, Bloodstone Manhunter\n- Training: An average trainer who taught them Linnorm Death Curse, Tarn, Psionic Weapon\n- Training: An average trainer who taught them Half-Hearted Charge, Body Fuel\n- Training: An average trainer who taught them Renown, Arisen\n\nFamily\n- Absent Mother\n- Absent Father\n- Adopted Into A Wealthy Family\n- 3 Younger Brothers\n- 1 Older Sister\n\nPersonality\n- Personality: Lazy, Realistic, Guarded, Polite, Relaxed, Controlling\n- Mannerisms: Laughs at own jokes, Furrows brow, Plays with sleeves, Drops head\n- Flaws: Motion Sickness, Shattered Psyche, Illiterate\n\nAppearance\n- Hair: Wavy Black\n- Eyes: Blue\n- Build: Nose Ring\n\nStory Hooks\n- Town Tamer: The character has the Bounty Hunter or Champion of the People background\n- Vengeance: You must have a close family member or other loved one slain by a specific challenging foe or that foe's minions\n- Bloodstone Manhunter: Has earned standing with a faction (bloodstone swords 10 tpa: total prestige award)\n- Arisen: You must have been slain and brought back from the dead",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 8194,
@@ -491,24 +543,31 @@
  "height_number": "5'0\"",
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
-  "Artifact Hunter": "You seek an artifact-either a specific one or merely any item of legendary prowess-with dogged tenacity",
-  "Athletic": "You possess inherent physical prowess",
-  "Basic Kinetic Training": "you gain the basic utility wild talent for any one element. if you later gain a level in the kineticist class, you can immediately exchange this basic utility wild talent for a 1st-level utility wild talent for which you qualify unless you possess a wild talent which requires the basic utility you wish to replace. you cannot gain utility wild talents that would replace a basic utility wild talent (such as basic electrokinesis) this way.",
-  "Brawler": "",
-  "Critical Focus": "You are trained in the art of causing pain",
-  "Demon Hunter": "You are well-versed in demonic lore",
-  "Dirty Fighting": "You make the most of a foe whose attention is divided",
-  "Enlarge Power": "You can manifest powers farther than normal. Using this feat does not increase the power point cost of the power. You can triple the range of a power. Normal An enlarged power with a range of close has a range of 50 ft. + 5 ft./level, while medium-range powers have a range of 200 ft. + 20 ft./level and longrange powers have a range of 800 ft. + 80 ft./level. to use this feat, you must expend your psionic focus. you can alter a power with a range of close, medium, or long to increase its range by 100%. an enlarged power with a range of close has a range of 50 feet + 5 feet per level, a medium-range power has a range of 200 feet + 20 feet per level, and a long-range power has a range of 800 feet + 80 feet per level. powers whose ranges are not defined by distance, as well as powers whose ranges are not close, medium, or long, are not affected. using this feat does not increase the power point cost of the power.",
-  "Exotic Weapon Proficiency": "Choose one type of exotic weapon, such as the spiked chain or whip You understand how to use that type of exotic weapon in combat, and can utilize any special tricks or qualities that exotic weapon might allow",
-  "Moment of Clarity": "",
+  "Ammo Drop": "Your coordination is so perfect that you can simply drop ammunition from your hand at the exact moment required for it to fall into an open sling as your twirl it around",
+  "Arisen": "Escaping death strengthened your bond to life, but fills you with a need for answers",
+  "Armor Ripper": "",
+  "Auspicious Mark": "",
+  "Back to Back": "Your ally's eyes are your own, and yours are his",
+  "Bloodstone Manhunter": "You are skilled at fighting criminal humans such as bandits",
+  "Body Fuel": "You can expand your power point total at the expense of your health. You can recover additional power points for a proportional cost to Strength, Dexterity, and Constitution. These recovered points are added to your power point reserve as if you had gained them by resting overnight. Special Only living creatures can use this feat. You can take advantage of this feat only while in your own body. You are able to selectively decide which ability to sacrifice for more power points. you can recover 2 power points by taking 1 point of ability burn damage to each of your three physical ability scores: strength, dexterity, and constitution. you can recover additional power points for a proportional cost to strength, dexterity, and constitution. these recovered points are added to your power point reserve as if you had gained them by resting overnight.",
+  "Bolstered Resilience": "You can dramatically increase your damage reduction in exchange for its temporary loss",
+  "Chain Power": "You can manifest powers that arc to hit other targets in addition to the primary target. Each target gets to make a saving throw, if one is allowed by the power. You choose secondary targets as you like, but they must all be within 30 feet of the primary target, and no target can be struck more than once. You can choose to affect fewer secondary targets than the maximum (to avoid allies in the area, for example). Using this feat increases the power point cost of the power by 6. The powers total cost cannot exceed your manifester level. to use this feat, you must expend your psionic focus. you can chain any power that affects a single target and that deals either acid, cold, electricity, fire, or sonic damage. after the primary target is struck, the power can arc to a number of secondary targets equal to your manifester level (maximum twenty). the secondary arcs each strike one target and deal half as much damage as the primary one did (round down).",
+  "Dodge": "Your training and ref lexes allow you to react swiftly to avoid an opponents' attacks",
+  "Equipment Trick": "Choose one piece of equipment, such as boots, a cloak, rope, a shield, or a heavy blade scabbard You understand how to use that item in combat",
+  "Fleet": "You are faster than most",
+  "Half-Hearted Charge": "You hedge your bets - charging in but not quite throwing your all into it. when you make a charge, if you miss your attack you do not suffer the penalty to your ac like you normally do. if you hit with any attack made during the charge, you still suffer the penalty. when making a half-hearted charge you may not from the power attack or spirited charge feats.",
+  "Inquisitor (feat)": "You know when others lie. Additionally, you may expend your psionic focus to gain a +10 bonus on a Sense Motive check to oppose a Bluff check. You must decide whether or not to use this option prior to making a Sense Motive check. If your check fails, or if the opponent isnt lying, you still expend your psionic focus. If you have at least 10 ranks in Sense Motive, this bonus increases to +20 when you expend your psionic focus. You are extraordinarily good at detecting lies. while you maintain psionic focus, you gain a +2 enhancement bonus on sense motive checks to oppose a bluff check. if you have at least 10 ranks in sense motive, this bonus increases to +4. additionally, you may expend your psionic focus to gain a +10 bonus on a sense motive check to oppose a bluff check. you must decide whether or not to use this option prior to making a sense motive check. if your check fails, or if the opponent isn't lying, you still expend your psionic focus. if you have at least 10 ranks in sense motive, this bonus increases to +20 when you expend your psionic focus.",
+  "Knockback": "",
+  "Lesser Spire Totem": "",
+  "Linnorm Death Curse, Tarn": "",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Psicrystal Affinity": "You have created a psicrystal. Special For the purposes of this feat, all feats that depend on it and all abilities that stem from it, all psionic class levels count as manifester levels. Your psicrystal is infused with your mythic power. this feat allows you to gain a psicrystal. should your psicrystal be destroyed, you gain a new one after 24 hours. a new psicrystal must have the same personality as the original.",
-  "Psionic Awakening": "You have a strong spark of psionic talent. Special You can take this feat multiple times. Each time you do, you choose a different power from the above list. choose inertial armor, mindlink, or vigor. you can use that power as a psi-like ability once per day, with a manifester level equal to your character level. at character level 4th and every four levels thereafter, you can use the chosen power one additional time per day.",
-  "Quick Reflexes": "",
-  "Reach Defense": "You are prof icient at avoiding polearms and long-limbed creatures",
-  "Surprise Accuracy": "",
-  "Totemic Mettle": "",
-  "Trapper's Setup": "You have an instinct for waiting until just the right moment to spring a hazard or trap"
+  "Powerful Blow": "",
+  "Psionic Weapon": "You can charge your melee weapon with additional damage potential. Additionally, if you expend your psionic focus as part of an attack with a melee weapon, that attack instead deals an extra 2d6 points of damage. You must decide whether or not to use this feat prior to making an attack. If your attack misses, you still expend your psionic focus. Your mythic power enhances the psionic power of your melee attacks. while you maintain psionic focus, your attacks with a melee weapon deal an extra 1 point of damage. additionally, if you expend your psionic focus as part of an attack with a melee weapon, that attack instead deals an extra 2d6 points of damage. you must decide whether or not to use this feat prior to making an attack. if your attack misses, you still expend your psionic focus.",
+  "Renown": "Word of your pre-Pathf inder accomplishments precedes you, and you know how to make the most of your previous reputation",
+  "Strength Surge": "",
+  "Swift Aid": "With a quick but harmless swipe, you can aid an ally's assault",
+  "Town Tamer": "This town needs cleaning up, and you're just the one to do it",
+  "Vengeance": "The need to avenge those you loved drives you to great deeds"
  },
  "inherents": {
   "cha": 4,
@@ -832,11 +891,11 @@
  "mod_char_sheet_var": false,
  "mt_feats": [],
  "mythic": null,
- "normal_feat_amount": 9,
+ "normal_feat_amount": 7,
  "older_brothers": " you have 0 older brothers",
- "older_sisters": " you have 0 older sisters",
+ "older_sisters": " you have 1 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, loving father, raised in a wealthy household",
+ "parents": "absent mother, absent father, adopted into a wealthy family",
  "personality_traits": [
   "Lazy",
   "Realistic",
@@ -1063,7 +1122,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Coin-Picker) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Craft, Knowledge (local), Perception.</em></p><hr><p><strong>Penny-Pincher (Ex)</strong></p><p>Counting coppers all day has made this Psion stingy and sharp-eyed with money. They gain a <strong>+1 competence bonus</strong> on Appraise checks to estimate the value of common trade goods.</p><hr><p><strong>Hawker's Patter (Ex)</strong></p><p>A lifetime of crying wares in the market square keeps this Psion's tongue quick and friendly. They take a <strong>+1 competence bonus</strong> on Bluff checks made to fast-talk a customer.</p>",
+   "description": "<p><em>Profession (Coin-Picker) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Craft, Sense Motive, Use Magic Device.</em></p><hr><p><strong>Penny-Pincher (Ex)</strong></p><p>Counting coppers all day has made this Psion stingy and sharp-eyed with money. They gain a <strong>+1 competence bonus</strong> on Appraise checks to estimate the value of common trade goods.</p><hr><p><strong>Hawker's Patter (Ex)</strong></p><p>A lifetime of crying wares in the market square keeps this Psion's tongue quick and friendly. They take a <strong>+1 competence bonus</strong> on Bluff checks made to fast-talk a customer.</p>",
    "name": "Profession Rank 5: (Coin-Picker)",
    "uses": null
   },
@@ -1083,7 +1142,7 @@
      "text": "+2 to confirm critical hits"
     }
    ],
-   "description": "<p><em>Profession (Squire-at-Arms) - rank 10/10. Associate skills (ranks 1/4/7/10): Perception, Diplomacy, Sleight of Hand, Profession.</em></p><hr><p><strong>Parade Bearing (Ex)</strong></p><p>Years on the muster ground taught you to stand tall and look the part. You gain a +2 competence bonus on Intimidate checks made to demoralize foes.</p><hr><p><strong>Quartermaster's Eye (Ex)</strong></p><p>You know good steel from scrap at a glance. You gain a +2 competence bonus on attack rolls made to confirm critical hits, the small edge of a soldier who keeps a keen edge.</p>",
+   "description": "<p><em>Profession (Squire-at-Arms) - rank 10/10. Associate skills (ranks 1/4/7/10): Perception, Diplomacy, Knowledge (local), Sense Motive.</em></p><hr><p><strong>Parade Bearing (Ex)</strong></p><p>Years on the muster ground taught you to stand tall and look the part. You gain a +2 competence bonus on Intimidate checks made to demoralize foes.</p><hr><p><strong>Quartermaster's Eye (Ex)</strong></p><p>You know good steel from scrap at a glance. You gain a +2 competence bonus on attack rolls made to confirm critical hits, the small edge of a soldier who keeps a keen edge.</p>",
    "name": "Profession Rank 5: (Squire-at-Arms)",
    "uses": null
   },
@@ -1105,7 +1164,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Trader) - rank 9/10. Associate skills (ranks 1/4/7/10): Sleight of Hand, Handle Animal, Diplomacy.</em></p><hr><p><strong>Market-Day Haggler (Ex)</strong></p><p>This Psion never accepts the first price offered. They gain a <strong>+2 competence bonus</strong> on Diplomacy checks made to negotiate a price or settle a bargain.</p><hr><p><strong>Practiced Appraiser (Ex)</strong></p><p>A trained eye can weigh a gem or sniff out a forgery at a glance. This Psion takes a <strong>+2 competence bonus</strong> on Appraise checks.</p>",
+   "description": "<p><em>Profession (Trader) - rank 9/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Handle Animal, Craft.</em></p><hr><p><strong>Market-Day Haggler (Ex)</strong></p><p>This Psion never accepts the first price offered. They gain a <strong>+2 competence bonus</strong> on Diplomacy checks made to negotiate a price or settle a bargain.</p><hr><p><strong>Practiced Appraiser (Ex)</strong></p><p>A trained eye can weigh a gem or sniff out a forgery at a glance. This Psion takes a <strong>+2 competence bonus</strong> on Appraise checks.</p>",
    "name": "Profession Rank 5: (Trader)",
    "uses": null
   }
@@ -1124,8 +1183,8 @@
    "associate_skills": [
     "Appraise",
     "Craft",
-    "Knowledge (local)",
-    "Perception"
+    "Sense Motive",
+    "Use Magic Device"
    ],
    "buff_ranks": 10,
    "cap": 10,
@@ -1173,8 +1232,8 @@
    "associate_skills": [
     "Perception",
     "Diplomacy",
-    "Sleight of Hand",
-    "Profession"
+    "Knowledge (local)",
+    "Sense Motive"
    ],
    "buff_ranks": 10,
    "cap": 10,
@@ -1217,9 +1276,9 @@
    "ability_theme": "trade",
    "ability_tier": "average",
    "associate_skills": [
-    "Sleight of Hand",
+    "Use Magic Device",
     "Handle Animal",
-    "Diplomacy"
+    "Craft"
    ],
    "buff_ranks": 9,
    "cap": 10,
@@ -1283,47 +1342,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Comparative Religion",
-  "Destined Diplomat",
-  "Improvised Defense",
-  "Shrouded Casting",
-  "Nonchalant Thuggery",
-  "Boarded in Cheliax",
-  "Poverty-Stricken",
-  "Channel the Earth (Plane of Earth)"
+  "Theoretical Magician",
+  "Soaring Sprinter",
+  "Watchdog",
+  "Rebel Leader",
+  "Fiery Dominance (Plane of Fire)",
+  "Inner Beauty",
+  "Mountain Guide",
+  "Eldritch Delver"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus on Knowledge (religion) skill checks, and Knowledge (religion) becomes a class skill for you.",
-   "name": "Comparative Religion"
+   "description": "You gain a +2 trait bonus on Spellcraft checks, or a +3 bonus if you aren't a spellcaster.",
+   "name": "Theoretical Magician"
   },
   {
-   "description": "You gain a +2 trait bonus on Diplomacy checks toward outsiders, and Diplomacy is always a class skill for you.",
-   "name": "Destined Diplomat"
+   "description": "You gain a +2 trait bonus on Acrobatics checks to keep your balance or jump, and Acrobatics becomes a class skill for you.",
+   "name": "Soaring Sprinter"
   },
   {
-   "description": "Whenever you wield an improvised weapon, you gain a +1 shield bonus to AC. If you use the improvised weapon to attack, you lose this shield bonus until the beginning of your next turn.",
-   "name": "Improvised Defense"
+   "description": "You gain a +1 trait bonus on Sense Motive skill checks, and Sense Motive becomes a class skill for you.",
+   "name": "Watchdog"
   },
   {
-   "description": "Choose one school of magic when you pick this trait. You can cast spells from that school as if you had the Eschew Materials feat.",
-   "name": "Shrouded Casting"
+   "description": "If you take the Leadership feat, you receive a +1 trait bonus to your Leadership score.",
+   "name": "Rebel Leader"
   },
   {
-   "description": "You gain a +4 trait bonus on Bluff checks to keep others from noticing your aggressive actions.",
-   "name": "Nonchalant Thuggery"
+   "description": "You gain a +1 trait bonus on Intimidate checks against humanoids of a subtype different from your own (or all non-human humanoids, if you are not a humanoid), and the DC for such creatures to demoralize you with Intimidate is 2 higher than usual.",
+   "name": "Fiery Dominance (Plane of Fire)"
   },
   {
-   "description": "You begin with a detailed map of a very large jungle (this grants +2 competence bonus on all Knowledge [geography] checks made regarding this region) and 200 gp worth of mundane equipment to aid your exploration of the jungle.",
-   "name": "Boarded in Cheliax"
+   "description": "You gain a +4 trait bonus to a single Bluff, Craft, Diplomacy, or Perform skill check once per day. You can choose whether to use it after making the check.",
+   "name": "Inner Beauty"
   },
   {
-   "description": "You gain a +1 bonus to Survival checks, and Survival is always a class skill for you.",
-   "name": "Poverty-Stricken"
+   "description": "You gain a +1 trait bonus on Knowledge (geography) and Survival checks when in mountainous areas, and Knowledge (geography) is always a class skill for you.",
+   "name": "Mountain Guide"
   },
   {
-   "description": "Whenever you channel positive energy to heal living creatures, affected targets gain a +2 profane bonus to CMD to resist bull rush, reposition, and trip combat maneuvers. Alternately, if you channel negative energy to harm living creatures, affected targets take a –2 penalty to CMD against such combat maneuvers. This effect lasts 1 round.",
-   "name": "Channel the Earth (Plane of Earth)"
+   "description": "You gain a +1 trait bonus on all Knowledge (dungeoneering) and Knowledge (history) checks, and you may treat your caster level as 1 level higher for all conjuration spells of the teleportation subschool.",
+   "name": "Eldritch Delver"
   }
  ],
  "selection_report": [],
@@ -1359,8 +1418,8 @@
   "knowledge history": 0,
   "knowledge local": 9,
   "knowledge nature": 0,
-  "knowledge nobility": 20,
-  "knowledge planes": 6,
+  "knowledge nobility": 21,
+  "knowledge planes": 5,
   "knowledge religion": 0,
   "linguistics": 6,
   "perception": 8,
@@ -1429,9 +1488,9 @@
  "stances_chosen": [],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Enlarge Power",
-  "Critical Focus",
-  "Athletic"
+  "Equipment Trick",
+  "Bolstered Resilience",
+  "Vengeance"
  ],
  "str": 16,
  "teamwork_feat_labels": [],
@@ -1439,16 +1498,38 @@
  "total_level": 14,
  "total_rolled_hp": 122,
  "trainer_calibers": [
+  2,
+  3,
+  2,
+  2,
   2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
-  "(Trainer 1)"
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 3)",
+  "(Trainer 3)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 5)",
+  "(Trainer 5)"
  ],
  "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Moment of Clarity",
-  "Brawler"
+  "Auspicious Mark",
+  "Inquisitor (feat)",
+  "Lesser Spire Totem",
+  "Dodge",
+  "Bloodstone Manhunter",
+  "Linnorm Death Curse, Tarn",
+  "Psionic Weapon",
+  "Half-Hearted Charge",
+  "Body Fuel",
+  "Renown",
+  "Arisen"
  ],
  "weapon_enhancement_bonus": 1,
  "weapon_enhancement_chosen_list": [],
@@ -1461,6 +1542,6 @@
  "weapon_size_steps": 0,
  "weight_number": 167,
  "wis": 19,
- "younger_brothers": " you have 0 younger brothers",
+ "younger_brothers": " you have 3 younger brothers",
  "younger_sisters": " you have 0 younger sisters"
 }

@@ -49,13 +49,13 @@
   "traits_and_flaws": "traits and mechanical flaws"
  },
  "proof_counts": {
-  "proven": 2132,
+  "proven": 2129,
   "race not playable": 260,
   "class not in the generator": 146,
   "for creatures, not characters": 53,
   "subsystem not modelled": 279,
   "prerequisite lost in the data": 81,
-  "unread": 74,
+  "unread": 77,
   "unproven": 9
  },
  "proof_reasons": {
@@ -182,13 +182,13 @@
   "class_options:vigilante:vigilante_talents": {},
   "sphere_talents": {
    "unreachable": {
-    "prose / other": 247,
-    "another option by name (feat / talent)": 43,
+    "prose / other": 250,
+    "another option by name (feat / talent)": 38,
     "spellcasting": 11,
-    "no single character met every requirement": 6,
+    "base attack bonus": 6,
+    "no single character met every requirement": 5,
     "bonded creature": 5,
-    "size": 4,
-    "base attack bonus": 3,
+    "size": 3,
     "alignment": 2,
     "level (unspecified class)": 1
    },

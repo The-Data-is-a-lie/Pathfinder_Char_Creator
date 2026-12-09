@@ -10,7 +10,7 @@
   "Backend/json/druid_domains.json",
   "Backend/json/deity.json"
  ],
- "data_hash": "f0d41090a9364bc4",
+ "data_hash": "e3f917110654f67a",
  "population": {
   "classes": [
    "alchemist",
@@ -4085,22 +4085,22 @@
    "method": "observed eligibility",
    "characters": 408,
    "options": 3016,
-   "reachable": 1590,
-   "unreachable": 1426,
+   "reachable": 1548,
+   "unreachable": 1468,
    "unreachable_by_kind": {
-    "prose / other": 526,
-    "another option by name (feat / talent)": 374,
-    "no single character met every requirement": 230,
-    "race": 228,
-    "class feature": 173,
+    "prose / other": 525,
+    "another option by name (feat / talent)": 384,
+    "no single character met every requirement": 258,
+    "race": 231,
+    "class feature": 172,
     "class level": 63,
     "level (unspecified class)": 10,
     "spellcasting": 7,
+    "deity": 5,
     "bonded creature": 3,
     "alignment": 3,
     "size": 2,
     "ability score": 2,
-    "deity": 2,
     "proficiency": 1,
     "character level": 1
    },
@@ -4387,8 +4387,7 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"deep impact\"}",
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}"
+      "{\"kind\": \"feat\", \"name\": \"deep impact\"}"
      ],
      "prerequisites": "deep impact, psionic weapon, assassin path class feature, manifester level 10th, base attack bonus +6"
     },
@@ -4467,7 +4466,6 @@
      ],
      "blockers": [
       "{\"kind\": \"feat\", \"name\": \"psionic shot\"}",
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}",
       "{\"kind\": \"class_option\", \"name\": \"mind knight path\"}"
      ],
      "prerequisites": "wis 13, psionic meditation, psionic shot or psionic weapon, mind knight path class feature, manifester level 10th, base attack bonus +6"
@@ -4525,6 +4523,15 @@
      ],
      "blockers": [],
      "prerequisites": "aegis class feature, arcane strike"
+    },
+    "aerial wings": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"vestigial wings\"}"
+     ],
+     "prerequisites": "vestigial wings, 7th level or higher"
     },
     "akasha-imbued body": {
      "kinds": [
@@ -4785,12 +4792,30 @@
      ],
      "prerequisites": "angel retaliation, angel technique, combat expertise, combat reflexes, base attack bonus +12"
     },
-    "angel wings": {
+    "angel retaliation (combat)": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
+     "prerequisites": "angel technique, combat expertise, combat reflexes, base attack bonus +8"
+    },
+    "angel wings": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"angelic blood\"}"
+     ],
      "prerequisites": "angelic blood, aasimar, character level 10th"
+    },
+    "angelic flesh": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"angelic blood\"}"
+     ],
+     "prerequisites": "angelic blood, aasimar"
     },
     "animal spirit": {
      "kinds": [
@@ -5044,6 +5069,15 @@
      "blockers": [],
      "prerequisites": "base attack bonus +8, banner class feature, tiefling"
     },
+    "bargain": {
+     "kinds": [
+      "race"
+     ],
+     "blockers": [
+      "{\"kind\": \"race\", \"races\": [\"chrysopsaro\"]}"
+     ],
+     "prerequisites": "chrysopsaro, wis 15"
+    },
     "bashing finish": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -5118,6 +5152,13 @@
      ],
      "prerequisites": "bebilith claw, bebilith technique, improved sunder, power attack, base attack bonus +11"
     },
+    "bend with the wind": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 15, body control, endurance, meditation master"
+    },
     "bestial elementalist": {
      "kinds": [
       "class feature"
@@ -5169,9 +5210,11 @@
     },
     "bestow hope": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"improved channel\"}"
+     ],
      "prerequisites": "channel positive energy class feature, improved channel"
     },
     "bestow luck": {
@@ -5407,7 +5450,6 @@
      ],
      "blockers": [
       "and chaotic",
-      "fire",
       "goblinoid",
       "or reptilian subtype and/or dragon",
       "{\"kind\": \"creature_type\", \"types\": [\"undead type\"]}"
@@ -5499,6 +5541,15 @@
      ],
      "prerequisites": "base attack bonus +5, werebat-kin"
     },
+    "bloodsong adept": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"harmonic spell\"}"
+     ],
+     "prerequisites": "bardic performance, harmonic spell"
+    },
     "blow over": {
      "kinds": [
       "prose / other"
@@ -5537,24 +5588,12 @@
      ],
      "prerequisites": "vampire"
     },
-    "boar ferocity": {
+    "body shield": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"boar style\"}"
-     ],
-     "prerequisites": "improved unarmed strike, boar style, intimidate 6 ranks"
-    },
-    "boar shred": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"boar ferocity\"}",
-      "{\"kind\": \"feat\", \"name\": \"boar style\"}"
-     ],
-     "prerequisites": "improved unarmed strike, boar ferocity, boar style, intimidate 9 ranks"
+     "blockers": [],
+     "prerequisites": "dex 13, improved grapple, improved unarmed strike, base attack bonus +6"
     },
     "body-bound mind": {
      "kinds": [
@@ -5661,13 +5700,6 @@
      ],
      "prerequisites": "int 13, knowledge (engineering) 2 ranks, river ningyo"
     },
-    "break guard": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "dex 15, int 13, combat expertise, improved disarm, two-weapon fighting"
-    },
     "break the ice": {
      "kinds": [
       "prose / other"
@@ -5707,6 +5739,13 @@
       "{\"kind\": \"class_feature\", \"name\": \"unwilling bond\"}"
      ],
      "prerequisites": "radiant level 4th, unwilling bond class feature or unwilling participant feat"
+    },
+    "broken dreams style": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "devastating touch class feature, improved unarmed strike, intimidate 3 ranks"
     },
     "brutal blast": {
      "kinds": [
@@ -5808,7 +5847,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"sharpclaw\"}",
       "{\"kind\": \"feat\", \"name\": \"tunnel rat\"}"
      ],
      "prerequisites": "sharpclaw, tunnel rat, ratfolk"
@@ -5847,6 +5885,15 @@
      ],
      "blockers": [],
      "prerequisites": "bluff 1 rank, favored enemy class feature, gnome"
+    },
+    "celestial obedience": {
+     "kinds": [
+      "deity"
+     ],
+     "blockers": [
+      "must worship an empyreal lord"
+     ],
+     "prerequisites": "knowledge (planes) 3 ranks, must worship an empyreal lord"
     },
     "chain reaction": {
      "kinds": [
@@ -5991,6 +6038,13 @@
      ],
      "prerequisites": "ability to shape two or more storm veils, ability to shape the blizzard and the permafrost storm veils"
     },
+    "chokehold": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "improved grapple, improved unarmed strike, base attack bonus +6 or monk level 5th"
+    },
     "choose mutation": {
      "kinds": [
       "another option by name (feat / talent)",
@@ -6042,9 +6096,11 @@
     },
     "claw pounce": {
      "kinds": [
+      "another option by name (feat / talent)",
       "prose / other"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"nimble striker\"}",
       "{\"kind\": \"race_trait\", \"name\": \"cat's claws\"}"
      ],
      "prerequisites": "str 13, dex 15, nimble striker, base attack bonus +10, catfolk, cat's claws racial trait or aspect of the beast (claws of the beast manifestation)"
@@ -6073,6 +6129,13 @@
       "{\"kind\": \"race\", \"races\": [\"kai-lio\"]}"
      ],
      "prerequisites": "kai-lio, base attack bonus +1"
+    },
+    "close-quarters thrower": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dex 13, dodge, weapon focus"
     },
     "cloud step": {
      "kinds": [
@@ -6138,19 +6201,19 @@
      "blockers": [],
      "prerequisites": "collective class feature"
     },
-    "combat patrol": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "combat reflexes, mobility, base attack bonus +5"
-    },
     "combat style master": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
      "prerequisites": "improved unarmed strike, two or more style feats, base attack bonus +6 or monk level 5th"
+    },
+    "communal overchannel": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "overchannel, collective class feature"
     },
     "composite living veil": {
      "kinds": [
@@ -6216,12 +6279,10 @@
     },
     "contingent channeling": {
      "kinds": [
-      "another option by name (feat / talent)",
       "class feature"
      ],
      "blockers": [
-      "{\"kind\": \"class_feature\", \"name\": \"true healer\"}",
-      "{\"kind\": \"feat\", \"name\": \"selective channeling\"}"
+      "{\"kind\": \"class_feature\", \"name\": \"true healer\"}"
      ],
      "prerequisites": "true healer class feature, selective channeling"
     },
@@ -6258,7 +6319,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}",
       "{\"kind\": \"feat\", \"name\": \"superior psicrystal (psicrystal weapon variant)\"}"
      ],
      "prerequisites": "psicrystal affinity, psionic weapon, sneak attack +2d6, superior psicrystal (psicrystal weapon variant)"
@@ -6336,6 +6396,13 @@
      ],
      "prerequisites": "crane style, crane wing, dodge, improved unarmed strike, base attack bonus +8 or monk level 7th"
     },
+    "crane style": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dodge, improved unarmed strike, base attack bonus +2 or monk level 1st"
+    },
     "crane wing": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -6377,12 +6444,12 @@
      ],
      "prerequisites": "nelumbu, physical contact with another nelumbu, middle-age or greater age category"
     },
-    "create sanguine elixir": {
+    "create reliquary arms and shields": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "cha 15, brew potion, craft (alchemy) 12 ranks, sorcerer level 3rd"
+     "prerequisites": "craft magic arms and armor, ability to cast consecrate or desecrate"
     },
     "crippling assault": {
      "kinds": [
@@ -6405,11 +6472,9 @@
     },
     "critical mastery": {
      "kinds": [
-      "prose / other"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feats_of_kind\", \"tag\": \"critical\", \"min\": 2}"
-     ],
+     "blockers": [],
      "prerequisites": "critical focus, any two critical feats, 14th-level fighter"
     },
     "critical versatility": {
@@ -6419,12 +6484,12 @@
      "blockers": [],
      "prerequisites": "fighter level 11th, human"
     },
-    "crusader's fist": {
+    "crossbow mastery": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "lay on hands class feature or touch of corruption class feature, improved unarmed strike, base attack bonus +6"
+     "prerequisites": "dex 15, point-blank shot, rapid reload, rapid shot"
     },
     "crusader's flurry": {
      "kinds": [
@@ -6504,13 +6569,6 @@
      "blockers": [],
      "prerequisites": "cursed razor style, spellcraft 7 ranks"
     },
-    "cursed razor style": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "spellcraft 3 ranks, one cursed razor stance known"
-    },
     "cybernetic integration": {
      "kinds": [
       "another option by name (feat / talent)",
@@ -6540,6 +6598,13 @@
       "special if you are proficient with the katana as a martial weapon, you meet the for this feat, although you only gain it"
      ],
      "prerequisites": "special if you are proficient with the katana as a martial weapon, you meet the for this feat, although you only gain its benefit while wielding a katana in two hands (to gain these benefits while wielding the katana in one hand, you must possess exotic weapon proficiency with the weapon) you must possess exotic weapon proficiency with the wakizashi to gain the benefits of this feat with a wakizashi"
+    },
+    "damaged glassware": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "two riven hourglass maneuvers known, two shattered mirror maneuvers known"
     },
     "dampened blast": {
      "kinds": [
@@ -6704,11 +6769,9 @@
     },
     "deep impact": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}"
-     ],
+     "blockers": [],
      "prerequisites": "str 13, psionic weapon, base attack bonus +6"
     },
     "defender of the vents": {
@@ -6788,6 +6851,15 @@
      ],
      "prerequisites": "convergence class feature or lattice-born"
     },
+    "demonic obedience": {
+     "kinds": [
+      "deity"
+     ],
+     "blockers": [
+      "must worship a demon lord"
+     ],
+     "prerequisites": "3 ranks in knowledge (planes), must worship a demon lord"
+    },
     "demonic possession": {
      "kinds": [
       "race"
@@ -6821,6 +6893,15 @@
      ],
      "blockers": [],
      "prerequisites": "ki pool, endurance"
+    },
+    "deny the lure": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"resist the lure\"}"
+     ],
+     "prerequisites": "resist the lure, wis 13"
     },
     "desperate swing": {
      "kinds": [
@@ -6867,11 +6948,9 @@
     },
     "devil wound (combat)": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"devil pact (combat)\"}"
-     ],
+     "blockers": [],
      "prerequisites": "devil pact, devil technique, power attack or two-weapon fighting, base attack bonus +10"
     },
     "devil's fiddle": {
@@ -6882,27 +6961,6 @@
       "{\"kind\": \"class_feature\", \"name\": \"rock out\"}"
      ],
      "prerequisites": "rock out class feature, perform 10 ranks, knowledge (religion) or (planes) 1 rank"
-    },
-    "dimensional dervish": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "ability to use the abundant step class feature or cast dimension door, dimensional agility, dimensional assault, base attack bonus +6"
-    },
-    "dimensional maneuvers": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "ability to use the abundant step class feature or cast dimension door, dimensional agility, dimensional assault, dimensional dervish, base attack bonus +9"
-    },
-    "dimensional savant": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "dimensional agility, dimensional assault, dimensional dervish, ability to use the abundant step class feature or cast dimension door, base attack bonus +9"
     },
     "dire bat shape": {
      "kinds": [
@@ -6966,13 +7024,6 @@
      ],
      "blockers": [],
      "prerequisites": "dex 13, point-blank shot, fighter level 6th"
-    },
-    "disruptive": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "6th-level fighter"
     },
     "distance blasting": {
      "kinds": [
@@ -7074,13 +7125,6 @@
      "blockers": [],
      "prerequisites": "domain class feature, improved unarmed strike"
     },
-    "dorn-dergar master": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "two-weapon fighting, base attack bonus +4, proficiency with the dwarven dorn-dergar"
-    },
     "double bane": {
      "kinds": [
       "no single character met every requirement"
@@ -7106,40 +7150,11 @@
      ],
      "prerequisites": "two roaring mouse maneuvers known, two maneuvers with the [curse] descriptor known"
     },
-    "double weapon finesse": {
+    "draconic paragon": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "proficiency with one or more double weapons, two-weapon fighting, weapon finesse"
-    },
-    "draconic breath": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"draconic aspect\"}"
-     ],
-     "prerequisites": "draconic aspect, kobold"
-    },
-    "draconic glide": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"draconic aspect\"}"
-     ],
-     "prerequisites": "draconic aspect, kobold"
-    },
-    "draconic paragon": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"draconic aspect\"}",
-      "{\"kind\": \"feat\", \"name\": \"draconic breath\"}",
-      "{\"kind\": \"feat\", \"name\": \"draconic glide\"}"
-     ],
      "prerequisites": "draconic aspect, either draconic breath or draconic glide, character level 10th, kobold"
     },
     "draconic projected form": {
@@ -7272,6 +7287,13 @@
       "{\"kind\": \"feat\", \"name\": \"earth child topple\"}"
      ],
      "prerequisites": "wis 13, dwarf or gnome, defensive training racial trait, earth child style, earth child topple, greater trip, improved trip, improved unarmed strike, stunning fist, acrobatics 9 ranks"
+    },
+    "earth child style": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 13, dwarf or gnome, defensive training racial trait, improved unarmed strike, acrobatics 3 ranks"
     },
     "earth child topple": {
      "kinds": [
@@ -7468,6 +7490,13 @@
      ],
      "prerequisites": "spellweaver 1, ability to shape at least one veil with an elemental descriptor (see below), ability to cast at least one spell that deals elemental damage"
     },
+    "elemental sun": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "two elemental flux maneuvers known, two solar wind maneuvers known"
+    },
     "elemental tinker": {
      "kinds": [
       "no single character met every requirement"
@@ -7539,6 +7568,15 @@
       "{\"kind\": \"class_feature\", \"name\": \"siren song\"}"
      ],
      "prerequisites": "siren song class feature, spell focus (enchantment), caster level 5th, cha 15"
+    },
+    "endless burning": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"burning power\"}"
+     ],
+     "prerequisites": "burning power"
     },
     "endowed warp": {
      "kinds": [
@@ -7858,6 +7896,15 @@
       "{\"kind\": \"race\", \"races\": [\"famennian\"]}"
      ],
      "prerequisites": "famennian, 1st level"
+    },
+    "exhausting critical": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"tiring critical\"}"
+     ],
+     "prerequisites": "critical focus, tiring critical, base attack bonus +15"
     },
     "expanded assertion pool": {
      "kinds": [
@@ -8616,13 +8663,6 @@
      ],
      "prerequisites": "nomad's step class feature"
     },
-    "fear mastery": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "psionic endowment, devastating touch class feature"
-    },
     "fears reach": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -8641,6 +8681,20 @@
      ],
      "prerequisites": "dex 13, point-blank shot, psionic shot, base attack bonus +6"
     },
+    "feral combat training": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "improved unarmed strike, weapon focus"
+    },
+    "feral vitality": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "shapechanger subtype, toughness"
+    },
     "ferocious summons": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -8655,7 +8709,7 @@
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "con 13, sahuakin, orc ferocity racial trait"
+     "prerequisites": "ferocity racial trait, half-orc or orc, rage class feature"
     },
     "ferocious visage": {
      "kinds": [
@@ -8742,6 +8796,15 @@
       "base animal with swim speed greater than 30"
      ],
      "prerequisites": "anumi, base animal with swim speed greater than 30"
+    },
+    "fire god's blessing": {
+     "kinds": [
+      "deity"
+     ],
+     "blockers": [
+      "worshiper of the fire god"
+     ],
+     "prerequisites": "half-orc or orc, worshiper of the fire god"
     },
     "fire starter": {
      "kinds": [
@@ -8901,6 +8964,13 @@
      "blockers": [],
      "prerequisites": "base attack bonus +7, dexterity 17, weapon focus (any crossbow or firearm), style ability class feature"
     },
+    "focused sunder": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "str 13, power attack, improved sunder"
+    },
     "focused veil": {
      "kinds": [
       "prose / other"
@@ -8969,11 +9039,21 @@
      ],
      "prerequisites": "ability to shape the heavensfall or the hellsfall"
     },
+    "fool's errand scholar": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"fool's errand style\"}"
+     ],
+     "prerequisites": "fools errand style, climb 7 ranks"
+    },
     "fool's errand sensei": {
      "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"fool's errand style\"}",
       "{\"kind\": \"feat\", \"name\": \"fool's errand scholar\"}"
      ],
      "prerequisites": "fools errand style, fools errand scholar, climb 11 ranks"
@@ -9262,6 +9342,13 @@
      ],
      "prerequisites": "elemental lash class feature, base attack bonus +5"
     },
+    "furious finish": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "rage class feature, vital strike, base attack bonus +6"
+    },
     "fury of the tainted": {
      "kinds": [
       "no single character met every requirement"
@@ -9277,6 +9364,13 @@
       "{\"kind\": \"race_trait\", \"name\": \"fusion of forms\"}"
      ],
      "prerequisites": "fusion of forms racial trait"
+    },
+    "futuristic armory": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "ml 3rd, technologist, ability to manifest call weaponry"
     },
     "gadget virtuoso": {
      "kinds": [
@@ -9300,9 +9394,11 @@
     },
     "garuda dive (combat)": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"garuda technique (combat, technique)\"}"
+     ],
      "prerequisites": "death from aboveuc, garuda technique, acrobatics 7 ranks or fly 7 ranks"
     },
     "garuda talon (combat)": {
@@ -9310,7 +9406,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"garuda dive (combat)\"}"
+      "{\"kind\": \"feat\", \"name\": \"garuda dive (combat)\"}",
+      "{\"kind\": \"feat\", \"name\": \"garuda technique (combat, technique)\"}"
      ],
      "prerequisites": "death from above, garuda dive, garuda technique, acrobatics 11 ranks or fly 11 ranks"
     },
@@ -9370,6 +9467,20 @@
       "{\"kind\": \"race\", \"races\": [\"duergar\"]}"
      ],
      "prerequisites": "duergar, slow and steady racial trait"
+    },
+    "gliding steps": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dodge, mobility, nimble moves, ki pool"
+    },
+    "gloom strike": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "blind-fight, fetchling"
     },
     "glowing wounds": {
      "kinds": [
@@ -9564,6 +9675,13 @@
      ],
      "prerequisites": "elementer level 1st, energy focus"
     },
+    "greater grapple": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "improved grapple, improved unarmed strike, base attack bonus +6, dex 13"
+    },
     "greater guise": {
      "kinds": [
       "prose / other"
@@ -9671,11 +9789,9 @@
     },
     "greater psionic weapon": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}"
-     ],
+     "blockers": [],
      "prerequisites": "str 13, psionic weapon, base attack bonus +6"
     },
     "greater psychotoxin": {
@@ -9730,12 +9846,29 @@
      ],
      "prerequisites": "set focus"
     },
+    "greater shield focus": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "shield focus, shield proficiency, 8th-level fighter"
+    },
+    "greater shield specialization": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"greater shield focus\"}"
+     ],
+     "prerequisites": "greater shield focus, shield focus, shield specialization, fighter level 12th"
+    },
     "greater snap shot": {
      "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"improved snap shot\"}"
+      "{\"kind\": \"feat\", \"name\": \"improved snap shot\"}",
+      "{\"kind\": \"feat\", \"name\": \"snap shot\"}"
      ],
      "prerequisites": "dex 17, improved snap shot, point-blank shot, rapid shot, snap shot, base attack bonus +12"
     },
@@ -9747,6 +9880,15 @@
       "{\"kind\": \"feat\", \"name\": \"improved spark of divinity\"}"
      ],
      "prerequisites": "improved spark of divinity, 13th level or higher"
+    },
+    "greater spell penetration": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"spell penetration\"}"
+     ],
+     "prerequisites": "spell penetration"
     },
     "greater two-weapon defense": {
      "kinds": [
@@ -9775,6 +9917,15 @@
       "{\"kind\": \"outside_model\", \"what\": \"malefactions (the malefactor class)\"}"
      ],
      "prerequisites": "able to invoke malefactions"
+    },
+    "guardian of the wild": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"attuned to the wild\"}"
+     ],
+     "prerequisites": "attuned to the wild, elf"
     },
     "guardian spirit": {
      "kinds": [
@@ -9841,6 +9992,22 @@
       "{\"kind\": \"feat\", \"name\": \"metamorph (feat)\"}"
      ],
      "prerequisites": "nymphite, metamorph feat, character level 3"
+    },
+    "hamatula grasp": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"hamatula strike\"}"
+     ],
+     "prerequisites": "hamatula strike, improved grapple, strength 13, base attack bonus +9"
+    },
+    "hamatulatsu": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "improved unarmed strike, weapon focus (unarmed strike)"
     },
     "hand of god": {
      "kinds": [
@@ -9998,6 +10165,13 @@
      ],
      "blockers": [],
      "prerequisites": "dazzling display, weapon focus, and proficiency with the selected weapon"
+    },
+    "hex strike": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "hex class feature, improved unarmed strike"
     },
     "hidden sneak": {
      "kinds": [
@@ -10207,6 +10381,13 @@
      ],
      "prerequisites": "undead type"
     },
+    "improved cleaving finish": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "str 13, cleave, cleaving finish, great cleave, power attack, base attack bonus +6"
+    },
     "improved collective reinforcements": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -10222,7 +10403,6 @@
      ],
      "blockers": [
       "{\"kind\": \"feat\", \"name\": \"cortex strike\"}",
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}",
       "{\"kind\": \"feat\", \"name\": \"superior psicrystal (psicrystal weapon variant)\"}"
      ],
      "prerequisites": "cortex strike, psicrystal affinity, psionic weapon, superior psicrystal (psicrystal weapon variant), sneak attack +3d6"
@@ -10344,15 +10524,6 @@
      ],
      "prerequisites": "impaling critical, critical focus, weapon specialization, base attack bonus +13"
     },
-    "improved improvisation": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"improvisation\"}"
-     ],
-     "prerequisites": "int 13, fast learner, improvisation, human"
-    },
     "improved infuse weapon": {
      "kinds": [
       "ability score",
@@ -10442,13 +10613,6 @@
      ],
      "prerequisites": "demonic possession or shadow demon, cha 25"
     },
-    "improved precise shot": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "dex 19, point-blank shot, precise shot, base attack bonus +11"
-    },
     "improved projected weapons": {
      "kinds": [
       "another option by name (feat / talent)",
@@ -10521,20 +10685,13 @@
      ],
      "prerequisites": "weapon focus, sell-sword class feature, base attack bonus +5"
     },
-    "improved sidestep": {
+    "improved snap shot": {
      "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"sidestep\"}"
+      "{\"kind\": \"feat\", \"name\": \"snap shot\"}"
      ],
-     "prerequisites": "dex 15, dodge, mobility, sidestep"
-    },
-    "improved snap shot": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
      "prerequisites": "dex 15, point-blank shot, rapid shot, snap shot, weapon focus, base attack bonus +9"
     },
     "improved spark of divinity": {
@@ -10555,6 +10712,13 @@
      ],
      "prerequisites": "stench universal monster ability"
     },
+    "improved surprise follow-through": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "str 13, cleave, great cleave, power attack, surprise follow through, base attack bonus +8"
+    },
     "improved two-weapon defense": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -10563,6 +10727,13 @@
       "{\"kind\": \"feat\", \"name\": \"two-weapon defense\"}"
      ],
      "prerequisites": "dex 15, two-weapon defense"
+    },
+    "improved two-weapon feint": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dex 17, int 13, combat expertise, improved two-weapon fighting, two-weapon fighting, base attack bonus +6"
     },
     "improved umbral scion": {
      "kinds": [
@@ -10887,9 +11058,11 @@
     },
     "kami insight (combat)": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"kami technique (combat, technique)\"}"
+     ],
      "prerequisites": "catch off-guard or throw anything, kami technique, perception 7 ranks, base attack bonus +5"
     },
     "kami ward (combat)": {
@@ -10897,7 +11070,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"kami insight (combat)\"}"
+      "{\"kind\": \"feat\", \"name\": \"kami insight (combat)\"}",
+      "{\"kind\": \"feat\", \"name\": \"kami technique (combat, technique)\"}"
      ],
      "prerequisites": "catch-off guard or throw anything, improvised weapon mastery, kami insight, kami technique, perception 11 ranks, base attack bonus +8"
     },
@@ -10966,7 +11140,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"kinetic clutches\"}"
+      "{\"kind\": \"feat\", \"name\": \"kinetic clutches\"}",
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}"
      ],
      "prerequisites": "kinetic clutches , greater grapple"
     },
@@ -11154,6 +11329,13 @@
      ],
      "prerequisites": "dex 15, point-blank shot, psionic shot"
     },
+    "knockout artist": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "sneak attack class feature, improved unarmed strike"
+    },
     "kobold flood": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -11253,13 +11435,6 @@
      "blockers": [],
      "prerequisites": "cha 13, bardic performance class feature, elf or half-elf"
     },
-    "leaping shot deed": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "dex 13, grit class feature or amateur gunslinger feat, dodge, mobility, base attack bonus +4"
-    },
     "legacy weapon": {
      "kinds": [
       "prose / other"
@@ -11336,11 +11511,9 @@
     },
     "lightning stance": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"wind stance\"}"
-     ],
+     "blockers": [],
      "prerequisites": "dex 17, dodge, wind stance, base attack bonus +11"
     },
     "limit mutation": {
@@ -11467,6 +11640,15 @@
      ],
      "prerequisites": "ability to shape two or more storm veils, ability to shape the tempest and the vortex storm veils"
     },
+    "mage of the wild": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"attuned to the wild\"}"
+     ],
+     "prerequisites": "attuned to the wild, elf"
+    },
     "magic of the fey": {
      "kinds": [
       "prose / other"
@@ -11510,15 +11692,6 @@
      ],
      "blockers": [],
      "prerequisites": "two iron tortoise maneuvers known, two leaden hyena maneuvers known"
-    },
-    "malleable power": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"selective power\"}"
-     ],
-     "prerequisites": "selective power, spellcraft 10 ranks"
     },
     "malleable shardrain": {
      "kinds": [
@@ -11695,7 +11868,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"heir to power unstable\"}"
+      "{\"kind\": \"feat\", \"name\": \"heir to power unstable\"}",
+      "{\"kind\": \"feat\", \"name\": \"incredible hidden power\"}"
      ],
      "prerequisites": "heir to power unstable, incredible hidden power"
     },
@@ -11744,6 +11918,15 @@
       "{\"kind\": \"feats_of_kind\", \"tag\": \"performance\", \"min\": 3}"
      ],
      "prerequisites": "performing combatant or at least three performance feats, base attack bonus +6"
+    },
+    "master of all forms": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"swift shapeshifter\"}"
+     ],
+     "prerequisites": "swift shapeshifter, ability to manifest metamorphosis"
     },
     "master of art": {
      "kinds": [
@@ -11904,6 +12087,7 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"angelic blood\"}",
       "{\"kind\": \"feat\", \"name\": \"angelic flesh\"}",
       "{\"kind\": \"feat\", \"name\": \"angel wings\"}"
      ],
@@ -12002,11 +12186,9 @@
     },
     "mind afire": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"altered life\"}"
-     ],
+     "blockers": [],
      "prerequisites": "kineticist level 1st, must use an ability score other than constitution to determine your hit points (such as by possessing the altered life feat)"
     },
     "mind blade knight": {
@@ -12048,6 +12230,15 @@
       "benefit once per day, as a full-round action, you can select a feat possessed or power known by another member of your c"
      ],
      "prerequisites": "benefit once per day, as a full-round action, you can select a feat possessed or power known by another member of your collective you must meet the for a feat chosen this way you gain that feat or learn that power until you use this feat again, in which case you switch the feat or power previously gained by mind trace for the new one unlike feats granted through the tribute ability, or powers usable through contact in the collective, you retain feats or powers known from mind trace even if all other creatures that possess them leave your collective"
+    },
+    "mind venom": {
+     "kinds": [
+      "race"
+     ],
+     "blockers": [
+      "{\"kind\": \"race\", \"races\": [\"naga\"]}"
+     ],
+     "prerequisites": "naga"
     },
     "minor soulshard": {
      "kinds": [
@@ -12297,6 +12488,20 @@
      "blockers": [],
      "prerequisites": "cha 13, dazzling display, weapon focus"
     },
+    "mounted shield": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "mounted combat, shield focus"
+    },
+    "mounted skirmisher": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "ride rank 14, mounted combat, trick riding"
+    },
     "muckdweller": {
      "kinds": [
       "race"
@@ -12429,15 +12634,6 @@
      ],
      "prerequisites": "character level 7th, lesser kamigei"
     },
-    "named bullet": {
-     "kinds": [
-      "class feature"
-     ],
-     "blockers": [
-      "{\"kind\": \"class_feature\", \"name\": \"amateur gunslingeruc feat\"}"
-     ],
-     "prerequisites": "amateur gunslingeruc feat or grit class feature, gunsmithinguc, base attack bonus +5"
-    },
     "narcissism": {
      "kinds": [
       "prose / other"
@@ -12496,6 +12692,7 @@
      ],
      "blockers": [
       "{\"kind\": \"feat\", \"name\": \"bonebreaker\"}",
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}",
       "{\"kind\": \"feat\", \"name\": \"jawbreaker\"}"
      ],
      "prerequisites": "bonebreaker, greater grapple, improved grapple, improved unarmed strike, jawbreaker, stunning fist, heal 12 ranks"
@@ -12543,7 +12740,6 @@
       "prose / other"
      ],
      "blockers": [
-      "fire",
       "electricity",
       "or sonic damage"
      ],
@@ -12569,20 +12765,16 @@
     },
     "net and trident": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"net adept\"}"
-     ],
+     "blockers": [],
      "prerequisites": "dex 15, exotic weapon proficiency (net), net adept, two-weapon fighting"
     },
     "net maneuvering": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"net adept\"}"
-     ],
+     "blockers": [],
      "prerequisites": "exotic weapon proficiency (net), net adept, base attack bonus +3"
     },
     "net trickery": {
@@ -12590,7 +12782,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"net adept\"}",
       "{\"kind\": \"feat\", \"name\": \"net maneuvering\"}"
      ],
      "prerequisites": "exotic weapon proficiency (net), net adept, net maneuvering, base attack bonus +6"
@@ -12740,11 +12931,23 @@
      ],
      "prerequisites": "str 13, cleave, goblin cleaver, power attack, dwarf"
     },
+    "oread burrower": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"stony step\"}"
+     ],
+     "prerequisites": "stony step, character level 9th, oread"
+    },
     "oread earth glider": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"oread burrower\"}",
+      "{\"kind\": \"feat\", \"name\": \"stony step\"}"
+     ],
      "prerequisites": "oread burrower, stony step, character level 13th, oread"
     },
     "osirionology": {
@@ -12765,13 +12968,6 @@
       "{\"kind\": \"feat\", \"name\": \"talented upkeep methodology\"}"
      ],
      "prerequisites": "percussive maintenance style, talented upkeep methodology, disable device 9 ranks or craft (any) 9 ranks"
-    },
-    "overflowing life": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "toughness, and aberration, fey, ooze, or plant type"
     },
     "overseeing eye": {
      "kinds": [
@@ -12866,9 +13062,11 @@
     },
     "panther claw": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"panther style\"}"
+     ],
      "prerequisites": "wis 15, combat reflexes, improved unarmed strike, panther style"
     },
     "panther parry": {
@@ -12876,9 +13074,17 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"panther claw\"}"
+      "{\"kind\": \"feat\", \"name\": \"panther claw\"}",
+      "{\"kind\": \"feat\", \"name\": \"panther style\"}"
      ],
      "prerequisites": "wis 15, combat reflexes, improved unarmed strike, panther claw, panther style"
+    },
+    "panther style": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 13, combat reflexes, improved unarmed strike"
     },
     "parasitic power": {
      "kinds": [
@@ -12977,6 +13183,20 @@
      ],
      "prerequisites": "special if you meet both of the for this style then you may only use destructive strike or repair blow once each round and you may use your dexterity modifier in place of your intelligence modifier for your repair blow and your intelligence modifier in place of your dexterity modifier for your destructive strike"
     },
+    "perfect awareness": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 17, combat meditation, meditation master, character level 9th"
+    },
+    "perfect center": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 21, combat meditation, meditation master, character level 17th"
+    },
     "performing combatant": {
      "kinds": [
       "no single character met every requirement"
@@ -13055,6 +13275,24 @@
       "benefits at dusk each day, select a soul you consumed via drink soul. you gain the benefits of one feat possessed by tha"
      ],
      "prerequisites": "benefits at dusk each day, select a soul you consumed via drink soul you gain the benefits of one feat possessed by that soul the feat gained must be a feat that you meet for you can change the selected soul in a process that takes 1 minute, and can do so a number of times per day equal to your charisma modifier"
+    },
+    "pinning knockout": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}"
+     ],
+     "prerequisites": "dex 13, greater grapple, improved grapple, improved unarmed strike, base attack bonus +9 or monk level 9th"
+    },
+    "pinning rend": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}"
+     ],
+     "prerequisites": "dex 13, greater grapple, improved grapple, improved unarmed strike, base attack bonus +9 or monk level 9th"
     },
     "pinpoint poisoner": {
      "kinds": [
@@ -13191,13 +13429,6 @@
       "{\"kind\": \"feat\", \"name\": \"venomous maw\"}"
      ],
      "prerequisites": "con 17, venomous maw"
-    },
-    "power perfection": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "spellcraft 15 ranks, at least three metapsionic feats"
     },
     "power specialization": {
      "kinds": [
@@ -13390,13 +13621,6 @@
      ],
      "prerequisites": "veilweaver level 6th with chosen class, knowledge (psionics) 6 ranks, spellcraft 6 ranks"
     },
-    "psionic overrun": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "str 13, improved overrun, power attack, base attack bonus +1"
-    },
     "psionic precise shot": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -13412,6 +13636,13 @@
      ],
      "blockers": [],
      "prerequisites": "psionic body, soulknife level 3"
+    },
+    "psionic sunder": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "str 13, improved sunder, power attack, base attack bonus +1"
     },
     "psionic unarmed strike": {
      "kinds": [
@@ -13442,7 +13673,8 @@
      ],
      "blockers": [
       "{\"kind\": \"feat\", \"name\": \"psychopomp fate (combat)\"}",
-      "{\"kind\": \"feat\", \"name\": \"psychopomp technique (combat, technique)\"}"
+      "{\"kind\": \"feat\", \"name\": \"psychopomp technique (combat, technique)\"}",
+      "{\"kind\": \"feat\", \"name\": \"snap shot\"}"
      ],
      "prerequisites": "dex 17, psychopomp fate, psychopomp technique, rapid shot, snap shotuc, weapon focus, base attack bonus +9"
     },
@@ -13451,7 +13683,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psychopomp technique (combat, technique)\"}"
+      "{\"kind\": \"feat\", \"name\": \"psychopomp technique (combat, technique)\"}",
+      "{\"kind\": \"feat\", \"name\": \"snap shot\"}"
      ],
      "prerequisites": "dex 15, psychopomp technique, rapid shot, snap shotuc, weapon focus, base attack bonus +6"
     },
@@ -13572,12 +13805,12 @@
      "blockers": [],
      "prerequisites": "rage power class feature, astral suit class feature"
     },
-    "raging throw": {
+    "raging hurler": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "str 13, con 13, rage class feature, improved bull rush, power attack, base attack bonus +6"
+     "prerequisites": "rage class feature, throw anything"
     },
     "rain of rot": {
      "kinds": [
@@ -13663,6 +13896,15 @@
      ],
      "prerequisites": "ability to fold a veil"
     },
+    "rapid grappler": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}"
+     ],
+     "prerequisites": "dex 13, greater grapple, improved grapple, improved unarmed strike, base attack bonus +9 or monk level 9th"
+    },
     "rapid incorporation": {
      "kinds": [
       "prose / other"
@@ -13690,7 +13932,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"missile shield\"}"
+      "{\"kind\": \"feat\", \"name\": \"missile shield\"}",
+      "{\"kind\": \"feat\", \"name\": \"spellbreaker\"}"
      ],
      "prerequisites": "dex 15, missile shield, spellbreaker"
     },
@@ -13742,13 +13985,6 @@
       "{\"kind\": \"class_feature\", \"name\": \"leaping lance\"}"
      ],
      "prerequisites": "leaping lance class feature, acrobatics 5 ranks, ride 11 ranks"
-    },
-    "rebuffing reduction": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "str 13, damage reduction, improved bull rush, power attack, base attack bonus +1"
     },
     "reclaim trap": {
      "kinds": [
@@ -13911,7 +14147,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}",
       "{\"kind\": \"feat\", \"name\": \"superior psicrystal (psicrystal weapon variant)\"}"
      ],
      "prerequisites": "str 13, cleave, power attack, psicrystal affinity, psionic weapon, superior psicrystal (psicrystal weapon variant)"
@@ -13949,12 +14184,12 @@
      "blockers": [],
      "prerequisites": "revelation class feature, improved unarmed strike"
     },
-    "ricochet shot deed": {
+    "reverse-feint": {
      "kinds": [
       "no single character met every requirement"
      ],
      "blockers": [],
-     "prerequisites": "grit class feature or amateur gunslinger feat, blind-fight"
+     "prerequisites": "toughness, base attack bonus +1, orc"
     },
     "rime rouser": {
      "kinds": [
@@ -14079,6 +14314,13 @@
       "benefit you can select chain, painful, and unraveling infusions as if they were air-element infusions and apply their ef"
      ],
      "prerequisites": "benefit you can select chain, painful, and unraveling infusions as if they were air-element infusions and apply their effects to your sirroco blast, and your sirroco blast is treated as both electric blast and fire blast for the purpose of qualifying for composite blasts in addition, if you possess a ki pool, it affects all of your kinetic blasts for which air blast is a as if they were sand blast"
+    },
+    "sap master": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "sneak attack +3d6, sap adept"
     },
     "scaled disciple": {
      "kinds": [
@@ -14221,22 +14463,6 @@
      ],
      "prerequisites": "slapstick class feature, weapon focus (improvised weapons)"
     },
-    "seize the moment": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "combat reflexes, improved critical"
-    },
-    "selective empowerment": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"selective power\"}"
-     ],
-     "prerequisites": "spellcraft 10 ranks, selective power"
-    },
     "selective veils": {
      "kinds": [
       "prose / other"
@@ -14332,13 +14558,6 @@
       "{\"kind\": \"class_level\", \"class\": \"nightblade\", \"min\": 7}"
      ],
      "prerequisites": "shadow surge class feature, nightblade level 7th"
-    },
-    "shadow grasp": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "tenebrous spell, umbral spell"
     },
     "shadow walker": {
      "kinds": [
@@ -14520,9 +14739,12 @@
     },
     "shatterspell": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"disruptive\"}",
+      "{\"kind\": \"feat\", \"name\": \"spellbreaker\"}"
+     ],
      "prerequisites": "disruptive, spellbreaker, dwarf, 10th-level fighter"
     },
     "shell shock (feat)": {
@@ -14556,6 +14778,13 @@
      ],
      "blockers": [],
      "prerequisites": "improved shield bash, shield proficiency, two-weapon fighting, base attack bonus +6"
+    },
+    "shield specialization": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "shield focus, fighter level 4th"
     },
     "shift veil": {
      "kinds": [
@@ -14595,7 +14824,6 @@
      "blockers": [
       "{\"kind\": \"feat\", \"name\": \"shinigami reap (combat)\"}",
       "{\"kind\": \"feat\", \"name\": \"shinigami technique (combat, technique)\"}",
-      "{\"kind\": \"feat\", \"name\": \"spring attack\"}",
       "{\"kind\": \"feat\", \"name\": \"whirlwind attack\"}"
      ],
      "prerequisites": "power attack, shinigami reap, shinigami technique, spring attack, weapon focus (scythe), whirlwind attack, base attack bonus +11"
@@ -14636,6 +14864,13 @@
      "blockers": [],
      "prerequisites": "dex 13, dodge, mobility, point-blank shot, base attack bonus +4"
     },
+    "shrewd tactician": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "alertness, combat reflexes"
+    },
     "signature talent": {
      "kinds": [
       "class level"
@@ -14655,11 +14890,21 @@
      ],
      "prerequisites": "bardic performance class feature, extra performance, master performer, bard level 12th, kitharodian academy 15 tpa"
     },
+    "silver crane feathers": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"silver crane style\"}"
+     ],
+     "prerequisites": "silver crane style, perception 7 ranks"
+    },
     "silver crane wing": {
      "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"silver crane style\"}",
       "{\"kind\": \"feat\", \"name\": \"silver crane feathers\"}"
      ],
      "prerequisites": "silver crane style, silver crane feathers, perception 11 ranks"
@@ -14720,21 +14965,47 @@
     },
     "slaying sprint": {
      "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dodge, mobility, spring attack, base attack bonus +13"
+    },
+    "sleeper hold": {
+     "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"spring attack\"}"
+      "{\"kind\": \"feat\", \"name\": \"greater grapple\"}"
      ],
-     "prerequisites": "dodge, mobility, spring attack, base attack bonus +13"
+     "prerequisites": "greater grapple, base attack bonus +8"
+    },
+    "sleeping goddess slumber": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"sleeping goddess style\"}"
+     ],
+     "prerequisites": "sleeping goddess style, autohypnosis 7 ranks"
     },
     "sleeping goddess strike": {
      "kinds": [
       "another option by name (feat / talent)"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"sleeping goddess style\"}",
       "{\"kind\": \"feat\", \"name\": \"sleeping goddess slumber\"}"
      ],
      "prerequisites": "sleeping goddess style, sleeping goddess slumber, autohypnosis 11 ranks"
+    },
+    "slippery": {
+     "kinds": [
+      "race"
+     ],
+     "blockers": [
+      "{\"kind\": \"race\", \"races\": [\"kvol\", \"sea squole\"]}"
+     ],
+     "prerequisites": "kvol or sea squole"
     },
     "slow jam": {
      "kinds": [
@@ -14744,6 +15015,13 @@
       "{\"kind\": \"class_feature\", \"name\": \"genre\"}"
      ],
      "prerequisites": "genre class feature, perform 5 ranks"
+    },
+    "slow time": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "wis 15, combat meditation, meditation master, character level 7th"
     },
     "small stature": {
      "kinds": [
@@ -14805,6 +15083,13 @@
      ],
      "prerequisites": "snapping turtle clutch, snapping turtle style, improved grapple, improved unarmed strike, base attack bonus +5 or monk level 5th"
     },
+    "snatch arrows": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "dex 15, deflect arrows, improved unarmed strike"
+    },
     "sneaking precision": {
      "kinds": [
       "no single character met every requirement"
@@ -14820,6 +15105,32 @@
       "{\"kind\": \"class_feature\", \"name\": \"mystic bolts\"}"
      ],
      "prerequisites": "mystic bolts class feature"
+    },
+    "snoutgrip": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "combat expertise, combat reflexes, improved grapple, improved unarmed strike, base attack bonus +12 or 10th-level monk"
+    },
+    "solar wind flash": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"solar wind style\"}"
+     ],
+     "prerequisites": "solar wind style, perception 7 ranks"
+    },
+    "solar wind inferno": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"solar wind style\"}",
+      "{\"kind\": \"feat\", \"name\": \"solar wind flash\"}"
+     ],
+     "prerequisites": "solar wind style, solar wind flash, perception 11 ranks"
     },
     "song focus": {
      "kinds": [
@@ -14917,6 +15228,15 @@
      ],
      "prerequisites": "chaotic, evil, good, or lawful subtype and/or outsider type"
     },
+    "spell chain": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"spell penetration\"}"
+     ],
+     "prerequisites": "spell penetration"
+    },
     "spell mixer": {
      "kinds": [
       "class feature"
@@ -14937,9 +15257,11 @@
     },
     "spellbreaker": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"disruptive\"}"
+     ],
      "prerequisites": "disruptive, 10th-level fighter"
     },
     "spider shape": {
@@ -15000,6 +15322,13 @@
      ],
      "prerequisites": "spirit familiar, arcane spellcaster level 13"
     },
+    "spirit feast": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "feast of folly, character level 10th"
+    },
     "spirit guards": {
      "kinds": [
       "class feature"
@@ -15014,6 +15343,7 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"attuned to the wild\"}",
       "{\"kind\": \"feat\", \"name\": \"guardian of the wild\"}"
      ],
      "prerequisites": "attuned to the wild, guardian of the wild, elf"
@@ -15060,6 +15390,13 @@
       "{\"kind\": \"feat\", \"name\": \"mordent mouth\"}"
      ],
      "prerequisites": "marine entobian, mordent mouth feat"
+    },
+    "split major hex": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "split hex, caster level 18th"
     },
     "split subtype": {
      "kinds": [
@@ -15178,6 +15515,15 @@
      ],
      "prerequisites": "cabalist level 3rd"
     },
+    "stealth gathering, improved": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"stealth gathering\"}"
+     ],
+     "prerequisites": "stealth gathering"
+    },
     "stellar healing": {
      "kinds": [
       "another option by name (feat / talent)",
@@ -15287,7 +15633,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"psionic weapon\"}",
       "{\"kind\": \"feat\", \"name\": \"cortex strike\"}",
       "{\"kind\": \"feat\", \"name\": \"superior psicrystal (psicrystal weapon variant)\"}"
      ],
@@ -15331,15 +15676,6 @@
       "{\"kind\": \"outside_model\", \"what\": \"akashic veilweaving\"}"
      ],
      "prerequisites": "veilweaving level 1, veilweaving modifier of +3"
-    },
-    "stunning critical": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"staggering critical\"}"
-     ],
-     "prerequisites": "critical focus, staggering critical, base attack bonus +17"
     },
     "stunning pin": {
      "kinds": [
@@ -15514,11 +15850,9 @@
     },
     "surging shark breach": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"surging shark style\"}"
-     ],
+     "blockers": [],
      "prerequisites": "surging shark style, swim 7 ranks"
     },
     "surging shark torrent": {
@@ -15526,7 +15860,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"surging shark style\"}",
       "{\"kind\": \"feat\", \"name\": \"surging shark breach\"}"
      ],
      "prerequisites": "surging shark style, surging shark breach, swim 11 ranks"
@@ -15589,9 +15922,11 @@
     },
     "sword and pistol": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"snap shot\"}"
+     ],
      "prerequisites": "dex 13, point-blank shot, rapid shot, snap shot, two-weapon fighting, base attack bonus +6"
     },
     "sworn to protect": {
@@ -15605,29 +15940,9 @@
     },
     "symbiotic power": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"mind symbiote\"}"
-     ],
-     "prerequisites": "collective class feature, mind symbiote"
-    },
-    "symbiotic speed": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"mind symbiote\"}"
-     ],
-     "prerequisites": "collective class feature, mind symbiote"
-    },
-    "symbiotic strength": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"mind symbiote\"}"
-     ],
+     "blockers": [],
      "prerequisites": "collective class feature, mind symbiote"
     },
     "symbol of mercy": {
@@ -15735,15 +16050,6 @@
      "blockers": [],
      "prerequisites": "bluff 1 rank, rage class feature, gnome"
     },
-    "taskmaster": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"demoralizing lash\"}"
-     ],
-     "prerequisites": "demoralizing lash, intimidate 5 ranks, hobgoblin"
-    },
     "tearing tusks": {
      "kinds": [
       "race"
@@ -15771,11 +16077,23 @@
      ],
      "prerequisites": "telekinetic haul wild talent"
     },
+    "telepathic feedback": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"wild mind\"}"
+     ],
+     "prerequisites": "wild mind or wis 15"
+    },
     "teleport tactician": {
      "kinds": [
-      "no single character met every requirement"
+      "another option by name (feat / talent)"
      ],
-     "blockers": [],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"disruptive\"}",
+      "{\"kind\": \"feat\", \"name\": \"spellbreaker\"}"
+     ],
      "prerequisites": "combat reflexes, disruptive, spellbreaker"
     },
     "teletechnopath": {
@@ -15803,6 +16121,15 @@
      ],
      "prerequisites": "heighten spell, spell focus (illusion), nightblade level 9th"
     },
+    "tengu raven form": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"tengu wings\"}"
+     ],
+     "prerequisites": "tengu wings, character level 7th, tengu"
+    },
     "terrifying blow (feat)": {
      "kinds": [
       "prose / other",
@@ -15815,15 +16142,6 @@
       "you are considered to be one size category larger when using the awesome blow combat maneuver"
      ],
      "prerequisites": "this feat serves in place of the normal for awesome blow, and if you take awesome blow it also serves in place of all other for mighty blow if you have awesome blow, you can use terrifying blow as often as desired in addition, you are considered to be one size category larger when using the awesome blow combat maneuver"
-    },
-    "terrifying mask": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"monstrous mask\"}"
-     ],
-     "prerequisites": "cha 13, monstrous mask, tiefling"
     },
     "terror mastery": {
      "kinds": [
@@ -15847,12 +16165,9 @@
     },
     "terrorizing display": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"demoralizing lash\"}",
-      "{\"kind\": \"feat\", \"name\": \"taskmaster\"}"
-     ],
+     "blockers": [],
      "prerequisites": "dazzling display, demoralizing lash, taskmaster, weapon focus, intimidate 10 ranks, hobgoblin"
     },
     "the cold dark": {
@@ -15885,25 +16200,6 @@
      ],
      "prerequisites": "river ningyo"
     },
-    "thrashing dragon pounce": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"thrashing dragon style\"}"
-     ],
-     "prerequisites": "thrashing dragon style, acrobatics 7 ranks"
-    },
-    "thrashing dragon whirlwind": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"thrashing dragon style\"}",
-      "{\"kind\": \"feat\", \"name\": \"thrashing dragon pounce\"}"
-     ],
-     "prerequisites": "thrashing dragon style, thrashing dragon pounce, acrobatics 11 ranks"
-    },
     "threadspinner": {
      "kinds": [
       "prose / other"
@@ -15926,6 +16222,15 @@
      ],
      "blockers": [],
      "prerequisites": "str 15, two-weapon fighting, weapon focus (earth breaker), weapon focus (klar)"
+    },
+    "thunderclap percussion": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "{\"kind\": \"feat\", \"name\": \"concussive power\"}"
+     ],
+     "prerequisites": "concussive power"
     },
     "thundersnow": {
      "kinds": [
@@ -15951,7 +16256,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"heir to power unstable\"}"
+      "{\"kind\": \"feat\", \"name\": \"heir to power unstable\"}",
+      "{\"kind\": \"feat\", \"name\": \"incredible hidden power\"}"
      ],
      "prerequisites": "heir to power unstable , incredible hidden power"
     },
@@ -15982,6 +16288,13 @@
       "implant bomb or implant blast utility wild talent"
      ],
      "prerequisites": "implant bomb or implant blast utility wild talent"
+    },
+    "titan grip (combat)": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "power attack, titan technique, str 17, base attack bonus +4"
     },
     "titan slayer (combat)": {
      "kinds": [
@@ -16297,6 +16610,13 @@
       "{\"kind\": \"class_feature\", \"name\": \"beast of legend\"}"
      ],
      "prerequisites": "charisma 18, animal companion class ability, spiritual bond class ability, beast of legend class ability"
+    },
+    "under and over": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "agile maneuvers, small size or smaller"
     },
     "undertow unleashed": {
      "kinds": [
@@ -16689,6 +17009,13 @@
      ],
      "prerequisites": "anumi whose base animal has a natural bite attack"
     },
+    "vicious stomp": {
+     "kinds": [
+      "no single character met every requirement"
+     ],
+     "blockers": [],
+     "prerequisites": "combat reflexes, improved unarmed strike"
+    },
     "view energy": {
      "kinds": [
       "prose / other"
@@ -16981,11 +17308,9 @@
     },
     "whirlwind attack": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "{\"kind\": \"feat\", \"name\": \"spring attack\"}"
-     ],
+     "blockers": [],
      "prerequisites": "dex 13, int 13, combat expertise, dodge, mobility, spring attack, base attack bonus +4"
     },
     "whispered knowledge": {
@@ -17228,18 +17553,18 @@
   },
   "sphere_talents": {
    "method": "observed eligibility",
-   "characters": 185,
-   "options": 2462,
-   "reachable": 2169,
-   "unreachable": 293,
+   "characters": 187,
+   "options": 2492,
+   "reachable": 2200,
+   "unreachable": 292,
    "unreachable_by_kind": {
-    "prose / other": 247,
-    "another option by name (feat / talent)": 43,
+    "prose / other": 250,
+    "another option by name (feat / talent)": 38,
     "spellcasting": 11,
-    "no single character met every requirement": 6,
+    "base attack bonus": 6,
+    "no single character met every requirement": 5,
     "bonded creature": 5,
-    "size": 4,
-    "base attack bonus": 3,
+    "size": 3,
     "alignment": 2,
     "level (unspecified class)": 1
    },
@@ -17297,15 +17622,6 @@
       "trap sphere (rapid placement)"
      ],
      "prerequisites": "craft (traps) 5 ranks, trap sphere (rapid placement)"
-    },
-    "alter terrain": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "shatter earth"
-     ],
-     "prerequisites": "berserker sphere, shatter earth, base attack bonus +7"
     },
     "alternative energy": {
      "kinds": [
@@ -17380,6 +17696,25 @@
      ],
      "prerequisites": "telekinesis sphere (affix (advanced), effortless telekinesis (advanced), idle concentration), caster level 15th"
     },
+    "astral projection": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (project spirit (advanced))"
+     ],
+     "prerequisites": "death sphere (project spirit (advanced)), caster level 10th"
+    },
+    "astral travel": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (astral projection (advanced)",
+      "project spirit (advanced))"
+     ],
+     "prerequisites": "death sphere (astral projection (advanced), project spirit (advanced)), caster level 15th"
+    },
     "beast tamer": {
      "kinds": [
       "prose / other"
@@ -17398,15 +17733,6 @@
       "bestow intelligence (enhance))"
      ],
      "prerequisites": "enhancement sphere (animate object (enhance), bestow intelligence (enhance)), caster level 10th"
-    },
-    "biohazard": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord (advanced))"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord (advanced)), caster level 10th"
     },
     "black and black morality": {
      "kinds": [
@@ -17475,15 +17801,6 @@
      ],
      "prerequisites": "warp sphere (create gap (space) or unseeing teleport)"
     },
-    "cacaphonic clap": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (storm lord)"
-     ],
-     "prerequisites": "weather sphere (storm lord), caster level 10th"
-    },
     "calamity": {
      "kinds": [
       "prose / other"
@@ -17532,24 +17849,6 @@
      ],
      "prerequisites": "telekinesis sphere (telekinetic crush), caster level 15th"
     },
-    "climate": {
-     "kinds": [
-      "size"
-     ],
-     "blockers": [
-      "weather sphere (greater size [range])"
-     ],
-     "prerequisites": "weather sphere (greater size [range]), caster level 10th"
-    },
-    "climatic shift": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (lengthened weather)"
-     ],
-     "prerequisites": "weather sphere (lengthened weather), caster level 15th"
-    },
     "compel possessor": {
      "kinds": [
       "prose / other"
@@ -17590,24 +17889,6 @@
      ],
      "prerequisites": "leadership sphere, (cohort) package"
     },
-    "contaminated blows": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord (advanced))"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord (advanced)), caster level 10th"
-    },
-    "contamination lord": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord)"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord), caster level 10th"
-    },
     "contractors": {
      "kinds": [
       "prose / other"
@@ -17626,6 +17907,15 @@
       "material))"
      ],
      "prerequisites": "creation sphere (duplicate (advanced), fleshcraft (advanced, material)), caster level 10th"
+    },
+    "corpse forge": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (corpse manipulation)"
+     ],
+     "prerequisites": "death sphere (corpse manipulation), caster level 3rd"
     },
     "costly creation": {
      "kinds": [
@@ -17649,6 +17939,15 @@
       "creation sphere (expanded materials (material))"
      ],
      "prerequisites": "warp sphere (extradimensional room (space)), creation sphere (expanded materials (material)), caster level 15th"
+    },
+    "create haunt": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (haunting apparition)"
+     ],
+     "prerequisites": "death sphere (haunting apparition), caster level 5th"
     },
     "create materials": {
      "kinds": [
@@ -17716,6 +18015,16 @@
      ],
      "prerequisites": "nature sphere ((air) package, manipulate nature (geomancing)), caster level 15th"
     },
+    "deadlord’s reach": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (icy grip",
+      "any one (dominion) talent)"
+     ],
+     "prerequisites": "death sphere (icy grip, any one (dominion) talent), caster level 5th"
+    },
     "deadly vision": {
      "kinds": [
       "prose / other"
@@ -17762,14 +18071,15 @@
      ],
      "prerequisites": "acrobatics 5 ranks, athletics sphere (armored drop x2, titan's fall)"
     },
-    "dehydration pulse": {
+    "deceive dweomer": {
      "kinds": [
       "prose / other"
      ],
      "blockers": [
-      "weather sphere (desert lord (advanced))"
+      "illusion sphere (manipulate aura (sensory",
+      "magic))"
      ],
-     "prerequisites": "weather sphere (desert lord (advanced)), caster level 5th"
+     "prerequisites": "illusion sphere (manipulate aura (sensory, magic)), caster level 1st"
     },
     "destructive force": {
      "kinds": [
@@ -17872,6 +18182,15 @@
      ],
      "prerequisites": "creation sphere (potent alteration)"
     },
+    "distant deception": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "illusion sphere (ranged illusion [range] x2)"
+     ],
+     "prerequisites": "illusion sphere (ranged illusion [range] x2), caster level 5th"
+    },
     "distant tamer": {
      "kinds": [
       "another option by name (feat / talent)"
@@ -17939,11 +18258,9 @@
     },
     "earth-shattering slam": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "shatter earth"
-     ],
+     "blockers": [],
      "prerequisites": "berserker sphere, shatter earth, wrestling sphere, base attack bonus +6"
     },
     "earthquake": {
@@ -17967,14 +18284,12 @@
     },
     "enduring portal": {
      "kinds": [
-      "another option by name (feat / talent)",
       "prose / other"
      ],
      "blockers": [
       "warp sphere (mass teleport [mass]",
       "portal (advanced)",
       "teleport beacon (space)",
-      "unwilling teleport",
       "wormhole (space))"
      ],
      "prerequisites": "warp sphere (mass teleport [mass], portal (advanced), teleport beacon (space), unwilling teleport, wormhole (space)), caster level 15th"
@@ -17988,6 +18303,15 @@
      ],
      "prerequisites": "alteration sphere (any talent granting energy resistance as a trait option), caster level 10th"
     },
+    "enervation": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (drain (ghost strike))"
+     ],
+     "prerequisites": "death sphere (drain (ghost strike)), caster level 15th"
+    },
     "entrapping circle": {
      "kinds": [
       "prose / other"
@@ -17999,11 +18323,9 @@
     },
     "entropic aura": {
      "kinds": [
-      "prose / other"
+      "no single character met every requirement"
      ],
-     "blockers": [
-      "death sphere"
-     ],
+     "blockers": [],
      "prerequisites": "fate sphere, death sphere, caster level 10th"
     },
     "epiphany": {
@@ -18020,7 +18342,8 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "high on fumes"
+      "high on fumes",
+      "iron liver"
      ],
      "prerequisites": "barroom sphere, high on fumes, iron liver, base attack bonus +15"
     },
@@ -18072,6 +18395,15 @@
      ],
      "prerequisites": "fate sphere (at least one [curse] (word) talent), caster level 10th"
     },
+    "expand illusion": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "illusion sphere (enlarged illusion)"
+     ],
+     "prerequisites": "illusion sphere (enlarged illusion), caster level 1st"
+    },
     "expendable summons": {
      "kinds": [
       "prose / other"
@@ -18080,6 +18412,16 @@
       "conjuration sphere (call the departed)"
      ],
      "prerequisites": "conjuration sphere (call the departed), caster level 5th"
+    },
+    "extended command": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (command undead (ghost strike)",
+      "sustained necromancy)"
+     ],
+     "prerequisites": "death sphere (command undead (ghost strike), sustained necromancy)"
     },
     "extradimensional capacity": {
      "kinds": [
@@ -18191,16 +18533,6 @@
       "punishment"
      ],
      "prerequisites": "guardian sphere, indomitable, punishment, base attack bonus +10"
-    },
-    "fire tornadoes": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "nature sphere ((fire) package)",
-      "weather sphere (wind lord (advanced))"
-     ],
-     "prerequisites": "nature sphere ((fire) package), weather sphere (wind lord (advanced)), caster level 15th"
     },
     "flash step": {
      "kinds": [
@@ -18322,15 +18654,6 @@
      ],
      "prerequisites": "wrestling sphere (inescapable grasp), base attack bonus +7"
     },
-    "giant": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "muscular surge"
-     ],
-     "prerequisites": "brute sphere, muscular surge"
-    },
     "give magic life": {
      "kinds": [
       "prose / other"
@@ -18394,6 +18717,15 @@
      ],
      "prerequisites": "mind sphere (project thoughts (charm)), caster level 10th"
     },
+    "greater curse": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (curse (ghost strike))"
+     ],
+     "prerequisites": "death sphere (curse (ghost strike)), caster level 15th"
+    },
     "greater geas": {
      "kinds": [
       "prose / other"
@@ -18425,6 +18757,16 @@
       "viewing (divine))"
      ],
      "prerequisites": "divination sphere (greater divine [range], scrying (advanced), viewing (divine)), caster level 15th"
+    },
+    "greater undead": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (sustained necromancy",
+      "permanent undead (advanced))"
+     ],
+     "prerequisites": "death sphere (sustained necromancy, permanent undead (advanced)), caster level 5th"
     },
     "group teleport": {
      "kinds": [
@@ -18611,15 +18953,6 @@
      ],
      "prerequisites": "boxing sphere, counter punch ability, base attack bonus +5"
     },
-    "interference cloud": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord (advanced))"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord (advanced)), caster level 10th"
-    },
     "internal creation": {
      "kinds": [
       "prose / other"
@@ -18650,6 +18983,15 @@
      ],
      "prerequisites": "mana sphere (manathief (advanced, expunge), gift of knowledge (manipulation)), caster level 1st"
     },
+    "legion unending": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "rousing claxon"
+     ],
+     "prerequisites": "warleader sphere, rousing claxon, diplomacy 10 ranks"
+    },
     "lethal teleport": {
      "kinds": [
       "prose / other"
@@ -18658,13 +19000,6 @@
       "warp sphere (unwilling teleport)"
      ],
      "prerequisites": "warp sphere (unwilling teleport), caster level 5th"
-    },
-    "life’s shield": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "shield sphere, sacrificial shield, base attack bonus +5"
     },
     "light speed": {
      "kinds": [
@@ -18820,15 +19155,6 @@
      ],
      "prerequisites": "dark sphere (animated shadow (advanced, shadow), flowing darkness, shadow lurk (shadow)), caster level 10th"
     },
-    "melt skin": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord (advanced))"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord (advanced)), caster level 10th"
-    },
     "memetic link": {
      "kinds": [
       "another option by name (feat / talent)",
@@ -18841,6 +19167,15 @@
       "project thoughts (charm))"
      ],
      "prerequisites": "mind sphere (enthrall (charm), mass charm [mass], powerful charm, project thoughts (charm)), caster level 10th"
+    },
+    "mercy killing": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (corpse manipulation or killing curse)"
+     ],
+     "prerequisites": "death sphere (corpse manipulation or killing curse)"
     },
     "midnight": {
      "kinds": [
@@ -18952,15 +19287,6 @@
      ],
      "prerequisites": "shield sphere, deflecting shield, redirecting shield, base attack bonus +7"
     },
-    "perfect relaxation": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "nice and loose"
-     ],
-     "prerequisites": "barroom sphere, nice and loose, base attack bonus +10"
-    },
     "perfect rider": {
      "kinds": [
       "bonded creature",
@@ -19011,6 +19337,15 @@
      ],
      "prerequisites": "handle animal 5 ranks, beastmastery sphere, beast tamer, enduring control, handle animal 5 ranks"
     },
+    "permanent image": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "illusion sphere (lingering illusion)"
+     ],
+     "prerequisites": "illusion sphere (lingering illusion), caster level 10th"
+    },
     "permanent transformation": {
      "kinds": [
       "prose / other"
@@ -19019,6 +19354,15 @@
       "alteration sphere (lingering transformation)"
      ],
      "prerequisites": "alteration sphere (lingering transformation), caster level 10th"
+    },
+    "permanent undead": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (sustained necromancy)"
+     ],
+     "prerequisites": "death sphere (sustained necromancy), caster level 5th"
     },
     "permanent ward": {
      "kinds": [
@@ -19038,6 +19382,16 @@
       "deep nature)"
      ],
      "prerequisites": "nature sphere ((water) package, deep nature), caster level 10th"
+    },
+    "phantom mind": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "illusion sphere (lingering illusion",
+      "programmed illusion)"
+     ],
+     "prerequisites": "illusion sphere (lingering illusion, programmed illusion), caster level 8th"
     },
     "phantom operatives": {
      "kinds": [
@@ -19125,7 +19479,6 @@
     },
     "portal network": {
      "kinds": [
-      "another option by name (feat / talent)",
       "prose / other"
      ],
      "blockers": [
@@ -19133,10 +19486,18 @@
       "mass teleport [mass]",
       "portal (advanced)",
       "teleport beacon (space)",
-      "unwilling teleport",
       "wormhole (space))"
      ],
      "prerequisites": "warp sphere (enduring portal, mass teleport [mass], portal (advanced), teleport beacon (space), unwilling teleport, wormhole (space)), caster level 15th"
+    },
+    "possession": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "death sphere (project spirit (advanced))"
+     ],
+     "prerequisites": "death sphere (project spirit (advanced)), caster level 10th"
     },
     "possessive companion": {
      "kinds": [
@@ -19221,31 +19582,6 @@
      ],
      "prerequisites": "destruction sphere (any two (blast type) talents in the fire blast type group), caster level 5th"
     },
-    "radiation lord": {
-     "kinds": [
-      "no single character met every requirement"
-     ],
-     "blockers": [],
-     "prerequisites": "destruction sphere, weather sphere, caster level 10th"
-    },
-    "radiotherapy": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (radiation lord (advanced))"
-     ],
-     "prerequisites": "destruction sphere, weather sphere (radiation lord (advanced)), caster level 10th"
-    },
-    "rain bomb": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (rain lord (advanced))"
-     ],
-     "prerequisites": "weather sphere (rain lord (advanced)), caster level 1st"
-    },
     "rapid growth": {
      "kinds": [
       "prose / other"
@@ -19255,6 +19591,15 @@
       "create nature (geomancing))"
      ],
      "prerequisites": "nature sphere ((plant) package, create nature (geomancing)), caster level 15th"
+    },
+    "recall spirit": {
+     "kinds": [
+      "another option by name (feat / talent)"
+     ],
+     "blockers": [
+      "rousing claxon"
+     ],
+     "prerequisites": "warleader sphere, rousing claxon, diplomacy 10 ranks"
     },
     "referential enhancements": {
      "kinds": [
@@ -19329,6 +19674,15 @@
      ],
      "prerequisites": "time sphere (reversion (advanced)), caster level 15th"
     },
+    "rift strike": {
+     "kinds": [
+      "base attack bonus"
+     ],
+     "blockers": [
+      "base attack bonus +11"
+     ],
+     "prerequisites": "berserker sphere, base attack bonus +11"
+    },
     "rift strike, universal": {
      "kinds": [
       "base attack bonus",
@@ -19339,15 +19693,6 @@
       "base attack bonus +17"
      ],
      "prerequisites": "berserker sphere (rift strike (legendary)), base attack bonus +17"
-    },
-    "ruinous tread": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "shatter earth"
-     ],
-     "prerequisites": "berserker sphere, shatter earth"
     },
     "sanguine minion": {
      "kinds": [
@@ -19399,9 +19744,11 @@
     },
     "sever": {
      "kinds": [
-      "no single character met every requirement"
+      "base attack bonus"
      ],
-     "blockers": [],
+     "blockers": [
+      "base attack bonus +11"
+     ],
      "prerequisites": "duelist sphere, base attack bonus +11"
     },
     "shadow double": {
@@ -19500,6 +19847,17 @@
       "unseeing teleport"
      ],
      "prerequisites": "divination sphere (hear name (advanced)); divination sphere (greater divine [range], viewing (divine), scrying (advanced)) or warp sphere (distant teleport, unseeing teleport, true teleport); caster level 10th"
+    },
+    "spell disruption": {
+     "kinds": [
+      "prose / other"
+     ],
+     "blockers": [
+      "illusion sphere (blur (glamer)",
+      "manipulate aura (sensory",
+      "magic))"
+     ],
+     "prerequisites": "illusion sphere (blur (glamer), manipulate aura (sensory, magic)), caster level 5th"
     },
     "spell scent": {
      "kinds": [
@@ -19633,10 +19991,12 @@
     },
     "ties that bind": {
      "kinds": [
+      "another option by name (feat / talent)",
       "prose / other"
      ],
      "blockers": [
       "mana sphere (infinite bond (advanced)",
+      "magical conduit",
       "ranged mana x2)"
      ],
      "prerequisites": "mana sphere (infinite bond (advanced), magical conduit, ranged mana x2), caster level 10th"
@@ -19657,7 +20017,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "muscular surge",
       "giant"
      ],
      "prerequisites": "brute sphere, muscular surge, giant, base attack bonus +10"
@@ -19685,19 +20044,9 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "shatter earth",
       "earth-shattering slam"
      ],
      "prerequisites": "berserker sphere, shatter earth, wrestling sphere, earth-shattering slam, base attack bonus +10"
-    },
-    "tornado lord": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "weather sphere (wind lord (advanced))"
-     ],
-     "prerequisites": "weather sphere (wind lord (advanced)), caster level 10th"
     },
     "towering bulwark": {
      "kinds": [
@@ -19716,15 +20065,6 @@
       "alteration sphere (object transformation (transformation))"
      ],
      "prerequisites": "alteration sphere (object transformation (transformation)), caster level 1st"
-    },
-    "trapfinding": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "divination sphere (see hazard (sense))"
-     ],
-     "prerequisites": "divination sphere (see hazard (sense)), caster level 1st"
     },
     "triangle slash": {
      "kinds": [
@@ -19849,6 +20189,7 @@
      ],
      "blockers": [
       "recall spirit",
+      "rousing claxon",
       "legion unending"
      ],
      "prerequisites": "warleader sphere, recall spirit, rousing claxon, legion unending, diplomacy 15 ranks"
@@ -19885,10 +20226,12 @@
     },
     "vacuum slice": {
      "kinds": [
-      "another option by name (feat / talent)"
+      "another option by name (feat / talent)",
+      "base attack bonus"
      ],
      "blockers": [
-      "vacuum cut"
+      "vacuum cut",
+      "base attack bonus +11"
      ],
      "prerequisites": "duelist sphere, vacuum cut, base attack bonus +11"
     },
@@ -19897,7 +20240,6 @@
       "another option by name (feat / talent)"
      ],
      "blockers": [
-      "lurker",
       "walk unseen"
      ],
      "prerequisites": "scout sphere, lurker, walk unseen, stealth 10 ranks"
@@ -19947,25 +20289,6 @@
       "manipulate nature (geomancing))"
      ],
      "prerequisites": "nature sphere ((fire) package, manipulate nature (geomancing)), caster level 15th"
-    },
-    "volcano lord": {
-     "kinds": [
-      "prose / other"
-     ],
-     "blockers": [
-      "nature sphere ((earth) package",
-      "(fire) package)"
-     ],
-     "prerequisites": "weather sphere, nature sphere ((earth) package, (fire) package), caster level 10th"
-    },
-    "walk unseen": {
-     "kinds": [
-      "another option by name (feat / talent)"
-     ],
-     "blockers": [
-      "lurker"
-     ],
-     "prerequisites": "scout sphere, lurker, stealth 7 ranks"
     },
     "warp manipulator": {
      "kinds": [

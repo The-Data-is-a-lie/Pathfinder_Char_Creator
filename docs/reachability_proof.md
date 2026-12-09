@@ -2,17 +2,17 @@
 
 **Generated** by `Backend/scripts/build/prove_reachability.py`. Do not edit by hand. Every feat is in exactly one state; a `proven` feat records the character that holds it in `Backend/json/requirements/reachability_proof.json`.
 
-3034 feats, 2215 generations, 803 s.
+3034 feats, 2215 generations, 761 s.
 
 | State | Feats | Of which carry an unread phrase |
 |---|---:|---:|
-| proven | 2132 | 151 |
+| proven | 2129 | 148 |
 | race not playable | 260 | 15 |
 | class not in the generator | 146 | 9 |
 | for creatures, not characters | 53 | 8 |
 | subsystem not modelled | 279 | 25 |
 | prerequisite lost in the data | 81 | 0 |
-| unread | 74 | 67 |
+| unread | 77 | 70 |
 | unproven | 9 | 3 |
 
 ## Unproven, by what the witness lacked
@@ -185,7 +185,9 @@
 - not read yet: and chaotic — 1 feat(s)
 - not read yet: rewind parallel action — 1 feat(s)
 - not read yet: advanced kinesis wild talent or kinetic invocation — 1 feat(s)
+- not read yet: must worship an empyreal lord — 1 feat(s)
 - not read yet: kirah with a natural armor bonus — 1 feat(s)
+- not read yet: must worship a demon lord — 1 feat(s)
 - not read yet: anumi whose base animal has a depth tolerance greater than 300 feet — 1 feat(s)
 - not read yet: detect law — 1 feat(s)
 - not read yet: two maneuvers with the [curse] descriptor known — 1 feat(s)
@@ -194,5 +196,3 @@
 - not read yet: negative admixture or positive admixture composite blast — 1 feat(s)
 - needs Kinetic Remnants, which not read yet: kinetic bomb infusion or shatterstorm blast — 1 feat(s)
 - not read yet: any energy kinetic blast — 1 feat(s)
-- not read yet: or varisian tattoo (evocation) — 1 feat(s)
-- not read yet: cannot possess an elemental mutation — 1 feat(s)

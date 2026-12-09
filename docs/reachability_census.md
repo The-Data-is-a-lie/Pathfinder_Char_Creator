@@ -20,8 +20,8 @@ An option is **reachable** when some character was offered it (observed catalogu
 | `class_options:slayer:slayer_talents` | observed eligibility | 194 | 162 | 32 | 2 |
 | `class_options:vigilante:social_talents` | observed eligibility | 46 | 42 | 4 | 0 |
 | `class_options:vigilante:vigilante_talents` | observed eligibility | 82 | 82 | 0 | 0 |
-| `feats` | observed eligibility | 3016 | 1590 | 1426 | 504 |
-| `sphere_talents` | observed eligibility | 2462 | 2169 | 293 | 316 |
+| `feats` | observed eligibility | 3016 | 1548 | 1468 | 504 |
+| `sphere_talents` | observed eligibility | 2492 | 2200 | 292 | 316 |
 | `archetypes` | structure | 1303 | 1272 | 31 |  |
 | `cleric_domains` | structure | 37 | 35 | 2 |  |
 | `cleric_subdomains` | structure | 1 | 0 | 1 |  |
@@ -229,19 +229,19 @@ Examples:
 
 | Blocker | Options |
 |---|---:|
-| prose / other | 526 |
-| another option by name (feat / talent) | 374 |
-| no single character met every requirement | 230 |
-| race | 228 |
-| class feature | 173 |
+| prose / other | 525 |
+| another option by name (feat / talent) | 384 |
+| no single character met every requirement | 258 |
+| race | 231 |
+| class feature | 172 |
 | class level | 63 |
 | level (unspecified class) | 10 |
 | spellcasting | 7 |
+| deity | 5 |
 | bonded creature | 3 |
 | alignment | 3 |
 | size | 2 |
 | ability score | 2 |
-| deity | 2 |
 | proficiency | 1 |
 | character level | 1 |
 
@@ -258,13 +258,13 @@ Examples:
 
 | Blocker | Options |
 |---|---:|
-| prose / other | 247 |
-| another option by name (feat / talent) | 43 |
+| prose / other | 250 |
+| another option by name (feat / talent) | 38 |
 | spellcasting | 11 |
-| no single character met every requirement | 6 |
+| base attack bonus | 6 |
+| no single character met every requirement | 5 |
 | bonded creature | 5 |
-| size | 4 |
-| base attack bonus | 3 |
+| size | 3 |
 | alignment | 2 |
 | level (unspecified class) | 1 |
 

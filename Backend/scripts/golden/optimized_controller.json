@@ -4,7 +4,7 @@
  "alignment": "Neutral Good",
  "animal_companion": null,
  "appearance": [
-  "Homely"
+  "Emaciated"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"Scroll Scholar\": {\n        \"source\": \"Pathfinder Society Field Guide pg. 26 A scroll scholar values knowledge and learning as much as her other abilities, trading a portion of her potential in her chosen class for greater breadth of skill at deciphering old texts, piecing together strange fragments of esoteric lore, and deciphering the hidden qualities of strange and unusual magical items. The scroll scholar archetype can be taken by either clerics or wizards-they give up different class abilities for the new abilities granted by this archetype. A wizard must either be a universalist wizard or a diviner wizard in order to take this archetype-other types of school specializations are not suited to this archetype's focus. A scroll scholar has the following class features.\",\n        \"diligent student (ex)\": \" At 1st level, a scroll scholar chooses one Knowledge skill. This becomes a class skill if it is not already one. The scroll scholar adds half her class level to all Knowledge checks of this type (minimum 1). At 5th level and every five levels thereafter, a scroll scholar chooses 1 additional Knowledge skill to receive this bonus. For clerics, this ability replaces one of the 1st-level granted powers from her domains-the character gets to choose which of her two 1st-level granted powers it replaces. For wizards, this ability replaces diviner's fortune (if a diviner) or hand of the apprentice (if a universalist).\",\n        \"secrets revealed (sp)\": \" At 5th level, a scroll scholar gains the ability to cast comprehend languages and identify as spelllike abilities. Her caster level is equal to her character level in whatever class she took the scroll scholar archetype for. She can cast these spells once per day each at 5th level, twice per day each at 7th level, and three times per day each at 9th level. At 11th level, one of these spell-like abilities (scholar's choice) becomes a constant spell-like ability, and at 13th level, the second one becomes a constant spell-like ability. If the scholar is a cleric, this ability replaces the increase to her channel energy damage normally gained at 5th level-her channel energy damage increases to 3d6 at 7th level instead, and for the rest of her career as a cleric lags 1d6 behind normal. If the scholar is a wizard, this ability replaces her bonus feat for 5th level.\",\n        \"flash of insight (su)\": \" At 10th level, once per day, a scroll scholar can gain a +5 bonus on a single attack roll, caster level check, or saving throw as an immediate action. This decision must be made before the results of the roll are known, but can be made after the die is rolled. This ability can be used twice per day at 15th level, and 3 times per day at 20th level. This ability replaces the normal addition of a new 4th-level spell slot to the character's spells per day- from this point on, the cleric or wizard has one fewer 4thlevel spell slot than other clerics or wizards.\"\n    }\n}",
@@ -12,8 +12,8 @@
  "armor_armor_check_penalty": 0,
  "armor_enhancement_bonus": 5,
  "armor_enhancement_chosen_list": [
-  "Terrain-striding",
-  "Withstanding"
+  "Champion",
+  "Cocooning"
  ],
  "armor_material": "",
  "armor_material_dr": 0,
@@ -154,116 +154,108 @@
     "size_change": null,
     "skills": {
      "acrobatics": {
-      "ranks": 10,
-      "total": 15
+      "ranks": 8,
+      "total": 13
      },
      "appraise": {
-      "ranks": 15,
-      "total": 19
-     },
-     "bluff": {
-      "ranks": 1,
-      "total": 0
+      "ranks": 3,
+      "total": 7
      },
      "climb": {
-      "ranks": 9,
-      "total": 8
+      "ranks": 5,
+      "total": 4
      },
      "diplomacy": {
-      "ranks": 6,
-      "total": 5
+      "ranks": 5,
+      "total": 4
      },
      "disable device": {
-      "ranks": 4,
-      "total": 9
+      "ranks": 15,
+      "total": 20
      },
      "escape artist": {
       "ranks": 10,
       "total": 15
      },
      "fly": {
-      "ranks": 1,
-      "total": 6
+      "ranks": 6,
+      "total": 11
      },
      "handle animal": {
-      "ranks": 3,
-      "total": 2
-     },
-     "heal": {
-      "ranks": 12,
-      "total": 16
+      "ranks": 11,
+      "total": 10
      },
      "intimidate": {
       "ranks": 7,
       "total": 6
      },
-     "knowledge arcana": {
-      "ranks": 10,
-      "total": 14
-     },
      "knowledge dungeoneering": {
-      "ranks": 4,
-      "total": 8
+      "ranks": 1,
+      "total": 5
      },
      "knowledge engineering": {
+      "ranks": 11,
+      "total": 15
+     },
+     "knowledge geography": {
       "ranks": 10,
       "total": 14
      },
      "knowledge history": {
-      "ranks": 8,
-      "total": 12
+      "ranks": 3,
+      "total": 7
      },
      "knowledge local": {
-      "ranks": 7,
-      "total": 11
-     },
-     "knowledge nobility": {
-      "ranks": 10,
-      "total": 14
-     },
-     "knowledge planes": {
-      "ranks": 10,
-      "total": 14
-     },
-     "knowledge religion": {
-      "ranks": 8,
-      "total": 12
-     },
-     "linguistics": {
       "ranks": 15,
       "total": 19
      },
-     "ride": {
-      "ranks": 8,
+     "knowledge nobility": {
+      "ranks": 12,
+      "total": 16
+     },
+     "knowledge planes": {
+      "ranks": 15,
+      "total": 19
+     },
+     "knowledge religion": {
+      "ranks": 9,
       "total": 13
      },
+     "linguistics": {
+      "ranks": 13,
+      "total": 17
+     },
+     "perception": {
+      "ranks": 9,
+      "total": 13
+     },
+     "ride": {
+      "ranks": 5,
+      "total": 10
+     },
      "sense motive": {
-      "ranks": 7,
-      "total": 11
+      "ranks": 13,
+      "total": 17
      },
      "sleight of hand": {
       "ranks": 5,
       "total": 10
      },
      "spellcraft": {
-      "ranks": 10,
-      "total": 14
-     },
-     "stealth": {
-      "ranks": 9,
-      "total": 22
+      "ranks": 4,
+      "total": 8
      },
      "survival": {
-      "ranks": 7,
-      "total": 11
-     },
-     "swim": {
-      "ranks": 8,
+      "ranks": 3,
       "total": 7
      },
-     "use magic device": {
+     "swim": {
       "ranks": 5,
       "total": 4
+     },
+     "use magic device": {
+      "ranks": 7,
+      "total": 6
      }
     },
     "space": 2.5,
@@ -278,22 +270,27 @@
   }
  ],
  "buff_gaps": [],
- "build_archetype": "Magic Battlefield Controller",
- "build_tactics": "Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.",
+ "build_archetype": "Area Denier",
+ "build_tactics": "Stacks a threatened reach zone on top of control spells so one stretch of ground punishes anyone who enters twice -- once from the glaive, once from the magic. Stands just behind the front line, buffed and armored enough to hold its corridor.",
  "c_class": "wizard",
  "c_class_2": "",
  "c_class_display": "Wizard",
  "casting_level_str_foundry": "high",
  "casting_tradition": {
-  "bonus_spell_points": 1,
+  "bonus_spell_points": 0,
   "boons": [
-   "Overcharge",
+   "Easy Focus",
+   "Empowered Abilities",
    "Fortified Casting"
   ],
   "boons_detail": [
    {
-    "description": "You can push your magic harder, taking +2 caster level on a sphere ability but becoming fatigued (then exhausted, then unconscious) afterward.",
-    "name": "Overcharge"
+    "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
+    "name": "Easy Focus"
+   },
+   {
+    "description": "Your sphere abilities are more potent; for example, while your current spell points are at half your total or less you gain +1 caster level, rising to +2 at 0 spell points.",
+    "name": "Empowered Abilities"
    },
    {
     "description": "(Pairs with Draining Casting) You shore up your lifeforce against draining magic; you may use Constitution as your casting ability modifier if it is higher than your usual one.",
@@ -302,12 +299,24 @@
   ],
   "casting_ability_modifier": "Intelligence",
   "drawbacks": [
+   "Draining Casting",
+   "Skilled Casting",
    "Painful Magic",
-   "Wild Magic",
-   "Addictive Casting",
-   "Verbal Casting"
+   "Magical Signs",
+   "Somatic Casting",
+   "Wild Magic"
   ],
   "drawbacks_detail": [
+   {
+    "counts_as": 1,
+    "description": "Each time you spend a spell point you take a small amount of nonlethal damage (scaling with caster level) that can only be removed by rest, not by healing or DR.",
+    "name": "Draining Casting"
+   },
+   {
+    "counts_as": 1,
+    "description": "Your magic is channeled through an activity tied to a specific Craft, Perform, or Profession skill; you must succeed on a skill check (DC 15 + the ability's caster level) for any sphere ability to take effect.",
+    "name": "Skilled Casting"
+   },
    {
     "counts_as": 1,
     "description": "Spending a spell point forces a Fortitude save (DC 10 + 1/2 caster level) or you become sickened (then nauseated, then stunned on repeated failures).",
@@ -315,18 +324,18 @@
    },
    {
     "counts_as": 1,
-    "description": "Whenever you spend a spell point there is a base 10% chance (modified by caster level) to trigger an unexpected wild-magic event, rolled on the rod of wonder table.",
-    "name": "Wild Magic"
-   },
-   {
-    "counts_as": 2,
-    "description": "Your magic is addictive; each time you spend spell points you must make an escalating Fortitude save or risk gaining/intensifying an addiction, taking escalating penalties until you cast again.",
-    "name": "Addictive Casting"
+    "description": "Your casting is accompanied by an obvious tell-tale sign (glowing eyes, sound, smell, sigils) that reveals you are using magic and identifies you as the source.",
+    "name": "Magical Signs"
    },
    {
     "counts_as": 1,
-    "description": "You must speak in a loud, clear voice to cast; your magic fails in areas of magical silence or when you cannot speak clearly, and casting breaks stealth.",
-    "name": "Verbal Casting"
+    "description": "Your magic requires elaborate gestures; you need a free hand and suffer arcane-style spell failure in armor heavier than light. May be taken twice (no armor or shield at all without failure).",
+    "name": "Somatic Casting"
+   },
+   {
+    "counts_as": 1,
+    "description": "Whenever you spend a spell point there is a base 10% chance (modified by caster level) to trigger an unexpected wild-magic event, rolled on the rod of wonder table.",
+    "name": "Wild Magic"
    }
   ]
  },
@@ -394,11 +403,18 @@
   "Wizard 10",
   "Wizard 15"
  ],
- "class_feat_tax_dict": {},
+ "class_feat_tax_dict": {
+  "Lightning Reflexes": [
+   "improved lightning reflexes"
+  ],
+  "Lunge": [
+   "monkey lunge"
+  ]
+ },
  "class_feats": [
-  "Spell Mastery",
-  "Craft Wondrous Item",
-  "Craft Staff"
+  "Tribal Scars",
+  "Lightning Reflexes",
+  "Lunge"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -474,30 +490,30 @@
  "deity_name": "Ragathiel",
  "dex": 13,
  "enhancement_desc_dict": {
-  "terrain-striding": "Armor with the terrain-striding special ability is attuned to a specific terrain when the armor is created, selected from rangers' favored terrains. The wearer of armor gains a 10-foot enhancement bonus to her speed while in the associated terrain, and the armor's armor check penalty does not apply to Acrobatics, Climb, and Stealth checks attempted in that terrain. The terrain-striding special ability can be applied only to medium armor.",
-  "withstanding": "A suit of withstanding armor is inscribed with eldritch runes across its surface and decorated with the snarling countenances of specific creatures. Each suit of withstanding armor is tailored to a specific type of creature, chosen from the same list as the options for bane weapons. The wearer of this armor gains a +2 enhancement bonus on Knowledge checks related to the chosen type of creature, and when the wearer is struck by a sneak attack or a confirmed critical hit by creatures of the chosen type, there is a 50% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This does not stack with any other form of critical hit negation, such as that imposed by the fortification special ability. Only medium armor can be enchanted with the withstanding special ability."
+  "champion": "This armor special ability works only for good creatures with the challenge ability (such as cavaliers) or the smite evil ability (such as paladins, half-celestials, and creatures with the celestial creature template). A wearer with one of these abilities gains a +2 sacred bonus to AC against attacks from the chosen opponent.",
+  "cocooning": "Cocooning armor protects the wearer against planar hazards when she is defenseless, enveloping her in a thin, protective membrane. If the wearer falls unconscious on a plane other than her native plane, the armor grants her immunity to the harmful environmental effects of that plane, including toxicity, extreme temperatures, negative energy, and lack of air. This immunity lasts for as long as she remains unconscious."
  },
  "enhancement_effects_dict": {
   "armor": {
-   "Terrain-striding": {
+   "Champion": {
     "changes": [],
     "contextNotes": [
      {
       "target": "ac",
-      "text": "Terrain-striding: in the attuned favored terrain, +[[10]]-ft enhancement to speed and no armor check penalty on Acrobatics, Climb, and Stealth."
+      "text": "Champion: (good wearer with challenge or smite evil) +[[2]] sacred to AC vs attacks from the chosen opponent."
      }
     ],
-    "description": "Armor with the terrain-striding special ability is attuned to a specific terrain when the armor is created, selected from rangers' favored terrains. The wearer of armor gains a 10-foot enhancement bonus to her speed while in the associated terrain, and the armor's armor check penalty does not apply to Acrobatics, Climb, and Stealth checks attempted in that terrain. The terrain-striding special ability can be applied only to medium armor."
+    "description": "This armor special ability works only for good creatures with the challenge ability (such as cavaliers) or the smite evil ability (such as paladins, half-celestials, and creatures with the celestial creature template). A wearer with one of these abilities gains a +2 sacred bonus to AC against attacks from the chosen opponent."
    },
-   "Withstanding": {
+   "Cocooning": {
     "changes": [],
     "contextNotes": [
      {
       "target": "ac",
-      "text": "Withstanding: vs the chosen creature type — [[50]]% chance to negate a sneak attack or confirmed crit (doesn't stack with fortification); +[[2]] enhancement on Knowledge checks about that type."
+      "text": "Cocooning: while unconscious on a plane other than your native plane, immune to that plane's harmful environmental effects (toxicity, extreme temperatures, negative energy, lack of air)."
      }
     ],
-    "description": "A suit of withstanding armor is inscribed with eldritch runes across its surface and decorated with the snarling countenances of specific creatures. Each suit of withstanding armor is tailored to a specific type of creature, chosen from the same list as the options for bane weapons. The wearer of this armor gains a +2 enhancement bonus on Knowledge checks related to the chosen type of creature, and when the wearer is struck by a sneak attack or a confirmed critical hit by creatures of the chosen type, there is a 50% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. This does not stack with any other form of critical hit negation, such as that imposed by the fortification special ability. Only medium armor can be enchanted with the withstanding special ability."
+    "description": "Cocooning armor protects the wearer against planar hazards when she is defenseless, enveloping her in a thin, protective membrane. If the wearer falls unconscious on a plane other than her native plane, the armor grants her immunity to the harmful environmental effects of that plane, including toxicity, extreme temperatures, negative energy, and lack of air. This immunity lasts for as long as she remains unconscious."
    }
   }
  },
@@ -507,20 +523,16 @@
    "item_name": "Belt of Mighty Constitution +2"
   },
   "body": {
-   "description": " this black bodysuit is of the type typically worn by ninjas and assassins, but it grants its wearer a +2 armor bonus and a +5 competence bonus on stealth checks. In addition, if the wearer is in illumination of less than normal light, she can use invisibility , as the spell, once per day. If the wearer is a ninja with the vanishing trick ninja trick, then the wearer can use that ability twice per day without the expenditure of any ki points and regardless of the surrounding light level. ",
-   "item_name": "Shozoku of the Night Wind"
+   "description": " the surface of this delicate-looking blue silk robe is adorned\r with tiny embossed runes across its entire surface. If the\r wearer is a spontaneous caster, once per day she may use a\r spell slot to cast a spell from a written source (such as a scroll\r or spellbook) as if she knew that spell. The spell must be on her\r spell list, the same spell level or lower than the expended spell\r slot, and the same type of spell (arcane or divine) as the spell\r slot expended. The caster must also understand the written\r source (such as using decipher script or read magic) and be\r carrying it. Activating the robe is not an action, but casting\r the spell otherwise works as normal, including casting time, \r providing components or foci, and so on. Using a mnemonic\r vestment's properties does not consume the written source. A mnemonic vestment must be worn for 24 consecutive hours before using its effects. ",
+   "item_name": "Mnemonic Vestment"
   },
   "chest": {
-   "description": " the sacred stones, graven star-patterns, and wisdom-writings\r of the ancients on this chestplate increase the wearer's chance\r of success with augury , divination , and contact other plane . \r the wearer adds 1d6 to the d% roll each time she uses such\r a spell. When casting commune or commune with nature , the\r wearer may ask one additional question or gain one additional\r piece of information. ",
-   "item_name": "Prophet's Pectoral"
+   "description": " this simple robe automatically shifts color and style to match the signature colors, fabrics, and symbols of the wearer's faith (if any) when she dons it. When the wearer channels energy, any creatures healed by the energy gain the benefits of bless for 1 minute, and any creatures harmed by the energy are subjected to bane (will dc 11 negates) for 1 minute. The wearer adds her mythic tier to the damage dealt or healed when she channels energy. ",
+   "item_name": "Mantle of the Faithful Vessel"
   },
-  "eyes": {
-   "description": " when worn, these innocent-looking spectacles convert\r any written language to one known by the wearer, as the comprehend languages spell. The glasses are also good at\r detecting falsified documents, granting their wearer a +5\r bonus to linguistics checks to identify forgeries and the\r ability make such checks untrained. ",
-   "item_name": "Spectacles of Understanding"
-  },
-  "hands": {
-   "description": " much like wayfinders , an ioun gauntlet grants enhanced or altogether new abilities depending on the type of ioun stone inserted into its matrix. In its base form, an ioun gauntlet grants its wearer the ability to cast detect magic as a spell-like ability once per day. When the detect magic effect is active, the gauntlet also sheds illumination as light in the 60- foot cone of the detect magic effect. An ioun gauntlet features a single matrix in the back of the hand, suitable for one ioun stone . When an ioun stone is inserted into the matrix as a standard action, the wearer gains the associated bonus from the ioun stone as well an additional effect based on the shape of the ioun stone inserted, as listed below. While a creature can put on two ioun gauntlets , the wearer gains the additional benefit from only one inserted ioun stone cabochon : +1 enhancement bonus on acrobatics checks. Disk : +1 enhancement bonus on linguistics checks. Ellipsoid : +1 enhancement bonus on knowledge (arcana) checks. Nodule : +1 enhancement bonus on knowledge (geography) checks. Pentacle : +1 enhancement bonus on knowledge (religion) checks. Prism : +1 enhancement bonus on perception checks. Pyramid : +1 enhancement bonus on appraise checks. Rhomboid : +1 enhancement bonus on stealth checks. Sphere : +1 enhancement bonus on sense motive checks. Spindle : bonus language (aboleth). Star : +1 enhancement bonus on knowledge (nobility) checks. Trillian : +1 enhancement bonus on bluff checks. ",
-   "item_name": "Ioun Gauntlet"
+  "head": {
+   "description": " when worn, this mask transforms the wearer's face into a\r stone statue and its voice into an emotionless monotone. \r though it allows the wearer to speak, its facial expressions\r and voice betray little emotion, granting a +10 competence\r bonus on bluff checks made to lie and a +5 competence\r bonus on bluff checks made to feint, but also imposing a 5\r penalty on bluff checks made to pass a hidden message. ",
+   "item_name": "Mask of Stony Demeanor"
   },
   "headband": {
    "description": " this intricate gold headband is\r decorated with several small blue\r and deep purple gemstones. The\r headband grants the wearer an\r enhancement bonus to intelligence of +2, +4, or +6. Treat this as a temporary ability bonus for the first 24 hours the\r headband is worn. A headband of vast intelligence has one\r skill associated with it per +2 bonus it grants. After being worn\r for 24 hours, the headband grants a number of skill ranks in\r those skills equal to the wearer's total hit dice. These ranks\r do not stack with the ranks a creature already possesses. \r these skills are chosen when the headband is created. If no\r skill is listed, the headband is assumed to grant skill ranks in\r randomly determined knowledge skills. ",
@@ -537,10 +549,6 @@
   "shoulders": {
    "description": " flecks of silver or steel are often sown amid the fabric of\r these magical cloaks. This garment offers magical protection\r in the form of a +1 to +5 resistance bonus on all saving throws\r (fortitude, reflex, and will). ",
    "item_name": "Cloak of Resistance +5"
-  },
-  "wrist": {
-   "description": " these translucent cloth tubes easily fit over their wearer's\r arms. The wearer of these sleeves can, when she slips them\r on, choose to transform the appearance of her current garments into any other\r nonmagical set of clothing. These new clothes fit her perfectly\r and are always clean and mended unless she specifically\r designates otherwise. When she removes the sleeves, her\r clothes revert to their original form. ",
-   "item_name": "Sleeves of Many Garments"
   }
  },
  "equipment_list": [
@@ -549,83 +557,102 @@
   "Ring of Protection +3",
   "Amulet of Natural Armor +3",
   "Belt of Mighty Constitution +2",
-  "Shozoku of the Night Wind",
-  "Prophet's Pectoral",
-  "Spectacles of Understanding",
-  "Ioun Gauntlet",
-  "Sleeves of Many Garments"
+  "Mnemonic Vestment",
+  "Mantle of the Faithful Vessel",
+  "Mask of Stony Demeanor"
  ],
  "eye_color": [
-  "Blue"
+  "Brown"
  ],
  "feat_budget": {
   "bloodline": 0,
   "class": 3,
   "flavor": 1,
   "flaw": 2,
-  "normal": 9,
+  "normal": 7,
   "profession": 2,
   "story": 4,
   "teamwork": 0,
-  "trainer": 16
+  "trainer": 4
  },
  "feat_changes_dict": {
-  "Planar Traveler": {
+  "Mobility": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "skills",
-     "text": "+2 bonus on Survival checks when outside your home plane."
+     "target": "ac",
+     "text": "+4 dodge bonus to AC against attacks of opportunity provoked by moving out of or within a threatened area; lost when you lose your Dex bonus to AC."
     }
    ]
   },
-  "Stone Read": {
-   "changes": [],
+  "Tribal Scars": {
+   "changes": [
+    {
+     "formula": "6",
+     "operator": "add",
+     "priority": 0,
+     "target": "mhp",
+     "type": "untyped"
+    }
+   ],
    "contextNotes": [
     {
-     "target": "skills",
-     "text": "+2 on Perception checks while in a primarily underground or mountainous environment (+4 with 10+ ranks in Knowledge (dungeoneering))."
+     "target": "effect",
+     "text": "Also grants one Mammoth Lords tribe sub-benefit (Bearpelt, Greattusk, Ice Chasm, Night Hunt, Raptorscale, or Slothjaw) chosen at selection — a small save/skill/speed bonus that varies by tribe."
     }
    ]
+  },
+  "Unforgotten": {
+   "changes": [
+    {
+     "formula": "1",
+     "operator": "add",
+     "priority": 0,
+     "target": "will",
+     "type": "untyped"
+    }
+   ],
+   "contextNotes": []
   }
  },
  "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
-  "Creation 1",
-  "Creation 2",
-  "Feat 1",
-  "Feat 3",
-  "Feat 5",
-  "Feat 7",
-  "Feat 9",
-  "Feat 11"
+  "Level 1",
+  "Level 3",
+  "Level 5",
+  "Level 7",
+  "Level 9",
+  "Level 11"
  ],
  "feats": [
-  "Toughness",
-  "Persuasive",
-  "Scholar",
-  "Stone Read",
-  "Demonologist",
-  "Focused Spell",
-  "Craft Magic Arms and Armor",
-  "Craft Rod",
-  "Arcane Shield"
+  "Extend Spell",
+  "Iron Will",
+  "Mobility",
+  "Open Minded",
+  "Combat Reflexes",
+  "Spell Mastery",
+  "Step Up"
  ],
  "feats_feat_tax_dict": {
-  "Craft Magic Arms and Armor": [
-   "craft construct"
+  "Combat Reflexes": [
+   "bodyguard",
+   "combat patrol",
+   "porcupine defense"
   ],
-  "Demonologist": [
-   "demon grafter"
+  "Iron Will": [
+   "courage in numbers",
+   "improved iron will",
+   "stoic"
   ],
-  "Persuasive": [
-   "rhetorical flourish"
+  "Mobility": [
+   "circling offense",
+   "landing roll"
   ]
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Stealthy"
+  "Dazing Spell"
  ],
  "flaw": [
   "City Slicker",
@@ -685,71 +712,49 @@
    "tier": "major"
   }
  },
- "flaw_feat_tax_dict": {
-  "Alertness": [
-   "uncanny alertness"
-  ],
-  "Defiant Luck": [
-   "inexplicable luck",
-   "bestow luck"
-  ]
- },
+ "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Defiant Luck",
-  "Alertness"
+  "Run",
+  "Nemesis"
  ],
- "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Ragathiel\n- Race: Human\n- Class: Level 15 Wizard\n- Archetype: Magic Battlefield Controller\n- Tactics: Never races the enemy's damage -- changes the terms instead: a wall splits their line, a pit deletes a flanker, fog blinds the archers. Each round it removes options until the survivors stand exactly where its party wants them.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Sigil-Scribe (rank 15)\n- Profession: Whittler (rank 9)\n- Profession: Sea Urchin Harvester (rank 6)\n- Known for: Upholstery\n- Training: An average trainer who taught them Plague Doctor, Widen Spell\n- Training: An excellent trainer who taught them Fortunate Ruler, Master of the Staff, Half-Hearted Charge\n- Training: An excellent trainer who taught them Cosmopolitan, Splintering Weapon, Improved Share Spells\n- Training: An excellent trainer who taught them Rugged Northerner, Sunlight Summons, Mind Over Body\n- Training: An excellent trainer who taught them Master Craftsman, Feral Heart, Master of Your Kind\n- Training: An average trainer who taught them Hermean Blood, Bloatmage Initiate\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: City Slicker, Shattered Psyche, Elemental Vulnerability\n\nAppearance\n- Hair: Bald White\n- Eyes: Blue\n- Build: Homely\n\nStory Hooks\n- Planar Traveler: You must be related to an outsider or have been born on a plane other than the material plane\n- Fortunate Ruler: Holds the Ruler leadership role for a kingdom\n- Splintering Weapon: The character fights with arms of bone, stone or obsidian\n- Feral Heart: You must have reverted to savage behavior through a traumatic event or extended period in the wilderness\n- Hermean Blood: This was taken at 1st level, as part of who the character already was",
+ "formatted_bio": "Pauline Dupont\n- Alignment: Neutral Good\n- Deity: Ragathiel\n- Race: Human\n- Class: Level 15 Wizard\n- Archetype: Area Denier\n- Tactics: Stacks a threatened reach zone on top of control spells so one stretch of ground punishes anyone who enters twice -- once from the glaive, once from the magic. Stands just behind the front line, buffed and armored enough to hold its corridor.\n- Stat Focus: Int\n- Homeland: Tal-falko\n\nVocation\n- Profession: Sigil-Scribe (rank 15)\n- Profession: Whittler (rank 9)\n- Profession: Sea Urchin Harvester (rank 6)\n- Known for: Upholstery\n- Training: An average trainer who taught them Hard to Fool, Blighted Critical\n- Training: An average trainer who taught them Natural Telekinetic, Night Dweller\n\nFamily\n- Dead Mother\n- Dead Father\n- Adopted Into A Wealthy Family\n- 3 Older Brothers\n- 2 Younger Sisters\n\nPersonality\n- Personality: Enthusiastic, Agreeable, Goal-oriented, Judicious, Gregarious\n- Mannerisms: Taps pencil, Rub hands together, Bursts into laughter, Crouches\n- Flaws: City Slicker, Shattered Psyche, Elemental Vulnerability\n\nAppearance\n- Hair: Touseled Grey\n- Eyes: Brown\n- Build: Emaciated\n\nStory Hooks\n- Unforgotten: Has a close relative, spouse, or other loved one who never returned from a journey, was captured, or vanished with little trace, or has the Major Disaster background\n- Tribal Scars: Is a member of a Mammoth Lords tribe or following",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 5002,
  "generator_version": "2026-07-15 racial-stats",
- "gold": 200,
+ "gold": 0,
  "hair_color": [
-  "White"
+  "Grey"
  ],
  "hair_type": [
-  "Bald"
+  "Touseled"
  ],
  "height_number": "6'1\"",
- "hero_points": 1,
+ "hero_points": 3,
  "homebrew_feat_desc_dict": {
-  "Alertness": "You often notice things that others might miss",
-  "Arcane Shield": "You can convert any spell into a defense",
-  "Bloatmage Initiate": "Your introduction to the ways of the bloatmage allows you to use elaborate rituals and gruesome rites to increase the amount of blood and lymph in your body, expanding your reserves of magical energy",
-  "Cosmopolitan": "Living in large, exotic cities has put you in touch with many diverse civilizations, cultures, and races",
-  "Craft Magic Arms and Armor": "You can create magic armor, shields, and weapons",
-  "Craft Rod": "You can create magic rods",
-  "Craft Staff": "You can create magic staves",
-  "Craft Wondrous Item": "You can create wondrous items, a type of magic item",
-  "Defiant Luck": "You can sometimes defiantly shrug off spells and attacks that would kill a lesser creature",
-  "Demonologist": "You have immersed yourself deeply in studies of the nature of the Abyss and its inhabitants",
-  "Feral Heart": "In your chest beasts the heart of a wild beast",
-  "Focused Spell": "When you cast a spell that affects more than one creature, one opponent finds it more difficult to resist",
-  "Fortunate Ruler": "Your good luck shines on your people, even in the most trying times",
-  "Half-Hearted Charge": "You hedge your bets - charging in but not quite throwing your all into it. when you make a charge, if you miss your attack you do not suffer the penalty to your ac like you normally do. if you hit with any attack made during the charge, you still suffer the penalty. when making a half-hearted charge you may not from the power attack or spirited charge feats.",
-  "Hermean Blood": "You are the descendant of someone recruited to Hermea or the bastard result of a Hermean's illicit pairing with someone foreign to that land",
+  "Blighted Critical": "With a critical hit from a spell or spell-like ability, you give the target a minor spellblight",
+  "Combat Reflexes": "You can make additional attacks of opportunity",
+  "Dazing Spell": "You can daze creatures with the power of your spells",
+  "Extend Spell": "You can make your spells last twice as long",
+  "Hard to Fool": "You treat strange sights with healthy skepticism. Upon reaching 10 ranks in Perception, the distance you can see through illusions increases to 20 feet. At 15 ranks in Perception, it increases to 30 feet. Normal You only get a saving throw against many illusion effects if you directly interact with that effect. when you come within 10 feet of an active illusion effect that would require you to interact with it to disbelieve the effect, you automatically get a saving throw (as if you interacted with it). the gm should make your saving throw in secret.",
   "Improved Initiative": "Your quick ref lexes allow you to react rapidly to danger",
-  "Improved Share Spells": "You can share spells with those you have a magical connection with",
-  "Master Craftsman": "Your superior crafting skills allow you to create simple magic items",
-  "Master of Your Kind": "When you speak to other animals of your kind, you can influence them to act according to your wishes and those of your master",
-  "Master of the Staff": "You have whipped your servants into shape - they are the best in the business. Note This is not a metamagic feat and does not modify the level of the spell. unseen servants, whether conjured by the spell or the battle butler class feature, have improved statistics. they have a strength score of 6 (about 60 pounds of lift, 300 lbs dragging), its base speed is 30 feet, and they can take 20 points of damage before they disappear.",
-  "Mind Over Body": "Your ability damage heals more rapidly. Normal You heal ability damage and ability burn damage at a rate of 1 point per day. Your body recovers quickly from ability damage. you heal ability damage and ability burn damage more quickly than normal. you heal a number of ability points per day equal to 1 + your constitution bonus.",
+  "Iron Will": "You are more resistant to mental effects",
+  "Lightning Reflexes": "You have faster ref lexes than normal",
+  "Lunge": "You can strike foes that would normally be out of reach",
+  "Mobility": "You can easily move through a dangerous melee",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Persuasive": "You are skilled at swaying attitudes and intimidating others into your way of thinking",
-  "Plague Doctor": "You know how to treat disease and prevent its spread if you have successfully treated someone for a disease using the heal skill, you can perform a heal check on healthy individuals to give them a bonus on saving throws against that disease for one month equal to your wisdom modifier. the dc of this heal check is the same as the dc to treat the disease.",
-  "Planar Traveler": "The confines of the Material Plane cannot sate your wanderlust, and you walk between alternate spheres of reality unhindered",
-  "Rugged Northerner": "You live a hard life in a cold climate and gain some benefit from it",
-  "Scholar": "You have graduated from one of the many colleges, universities, and specialty schools of higher learning scattered throughout the Inner Sea region",
+  "Natural Telekinetic": "You have an in-born ability to move things with your mind. you gain far hand as a psi-like ability, usable at will. however, the weight limit of this ability increases by 5 pound for every hit die you possess.",
+  "Nemesis": "A past enemy seeks your ruin",
+  "Night Dweller": "Your long time spent in darkness has made you accustomed to its terrors. you gain a +4 bonus on saving throws against fear, phantasm, darkness, shadow, and shadowmorph effects. the dc of intimidate checks made to demoralize you increases by 5.",
+  "Open Minded": "You are naturally able to reroute your memory, mind, and skill expertise. You have an amazing ability to learn and develop skills. you gain 1 skill point for every hit die you possess. you gain 1 skill point whenever you gain a hit die (such as when you gain a level). you spend these skill points as normal. you cannot exceed the normal maximum point for your level in any skill.",
+  "Run": "You are swift of foot",
   "Spell Focus": "Choose a school of magic Any spells you cast of that school are more difficult to resist",
   "Spell Mastery": "You have mastered a small handful of spells, and can prepare these spells without referencing your spellbooks at all",
   "Spell Penetration": "Your spells break through spell resistance more easily than most",
-  "Splintering Weapon": "Your fragile weapon works to your advantage, breaking off fragments in wounds you inf lict",
-  "Stealthy": "You are good at avoiding unwanted attention and slipping out of bonds",
-  "Stone Read": "Even the faint movement and vibrations of stone can alert you to trouble",
-  "Sunlight Summons": "Your summoned minions shine with the power of the sun",
-  "Toughness": "You have enhanced physical stamina",
+  "Step Up": "You can close the distance when a foe tries to move away",
+  "Tribal Scars": "You endured the grueling coming-of-age rituals of your tribe or following, and proudly bear the scars that grant you the blessings of your tribe's ancestors or totem",
   "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
-  "Widen Spell": "You can cast your spells so that they occupy a larger space"
+  "Unforgotten": "You search for a person dear to you-lost, but you pray not dead"
  },
  "inherents": {
   "cha": 0,
@@ -821,60 +826,27 @@
     }
    ]
   },
-  "Ioun Gauntlet": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skill.acr",
-     "text": "In its base form, an ioun gauntlet grants its wearer the ability to cast detect magic as a spell-like ability once per day. When the detect magic effect is active, the gauntlet also sheds illumination as light in the 60- foot cone of the detect magic effect. When an ioun stone is inserted into the matrix as a standard action, the wearer gains the associated bonus from the ioun stone as well an additional effect based on the shape of the ioun stone inserted, as listed below. While a creature can put on two ioun gauntlets , the wearer gains the additional benefit from only one inserted ioun stone cabochon : +[[1]] enhancement bonus on acrobatics checks."
-    },
-    {
-     "target": "skill.lin",
-     "text": "Disk : +[[1]] enhancement bonus on linguistics checks."
-    },
-    {
-     "target": "skill.kar",
-     "text": "Ellipsoid : +[[1]] enhancement bonus on knowledge (arcana) checks."
-    },
-    {
-     "target": "skill.kge",
-     "text": "Nodule : +[[1]] enhancement bonus on knowledge (geography) checks."
-    },
-    {
-     "target": "skill.kre",
-     "text": "Pentacle : +[[1]] enhancement bonus on knowledge (religion) checks."
-    },
-    {
-     "target": "skill.per",
-     "text": "Prism : +[[1]] enhancement bonus on perception checks."
-    },
-    {
-     "target": "skill.apr",
-     "text": "Pyramid : +[[1]] enhancement bonus on appraise checks."
-    },
-    {
-     "target": "skill.ste",
-     "text": "Rhomboid : +[[1]] enhancement bonus on stealth checks."
-    },
-    {
-     "target": "skill.sen",
-     "text": "Sphere : +[[1]] enhancement bonus on sense motive checks."
-    },
-    {
-     "target": "skill.kno",
-     "text": "Star : +[[1]] enhancement bonus on knowledge (nobility) checks."
-    },
-    {
-     "target": "skill.blf",
-     "text": "Trillian : +[[1]] enhancement bonus on bluff checks."
-    }
-   ]
-  },
-  "Prophet's Pectoral": {
+  "Mantle of the Faithful Vessel": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "The wearer adds 1d6 to the d% roll each time she uses such a spell."
+    "When the wearer channels energy, any creatures healed by the energy gain the benefits of bless for 1 minute, and any creatures harmed by the energy are subjected to bane (will dc 11 negates) for 1 minute."
+   ]
+  },
+  "Mask of Stony Demeanor": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "skill.blf",
+     "text": "Though it allows the wearer to speak, its facial expressions and voice betray little emotion, granting a +[[10]] competence bonus on bluff checks made to lie and a +[[5]] competence bonus on bluff checks made to feint, but also imposing a 5 penalty on bluff checks made to pass a hidden message."
+    }
+   ]
+  },
+  "Mnemonic Vestment": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "If the wearer is a spontaneous caster, once per day she may use a spell slot to cast a spell from a written source (such as a scroll or spellbook) as if she knew that spell. A mnemonic vestment must be worn for 24 consecutive hours before using its effects."
    ]
   },
   "Ring of Protection +3": {
@@ -888,71 +860,42 @@
     }
    ],
    "contextNotes": []
-  },
-  "Shozoku of the Night Wind": {
-   "changes": [
-    {
-     "formula": "5",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.ste",
-     "type": "competence"
-    }
-   ],
-   "contextNotes": [
-    {
-     "target": "skill.ste",
-     "text": "In addition, if the wearer is in illumination of less than normal light, she can use invisibility , as the spell, once per day. If the wearer is a ninja with the vanishing trick ninja trick, then the wearer can use that ability twice per day without the expenditure of any ki points and regardless of the surrounding light level."
-    }
-   ]
-  },
-  "Spectacles of Understanding": {
-   "changes": [
-    {
-     "formula": "5",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.lin",
-     "type": "untyped"
-    }
-   ],
-   "contextNotes": []
   }
  },
  "item_durability": {
   "weapon": {
-   "hardness": 16,
+   "hardness": 26,
    "hardness_lines": [
     [
-     "Light Hafted",
-     5
+     "Light Metal-Hafted",
+     10
     ],
     [
-     "Wood",
-     5
+     "Iron",
+     10
     ],
     [
      "Enhancement",
      6
     ]
    ],
-   "hp": 42,
+   "hp": 70,
    "hp_lines": [
     [
-     "Light Hafted",
-     2
+     "Light Metal-Hafted",
+     10
     ],
     [
-     "Wood",
-     10
+     "Iron",
+     30
     ],
     [
      "Enhancement",
      30
     ]
    ],
-   "material": "wood",
-   "material_label": "Wood",
+   "material": "steel",
+   "material_label": "Iron",
    "size_lines": [],
    "size_sources": []
   }
@@ -971,27 +914,22 @@
  "land_speed": 30,
  "language_text": [
   "Common",
+  "Tengu",
+  "Elven",
   "Grippli",
   "Terran",
-  "Giant",
-  "Sylvan",
-  "Elven",
-  "Kelish",
-  "Protean",
-  "Aklo",
-  "Sphinx",
-  "Orc",
+  "Abyssal",
+  "Goblin",
   "Wayang",
   "Draconic",
-  "Gnoll",
-  "Tengu",
+  "Infernal",
+  "Sphinx",
   "Undercommon",
-  "Ignan",
-  "Gnome",
-  "Abyssal",
-  "Dwarven",
-  "Aquan",
-  "Drow Sign Language"
+  "Sylvan",
+  "Protean",
+  "Kelish",
+  "Orc",
+  "Aklo"
  ],
  "level": 15,
  "level_up_stats": {
@@ -1041,22 +979,19 @@
   },
   "cap": 25,
   "derivation": [
-   "+1 from 1 hero point / luck feat(s)",
-   "= 1"
+   "= 0"
   ],
-  "dr_pool": 1,
+  "dr_pool": 0,
   "e_kat_earned": 0,
   "e_kat_reserve": 0,
   "e_kat_store_cap": 99,
   "feats": [],
   "floor": -50,
-  "luck_feats": [
-   "Defiant Luck"
-  ],
+  "luck_feats": [],
   "mod": 0,
   "negative_feats": [],
   "payout_changes": [],
-  "score": 1,
+  "score": 0,
   "stake": null,
   "trait_benefits": {},
   "trait_changes": {},
@@ -1064,7 +999,7 @@
   "twist_fate_per_day": 0,
   "type": "Default",
   "values": {
-   "default": 1,
+   "default": 0,
    "negative": 0,
    "proximity": 0
   },
@@ -1090,14 +1025,14 @@
  "mod_char_sheet_var": false,
  "mt_feats": [],
  "mythic": null,
- "normal_feat_amount": 9,
- "older_brothers": " you have 0 older brothers",
+ "normal_feat_amount": 7,
+ "older_brothers": " you have 3 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": [
   "transmutation",
   "evocation"
  ],
- "parents": "loving mother, loving father, raised in a wealthy household",
+ "parents": "dead mother, dead father, adopted into a wealthy family",
  "personality_traits": [
   "Enthusiastic",
   "Agreeable",
@@ -1105,19 +1040,15 @@
   "Judicious",
   "Gregarious"
  ],
- "platnium": 20.0,
+ "platnium": 0.0,
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
    "changes": [],
    "contextNotes": [],
-   "description": "<p><em>Profession (Sigil-Scribe) - rank 15/15. Associate skills (ranks 1/4/7/10): Use Magic Device, Sense Motive, Perception, Profession.</em></p><hr><p><strong>Spark of Talent (Sp)</strong></p><p>Once per day the Wizard may cast a single 1st-level arcane spell of their choice, a faint glimmer of untrained potential.</p><hr><p><strong>Detect Magic (Sp)</strong></p><p>The Wizard can cast <strong>detect magic</strong> at will, sensing the presence and rough strength of magical auras nearby.</p>",
+   "description": "<p><em>Profession (Sigil-Scribe) - rank 15/15. Associate skills (ranks 1/4/7/10): Handle Animal, Sleight of Hand, Diplomacy, Sense Motive, Craft.</em></p><hr><p><strong>Cantrip Repertoire (Sp)</strong></p><p>The Wizard knows a full repertoire of arcane cantrips (such as <em>acid splash</em>, <em>dancing lights</em>, <em>daze</em>, <em>detect magic</em>, and <em>mage hand</em>). A number of times per day equal to 3 + their Intelligence modifier they may cast any one of these cantrips as a spell-like ability (caster level equal to their character level).</p><hr><p><strong>Spark of Talent (Sp)</strong></p><p>Once per day the Wizard may cast a single 1st-level arcane spell of their choice, a faint glimmer of untrained potential.</p>",
    "name": "Profession Rank 5: (Sigil-Scribe)",
-   "uses": {
-    "maxFormula": "1",
-    "per": "day",
-    "value": null
-   }
+   "uses": null
   },
   {
    "changes": [
@@ -1130,21 +1061,21 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Sigil-Scribe) - rank 15/15.</em></p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Wizard can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Wizard's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p>",
+   "description": "<p><em>Profession (Sigil-Scribe) - rank 15/15.</em></p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Wizard can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Wizard's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
    "name": "Profession Rank 15: (Sigil-Scribe)",
    "uses": null
   },
   {
    "changes": [
     {
-     "formula": "2",
+     "formula": "1",
      "operator": "add",
      "priority": 0,
      "target": "skill.crf",
      "type": "competence"
     },
     {
-     "formula": "1",
+     "formula": "2",
      "operator": "add",
      "priority": 0,
      "target": "skill.crf",
@@ -1152,7 +1083,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Whittler) - rank 9/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Craft, Diplomacy.</em></p><hr><p><strong>Patient Mender (Ex)</strong></p><p>Given 1 hour and any scrap materials at hand, you can repair a broken (but not destroyed) object, restoring it to working order; the repair lasts 24 hours before the object becomes broken again unless properly fixed. Once per day this same repair can instead be permanent. You also gain a +2 competence bonus on Craft checks made to repair items.</p><hr><p><strong>Calloused Grip (Ex)</strong></p><p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p>",
+   "description": "<p><em>Profession (Whittler) - rank 9/10. Associate skills (ranks 1/4/7/10): Craft, Diplomacy, Appraise.</em></p><hr><p><strong>Calloused Grip (Ex)</strong></p><p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p><hr><p><strong>Patient Mender (Ex)</strong></p><p>Given 1 hour and any scrap materials at hand, you can repair a broken (but not destroyed) object, restoring it to working order; the repair lasts 24 hours before the object becomes broken again unless properly fixed. Once per day this same repair can instead be permanent. You also gain a +2 competence bonus on Craft checks made to repair items.</p>",
    "name": "Profession Rank 5: (Whittler)",
    "uses": {
     "maxFormula": "1",
@@ -1166,12 +1097,12 @@
      "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "skill.per",
-     "type": "competence"
+     "target": "skill.slt",
+     "type": "circumstance"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Sea Urchin Harvester) - rank 6/10. Associate skills (ranks 1/4/7/10): Appraise, Sleight of Hand.</em></p><hr><p><strong>Shifty Eyes (Ex)</strong></p><p>Always watching for marks and witnesses, the Wizard notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p><hr><p><strong>Quick Study (Ex)</strong></p><p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p>",
+   "description": "<p><em>Profession (Sea Urchin Harvester) - rank 6/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Perception.</em></p><hr><p><strong>Quick Study (Ex)</strong></p><p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p><hr><p><strong>Light Fingers (Ex)</strong></p><p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Wizard gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p>",
    "name": "Profession Rank 5: (Sea Urchin Harvester)",
    "uses": null
   }
@@ -1190,10 +1121,11 @@
    "ability_theme": "arcane",
    "ability_tier": "average",
    "associate_skills": [
-    "Use Magic Device",
+    "Handle Animal",
+    "Sleight of Hand",
+    "Diplomacy",
     "Sense Motive",
-    "Perception",
-    "Profession"
+    "Craft"
    ],
    "buff_ranks": 15,
    "cap": 15,
@@ -1206,17 +1138,6 @@
      "name": "Mage Armor (Sp)",
      "uses": {
       "maxFormula": "1",
-      "per": "day",
-      "value": null
-     }
-    },
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
-     "name": "Apprentice Spellcasting (Sp)",
-     "uses": {
-      "maxFormula": "4",
       "per": "day",
       "value": null
      }
@@ -1235,9 +1156,31 @@
      "desc": "<p>Years bent over grimoires sharpen the Wizard's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p>",
      "name": "Scholar's Insight (Ex)",
      "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p>",
+     "name": "Apprentice Spellcasting (Sp)",
+     "uses": {
+      "maxFormula": "4",
+      "per": "day",
+      "value": null
+     }
     }
    ],
    "rank5_abilities": [
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>The Wizard knows a full repertoire of arcane cantrips (such as <em>acid splash</em>, <em>dancing lights</em>, <em>daze</em>, <em>detect magic</em>, and <em>mage hand</em>). A number of times per day equal to 3 + their Intelligence modifier they may cast any one of these cantrips as a spell-like ability (caster level equal to their character level).</p>",
+     "name": "Cantrip Repertoire (Sp)",
+     "uses": {
+      "maxFormula": "3 + @abilities.int.mod",
+      "per": "day",
+      "value": null
+     }
+    },
     {
      "changes": [],
      "contextNotes": [],
@@ -1248,13 +1191,6 @@
       "per": "day",
       "value": null
      }
-    },
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>The Wizard can cast <strong>detect magic</strong> at will, sensing the presence and rough strength of magical auras nearby.</p>",
-     "name": "Detect Magic (Sp)",
-     "uses": null
     }
    ],
    "ranks": 15,
@@ -1265,15 +1201,30 @@
    "ability_theme": "craft",
    "ability_tier": "bad",
    "associate_skills": [
-    "Knowledge (local)",
     "Craft",
-    "Diplomacy"
+    "Diplomacy",
+    "Appraise"
    ],
    "buff_ranks": 9,
    "cap": 10,
    "name": "Whittler",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [
+      {
+       "formula": "1",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.crf",
+       "type": "competence"
+      }
+     ],
+     "contextNotes": [],
+     "desc": "<p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p>",
+     "name": "Calloused Grip (Ex)",
+     "uses": null
+    },
     {
      "changes": [
       {
@@ -1292,21 +1243,6 @@
       "per": "day",
       "value": null
      }
-    },
-    {
-     "changes": [
-      {
-       "formula": "1",
-       "operator": "add",
-       "priority": 0,
-       "target": "skill.crf",
-       "type": "competence"
-      }
-     ],
-     "contextNotes": [],
-     "desc": "<p>Years at the bench and forge have hardened your hands against splinters, sparks, and burns. You gain a +1 competence bonus on Craft checks, and you take no penalty on Craft or Profession checks made while working in hazardous conditions such as a hot forge, a rocking ship, or extreme cold.</p>",
-     "name": "Calloused Grip (Ex)",
-     "uses": null
     }
    ],
    "ranks": 9,
@@ -1317,8 +1253,8 @@
    "ability_theme": "skill",
    "ability_tier": "garbage",
    "associate_skills": [
-    "Appraise",
-    "Sleight of Hand"
+    "Use Magic Device",
+    "Perception"
    ],
    "buff_ranks": 6,
    "cap": 10,
@@ -1326,25 +1262,25 @@
    "rank15_abilities": [],
    "rank5_abilities": [
     {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p>",
+     "name": "Quick Study (Ex)",
+     "uses": null
+    },
+    {
      "changes": [
       {
        "formula": "2",
        "operator": "add",
        "priority": 0,
-       "target": "skill.per",
-       "type": "competence"
+       "target": "skill.slt",
+       "type": "circumstance"
       }
      ],
      "contextNotes": [],
-     "desc": "<p>Always watching for marks and witnesses, the Wizard notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p>",
-     "name": "Shifty Eyes (Ex)",
-     "uses": null
-    },
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You pick up the tricks of any trade. You gain a +1 bonus on two skills associated with your profession, and you can attempt those skills untrained.</p>",
-     "name": "Quick Study (Ex)",
+     "desc": "<p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Wizard gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p>",
+     "name": "Light Fingers (Ex)",
      "uses": null
     }
    ],
@@ -1374,47 +1310,47 @@
  },
  "school": "evocation",
  "selected_traits": [
-  "Channel the Earth (Plane of Earth)",
-  "Seasoned Climber",
-  "Caretaker",
-  "Evident Supporter",
-  "Transmuter",
-  "Mammoth Master",
-  "Vagabond Child",
-  "Into Enemy Territory"
+  "Alchemical Intuition",
+  "Light Sleeper",
+  "Teacher’s Pet",
+  "Serpent Runner",
+  "Hard to Kill",
+  "Militia Veteran",
+  "Desperate Resolve",
+  "Instigator of Rebellion"
  ],
  "selected_traits_desc": [
   {
-   "description": "Whenever you channel positive energy to heal living creatures, affected targets gain a +2 profane bonus to CMD to resist bull rush, reposition, and trip combat maneuvers. Alternately, if you channel negative energy to harm living creatures, affected targets take a –2 penalty to CMD against such combat maneuvers. This effect lasts 1 round.",
-   "name": "Channel the Earth (Plane of Earth)"
+   "description": "Once per day as a free action, you may gain a trait bonus equal to your Charisma modifier (minimum 0) on a Craft (alchemy) check you make. You can apply this bonus after you roll the check, possibly turning a failure into a success.",
+   "name": "Alchemical Intuition"
   },
   {
-   "description": "You gain a +1 trait bonus on Climb checks, and Climb becomes a class skill for you.",
-   "name": "Seasoned Climber"
+   "description": "You need to sleep only 4 hours to get a full night's rest (restoring 1 hit point per character level). You do not receive extra benefits for sleeping additional hours, and you must still rest for 24 hours to receive the benefits of complete bed rest.",
+   "name": "Light Sleeper"
   },
   {
-   "description": "You gain a +1 trait bonus on Heal checks, and Heal is always a class skill for you.",
-   "name": "Caretaker"
+   "description": "You gain a +2 trait bonus to one Knowledge skill of your choosing and consider it a class skill.",
+   "name": "Teacher’s Pet"
   },
   {
-   "description": "The Sense Motive DC needed for a city guard, a politician, or other governmental functionary in a large town or larger settlement to gain a hunch about your trustworthiness is 25 (instead of 20). On a failed check, you're seen as trustworthy regardless of the situation.",
-   "name": "Evident Supporter"
+   "description": "Choose one of the following benefits: a) Choose a specific type of armor. When wearing armor of that type, you treat its armor check penalty as if it were –1 lower, or b) when fighting with two weapons, the penalty imposed on your primary weapon is reduced by 1, or c) you gain a +2 trait bonus on Intimidate checks to demoralize opponents.",
+   "name": "Serpent Runner"
   },
   {
-   "description": "Whenever you cast a spell from the transmutation school, its effects manifest at +1 caster level. Additionally, select one of the following transmutation spells: bear's endurance, bull's strength, cat's grace, eagle's splendor, fox's cunning, or owl's wisdom. Once per day when you cast that spell, its duration is doubled. A spell affected by this trait cannot be modified further by the Extend Spell metamagic feat or similar abilities.",
-   "name": "Transmuter"
+   "description": "When you are attempting a Constitution check to stabilize when dying, the penalty on the check is only half your negative hit point total instead of your full negative hit point total.",
+   "name": "Hard to Kill"
   },
   {
-   "description": "You gain a +4 trait bonus on Handle Animal checks related to large creatures such as mammoths, mastodons, woolly rhinoceroses, and other megafauna.",
-   "name": "Mammoth Master"
+   "description": "Select Profession (soldier), Ride, or Survival. You gain a +2 trait bonus on that skill, and it is always a class skill for you.",
+   "name": "Militia Veteran"
   },
   {
-   "description": "Select one of the following skills: Disable Device or Sleight of Hand. You gain a +1 trait bonus on that skill, and it is always a class skill for you.",
-   "name": "Vagabond Child"
+   "description": "You gain a +1 trait bonus on concentration checks. This trait bonus increases to + 4 when you are grappled, pinned, in violent weather, or entangled.",
+   "name": "Desperate Resolve"
   },
   {
-   "description": "Pick one of the three categories of saving throw. You gain a +1 trait bonus on all saving throws of that type.",
-   "name": "Into Enemy Territory"
+   "description": "You gain a +1 trait bonus on Diplomacy and Intimidate checks.",
+   "name": "Instigator of Rebellion"
   }
  ],
  "selection_report": [],
@@ -1430,44 +1366,45 @@
  "shield_weight": " ",
  "skill_rank_budget": 240,
  "skill_ranks": {
-  "acrobatics": 10,
-  "appraise": 17,
-  "bluff": 1,
-  "climb": 9,
-  "craft": 7,
-  "diplomacy": 6,
-  "disable device": 4,
+  "acrobatics": 8,
+  "appraise": 3,
+  "bluff": 0,
+  "climb": 5,
+  "craft": 6,
+  "diplomacy": 5,
+  "disable device": 21,
   "disguise": 0,
   "escape artist": 10,
-  "fly": 1,
-  "handle animal": 3,
-  "heal": 12,
+  "fly": 6,
+  "handle animal": 11,
+  "heal": 0,
   "intimidate": 7,
-  "knowledge arcana": 10,
-  "knowledge dungeoneering": 4,
-  "knowledge engineering": 10,
-  "knowledge history": 8,
-  "knowledge local": 7,
+  "knowledge arcana": 0,
+  "knowledge dungeoneering": 1,
+  "knowledge engineering": 11,
+  "knowledge geography": 10,
+  "knowledge history": 3,
+  "knowledge local": 25,
   "knowledge nature": 0,
-  "knowledge nobility": 10,
-  "knowledge planes": 10,
-  "knowledge religion": 8,
-  "linguistics": 18,
-  "perception": 0,
-  "perform": 9,
+  "knowledge nobility": 12,
+  "knowledge planes": 19,
+  "knowledge religion": 9,
+  "linguistics": 13,
+  "perception": 9,
+  "perform": 4,
   "profession": 0,
-  "ride": 8,
-  "sense motive": 7,
+  "ride": 5,
+  "sense motive": 13,
   "sleight of hand": 5,
-  "spellcraft": 10,
-  "stealth": 9,
-  "survival": 7,
-  "swim": 8,
-  "use magic device": 5
+  "spellcraft": 4,
+  "stealth": 0,
+  "survival": 3,
+  "swim": 5,
+  "use magic device": 7
  },
  "skill_unlock": {
   "base_skill": "appraise",
-  "ranks": 17,
+  "ranks": 3,
   "skill": "Appraise",
   "unlock": {
    "10": "As a standard action you can determine the most expensive object a creature wears or wields (DC 20); you never make wildly inaccurate appraisals.",
@@ -2083,25 +2020,31 @@
   1
  ],
  "sphere_boons": [
-  "Overcharge",
+  "Easy Focus",
+  "Empowered Abilities",
   "Fortified Casting"
  ],
  "sphere_counts": {},
  "sphere_drawbacks": [
+  "Draining Casting",
+  "Skilled Casting",
   "Painful Magic",
-  "Wild Magic",
-  "Addictive Casting",
-  "Verbal Casting"
+  "Magical Signs",
+  "Somatic Casting",
+  "Wild Magic"
  ],
  "sphere_feat_tax": {},
  "sphere_feats": [],
  "sphere_mana_pool": 0,
  "sphere_traits": [
+  "Draining Casting",
+  "Skilled Casting",
   "Painful Magic",
+  "Magical Signs",
+  "Somatic Casting",
   "Wild Magic",
-  "Addictive Casting",
-  "Verbal Casting",
-  "Overcharge",
+  "Easy Focus",
+  "Empowered Abilities",
   "Fortified Casting"
  ],
  "spheres_chosen": [],
@@ -2122,7 +2065,7 @@
   "Spell Focus",
   "Spell Penetration",
   "Improved Initiative",
-  "Planar Traveler"
+  "Unforgotten"
  ],
  "str": 11,
  "teamwork_feat_labels": [],
@@ -2131,54 +2074,26 @@
  "total_rolled_hp": 84,
  "trainer_calibers": [
   2,
-  3,
-  3,
-  3,
-  3,
   2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
   "(Trainer 1)",
   "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 3)",
-  "(Trainer 4)",
-  "(Trainer 4)",
-  "(Trainer 4)",
-  "(Trainer 5)",
-  "(Trainer 5)",
-  "(Trainer 5)",
-  "(Trainer 6)",
-  "(Trainer 6)"
+  "(Trainer 2)"
  ],
  "trainer_feat_tax_dict": {},
  "trainer_feats": [
-  "Plague Doctor",
-  "Widen Spell",
-  "Fortunate Ruler",
-  "Master of the Staff",
-  "Half-Hearted Charge",
-  "Cosmopolitan",
-  "Splintering Weapon",
-  "Improved Share Spells",
-  "Rugged Northerner",
-  "Sunlight Summons",
-  "Mind Over Body",
-  "Master Craftsman",
-  "Feral Heart",
-  "Master of Your Kind",
-  "Hermean Blood",
-  "Bloatmage Initiate"
+  "Hard to Fool",
+  "Blighted Critical",
+  "Natural Telekinetic",
+  "Night Dweller"
  ],
  "weapon_enhancement_bonus": 3,
  "weapon_enhancement_chosen_list": [],
  "weapon_material": "",
  "weapon_material_damage": 0,
- "weapon_name": "Wooden stake",
+ "weapon_name": "Gauntlet",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,
@@ -2186,5 +2101,5 @@
  "weight_number": 213,
  "wis": 12,
  "younger_brothers": " you have 0 younger brothers",
- "younger_sisters": " you have 0 younger sisters"
+ "younger_sisters": " you have 2 younger sisters"
 }

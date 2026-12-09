@@ -8,17 +8,17 @@
   "Backend/json/deity.json",
   "Backend/json/requirements/feats.json"
  ],
- "data_hash": "d868f38659d3c84b",
+ "data_hash": "7739ec240b884fb2",
  "generations": 2215,
- "seconds": 803,
+ "seconds": 761,
  "counts": {
-  "proven": 2132,
+  "proven": 2129,
   "race not playable": 260,
   "class not in the generator": 146,
   "for creatures, not characters": 53,
   "subsystem not modelled": 279,
   "prerequisite lost in the data": 81,
-  "unread": 74,
+  "unread": 77,
   "unproven": 9
  },
  "feats": {
@@ -4120,13 +4120,13 @@
     "classes": [
      {
       "name": "bard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -5675,19 +5675,18 @@
   "celestial obedience": {
    "name": "Celestial Obedience",
    "unread_fragments": true,
-   "state": "proven",
-   "witness": {
+   "state": "unread",
+   "reason": "not read yet: must worship an empyreal lord",
+   "tried": {
     "classes": [
      {
       "name": "fighter",
-      "level": 2
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
-    "deity": null,
-    "level": 2,
-    "seed": 4242
+    "deity": null
    }
   },
   "celestial servant": {
@@ -7531,13 +7530,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -7621,13 +7620,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -8387,13 +8386,13 @@
     "classes": [
      {
       "name": "arcanist",
-      "level": 20
+      "level": 2
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 2,
     "seed": 4242
    }
   },
@@ -9522,13 +9521,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -9631,19 +9630,18 @@
   "demonic obedience": {
    "name": "Demonic Obedience",
    "unread_fragments": true,
-   "state": "proven",
-   "witness": {
+   "state": "unread",
+   "reason": "not read yet: must worship a demon lord",
+   "tried": {
     "classes": [
      {
       "name": "fighter",
-      "level": 2
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
-    "deity": null,
-    "level": 2,
-    "seed": 4242
+    "deity": null
    }
   },
   "demonic possession": {
@@ -10685,13 +10683,13 @@
     "classes": [
      {
       "name": "kineticist",
-      "level": 6
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 6,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -11127,13 +11125,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 20
+      "level": 4
      }
     ],
     "race": "Dwarf",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 4,
     "seed": 4242
    }
   },
@@ -11617,13 +11615,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 20
+      "level": 2
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 2,
     "seed": 4242
    }
   },
@@ -11815,13 +11813,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 20
+      "level": 4
      }
     ],
     "race": "Dwarf",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 4,
     "seed": 4242
    }
   },
@@ -13290,13 +13288,13 @@
     "classes": [
      {
       "name": "monk",
-      "level": 10
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 10,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -16592,19 +16590,18 @@
   "fire god's blessing": {
    "name": "Fire God's Blessing",
    "unread_fragments": true,
-   "state": "proven",
-   "witness": {
+   "state": "unread",
+   "reason": "not read yet: worshiper of the fire god",
+   "tried": {
     "classes": [
      {
       "name": "fighter",
-      "level": 2
+      "level": 20
      }
     ],
     "race": "Half-Orc",
     "alignment": null,
-    "deity": null,
-    "level": 2,
-    "seed": 4242
+    "deity": null
    }
   },
   "fire hand": {
@@ -18563,13 +18560,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 20
+      "level": 12
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 12,
     "seed": 4242,
     "path_of_war": {
      "disciplines": [
@@ -18953,13 +18950,13 @@
     "classes": [
      {
       "name": "cleric",
-      "level": 11
+      "level": 20
      }
     ],
     "race": "Aasimar",
     "alignment": null,
     "deity": null,
-    "level": 11,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -24427,13 +24424,13 @@
     "classes": [
      {
       "name": "kineticist",
-      "level": 6
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 6,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -24712,13 +24709,13 @@
     "classes": [
      {
       "name": "ninja",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -26639,13 +26636,13 @@
     "classes": [
      {
       "name": "kineticist",
-      "level": 6
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 6,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -26851,13 +26848,13 @@
     "classes": [
      {
       "name": "bard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -33508,13 +33505,13 @@
     "classes": [
      {
       "name": "fighter",
-      "level": 20
+      "level": 12
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 20,
+    "level": 12,
     "seed": 4242,
     "path_of_war": {
      "disciplines": [
@@ -35819,13 +35816,13 @@
     "classes": [
      {
       "name": "wizard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -36341,13 +36338,13 @@
     "classes": [
      {
       "name": "bard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -38565,13 +38562,13 @@
     "classes": [
      {
       "name": "wizard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -40788,13 +40785,13 @@
     "classes": [
      {
       "name": "wizard",
-      "level": 4
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 4,
+    "level": 20,
     "seed": 4242
    }
   },
@@ -42908,13 +42905,13 @@
     "classes": [
      {
       "name": "kineticist",
-      "level": 6
+      "level": 20
      }
     ],
     "race": "Human",
     "alignment": null,
     "deity": null,
-    "level": 6,
+    "level": 20,
     "seed": 4242
    }
   },

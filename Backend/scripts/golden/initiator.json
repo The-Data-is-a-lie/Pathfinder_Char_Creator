@@ -121,7 +121,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
+    "Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
@@ -187,9 +187,9 @@
  ],
  "class_feat_tax_dict": {},
  "class_feats": [
-  "Hermean Blood",
-  "Open Minded",
-  "Harrowed"
+  "Sliding Axe Throw",
+  "Horde Charge",
+  "Hermean Blood"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -210,7 +210,7 @@
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
    "Actions (Purchased)": {
-    "Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
+    "Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
    },
    "Feats Not Taken (reference)": {
     "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
@@ -304,56 +304,43 @@
   "class": 3,
   "flavor": 1,
   "flaw": 1,
-  "normal": 2,
+  "normal": 0,
   "profession": 2,
   "story": 3,
   "teamwork": 0,
-  "trainer": 2
+  "trainer": 8
  },
  "feat_changes_dict": {
-  "Crisis of Conscience": {
-   "changes": [],
-   "contextNotes": [
+  "Deny the Reaper": {
+   "changes": [
     {
-     "target": "will",
-     "text": "When someone tries to discern your alignment, loyalties, or intentions (incl. detect thoughts, or your Bluff to send a secret message/feint being read): +2 on opposed skill checks and on Will saving throws to resist such effects."
+     "formula": "ifelse(gte(@skills.hea.rank,10),4,2)",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.hea",
+     "type": "untyped"
     }
-   ]
-  },
-  "Harrowed": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "will",
-     "text": "+1 on all Will saves made to resist enchantment effects."
-    }
-   ]
+   ],
+   "contextNotes": []
   }
  },
  "feat_conditionals_dict": {
-  "Ferocious Loyalty": {
+  "Fearless Zeal": {
    "default": false,
    "modifiers": [
     {
      "critical": "normal",
      "damageType": [],
-     "formula": "1",
+     "formula": "ifelse(gte(@attributes.hd.total,10),4,2)",
      "subTarget": "allAttack",
      "target": "attack",
-     "type": "morale"
-    },
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "1",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
+     "type": "untyped"
     }
    ],
-   "name": "Ferocious Loyalty: +1 morale on attack rolls vs a foe threatening an ally who also has this feat (+2 morale for 1 min if such an ally is downed/killed within 30 ft)"
+   "name": "Fearless Zeal: Cost: [[1]]/day; Activation: applied after the attack roll but before the result is known; Effect: +[[2]] bonus to the attack roll (+[[4]] at [[10]] or more Hit Dice)",
+   "tier": "A"
   },
-  "Harrowed": {
+  "Horde Charge": {
    "default": false,
    "modifiers": [
     {
@@ -363,30 +350,56 @@
      "subTarget": "allAttack",
      "target": "attack",
      "type": "untyped"
+    },
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allDamage",
+     "target": "damage",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
     }
    ],
-   "name": "Harrowed: Cost: [[1]]/day (Harrow card draw); Activation: applied after the roll but before the result is known; Effect: +[[2]] bonus to the attack roll if the drawn card's suit matches",
+   "name": "Horde Charge: +2 on attack rolls when charging during the same round as an ally with this feat. +2 on damage rolls when charging during the same round as an ally with this feat (first attack only)."
+  },
+  "Sliding Axe Throw": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "-2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Sliding Axe Throw: Cost: a penalty on this ranged attack roll with an axe; Effect: bounces or slides the axe along the ground; if the target is flat-footed, running, or charging, this attack ignores any bonus to its AC from a shield; on a hit, make a free trip attempt (a failed trip grants the target no trip attempt against you in return)",
    "tier": "A"
   }
  },
  "feat_labels": [
-  "Creation 1",
   "E-Kat 1",
   "E-Kat 2",
-  "E-Kat 3",
-  "Creation 2"
+  "E-Kat 3"
  ],
  "feats": [
-  "Ferocious Loyalty",
   "Right of Deferment",
   "Lucky Boy",
-  "Very Lucky Boy",
-  "Siphon Poison"
+  "Very Lucky Boy"
  ],
  "feats_feat_tax_dict": {},
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Stance of the Xorn"
+  "Stealthy"
  ],
  "flaw": [
   "Beady Eyes"
@@ -415,7 +428,7 @@
  "flaw_feats": [
   "Back to Back"
  ],
- "formatted_bio": "Pascal Bertin\n- Alignment: Lawful Neutral\n- Deity: Ragathiel\n- Race: Half-Orc\n- Class: Level 10 Warlord\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Cha\n- Disciplines: Thrashing Dragon, Primal Fury, Golden Lion\n- Homeland: Tal-falko\n\nVocation\n- Profession: Fishing Boat Captain (rank 15)\n- Profession: Penitent Novice (rank 6)\n- Profession: Privateer (rank 4)\n- Known for: Basketweaving\n- Training: An average (Path of War) trainer who taught them Primal Fury Style, Thrashing Dragon Style\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Poor Household\n- 3 Younger Brothers\n- 2 Younger Sisters\n\nPersonality\n- Personality: Wise, Egotistic, Assertive, Just, Disruptive, Self-sufficient\n- Mannerisms: Grits teeth, Leans back\n- Flaws: Beady Eyes\n\nAppearance\n- Hair: Bald Red\n- Eyes: Grey\n- Build: Old-fashioned\n\nStory Hooks\n- Crisis of Conscience: Their alignment has shifted away from good or evil at least once\n- Hermean Blood: This was taken at 1st level, as part of who the character already was",
+ "formatted_bio": "Pascal Bertin\n- Alignment: Lawful Neutral\n- Deity: Ragathiel\n- Race: Half-Orc\n- Class: Level 10 Warlord\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Cha\n- Disciplines: Thrashing Dragon, Primal Fury, Golden Lion\n- Homeland: Tal-falko\n\nVocation\n- Profession: Fishing Boat Captain (rank 15)\n- Profession: Penitent Novice (rank 6)\n- Profession: Privateer (rank 4)\n- Known for: Basketweaving\n- Training: An excellent trainer who taught them Fearless Zeal, Puppy-Dog Eyes, Coordinated Distraction\n- Training: An average trainer who taught them Step Up, Mind Trick\n- Training: A terrible trainer who taught them Einhander\n- Training: An average (Path of War) trainer who taught them Primal Fury Style, Thrashing Dragon Style\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Poor Household\n- 2 Older Sisters\n\nPersonality\n- Personality: Wise, Egotistic, Assertive, Just, Disruptive, Self-sufficient\n- Mannerisms: Grits teeth, Leans back\n- Flaws: Beady Eyes\n\nAppearance\n- Hair: Bald Red\n- Eyes: Grey\n- Build: Old-fashioned\n\nStory Hooks\n- Damned: Has had friendly contact with an evil outsider that was a challenging foe, has a fiend-related sorcerous bloodline, has direct fiendish ancestry, or has the Fiend Raised or The Fiend background\n- Deny the Reaper: Witnessed the death of a close companion in battle, a death that could have been prevented, or has the Death in the Family or The War background\n- Hermean Blood: This was taken at 1st level, as part of who the character already was\n- Fearless Zeal: Was ordained a sacred (or profane) champion of their faith by a high-ranking member of its clergy, or has the Devoted, Faith-Bringer, or Moral Debt background",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 1004,
@@ -431,21 +444,25 @@
  "hero_points": 1,
  "homebrew_feat_desc_dict": {
   "Back to Back": "Your ally's eyes are your own, and yours are his",
-  "Crisis of Conscience": "Your internal struggle and contradictory actions have left you teetering on a knife's edge between good and evil You must choose which path you will make your own",
-  "Current Rider": "You have learned how to compensate for water currents. Normal While in a current you travel at a rate equal to the speed of the current, minus any of your base swim speed that you wish to sacrifice to the current. for every 5 feet that you sacrifice to fight the effects of a water current, you may subtract 10 feet from how far the current takes you. in addition, you gain a +5 circumstance bonus to any acrobatics check made to leave a current.",
-  "Demonic Obedience": "You physically defile yourself, others, or holy objects in order to prove your blasphemous devotion to a demon lord and gain special boons",
-  "Ferocious Loyalty": "You have a powerful sense of responsibility for your allies",
-  "Harrowed": "Numerous Harrow readings early in your life seem to have hit the mark precisely, increasing your belief that you are destined for a specific purpose in life",
+  "Coordinated Distraction": "When working in tandem, you can make it difficult for foes to use their magical abilities",
+  "Critical Focus": "You are trained in the art of causing pain",
+  "Damned": "From your earliest days, you were destined to sacrifice everything in your quest for power",
+  "Deny the Reaper": "The lives you could not save stay with you to your final breath",
+  "Einhander": "With grace, you sweep through your enemies with a single blade. In addition, once per round when a creature within your weapons reach misses you with a melee attack while you are wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you may make an attack of opportunity against that creature. as long as you are only wielding a light or one-handed weapon in one hand and no other weapons or shields in your off-hand, you gain a +2 dodge bonus to your armor class.",
+  "Fearless Zeal": "You're willing to lay down your life for your faith",
   "Hermean Blood": "You are the descendant of someone recruited to Hermea or the bastard result of a Hermean's illicit pairing with someone foreign to that land",
+  "Horde Charge": "When you charge with an ally, you are more deadly",
   "Lucky Boy": "E-Kat (roll based) bonuses are doubled.",
+  "Mind Trick": "This is not the one you are looking for. Special You can take this feat multiple times. Its effects do not stack; you must select a different class skill each time you take this feat. select 1 class skill which uses dexterity as its associated ability score, such as sleight of hand or stealth. you can use charisma as its associated ability score instead (this allows you to ignore armor check penalty for the chosen skill). in addition, when you use the aid another action to provide a bonus to another creature attempting a check with the selected skill, increase that bonus by your charisma modifier.",
   "Multi Talented": "Your profession rank cap increases by 10.",
-  "Open Minded": "You are naturally able to reroute your memory, mind, and skill expertise. You have an amazing ability to learn and develop skills. you gain 1 skill point for every hit die you possess. you gain 1 skill point whenever you gain a hit die (such as when you gain a level). you spend these skill points as normal. you cannot exceed the normal maximum point for your level in any skill.",
   "Primal Fury Leap": "Not even the sky is safe from your wrath. you can make charge attacks against opponents in the air. if you do, you are treated as having a fly speed equal to your land speed during the charge, with good maneuverability. if you do not normally have a fly speed, you fall after this charge. you reduce the effective distance of this fall by 10 feet per initiator level.",
   "Primal Fury Slash": "Your swift movements and skill allow you to strike enemies as you close with your target. when you charge a creature, you can make a single melee attack against another creature that is adjacent to you at any point during your movement.",
   "Primal Fury Style": "Your fury drives you to close with your foes so that you can tear into them more easily. you can make survival checks in place of acrobatics checks to move through threatened squares. in addition, you can charge through difficult terrain and spaces containing opponents. you do not provoke attacks of opportunity for entering an opponents space when charging, although you provoke attacks of opportunity as normal for moving through an opponents threatened area.",
+  "Puppy-Dog Eyes": "With a glance you render your opponents unable to deal with your adorableness. Creatures affected by this ability receive a new Will save on the start of each of their turns to negate this effect. If the creature succeeds at a number of Will saves against this ability equal to your Charisma modifier it becomes immune to this effect for 24 hours. This is a mind-affecting effect. you gain a gaze attack with a range of 30 feet, any creature whose size category is at least 2 sizes greater than you that meets your gaze must make a will save (dc 10 + 1/2 your character level + your charisma modifier) or be fascinated while within your gaze and for 1 round thereafter.",
   "Right of Deferment": "You may wait to apply E-Kats after a roll for no penalty.",
-  "Siphon Poison": "You can remove poison from afflicted creatures",
-  "Stance of the Xorn": "You have heightened awareness of enemies on all sides",
+  "Sliding Axe Throw": "You may aim your thrown axe to avoid an enemy's shield and even trip your opponent",
+  "Stealthy": "You are good at avoiding unwanted attention and slipping out of bonds",
+  "Step Up": "You can close the distance when a foe tries to move away",
   "Thrashing Dragon Pounce": "Your swift movements allow you to close the gap and strike quickly against your foe. whenever you initiate a strike that requires you to make only a single melee attack, you can make an additional attack with another weapon as a free action. this attack is made at your highest base attack bonus, although you take the penalties for fighting with two weapons as normal. this attack does not gain any of the of the strike you initiated.",
   "Thrashing Dragon Style": "Your skill with two weapons makes you as dangerous as foes who wield one larger weapon. once per round, when you make an attack as a standard action or attack action, you can make an additional attack with another weapon as a free action. this attack is made at your highest base attack bonus, although you take the penalties for fighting with two weapons as normal.",
   "Thrashing Dragon Whirlwind": "Your fury strikes out at all enemies around you. as a full-round action, you can make one melee attack with a weapon in your main hand and a weapon in your off hand against each opponent within reach. this attack is made at your highest base attack bonus, and you do not take the penalties for fighting with two weapons on these attacks.",
@@ -683,11 +700,11 @@
    "target": -8
   },
   "trait_benefits": {
-   "E-Kat Exchange: Loot Box": "Increase loot table roll by one category before the roll for 25 E-Kats."
+   "E-Kat Exchange: Pull": "Reroll a percentile, choose between the 2 results for 10 E-Kats."
   },
   "trait_changes": {},
   "traits": [
-   "E-Kat Exchange: Loot Box"
+   "E-Kat Exchange: Pull"
   ],
   "twist_fate_per_day": 0,
   "type": "Dimorphic",
@@ -906,11 +923,11 @@
  "mod_char_sheet_var": false,
  "mt_feats": [],
  "mythic": null,
- "normal_feat_amount": 5,
+ "normal_feat_amount": 3,
  "older_brothers": " you have 0 older brothers",
- "older_sisters": " you have 0 older sisters",
+ "older_sisters": " you have 2 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, absent father, raised in a poor household",
+ "parents": "loving mother, loving father, raised in a poor household",
  "personality_traits": [
   "Wise",
   "Egotistic",
@@ -938,7 +955,7 @@
      "text": "+2 CMB and no AoO with your two chosen maneuvers"
     }
    ],
-   "description": "<p><em>Profession (Fishing Boat Captain) - rank 15/15. Associate skills (ranks 1/4/7/10): Appraise, Sense Motive, Perception, Sleight of Hand.</em></p><hr><p><strong>Brawler's Fury (Ex)</strong></p><p>As a swift action you can enter a focused fury for 1 minute, gaining the benefit of a single combat feat you do not possess (you must meet its prerequisites). You can use this once per day.</p><hr><p><strong>Maneuver Training (Ex)</strong></p><p>Choose two combat maneuvers (such as disarm, trip, grapple, or sunder). You gain a +2 bonus on combat maneuver checks made with those maneuvers, and using them does not provoke attacks of opportunity.</p><hr><p><strong>Combat Reflexes Drill (Ex)</strong></p><p>Sentry training keeps your blade always moving. You may make a number of attacks of opportunity each round equal to 1 + your Dexterity modifier, and you can do so even while flat-footed.</p>",
+   "description": "<p><em>Profession (Fishing Boat Captain) - rank 15/15. Associate skills (ranks 1/4/7/10): Appraise, Sleight of Hand, Sense Motive, Diplomacy, Perception.</em></p><hr><p><strong>Brawler's Fury (Ex)</strong></p><p>As a swift action you can enter a focused fury for 1 minute, gaining the benefit of a single combat feat you do not possess (you must meet its prerequisites). You can use this once per day.</p><hr><p><strong>Maneuver Training (Ex)</strong></p><p>Choose two combat maneuvers (such as disarm, trip, grapple, or sunder). You gain a +2 bonus on combat maneuver checks made with those maneuvers, and using them does not provoke attacks of opportunity.</p><hr><p><strong>Combat Reflexes Drill (Ex)</strong></p><p>Sentry training keeps your blade always moving. You may make a number of attacks of opportunity each round equal to 1 + your Dexterity modifier, and you can do so even while flat-footed.</p>",
    "name": "Profession Rank 5: (Fishing Boat Captain)",
    "uses": {
     "maxFormula": "1",
@@ -984,7 +1001,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Penitent Novice) - rank 6/10. Associate skills (ranks 1/4/7/10): Diplomacy, Sleight of Hand.</em></p><hr><p><strong>Whispered Litany (Ex)</strong></p><p>Warlord murmurs the rote prayers of the faith without fail, earning the trust of the devout. Grants a +1 <strong>circumstance</strong> bonus on Diplomacy checks made with co-religionists.</p><hr><p><strong>Orisons (Sp)</strong></p><p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p>",
+   "description": "<p><em>Profession (Penitent Novice) - rank 6/10. Associate skills (ranks 1/4/7/10): Diplomacy, Use Magic Device.</em></p><hr><p><strong>Whispered Litany (Ex)</strong></p><p>Warlord murmurs the rote prayers of the faith without fail, earning the trust of the devout. Grants a +1 <strong>circumstance</strong> bonus on Diplomacy checks made with co-religionists.</p><hr><p><strong>Orisons (Sp)</strong></p><p>You can cast guidance, light, and stabilize at will as spell-like abilities (caster level equal to your character level).</p>",
    "name": "Profession Rank 5: (Penitent Novice)",
    "uses": null
   }
@@ -1004,9 +1021,10 @@
    "ability_tier": "good",
    "associate_skills": [
     "Appraise",
+    "Sleight of Hand",
     "Sense Motive",
-    "Perception",
-    "Sleight of Hand"
+    "Diplomacy",
+    "Perception"
    ],
    "buff_ranks": 15,
    "cap": 15,
@@ -1104,7 +1122,7 @@
    "ability_tier": "bad",
    "associate_skills": [
     "Diplomacy",
-    "Sleight of Hand"
+    "Use Magic Device"
    ],
    "buff_ranks": 6,
    "cap": 10,
@@ -1176,47 +1194,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Spirit Guide",
-  "Vindictive",
-  "Dealer",
-  "Unseen but Not Undone",
-  "Devotee of the Old Gods",
-  "Acolyte of Razmir",
-  "Patient Optimist",
-  "Improvisational Equipment"
+  "Focused Mind",
+  "Noble Savage",
+  "Axe to Grind",
+  "Child of the Temple",
+  "Boarded in Varisia",
+  "Regional Influence",
+  "Frontier-Forged",
+  "Technic Tinkerer"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +2 trait bonus on Knowledge (religion) checks, and Knowledge (religion) becomes class skill for you.",
-   "name": "Spirit Guide"
+   "description": "You gain a +2 trait bonus on concentration checks.",
+   "name": "Focused Mind"
   },
   {
-   "description": "You gain a +1 trait bonus on damage rolls against a single adjacent opponent who damaged you in the previous round of combat.",
-   "name": "Vindictive"
+   "description": "You gain a +2 trait bonus on Diplomacy and Perform checks when dealing with people of high social standing.",
+   "name": "Noble Savage"
   },
   {
-   "description": "You gain a +1 trait bonus on Sleight of Hand checks, and Sleight of Hand is always a class skill for you.",
-   "name": "Dealer"
+   "description": "You gain a +1 trait bonus on damage against foes who are threatened by only you.",
+   "name": "Axe to Grind"
   },
   {
-   "description": "Once per day, you can cast a bloodline spell as if you had the Still Spell feat. Using this trait does not modify the spell's level.",
-   "name": "Unseen but Not Undone"
+   "description": "You gain a +1 trait bonus on Knowledge (nobility and royalty) and Knowledge (religion) checks, and one of these skills (your choice) is always a class skill for you.",
+   "name": "Child of the Temple"
   },
   {
-   "description": "You gain a +1 trait bonus on Knowledge (history) and Knowledge (religion) checks, and one of those skills is always a class skill for you. In addition, your faith in the old gods grants you a +1 trait bonus on saving throws against divine magic.",
-   "name": "Devotee of the Old Gods"
+   "description": "You gain either a +2 trait bonus on all Bluff checks made against inhabitants of the jungle, or treat your spells with the mind-affecting descriptor as being +1 caster level higher when cast against creatures and natives of the jungle.",
+   "name": "Boarded in Varisia"
   },
   {
-   "description": "You gain a +1 trait bonus on Knowledge (local) and Knowledge (religion) checks, and one of these skills is always a class skill for you. This bonus increases to +2 when dealing with specifics of a specific faith.",
-   "name": "Acolyte of Razmir"
+   "description": "You gain a +1 trait bonus on checks with one Profession skill and one of the following benefits:",
+   "name": "Regional Influence"
   },
   {
-   "description": "You gain a +2 trait bonus on Diplomacy checks to influence hostile or unfriendly creatures, and if you fail at such an attempt you may retry it once.",
-   "name": "Patient Optimist"
+   "description": "You receive a +1 trait bonus on Perception checks and a +1 bonus on Survival checks made to get along in the wild.",
+   "name": "Frontier-Forged"
   },
   {
-   "description": "When using an item for anything other than its intended purpose—such as using a crowbar as a grappling hook or an old shirt to bandage a deadly wound—reduce the improvisation penalty by 2. This does not apply to improvised weapon penalties. Your GM may rule that some things are just not suitable for use in certain ways; for example, gluing a dead orc’s face to your own face won’t help you disguise yourself as an orc.",
-   "name": "Improvisational Equipment"
+   "description": "Choose a 0-level spell. You may cast that spell once per day as a spell-like ability. This is cast at your highest caster level gained; if you have no caster level, it functions at CL 1st.",
+   "name": "Technic Tinkerer"
   }
  ],
  "selection_report": [],
@@ -1327,24 +1345,38 @@
  ],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Current Rider",
-  "Crisis of Conscience",
-  "Demonic Obedience"
+  "Damned",
+  "Critical Focus",
+  "Deny the Reaper"
  ],
  "str": 14,
  "teamwork_feat_labels": [],
  "teamwork_feats": 0,
  "total_level": 10,
  "total_rolled_hp": 90,
- "trainer_calibers": [],
+ "trainer_calibers": [
+  3,
+  2,
+  1
+ ],
  "trainer_feat_labels": [
-  "(Trainer 1 - Path of War)",
-  "(Trainer 1 - Path of War)"
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 3)",
+  "(Trainer 4 - Path of War)",
+  "(Trainer 4 - Path of War)"
  ],
  "trainer_feat_tax_dict": {
   "Primal Fury Style": [
    "Primal Fury Slash",
    "Primal Fury Leap"
+  ],
+  "Step Up": [
+   "following step",
+   "step up and strike"
   ],
   "Thrashing Dragon Style": [
    "Thrashing Dragon Pounce",
@@ -1352,6 +1384,12 @@
   ]
  },
  "trainer_feats": [
+  "Fearless Zeal",
+  "Puppy-Dog Eyes",
+  "Coordinated Distraction",
+  "Step Up",
+  "Mind Trick",
+  "Einhander",
   "Primal Fury Style",
   "Thrashing Dragon Style"
  ],
@@ -1366,6 +1404,6 @@
  "weapon_size_steps": 0,
  "weight_number": 272,
  "wis": 15,
- "younger_brothers": " you have 3 younger brothers",
- "younger_sisters": " you have 2 younger sisters"
+ "younger_brothers": " you have 0 younger brothers",
+ "younger_sisters": " you have 0 younger sisters"
 }

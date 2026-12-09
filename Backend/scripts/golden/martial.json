@@ -4,20 +4,22 @@
  "alignment": "Lawful Good",
  "animal_companion": null,
  "appearance": [
-  "Handsome"
+  "Spectacled"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"Tactician\": {\n        \"source\": \"Ultimate Combat pg. 47 While many fighters focus on the fundamentals of melee and ranged combat, there are those who are trained to view the bigger picture on the battlefield. These fighters use their training and tactical acumen to overcome challenges that would overwhelm mere brute strength and skill at arms.\",\n        \"weapon and armor proficiency\": \"  A tactician is not proficient with heavy armor or tower shields.\",\n        \"strategic training (ex)\": \"  A tactician gains 4 skill points + a number of skill points equal to his Intelligence modifier at each level, instead of the normal 2 skill points + Intelligence modifier at each level. Furthermore, Diplomacy (Cha), Knowledge (geography) (Int), Knowledge (nobility) (Int), Linguistics (Int), and Sense Motive (Wis) are all class skills for the tactician. This ability replaces the bonus fighter combat feat gained at 1st level.\",\n        \"bonus feats\": \"  A tactician may choose Skill Focus or any teamwork feat, in addition to combat feats, as bonus feats.\",\n        \"tactical awareness (ex)\": \"  At 2nd level, a tactician gains a +1 bonus on initiative checks. This bonus increases by +1 for every four levels after 2nd level (to a maximum of +5 at 18th level). This ability replaces bravery.\",\n        \"tactician (ex)\": \"  At 5th level, a tactician gains this ability as the cavalier class feature. He may use this ability once per day at 5th level, plus one additional time for every five levels after 5th (to a maximum of four times at 20th level). If the tactician also has cavalier levels, these levels stack for determining the number of uses per day, and he can take the better progression. This ability replaces weapon training 1.\",\n        \"cooperative combatant (ex)\": \"  At 11th level, when a tactician uses the aid another special attack, he may affect one additional ally per point of Intelligence bonus. For each ally that a tactician aids, he can pick whether to grant that ally the +2 bonus on its next attack against the opponent or the +2 bonus to AC against the opponent's next attack on that ally, and can grant different allies different bonuses. This ability replaces armor training 3.\",\n        \"battle insight (ex)\": \"  At 15th level, as a swift action, a tactician can grant his Intelligence modifier as an insight bonus on the attack rolls made by a single ally within line of sight that can both see and hear the tactician. That ally gains the bonus until the end of the tactician's next turn. The tactician can use this ability a number of times per day equal to 3 + his Intelligence modifier. This ability replaces armor training 4.\"\n    }\n}",
- "armor_ac": "8",
- "armor_armor_check_penalty": "-7",
+ "armor_ac": "7",
+ "armor_armor_check_penalty": "-3",
  "armor_enhancement_bonus": 5,
- "armor_enhancement_chosen_list": [],
- "armor_material": "",
+ "armor_enhancement_chosen_list": [
+  "Glamered"
+ ],
+ "armor_material": "mithral",
  "armor_material_dr": 0,
- "armor_max_dex_bonus": "0",
- "armor_name": "Agile half-plate",
- "armor_spell_failure": "40%",
- "armor_weight": "55 lbs.",
+ "armor_max_dex_bonus": "5",
+ "armor_name": "Tatami-do",
+ "armor_spell_failure": "25%",
+ "armor_weight": "22.5 lbs.",
  "bab_total": 16,
  "background_traits": [
   "Precocious Spellcaster",
@@ -31,8 +33,8 @@
  "bloodline_feats": [],
  "bonded_creatures": [],
  "buff_gaps": [],
- "build_archetype": "AC Tank",
- "build_tactics": "Plants itself between the enemy and everyone squishier and simply does not move. Its damage is modest; its job is that every swing aimed at it misses and every path around it costs an attack of opportunity.",
+ "build_archetype": "Bruiser",
+ "build_tactics": "Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.",
  "c_class": "fighter",
  "c_class_2": "",
  "c_class_display": "Fighter",
@@ -40,9 +42,14 @@
  "casting_tradition": {
   "bonus_spell_points": 1,
   "boons": [
+   "Empowered Abilities",
    "Easy Focus"
   ],
   "boons_detail": [
+   {
+    "description": "Your sphere abilities are more potent; for example, while your current spell points are at half your total or less you gain +1 caster level, rising to +2 at 0 spell points.",
+    "name": "Empowered Abilities"
+   },
    {
     "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
     "name": "Easy Focus"
@@ -51,8 +58,9 @@
   "casting_ability_modifier": "Charisma",
   "drawbacks": [
    "Magical Signs",
-   "Somatic Casting",
-   "Material Casting"
+   "Painful Magic",
+   "Addictive Casting",
+   "Draining Casting"
   ],
   "drawbacks_detail": [
    {
@@ -62,13 +70,18 @@
    },
    {
     "counts_as": 1,
-    "description": "Your magic requires elaborate gestures; you need a free hand and suffer arcane-style spell failure in armor heavier than light. May be taken twice (no armor or shield at all without failure).",
-    "name": "Somatic Casting"
+    "description": "Spending a spell point forces a Fortitude save (DC 10 + 1/2 caster level) or you become sickened (then nauseated, then stunned on repeated failures).",
+    "name": "Painful Magic"
+   },
+   {
+    "counts_as": 2,
+    "description": "Your magic is addictive; each time you spend spell points you must make an escalating Fortitude save or risk gaining/intensifying an addiction, taking escalating penalties until you cast again.",
+    "name": "Addictive Casting"
    },
    {
     "counts_as": 1,
-    "description": "Your magic requires expending consumable materials/components worth roughly 1 sp per caster level each time you use a sphere ability.",
-    "name": "Material Casting"
+    "description": "Each time you spend a spell point you take a small amount of nonlethal damage (scaling with caster level) that can only be removed by rest, not by healing or DR.",
+    "name": "Draining Casting"
    }
   ]
  },
@@ -108,9 +121,12 @@
     "Active modifiers": "Roll-based E-Kat bonuses are multiplied by 2 (Lucky Boy); permanent E-Kat acquisition is doubled (Double Down).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
+   "Actions (Purchased)": {
+    "Lucky Navigator": "Succeed on a navigation check for 5 E-Kats."
+   },
    "Feats Not Taken (reference)": {
     "Feat: Luck God": "[+4 Luck] All E-Kat costs (excluding the 99 tier and purchasing new Luck Traits) are cut in half; you gain a +2 bonus to all saves, attacks, ability checks, skill checks, AC, and Caster Level Checks. You gain a +4 Luck, and once per day can force a reroll in your favor.",
-    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
+    "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
     "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
     "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)",
     "Feat: Very Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are increased to triple."
@@ -120,17 +136,17 @@
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
     "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
     "Feat: Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are doubled.",
-    "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point."
+    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty."
    },
    "Reserve": {
     "Your reserve": "0 E-Kat(s) carried into play, of 25 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Survival": {
-   "10 Ranks": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
-   "15 Ranks": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
-   "20 Ranks": "You take only a -10 penalty when tracking creatures that leave no tracks.",
-   "5 Ranks": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
+  "Skill Unlock: Fly": {
+   "10 Ranks": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15 Ranks": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20 Ranks": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5 Ranks": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
   "armor_training": {
    "adaptable training (ex)": {
@@ -180,33 +196,24 @@
   "Fighter 16"
  ],
  "class_feat_tax_dict": {
-  "Blind-Fight": [
-   "improved blind-fight",
-   "greater blind-fight"
-  ],
-  "Martial Training I (Brutal Crocodile)": [
-   "Martial Training II (Brutal Crocodile)"
-  ],
-  "Martial Training III (Brutal Crocodile)": [
-   "Martial Training IV (Brutal Crocodile)"
-  ],
-  "Martial Training V (Brutal Crocodile)": [
-   "Martial Training VI (Brutal Crocodile)"
-  ],
-  "Two-Weapon Fighting": [
-   "improved two-weapon fighting"
+  "Endurance": [
+   "altitude affinity",
+   "cold celerity",
+   "diehard",
+   "drunken brawler",
+   "fast healer"
   ]
  },
  "class_feats": [
-  "Thief of Legend",
-  "Polearm Expertise (combat)",
-  "Two-Weapon Fighting",
-  "Martial Training I (Brutal Crocodile)",
-  "Martial Training III (Brutal Crocodile)",
-  "Martial Training V (Brutal Crocodile)",
-  "Blind-Fight",
-  "Improved Unarmed Strike",
-  "Feral Heart"
+  "Swarm Scatter",
+  "Hard to Fool",
+  "True Love",
+  "Endurance",
+  "Whip-Slinger",
+  "Arcane Vendetta",
+  "Harrowed",
+  "Lastwall Phalanx",
+  "Practiced Tactician"
  ],
  "class_feature_changes_dict": {
   "adaptable training (ex)": {
@@ -249,9 +256,12 @@
     "Active modifiers": "Roll-based E-Kat bonuses are multiplied by 2 (Lucky Boy); permanent E-Kat acquisition is doubled (Double Down).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
+   "Actions (Purchased)": {
+    "Lucky Navigator": "Succeed on a navigation check for 5 E-Kats."
+   },
    "Feats Not Taken (reference)": {
     "Feat: Luck God": "[+4 Luck] All E-Kat costs (excluding the 99 tier and purchasing new Luck Traits) are cut in half; you gain a +2 bonus to all saves, attacks, ability checks, skill checks, AC, and Caster Level Checks. You gain a +4 Luck, and once per day can force a reroll in your favor.",
-    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
+    "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
     "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
     "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)",
     "Feat: Very Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are increased to triple."
@@ -261,17 +271,17 @@
     "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
     "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
     "Feat: Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are doubled.",
-    "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point."
+    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty."
    },
    "Reserve": {
     "Your reserve": "0 E-Kat(s) carried into play, of 25 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Survival": {
-   "10 Ranks": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
-   "15 Ranks": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
-   "20 Ranks": "You take only a -10 penalty when tracking creatures that leave no tracks.",
-   "5 Ranks": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
+  "Skill Unlock: Fly": {
+   "10 Ranks": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15 Ranks": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20 Ranks": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5 Ranks": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
   "armor_training": {
    "adaptable training (ex)": {
@@ -326,116 +336,259 @@
  "deity_name": "Erastil",
  "dex": 16,
  "enhancement_desc_dict": {
-  "concealed, lesser": "This special ability can be placed on only light or one-handed melee weapons. A lesser concealed weapon functions as a concealed weapon (above), but can transform into only a mundane object of the same size and general shape of the weapon (determined at the weapon's creation). A melee weapon cannot have both this special ability and the concealed special ability"
+  "glamered": "Upon command, a suit of glamered armor changes shape and appearance to assume the form of a normal set of clothing. The armor retains all its properties (including weight) when it is so disguised. Only a true seeing spell or similar magic reveals the true nature of the armor when it is disguised.",
+  "shock": "Upon command, a shock weapon is sheathed in crackling electricity that deals an extra 1d6 points of electricity damage on a successful hit. The electricity does not harm the wielder. The effect remains until another command is given.",
+  "spirit-hunting": "A spirit-hunting weapon excels against enemies with either the mystery or spirit class feature (but has no effect against a shaman who has a temporary bond to the appropriate spirit by way of the wandering spirit class feature or similar effect). Against a designated foe, the weapon's enhancement bonus is 2 better than its actual bonus. It also deals 2d6 additional points of damage against such foes. When combined with abilities like bane or blood-hunting , the enhancement bonus increases granted by these abilities do not stack, but an additional 1d6 points of damage are added to the additional damage for each special ability beyond the first. (For example, a bane spirit-hunting weapon would deal 3d6 additional points of damage, and a bane blood-hunting spirit-hunting weapon would deal 4d6 additional points of damage.) To randomly determine a weapon's designated foe, roll on the following table. Other designated foes are possible, but most of these weapons are tuned against creatures with the following mysteries or spirits. d% Designated Foe 01–10 Battle 11–20 Bones 21–30 Flame 31–40 Heavens 41–50 Life 51–60 Lore 61–70 Nature 71–80 Stone 81–90 Waves 91–00 Wind"
  },
  "enhancement_effects_dict": {
+  "armor": {
+   "Glamered": {
+    "changes": [],
+    "contextNotes": [
+     {
+      "target": "ac",
+      "text": "Glamered: on command, appears to be a normal set of clothing."
+     }
+    ],
+    "description": "Upon command, a suit of glamered armor changes shape and appearance to assume the form of a normal set of clothing. The armor retains all its properties (including weight) when it is so disguised. Only a true seeing spell or similar magic reveals the true nature of the armor when it is disguised."
+   }
+  },
   "weapon": {
-   "Concealed, Lesser": {
+   "Shock": {
+    "conditionals": [
+     {
+      "default": true,
+      "modifiers": [
+       {
+        "critical": "nonCrit",
+        "damageType": [
+         "electric"
+        ],
+        "formula": "1d6",
+        "subTarget": "allDamage",
+        "target": "damage",
+        "type": "untyped"
+       }
+      ],
+      "name": "Shock"
+     }
+    ],
+    "description": "Upon command, a shock weapon is sheathed in crackling electricity that deals an extra 1d6 points of electricity damage on a successful hit. The electricity does not harm the wielder. The effect remains until another command is given."
+   },
+   "Spirit-Hunting": {
     "conditionals": [
      {
       "default": false,
-      "modifiers": [],
-      "name": "Concealed, Lesser: on command, transforms into one specific mundane object of the same size and shape chosen at creation (standard action; move action to revert); doesn't register as magical while transformed"
+      "modifiers": [
+       {
+        "critical": "normal",
+        "damageType": [],
+        "formula": "2",
+        "subTarget": "allAttack",
+        "target": "attack",
+        "type": "enh"
+       },
+       {
+        "critical": "crit",
+        "damageType": [],
+        "formula": "2",
+        "subTarget": "allAttack",
+        "target": "attack",
+        "type": "enh"
+       },
+       {
+        "critical": "nonCrit",
+        "damageType": [],
+        "formula": "2d6",
+        "subTarget": "allDamage",
+        "target": "damage",
+        "type": "untyped"
+       }
+      ],
+      "name": "Spirit-Hunting: only vs the designated foe with a mystery or spirit class feature — the enhancement bonus is [[2]] better (the +[[2]] attack is on the roll); enh increases from bane/blood-hunting don't stack but each such ability past the first adds +[[1d6]] damage"
      }
     ],
-    "description": "This special ability can be placed on only light or one-handed melee weapons. A lesser concealed weapon functions as a concealed weapon (above), but can transform into only a mundane object of the same size and general shape of the weapon (determined at the weapon's creation). A melee weapon cannot have both this special ability and the concealed special ability"
+    "description": "A spirit-hunting weapon excels against enemies with either the mystery or spirit class feature (but has no effect against a shaman who has a temporary bond to the appropriate spirit by way of the wandering spirit class feature or similar effect). Against a designated foe, the weapon's enhancement bonus is 2 better than its actual bonus. It also deals 2d6 additional points of damage against such foes. When combined with abilities like bane or blood-hunting , the enhancement bonus increases granted by these abilities do not stack, but an additional 1d6 points of damage are added to the additional damage for each special ability beyond the first. (For example, a bane spirit-hunting weapon would deal 3d6 additional points of damage, and a bane blood-hunting spirit-hunting weapon would deal 4d6 additional points of damage.) To randomly determine a weapon's designated foe, roll on the following table. Other designated foes are possible, but most of these weapons are tuned against creatures with the following mysteries or spirits. d% Designated Foe 01–10 Battle 11–20 Bones 21–30 Flame 31–40 Heavens 41–50 Life 51–60 Lore 61–70 Nature 71–80 Stone 81–90 Waves 91–00 Wind"
    }
   }
  },
  "equip_descrip": {
   "belts": {
-   "description": " rather than being made of one continuous line\r of material, this belt consists of many bits of\r tanned leather joined together by thick metal\r studs. On command, the belt's wearer can\r transform the belt into a single masterwork\r slashing and/or piercing melee weapon of her\r choice. As long as she is holding the weapon, she can also revert it back to belt form with a command. Furthermore, the belt\r can be enchanted like a piercing and slashing melee weapon, \r using the cost of the belt as the cost of the masterwork item. ",
-   "item_name": "Bladed Belt"
+   "description": " this belt functions as a plague rat belt , except it grants\r the wearer a +2 enhancement bonus to dexterity and\r constitution. Treat this as a temporary ability bonus for the\r first 24 hours the belt is worn. ",
+   "item_name": "Plague Rat Belt, Greater"
   },
   "body": {
-   "description": " silver circles and conjuring runes decorate this black robe. \r three times per day when the wearer uses a summoning spell\r or spell-like ability to summon a variable number of creatures, \r he can choose to summon the maximum number of creatures\r possible. Creatures summoned in this way step from the\r shadowy folds of the robe, and appear adjacent to the wearer. \r if there isn't sufficient room for all the creatures to appear, the\r extra creatures are wasted and do not appear. If the wearer is a summoner, he can call upon the robe\r to summon his eidolon as a standard action once per day. It\r must appear adjacent to the summoner when called this way. ",
-   "item_name": "Robe of Gates"
+   "description": " this black corset fits neatly beneath armor. As a free action, \r the wearer can compress herself to fit through tight spaces\r as though affected by a squeeze spell (advanced race\r guide) for up to 10 rounds per day. While using the corset's\r magic, she gains a +5 bonus on escape artist checks. ",
+   "item_name": "Corset of the Vishkanya"
   },
   "chest": {
-   "description": " this leather vest is fitted with a number of pockets that are useful\r for storing the ingredients necessary for alchemical tinkering. \r the main ability of this vest, however, is to lessen the debilitating\r effects of an alchemist's mutagen. While under the effect of any\r type of mutagen, the wearer takes no penalty to mental ability\r scores from that mutagen. ",
-   "item_name": "Vest of Stable Mutation"
+   "description": " this black linen tunic has simple brass buttons. Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. This damage cannot be reduced or redirected, and if the wielder is incapable of sacrificing hit points, the damage to the ally cannot be prevented. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement. ",
+   "item_name": "Shadowbond Tunic"
   },
   "eyes": {
-   "description": " this eye patch is woven entirely from gold cloth and features a skull and crossbones embroidered in black stitching. A pair of small sapphires is sewn into the cloth within the skull's eye sockets, making them appear as gleaming pinpricks of blue light. The wearer can see as if the eye patch were not there. The wearer gains a +2 competence bonus on appraise and intimidate checks. Once per day, the wearer can activate the patch in order to gain the benefits of see invisibility for 5 minutes. Additionally, once per day, he can activate the patch in order to see through solid objects for 1 minute, as though with a ring of x-ray vision ",
-   "item_name": "Pirate Lord's Patch"
+   "description": " these nondescript, brass-rimmed spectacles have green-tinted lenses and are favored by practicing doctors and adventurers alike. When worn, they grant the wearer a constant awareness of poisons and diseases as the detect poison and diagnose disease spells. Also, once per day on command the wearer can touch a single creature to use delay poison on that creature. ",
+   "item_name": "Physician's Spectacles"
   },
   "feet": {
-   "description": " these knee-high black leather boots have prominent and\r irregularly shaped heels which seem to bulge from the rest of\r the shoe. As a swift action, the boots' wearer can cause the\r boots to let loose a spray of caltrops through the back of the\r heels as he moves during the remainder of his round. These\r caltrops fill each square the wearer moves into during that round. \r any creature, including the wearer, occupying or who steps into\r one of these squares suffers the normal effects of coming into\r contact with caltrops (core rulebook 155). Once produced, these\r caltrops remain in existence until removed from their square, at\r which point they immediately disappear. The shoes can be used\r for 10 rounds per day. These rounds need not be consecutive. ",
-   "item_name": "Caltrop Boots"
+   "description": " this pair of magical softpaw boots (see above) allows the catfolk wearing them to gain extra maneuverability while moving through hazardous areas. As a free action, the wearer can click her heels together to grant herself a +5 competence bonus on acrobatics checks made to move through threatened squares or to move through an enemy's space without provoking attacks of opportunity for up to 10 rounds per day. The rounds need not be consecutive. Furthermore, anytime the wearer of the boots successfully moves though the space of an enemy without provoking an attack of opportunity, she gains a +2 bonus on attack rolls against that enemy until the end of her turn. ",
+   "item_name": "Daredevil Softpaws"
   },
   "hands": {
-   "description": " wearing these form-fitting fingerless black gloves makes\r the wearer's arms and body more flexible. As a swift action, \r the wearer can lengthen his arms for up to 10 rounds per\r day, gaining an additional 5 feet of reach. These rounds\r need not be consecutive. Attacking with these extended\r arms is unwieldy, and the wearer takes a 2 penalty on\r attack rolls, increasing to 4 if he is using two-handed\r weapons. Even when his limbs aren't extended, the wearer\r gains a +5 enhancement bonus on escape artist checks and\r acrobatics checks to avoid falling damage. The wearer is still\r able to use hand-based natural attacks such as claws while\r wearing the gloves. ",
-   "item_name": "Pliant Gloves"
+   "description": " these fine silk wrappings-covered in mystic symbols and diagrams of the wearer's pressure points-wind around the wearer's hands and wrists. When the wearer spends ki to make an additional attack, he can spend 1 additional point of ki to use the stunning fist feat with the attack, even if he has already used the feat that round. If the wearer is a monk using an archetype that replaces stunning fist with a different feat that's usable a number times per day equal to his monk level, hand wraps of blinding ki allow that feat to be used a second time instead of allowing him to use stunning fist. ",
+   "item_name": "Hand Wraps of Blinding Ki"
   },
   "head": {
-   "description": " this pale metal or ivory helm covers\r much of the head when worn. The\r wearer can use detect thoughts at will. \r furthermore, he can send a telepathic\r message to anyone whose surface\r thoughts he is reading (allowing twoway\r communication). Once per day, the\r wearer of the helm can implant a suggestion (as the spell, will\r dc 14 negates) along with his telepathic message. ",
-   "item_name": "Helm of Telepathy"
+   "description": " the helm of electric radiance is similar to a helm of brilliance , \r except its spells focus on electricity rather than fire. Other\r aspects of the helm, such as detecting and damaging\r undead, remain unchanged. The helm has 10 sapphires that\r can be used for chain lightning , 20 pieces of amber that\r can be used for lightning bolt , 30 pieces of petrified wood\r that can be used for shocking sphere (as flaming sphere but dealing electricity damage), and 40 opals that can be\r used for daylight . In addition, the wearer gains resistance to\r electricity 30 and his weapons become shocking weapons\r instead of flaming weapons. ",
+   "item_name": "Helm of Electric Radiance"
   },
   "headband": {
-   "description": " this banded agate attaches itself\r to its wearer's forehead and then, \r blinking and focusing, begins to act\r as an additional eye. When worn, the veiled eye has the same vision as\r the wearer (such as low-light vision, \r darkvision 60 ft. , or the oracle's clouded vision curse). It\r grants the wearer no particular advantages so long as\r his original eyes continue to function normally. However, \r should his original eyes stop working, whether because\r of the wearer becoming blinded or even his own decision\r to close them, he can see through the veiled eye instead. \r when the wearer is using the veiled eye as his only vision\r source, he takes a 2 penalty on ranged attack rolls but\r gains a +2 insight bonus on saves against gaze attacks. ",
-   "item_name": "Veiled Eye"
+   "description": " this plain white band makes the wearer seem more\r attractive. The wearer gains a +2 competence bonus on\r charisma-based checks with other members of his creature\r type. If the wearer is of the humanoid type, he gains a +5\r competence bonus on creatures of his subtype instead. Once\r per day, the wearer can attempt to affect a creature as the\r spell unnatural lust (ultimate magic) but with a duration of\r 10 minutes. ",
+   "item_name": "Headband of Seduction"
   },
   "neck": {
-   "description": " this elaborate key on a fine gold chain always glints, even in the dimmest light. The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +1 deflection bonus). If abadar is the bearer's patron, the key counts as a holy symbol. Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster ii (the eagle's extra head does not grant it an extra attack). This eagle obeys the bearer's commands as if they shared a common language. While the key is worn as a pendant or held in hand, the bearer gains a +2 bonus on appraise checks to assess an object's value. ",
-   "item_name": "Key of the Second Vault"
+   "description": " a stormlure is usually fashioned from pieces of creatures\r known for their affinity to airthe feathers of birds, the\r shells of flying insects, and the scales of a dragon. When\r activated, stormlures call to the wind, causing a tempestuous\r gale. Once per day on command, the wearer of a stormlure is\r surrounding by swirling winds for 1 minute, granting a 50%\r miss chance against all ranged attacks, including rays and\r other ranged spells that require a roll to hit. This wind does\r not hinder the wearer of the stormlure in any way. At any\r one time during this duration, as a swift action, the wearer\r can cause the air around her to fill with crackling lightning, \r dealing 4d6 points of electricity damage to all creatures\r adjacent to her. A dc 14 reflex save halves this damage. ",
+   "item_name": "Stormlure"
   },
   "rings": {
-   "description": "This golden ring, set with seven brightly colored gems, functions as a ring of protection +1 . In addition, seven times per day, the wearer can use beast shape IV to transform into a songbird for 10 minutes (use statistics for a raven).",
-   "item_name": "Ring of Seven Lovely Colors"
+   "description": "The approximately 1-inch-diameter pentagon of emerald green crystal that dominates this otherwise plain silver ring forms itself into a specific rune, sigil, or similar identifying marker each time a person first puts it on. If the wearer expects this to occur, she can cause the crystal to adopt any shape she wishes. If the wearer does not expect this to occur, the crystal instead molds itself into an image that symbolizes the wearer or some dominant facet of her personality. Once the crystal assumes this initial form, it always takes that form whenever the same wearer puts on the ring. The wearer can, as a standard action, embed this image on any object (as if using arcane mark ) simply by pressing the ring against it. The wearer may choose the color and other cosmetic features of the image each time she uses the ring. The brand is otherwise permanent unless removed by dispel magic , erase , or a more powerful spell.",
+   "item_name": "Ring of Arcane Signets"
   },
   "shoulders": {
-   "description": " this ruffled silk cloak is incredibly durable despite its soft, \r delicate construction. Anytime the wearer falls asleep\r (whether the sleep is natural or brought on by a magical\r effect), the cloak immediately transforms into sticky strands\r that envelop the wearer's body, hardening into a solid silk\r cocoon. While wrapped in the cocoon the wearer gains a\r +4 enhancement bonus to natural armor and is protected\r from critical hits and sneak attacks as if subject to the light\r fortification armor ability (25% chance for normal damage\r on a critical hit). The cocoon opens and transforms back into\r a cloak once the wearer awakens. ",
-   "item_name": "Cocoon Cloak"
+   "description": " the wearer of this rough, gray cloak can, as a move action, \r grasp the garment's edge and cause it to harden. The wearer\r can use the hardened edge it as if it were a masterwork light\r wooden shield. Using the cloak in this fashion imposes no\r armor check penalty, but does impose a 5% arcane spell\r failure chance. The edge of the cloak can be dropped and\r made pliant again as a free action. Shield enhancement\r bonuses and special abilities can be added to the cloak as if it\r were a masterwork shield. ",
+   "item_name": "Shield Cloak"
   },
   "wrist": {
-   "description": " the following wondrous item is generally available only to members of the indicated race or ethnicity. This pair of leather bracers is marked by runes of bondage from ancient days. Each rune is deliberately incomplete, in order to invert its intended function. Once per day, when a shoanti wearer becomes possessed by magic jar , possession (pathfinder rpg occult adventures 180), or a similar effect, the bracers automatically expel the possessing creature. The possessing creature does not have a chance to take any actions (such as removing the bracers) before this occurs. ",
-   "item_name": "Broken Rune Bracers"
+   "description": " once per day when a user wearing both these bracers speaks a command word, the metal turns entirely liquid and swims over the wearer's hands to cover her weapons. The user can cover a two-handed melee weapon or up to two one-handed or light melee weapons. For the next 10 rounds, the affected weapons can overcome damage reduction as though the weapons were made of adamantine, cold iron, or silver (as determined by the quickmetal bracers, ' type). The heavy, shifting metal coating affects the balance of manufactured weapons, imposing a 2 penalty on attack rolls. Improvised weapons, however, are already unwieldy, and the metal coating doesn't significantly affect their balance. If the wielder lets go of a weapon affected by the bracers, the liquid metal immediately turns back into a solid metal bracer or bracers, in the case of a two-handed weaponreappearing on the user's wrists. The bracers cannot therefore affect thrown weapons or ranged weapon ammunition. ",
+   "item_name": "Quickmetal Bracers, Cold Iron"
   }
  },
  "equipment_list": [
-  "Bladed Belt",
-  "Robe of Gates",
-  "Vest of Stable Mutation",
-  "Pirate Lord's Patch",
-  "Caltrop Boots",
-  "Pliant Gloves",
-  "Helm of Telepathy",
-  "Veiled Eye",
-  "Key of the Second Vault",
-  "Cocoon Cloak",
-  "Broken Rune Bracers",
-  "Ring of Natural Attunement (kami)",
-  "Ring of Seven Lovely Colors"
+  "Plague Rat Belt, Greater",
+  "Corset of the Vishkanya",
+  "Shadowbond Tunic",
+  "Physician's Spectacles",
+  "Daredevil Softpaws",
+  "Hand Wraps of Blinding Ki",
+  "Helm of Electric Radiance",
+  "Headband of Seduction",
+  "Stormlure",
+  "Shield Cloak",
+  "Quickmetal Bracers, Cold Iron",
+  "Ring of Inurement",
+  "Ring of Arcane Signets"
  ],
  "eye_color": [
-  "Blue"
+  "Green"
  ],
  "feat_budget": {
   "bloodline": 0,
   "class": 9,
   "flavor": 1,
   "flaw": 2,
-  "normal": 2,
+  "normal": 0,
   "profession": 4,
   "story": 4,
   "teamwork": 0,
-  "trainer": 2
+  "trainer": 13
  },
- "feat_changes_dict": {},
+ "feat_changes_dict": {
+  "Careful Speaker": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "will",
+     "text": "+2 on Will saves against attempts to scry on you or read your mind; +2 on Bluff to fool someone or pass secret messages (not to feint in combat)."
+    }
+   ]
+  },
+  "Harrowed": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "will",
+     "text": "+1 on all Will saves made to resist enchantment effects."
+    }
+   ]
+  },
+  "Swarm Scatter": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "ac",
+     "text": "+1 circumstance bonus to AC for each adjacent ally who also has this feat."
+    }
+   ]
+  },
+  "True Love": {
+   "changes": [
+    {
+     "formula": "ifelse(gte(@skills.sen.rank,10),4,2)",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.sen",
+     "type": "untyped"
+    }
+   ],
+   "contextNotes": []
+  }
+ },
  "feat_conditionals_dict": {
-  "Bloody Assault": {
+  "Bloodstone Manhunter": {
    "default": false,
    "modifiers": [
     {
      "critical": "normal",
      "damageType": [],
-     "formula": "-5",
+     "formula": "1",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    },
+    {
+     "critical": "crit",
+     "damageType": [],
+     "formula": "1",
      "subTarget": "allAttack",
      "target": "attack",
      "type": "untyped"
     }
    ],
-   "name": "Bloody Assault: Effect: melee attacks and combat maneuver checks also deal [[1d4]] bleed damage",
+   "name": "Bloodstone Manhunter: +1 on weapon attack and damage rolls and on Bluff/Knowledge/Perception/Sense Motive/Survival checks against humans (does not stack with a favored enemy bonus vs humans)."
+  },
+  "Butterfly's Sting": {
+   "default": false,
+   "modifiers": [],
+   "name": "Butterfly's Sting: Effect: forgo this critical hit's extra damage; the next ally who hits the target with a melee attack before the start of your next turn automatically confirms a critical hit",
+   "tier": "A"
+  },
+  "Harrowed": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "2",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Harrowed: Cost: [[1]]/day (Harrow card draw); Activation: applied after the roll but before the result is known; Effect: +[[2]] bonus to the attack roll if the drawn card's suit matches",
+   "tier": "A"
+  },
+  "Whip-Slinger": {
+   "default": false,
+   "modifiers": [
+    {
+     "critical": "normal",
+     "damageType": [],
+     "formula": "-4",
+     "subTarget": "allAttack",
+     "target": "attack",
+     "type": "untyped"
+    }
+   ],
+   "name": "Whip-Slinger: Effect: attack of opportunity with an unloaded sling, double sling, or halfling sling staff takes a -[[4]] penalty on this attack roll",
    "tier": "A"
   }
  },
@@ -444,28 +597,19 @@
   "E-Kat 2",
   "E-Kat 3",
   "E-Kat 4",
-  "E-Kat 5",
-  "Human",
-  "Creation 1"
+  "E-Kat 5"
  ],
  "feats": [
-  "Double Down",
   "Ass Pull",
+  "Right of Deferment",
   "It Just Works",
-  "Middle Finger",
-  "Lucky Boy",
-  "Blind Warrior",
-  "Trapper's Setup"
+  "Double Down",
+  "Lucky Boy"
  ],
- "feats_feat_tax_dict": {
-  "Light Armor Proficiency": [
-   "arcane armor training",
-   "medium armor proficiency"
-  ]
- },
+ "feats_feat_tax_dict": {},
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Fortunate Ruler"
+  "Animal Affinity"
  ],
  "flaw": [
   "Motion Sickness",
@@ -497,56 +641,62 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Mixed Blood (feat)",
-  "Bull Charge (combat)"
+  "Collective Recollection",
+  "Tribe Mentality"
  ],
- "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Erastil\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: AC Tank\n- Tactics: Plants itself between the enemy and everyone squishier and simply does not move. Its damage is modest; its job is that every swing aimed at it misses and every path around it costs an attack of opportunity.\n- Stat Focus: Str\n- Disciplines: Brutal Crocodile\n- Homeland: Tal-falko\n\nVocation\n- Profession: Court Jester (rank 16)\n- Profession: Raid Marauder (rank 8)\n- Profession: Storm-Wise Helmsman (rank 8)\n- Profession: Lookout Boy (rank 10)\n- Known for: Pickling\n- Training: An average trainer who taught them Martial Charge, Bloody Assault\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Middle Income Household\n- No Siblings\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Straight Blond\n- Eyes: Blue\n- Build: Handsome\n\nStory Hooks\n- Fortunate Ruler: Holds the Ruler leadership role for a kingdom\n- Thief of Legend: Has stolen at least 1,000 gp worth of treasure without being caught and kept mementos of the thefts worth at least 500 gp, or has the Greed background\n- Feral Heart: You must have reverted to savage behavior through a traumatic event or extended period in the wilderness",
+ "formatted_bio": "Sébastien Dupuy\n- Alignment: Lawful Good\n- Deity: Erastil\n- Race: Human\n- Class: Level 16 Fighter\n- Archetype: Bruiser\n- Tactics: Closes once, plants, and full-attacks with a two-hander every round until something dies -- usually whatever it swung at. Eats hits rather than reposition; moving costs damage and damage is the whole plan.\n- Stat Focus: Str\n- Homeland: Tal-falko\n\nVocation\n- Profession: Court Jester (rank 16)\n- Profession: Raid Marauder (rank 8)\n- Profession: Storm-Wise Helmsman (rank 8)\n- Profession: Lookout Boy (rank 10)\n- Known for: Pickling\n- Training: A terrible trainer who taught them Quick Draw\n- Training: An average trainer who taught them Druidic Decoder, Punch Through\n- Training: An average trainer who taught them Careful Speaker, Healer's Mercy\n- Training: An excellent trainer who taught them Bloodstone Manhunter, Wavelord Shift, Two-Weapon Fighting\n- Training: An excellent trainer who taught them Sensory Shift, Mixed Blood (feat), Blind-Fight\n- Training: An average trainer who taught them Martial Charge, Urban Tracking\n\nFamily\n- Dead Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Fervent, Rebellious, Selfish, Fearsome\n- Mannerisms: Drums fingers, Yawns, Clenches fists\n- Flaws: Motion Sickness, Powerless Prophecy\n\nAppearance\n- Hair: Frizzy White\n- Eyes: Green\n- Build: Spectacled\n\nStory Hooks\n- Fearsome Barricade: Has earned standing 20 with the Ulfen Guard\n- True Love: Has found love with a person they cannot be with, has a current lover, or has the Current Lover, For Love, or The Lover background\n- Bloodstone Manhunter: Has earned standing with a faction (bloodstone swords 10 tpa: total prestige award)",
  "full_domain": [],
  "gender": "Male",
  "generation_seed": 3002,
  "generator_version": "2026-07-15 racial-stats",
- "gold": 46700,
+ "gold": 1088,
  "hair_color": [
-  "Blond"
+  "White"
  ],
  "hair_type": [
-  "Straight"
+  "Frizzy"
  ],
  "height_number": "5'3\"",
  "hero_points": 2,
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
+  "Angel Technique (combat, Technique)": "You are an expert at defending yourself and allies. The dodge bonus you can grant to an ally with Angel Technique does not stack with any dodge bonuses gained by that ally via its own use of Combat Expertise, nor does it stack with a dodge bonus granted by another allys use of Angel Technique. Unlike normal dodge bonuses, the dodge bonus you grant an ally with Angel Technique is not lost when that ally is denied its Dexterity bonus to AC; the bonus is only lost when you yourself are denied your Dexterity bonus to AC. in addition, when you use combat expertise or take the total defense action you can designate one ally that is in an adjacent space to you. that ally gains a dodge bonus to ac equal to the bonus you granted yourself. if the ally is unconscious or helpless, the bonus is doubled. the ally loses the if it is not adjacent to you, and the bonus lasts until the start of your next turn.",
+  "Animal Affinity": "You are skilled at working with animals and mounts",
+  "Arcane Vendetta": "The mistreatment of your people by an arcane society (such as Numeria's Technic League or the White Witches of Irrisen) has made you particularly eager to inf lict harm on those who use arcane magic",
   "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-  "Blind Warrior": "Without sight, youve learned to perceive the environment through heightened senses and dedicated training. Special Upon selecting this feat, you are permanently blinded (if you werent previously blind). If you would somehow regain your sight, you immediately lose this feat, and must retrain it instantly. If a player has chosen to play a blind character via either backstory or taking the Blind Warrior feat, the GM should allow players to stop playing a blind character during the campaign if a player already is or becomes uncomfortable with the concept. Flavour it as magic, a miracle, a result of training, or any other suitable excuse that seems fitting. On the other hand, dont force a cure on the players if they dont want one, whether through in-game actions or out-of-game decrees. If a player is uncomfortable with another persons depiction of a blind character, err on the side of deferring to them and asking the player of the blind character to stop. Blind people are the authorities on how to respect blindness. As a team with disabled members, we encourage you to play blind characters with maturity and to explore the realities of living with blindness. When treated with respect towards blind people, exploring blind characters can be a rewarding learning experience and add gravity to your roleplaying. If you yourself are blind, we hope that we made representing disability positively at the table easier for you. you gain blindsense 30 feet and blindsight 5 feet as long as you are unable to see. for every three hit dice you possess, your blindsense increases by 5 feet. for every six hit dice you possess, your blindsight increases by 5 feet.",
   "Blind-Fight": "You are skilled at attacking opponents that you cannot clearly perceive",
-  "Bloody Assault": "Sacrificing accuracy, you can inflict bloody wounds that are slow to heal",
-  "Bull Charge (combat)": "You rush into battle with a devastating attack. Normal Charging causes you to take a -2 penalty to your AC until the start of your next turn. you take no penalty to your ac when you make a charge attack. if you have the vital strike feat, you can use vital strike (or improved vital strike or greater vital strike, if you have them) in place of the attack at the end of a charge. the damage dice added by vital strike, improved vital strike, or greater vital strike are not doubled when charging with a lance while mounted.",
-  "Distance Thrower": "You are accurate with thrown weapons at longer ranges than normal",
+  "Bloodstone Manhunter": "You are skilled at fighting criminal humans such as bandits",
+  "Butterfly's Sting": "You can forgo a critical hit in order to pass it on to an ally",
+  "Careful Speaker": "The paranoid terror that comes from living in a region with a dangerous government (such as Cheliax or Galt) has made you unusually aware of what you say",
+  "Collective Recollection": "You and your allies can quickly jog each other's memories to remember essential facts",
   "Double Down": "Double permanent E-Kat acquisition.",
-  "Feral Heart": "In your chest beasts the heart of a wild beast",
-  "Fortunate Ruler": "Your good luck shines on your people, even in the most trying times",
-  "Improved Unarmed Strike": "You are skilled at fighting while unarmed",
+  "Dragoncrafting": "You have the ability to create rare and valuable items from the bodies of fallen true dragons",
+  "Druidic Decoder": "You have a natural understanding of the Druidic language",
+  "Endurance": "Harsh conditions or long exertions do not easily tire you",
+  "Fearsome Barricade": "Your wrath is as potent a barrier as your blades",
+  "Hard to Fool": "You treat strange sights with healthy skepticism. Upon reaching 10 ranks in Perception, the distance you can see through illusions increases to 20 feet. At 15 ranks in Perception, it increases to 30 feet. Normal You only get a saving throw against many illusion effects if you directly interact with that effect. when you come within 10 feet of an active illusion effect that would require you to interact with it to disbelieve the effect, you automatically get a saving throw (as if you interacted with it). the gm should make your saving throw in secret.",
+  "Harrowed": "Numerous Harrow readings early in your life seem to have hit the mark precisely, increasing your belief that you are destined for a specific purpose in life",
+  "Healer's Mercy": "Sometimes a creature is beyond your ability to heal, but you know how to grant them a swift and painless death. when you use a coup de grace action, you can substitute a heal check in place of the normal damage roll for your weapon, but still use your weapons normal critical multiplier. in addition, if the creature you are coup de gracing has regeneration of a type that can be overcome, you suppress that creatures regeneration for the duration of the round in which you coup de grace them",
   "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
+  "Lastwall Phalanx": "When battling the terrifying hordes of Belkzen, you find strength in your shield brothers and sisters",
   "Lucky Boy": "E-Kat (roll based) bonuses are doubled.",
   "Martial Charge": "You have learned how to initiate a martial strike on the move, delivering them at the end of a charge attack. as a full-round action, you can make a special charge attack. first, move up to twice your speed in a straight line towards a creature, obeying the normal restrictions on movement during a charge, as well as applying any effects or you might have to such movement. then, at the end of your movement, you can initiate a strike on the creature you moved towards with an initiation action of 1 standard action. you gain a +2 bonus on attack rolls during the strike, and take a 2 penalty to your ac until the start of your next turn. during the strike, you do not gain any other you would have gained for charging, such as pounce.",
-  "Martial Training I (Brutal Crocodile)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
-  "Martial Training II (Brutal Crocodile)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training III (Brutal Crocodile)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training IV (Brutal Crocodile)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training V (Brutal Crocodile)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training VI (Brutal Crocodile)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
-  "Middle Finger": "Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
   "Mixed Blood (feat)": "You come from a family with diverse heritage. Special You may take this feat multiple times. Each time, you choose a different type and/or subtype from the above list. You may not select a type or subtype you already possess or gain both the cold and fire subtypes through this feat. Unlike other creatures with the air subtype, a creature who gains the air subtype with this feat does not gain or improve a fly speed. choose one aberration, air, chaotic, cold, dragon, dwarf, earth, elf, evil, fey, fire, giant, gnome, goblinoid, good, halfling, lawful, magical beast, monstrous humanoid, orc, ooze, outsider, plant, reptilian, undead, or water. gain the associated with your chosen type or subtype from table 4-1 on the next page. you may choose a subtype that is not appropriate for your creature type (such as a monstrous humanoid gaining the dwarf subtype through this feat). do not recalculate your base attack bonus, saving throws, skill points, or hit dice.",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
-  "Night Dweller": "Your long time spent in darkness has made you accustomed to its terrors. you gain a +4 bonus on saving throws against fear, phantasm, darkness, shadow, and shadowmorph effects. the dc of intimidate checks made to demoralize you increases by 5.",
-  "Plunge Anything": "You are a master at using buoyancy to attack with whatever you have on hand. Normal You take a -4 penalty on attack rolls made with an improvised weapon. you do not suffer any penalties for using an improvised plunging weapon. you receive a +1 circumstance bonus on attack rolls made with plunging splash weapons.",
-  "Polearm Expertise (combat)": "Your expertise with reach weapons lets you strike foes that are adjacent to you. Normal You cannot strike an enemy that is adjacent to you while wielding a reach weapon. as a free action, you can shorten your grip on a reach weapon that you are proficient with to use it against adjacent targets. while doing so, the weapon does not have reach, instead threatening the area for a normal melee weapon. you have a 2 penalty on attack rolls while using this feat. you can use another free action to return to the normal grip and reach.",
-  "Thief of Legend": "More than just a burglar, you aspire to commit crimes of legendary stature",
-  "Trapper's Setup": "You have an instinct for waiting until just the right moment to spring a hazard or trap",
+  "Practiced Tactician": "With only a few quick gestures and commands, you can direct others in combat",
+  "Punch Through": "You and your allies are adept at bypassing enemy defenses",
+  "Quick Draw": "You can draw weapons faster than most",
+  "Right of Deferment": "You may wait to apply E-Kats after a roll for no penalty.",
+  "Sensory Shift": "In melee, every time you miss because of concealment, you can reroll your miss chance percentile roll one time to see if you actually hit. An invisible attacker gets no advantages related to hitting you in melee. That is, you dont lose your Dexterity bonus to Armor Class, and the attacker doesnt get the usual +2 bonus for being invisible. The invisible attackers bonuses do still apply for ranged attacks, however. You take only half the usual penalty to speed for being unable to see. Darkness and poor visibility in general reduces your speed to three-quarters normal, instead of one-half. Special At 3 Shifting feats, you gain scent. When making a one minute shift, you gain blindsense out to 5ft per Shifting feat you possess At 5 Shifting feats, you only take half the normal penalty to Perception checks from distance. When making a one minute shift, you gain uncanny dodge. you gain a +1 bonus on perception checks for each shifting feat you possess. this shift lasts for 1 hour. however, if you reduce the duration to one minute, you also gain the following .",
+  "Swarm Scatter": "You have studied the habits of swarming rats for defensive tactics",
+  "Tribe Mentality": "You and your tribemates grant each other mental strength",
   "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
+  "True Love": "You found love, only to have it denied by the cruelty of fate",
   "Two-Weapon Fighting": "You can fight with a weapon wielded in each of your hands You can make one extra attack each round with the secondary weapon",
-  "Woodland Sage": "Understanding nature requires patience far more than education or guile. add your wisdom modifier as an additional bonus to your handle animal, knowledge (nature), and knowledge (geography) checks. if you have the wild empathy class feature, add your wisdom modifier as an additional bonus on checks with that ability."
+  "Urban Tracking": "You can track down the location of missing persons or wanted individuals within communities. Normal A character without this feat can use Diplomacy to find out information about a particular individual, but each check takes 1d4+1 hours and doesnt allow effective trailing. Special A character with 5 ranks in Knowledge (local) gains a +2 bonus on the Diplomacy checks to gather information to use this feat. You can cut the time between Diplomacy checks to gather information in half (to 30 minutes per check rather than 1 hour), but you take a -5 penalty on the check. to find the trail of an individual or to follow it for 1 hour requires a diplomacy check to gather information. you must make another diplomacy check every hour of the search, as well as each time the trail becomes difficult to follow, such as when it moves to a different area of town. the dc of the check, and the number of checks required to track down your quarry, depends on the community size and the conditions. if you fail a diplomacy check, you can retry after 1 hour of questioning. the game master should roll the number of checks required secretly, so that the player doesnt know exactly how long the task will require.",
+  "Wavelord Shift": "Special At 3 Shifting feats, you gain a swim speed equal to your base land speed, and you can hold your breath underwater for 10 times as long as normal. Additionally, your bite overcomes all Magic or material based DR or Regeneration At 5 Shifting feats, you gain the aquatic and amphibious subtypes while using this shift. When making a 2 round shift, you gain the Trip ability with your bite attack. If you already possessed the Trip ability, you gain an additional +2 bonus to your trip attempts. you gain a +2 bonus on swim checks for each shifting feat you possess. this shift lasts for 1 hour. however, if you reduce the shift duration to 2 rounds, you also gain a bite attack, which functions as a primary natural weapon dealing 1d6 damage for a medium creature.",
+  "Whip-Slinger": "You can use your sling as a sap to make attacks of opportunity"
  },
  "inherents": {
   "cha": 7,
@@ -557,145 +707,152 @@
   "wis": 0
  },
  "initiation_stat": "cha",
- "initiator_level": 8,
+ "initiator_level": 0,
  "int": 10,
  "item_changes_dict": {
-  "Bladed Belt": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "On command, the belt's wearer can transform the belt into a single masterwork slashing and/or piercing melee weapon of her choice."
-   ]
-  },
-  "Caltrop Boots": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "As a swift action, the boots' wearer can cause the boots to let loose a spray of caltrops through the back of the heels as he moves during the remainder of his round. Any creature, including the wearer, occupying or who steps into one of these squares suffers the normal effects of coming into contact with caltrops (core rulebook 155). The shoes can be used for 10 rounds per day."
-   ]
-  },
-  "Cocoon Cloak": {
+  "Corset of the Vishkanya": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "ac",
-     "text": "While wrapped in the cocoon the wearer gains a +[[4]] enhancement bonus to natural armor and is protected from critical hits and sneak attacks as if subject to the light fortification armor ability (25% chance for normal damage on a critical hit)."
+     "target": "skill.esc",
+     "text": "As a free action, the wearer can compress herself to fit through tight spaces as though affected by a squeeze spell (advanced race guide) for up to [[10]] rounds per day. While using the corset's magic, she gains a +[[5]] bonus on escape artist checks."
     }
    ]
   },
-  "Helm of Telepathy": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "The wearer can use detect thoughts at will. Once per day, the wearer of the helm can implant a suggestion (as the spell, will dc 14 negates) along with his telepathic message."
-   ]
-  },
-  "Key of the Second Vault": {
+  "Daredevil Softpaws": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "skill.apr",
-     "text": "While the key is worn as a pendant or held in hand, the bearer gains a +[[2]] bonus on appraise checks to assess an object's value."
+     "target": "skill.acr",
+     "text": "As a free action, the wearer can click her heels together to grant herself a +[[5]] competence bonus on acrobatics checks made to move through threatened squares or to move through an enemy's space without provoking attacks of opportunity for up to [[10]] rounds per day."
     },
     {
      "target": "attack",
-     "text": "The bearer can use it to lock (but not unlock) any nonmagical lock as if it were the proper key. Once per day, the bearer can turn the key clockwise once to activate a shield of faith upon herself (though if the wearer is chaotic it provides only a +[[1]] deflection bonus). Once per day, the bearer can speak a command word and summon a two-headed eagle as if using summon monster ii (the eagle's extra head does not grant it an extra attack)."
+     "text": "Furthermore, anytime the wearer of the boots successfully moves though the space of an enemy without provoking an attack of opportunity, she gains a +[[2]] bonus on attack rolls against that enemy until the end of her turn."
     }
    ]
   },
-  "Pirate Lord's Patch": {
+  "Hand Wraps of Blinding Ki": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "When the wearer spends ki to make an additional attack, he can spend 1 additional point of ki to use the stunning fist feat with the attack, even if he has already used the feat that round."
+    }
+   ]
+  },
+  "Headband of Seduction": {
    "changes": [
     {
      "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "skill.apr",
-     "type": "competence"
-    },
-    {
-     "formula": "2",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.int",
+     "target": "chaChecks",
      "type": "competence"
     }
    ],
    "contextNotes": [
     {
-     "target": "skill.apr",
-     "text": "Once per day, the wearer can activate the patch in order to gain the benefits of see invisibility for [[5]] minutes. Additionally, once per day, he can activate the patch in order to see through solid objects for [[1]] minute, as though with a ring of x-ray vision"
+     "target": "chaChecks",
+     "text": "If the wearer is of the humanoid type, he gains a +[[5]] competence bonus on creatures of his subtype instead. Once per day, the wearer can attempt to affect a creature as the spell unnatural lust (ultimate magic) but with a duration of [[10]] minutes."
     }
    ]
   },
-  "Pliant Gloves": {
+  "Helm of Electric Radiance": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The helm has 10 sapphires that can be used for chain lightning , 20 pieces of amber that can be used for lightning bolt , 30 pieces of petrified wood that can be used for shocking sphere (as flaming sphere but dealing electricity damage), and 40 opals that can be used for daylight . In addition, the wearer gains resistance to electricity 30 and his weapons become shocking weapons instead of flaming weapons."
+   ]
+  },
+  "Physician's Spectacles": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "Also, once per day on command the wearer can touch a single creature to use delay poison on that creature."
+   ]
+  },
+  "Plague Rat Belt, Greater": {
    "changes": [],
    "contextNotes": [
     {
-     "target": "skill.acr",
-     "text": "Even when his limbs aren't extended, the wearer gains a +[[5]] enhancement bonus on escape artist checks and acrobatics checks to avoid falling damage."
-    },
-    {
-     "target": "attack",
-     "text": "As a swift action, the wearer can lengthen his arms for up to [[10]] rounds per day, gaining an additional [[5]] feet of reach. Attacking with these extended arms is unwieldy, and the wearer takes a 2 penalty on attack rolls, increasing to 4 if he is using two-handed weapons."
+     "target": "dexChecks",
+     "text": "This belt functions as a plague rat belt , except it grants the wearer a +[[2]] enhancement bonus to dexterity and constitution. Treat this as a temporary ability bonus for the first [[24]] hours the belt is worn."
     }
    ]
   },
-  "Ring of Natural Attunement (kami)": {
+  "Quickmetal Bracers, Cold Iron": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "Once per day when a user wearing both these bracers speaks a command word, the metal turns entirely liquid and swims over the wearer's hands to cover her weapons. For the next [[10]] rounds, the affected weapons can overcome damage reduction as though the weapons were made of adamantine, cold iron, or silver (as determined by the quickmetal bracers, ' type). The heavy, shifting metal coating affects the balance of manufactured weapons, imposing a 2 penalty on attack rolls."
+    }
+   ]
+  },
+  "Ring of Arcane Signets": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "If the wearer can cast summon nature's ally spells, the wearer adds shikigami b3 to the 3rd-level list of monsters he can summon with those spells, adds kodama b3 to the 5th-level list, adds zuishin b3 to the 7th-level list, and adds toshigami b3 to the 9th-level list. Also, once per day on command the wearer can use this ring to summon a shikigami, as if by the summon nature's ally iii spell."
+    "The approximately 1-inch-diameter pentagon of emerald green crystal that dominates this otherwise plain silver ring forms itself into a specific rune, sigil, or similar identifying marker each time a person first puts it on. The wearer can, as a standard action, embed this image on any object (as if using arcane mark ) simply by pressing the ring against it."
    ]
   },
-  "Ring of Seven Lovely Colors": {
+  "Ring of Inurement": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "This golden ring, set with seven brightly colored gems, functions as a ring of protection +1 . In addition, seven times per day, the wearer can use beast shape iv to transform into a songbird for 10 minutes (use statistics for a raven)."
+    "Each morning, the ring's wearer must select either hot or cold, and for the next 24 hours the ring of inurement affords basic protection from the selected condition as if she were using endure elements and superficially alters the wearer's clothing to better accommodate her, growing fur linings and extra layers in frigid environs or lightening fabric in response to high temperatures."
    ]
   },
-  "Robe of Gates": {
+  "Shadowbond Tunic": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "Three times per day when the wearer uses a summoning spell or spell-like ability to summon a variable number of creatures, he can choose to summon the maximum number of creatures possible. If the wearer is a summoner, he can call upon the robe to summon his eidolon as a standard action once per day."
+    "Once per day, the wielder can attune the garment to one ally by standing for 1 minute in a position in which both the wielder's and his ally's shadows overlap. For the next 24 hours, whenever the wielder is adjacent to that ally and that ally takes damage, the wielder can sacrifice up to 10 hit points to prevent an equal amount of damage done to the ally. If the vest is removed before its duration ends, the connection between the wielder and ally is lost and the vest is powerless until 24 hours have passed since its last attunement."
    ]
   },
-  "Veiled Eye": {
+  "Shield Cloak": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The wearer of this rough, gray cloak can, as a move action, grasp the garment's edge and cause it to harden. The wearer can use the hardened edge it as if it were a masterwork light wooden shield. Using the cloak in this fashion imposes no armor check penalty, but does impose a 5% arcane spell failure chance. The edge of the cloak can be dropped and made pliant again as a free action."
+   ]
+  },
+  "Stormlure": {
    "changes": [],
    "contextNotes": [
     {
      "target": "allSavingThrows",
-     "text": "The veiled eye has the same vision as the wearer (such as low-light vision, darkvision [[60]] ft. When the wearer is using the veiled eye as his only vision source, he takes a 2 penalty on ranged attack rolls but gains a +[[2]] insight bonus on saves against gaze attacks."
+     "text": "Once per day on command, the wearer of a stormlure is surrounding by swirling winds for [[1]] minute, granting a 50% miss chance against all ranged attacks, including rays and other ranged spells that require a roll to hit. At any one time during this duration, as a swift action, the wearer can cause the air around her to fill with crackling lightning, dealing [[4d6]] points of electricity damage to all creatures adjacent to her. A dc [[14]] reflex save halves this damage."
     }
    ]
   }
  },
  "item_durability": {
   "armor": {
-   "hardness": 30,
+   "hardness": 35,
    "hardness_lines": [
     [
      "Armor",
      10
     ],
     [
-     "Iron",
-     10
+     "Mithral",
+     15
     ],
     [
      "Enhancement",
      10
     ]
    ],
-   "hp": 120,
+   "hp": 115,
    "hp_lines": [
     [
      "Armor",
-     40
+     35
     ],
     [
-     "Iron",
+     "Mithral",
      30
     ],
     [
@@ -703,80 +860,44 @@
      50
     ]
    ],
-   "material": "steel",
-   "material_label": "Iron",
-   "size_lines": [],
-   "size_sources": []
-  },
-  "shield": {
-   "hardness": 16,
-   "hardness_lines": [
-    [
-     "Light Wooden Shield",
-     5
-    ],
-    [
-     "Wood",
-     5
-    ],
-    [
-     "Enhancement",
-     6
-    ]
-   ],
-   "hp": 47,
-   "hp_lines": [
-    [
-     "Light Wooden Shield",
-     7
-    ],
-    [
-     "Wood",
-     10
-    ],
-    [
-     "Enhancement",
-     30
-    ]
-   ],
-   "material": "wood",
-   "material_label": "Wood",
+   "material": "mithral",
+   "material_label": "Mithral",
    "size_lines": [],
    "size_sources": []
   },
   "weapon": {
-   "hardness": 30,
+   "hardness": 29,
    "hardness_lines": [
     [
-     "One-Handed Blade",
-     10
+     "Two-Handed Hafted",
+     5
     ],
     [
-     "Iron",
+     "Cold Iron",
      10
     ],
     [
      "Enhancement",
-     10
+     14
     ]
    ],
-   "hp": 85,
+   "hp": 110,
    "hp_lines": [
     [
-     "One-Handed Blade",
-     5
+     "Two-Handed Hafted",
+     10
     ],
     [
-     "Iron",
+     "Cold Iron",
      30
     ],
     [
      "Enhancement",
-     50
+     70
     ]
    ],
-   "material": "steel",
-   "material_label": "Iron",
+   "material": "coldIron",
+   "material_label": "Cold Iron",
    "size_lines": [],
    "size_sources": []
   }
@@ -785,7 +906,7 @@
  "land_speed": 30,
  "language_text": [
   "Common",
-  "Goblin"
+  "Drow Sign Language"
  ],
  "level": 16,
  "level_up_stats": {
@@ -833,7 +954,7 @@
     "spent": 15
    }
   },
-  "cap": 30,
+  "cap": 25,
   "derivation": [
    "Bought +6 (15 skill ranks, 15 HP)",
    "+11 from 5 E-Kat feat(s)",
@@ -844,10 +965,10 @@
   "e_kat_reserve": 0,
   "e_kat_store_cap": 99,
   "feats": [
-   "Double Down",
    "Ass Pull",
+   "Right of Deferment",
    "It Just Works",
-   "Middle Finger",
+   "Double Down",
    "Lucky Boy"
   ],
   "floor": -50,
@@ -879,11 +1000,11 @@
    "target": 6
   },
   "trait_benefits": {
-   "Expanded Luck": "Your luck cap is increased by +5."
+   "E-Kat Exchange: Lucky Navigator": "Succeed on a navigation check for 5 E-Kats."
   },
   "trait_changes": {},
   "traits": [
-   "Expanded Luck"
+   "E-Kat Exchange: Lucky Navigator"
   ],
   "twist_fate_per_day": 0,
   "type": "Default",
@@ -897,212 +1018,34 @@
  },
  "magic_talent_items": [],
  "main_stat": "str",
- "maneuvers_choose_from": [
-  [
-   "Expert Grip",
-   "Ensnare"
-  ],
-  [
-   "Bestial Dash",
-   "Gar Rush"
-  ],
-  [
-   "Into the Earth",
-   "Monkey Vault"
-  ],
-  [
-   "Bonebreaker Riposte"
-  ],
-  [
-   "Meat Shield"
-  ],
-  [
-   "Atrophic Brutalization"
-  ]
- ],
- "maneuvers_desc_dict": {
-  "Atrophic Brutalization": {
-   "action": "1 standard action",
-   "description": "Crippling your foes muscles, you seize hold of your opponent and begin to compact them within your coils. Make an attack against a creature using a discipline weapon. On a successful hit, you initiate a grapple with the target while dealing 1d4 points of strength damage and 8d6 points of damage. You deal 8d6 points of damage each round that you successfully maintain the grapple this stacks with any damage you may deal with constrict.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Initiated grapple",
-   "level": 6,
-   "range": "Melee",
-   "type": "strike"
-  },
-  "Bestial Dash": {
-   "action": "1 standard action or [G]",
-   "description": "Prey in hand, the initiator rushes across the battlefield. Make a move action using your standard movement speed as opposed to your diminished grappled speed. This movement provokes attack of opportunity as normal. Creatures you are grappling move with you, maintaining the same relative position to you all throughout the movement. If a grappled creature would end its turn in the same space as another creature or object or would collide with an object or creature in a way that would stop it being moved, both entities take 2d10 damage.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 2,
-   "range": "Melee",
-   "type": "strike"
-  },
-  "Bonebreaker Riposte": {
-   "action": "1 immediate action",
-   "description": "When faced with an attacker, you have learned that your best hope is to incapacitate them, preventing them from further assaults. When a creature makes a melee attack roll against you, you may initiate this counter to make a Climb check against the creatures attack roll. On a success, the creatures attack is negated, and it cannot for any purpose use the limb it used to make the attack for the duration of this maneuver.",
-   "discipline": "Brutal Crocodile",
-   "duration": "1 round/level",
-   "level": 4,
-   "range": "Melee",
-   "type": "counter"
-  },
-  "Catfish Hold": {
-   "action": "1 swift action",
-   "description": "Bracing yourself against the terrain, you steel yourself to control and redirect any oncoming assaults. While in this stance, you ignore any size modifiers to CMB that you or any creatures you are attempting to grapple possess, and may grapple creatures of any size. In addition, when you maintain a grapple, you deal an additional amount of damage equal to your initiation modifier.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 3,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Ensnare": {
-   "action": "1 immediate action",
-   "description": "As you strike, you seize the opportunity and grab hold of your foe. When you hit a target with a melee attack using a discipline weapon, you may activate this boost to immediately initiate a grapple against the target.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 1,
-   "range": "Melee",
-   "type": "boost"
-  },
-  "Expert Grip": {
-   "action": "1 swift action",
-   "description": "You utilize your skill at carrying yourself to carry your foe much in the same way. After the initiating this boost, if you make a grapple check at any point in the round, you may make a climb check and use the result in place of your grapple check. You may add any bonuses from items, feats, or abilities that you possess to this check that would normally apply to grapple checks.",
-   "discipline": "Brutal Crocodile",
-   "duration": "1 round",
-   "level": 1,
-   "range": "Personal",
-   "type": "boost"
-  },
-  "Gar Rush": {
-   "action": "1 full round action",
-   "description": "You rush at your quarry and thrash yourself to them as they struggle to avoid you. Make a charge at the target, initiating a grapple attempt that does not provoke an attack of opportunity rather than making an attack. You receive a +2 bonus on this grapple attempt. On a success, you deal 2d6 points of damage to the target, and 2d6 points of damage every time you maintain a grapple. This damage stacks with that from the constrict special ability.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Initiated grapple",
-   "level": 2,
-   "range": "Melee charge",
-   "type": "strike"
-  },
-  "Insatiable Warpath": {
-   "action": "1 swift action",
-   "description": "Your explosive instinct boils over, your ensnared targets becoming implements of destruction. While in this stance, your attacks with discipline weapons gain the grab property, and you may maintain a grapple as a free action this does not allow you to have or maintain multiple grapples against the same target. In addition, you may use grappled creatures as weapons, which have a base damage of 4d6 and a critical hit range of 20/x2. Any successful attacks with a grappled creature do the same amount of damage to the grappled creature as they do to the target.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 6,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Into the Earth": {
-   "action": "1 standard action or [G]",
-   "description": "You slam your prey down at your feet, dealing substantial injury from the force of your throw. The target is released from the grapple, but is immediately knocked prone and takes 2d10 points of damage.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Instant",
-   "level": 3,
-   "range": "Melee",
-   "type": "strike"
-  },
-  "Kraken's Coils": {
-   "action": "1 swift action",
-   "description": "Like a tentacled beast of the deep, you have learned to hold foes in your clutches without the slightest impairment. While in this stance, all attacks that you make with discipline weapons gain the grab property, and you do not gain the grappled condition when grappling a creature. In addition, every round that you maintain a grapple, the grappled creature takes one point of constitution damage.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 5,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Meat Shield": {
-   "action": "1 immediate action",
-   "description": "An attacker finds its assault intercepted by a hapless creature in your grasp. When a creature makes a melee or ranged attack against you or you are forced to make a Reflex saving throw, you may block the threat using a creature you are grappling, gaining the benefits of improved cover. If you avoid the attack or succeed on the saving throw, the creature you are grappling is considered hit by that attack or failing his saving throw, and thus takes damage instead of you. You must be grappling a creature in order to use this counter.",
-   "discipline": "Brutal Crocodile",
-   "duration": "",
-   "level": 5,
-   "range": "Personal",
-   "type": "counter"
-  },
-  "Monkey Vault": {
-   "action": "1 swift action",
-   "description": "Snagging an opponent, you use them as a base as you vault over or around them. Make a Climb check against the foes CMD. If successful, you may move to any square adjacent to the target, and the target is considered to be flat-footed until the end of your next turn.",
-   "discipline": "Brutal Crocodile",
-   "duration": "1 round",
-   "level": 3,
-   "range": "Melee",
-   "type": "boost"
-  },
-  "Painbringer": {
-   "action": "1 swift action",
-   "description": "You force yourself onto the opponent while grappling with them, complicating their resistance further. Any creature you are grappling has the dexterity penalty from grappling increased from -4 to -8, and takes a -4 penalty on attack rolls and combat maneuver checks rather than -2.",
-   "discipline": "Brutal Crocodile",
-   "duration": "Stance",
-   "level": 1,
-   "range": "Personal",
-   "type": "stance"
-  }
- },
- "maneuvers_known_list": [
-  2,
-  2,
-  2,
-  1,
-  1,
-  1
- ],
- "maneuvers_readied_list": [
-  0,
-  1,
-  2,
-  1,
-  1,
-  1
- ],
- "maneuvers_readied_names": [
-  [],
-  [
-   "Bestial Dash"
-  ],
-  [
-   "Into the Earth",
-   "Monkey Vault"
-  ],
-  [
-   "Bonebreaker Riposte"
-  ],
-  [
-   "Meat Shield"
-  ],
-  [
-   "Atrophic Brutalization"
-  ]
- ],
+ "maneuvers_choose_from": [],
+ "maneuvers_desc_dict": {},
+ "maneuvers_known_list": [],
+ "maneuvers_readied_list": [],
+ "maneuvers_readied_names": [],
  "manifesters": [],
  "mannerisms": [
   "Drums fingers",
   "Yawns",
   "Clenches fists"
  ],
- "martial_disciplines": [
-  "Brutal Crocodile"
- ],
+ "martial_disciplines": [],
  "mini_alignment": "lg",
  "mod_char_sheet_var": false,
- "mt_feats": [
-  "Martial Training I (Brutal Crocodile)",
-  "Martial Training III (Brutal Crocodile)",
-  "Martial Training V (Brutal Crocodile)"
- ],
+ "mt_feats": [],
  "mythic": null,
- "normal_feat_amount": 7,
+ "normal_feat_amount": 5,
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, absent father, raised in a middle income household",
+ "parents": "dead mother, loving father, raised in a wealthy household",
  "personality_traits": [
   "Fervent",
   "Rebellious",
   "Selfish",
   "Fearsome"
  ],
- "platnium": 4670.0,
+ "platnium": 108.8,
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
@@ -1118,13 +1061,40 @@
      "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "skill.prf",
+     "target": "skill.int",
      "type": "competence"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Court Jester) - rank 16/15. Associate skills (ranks 1/4/7/10): Sense Motive, Profession, Knowledge (local), Diplomacy.</em></p><hr><p><strong>Quick Curtsy (Ex)</strong></p><p>A practiced bow or pirouette keeps you light on your feet under the stage lights. You gain a <strong>+2 competence bonus</strong> on Acrobatics checks.</p><hr><p><strong>Crowd-Pleaser (Ex)</strong></p><p>You have a knack for playing to whatever audience is in front of you. You gain a <strong>+2 competence bonus</strong> on Perform checks to entertain a crowd.</p>",
+   "description": "<p><em>Profession (Court Jester) - rank 16/15. Associate skills (ranks 1/4/7/10): Use Magic Device, Perception, Appraise, Sleight of Hand, Knowledge (local).</em></p><hr><p><strong>Quick Curtsy (Ex)</strong></p><p>A practiced bow or pirouette keeps you light on your feet under the stage lights. You gain a <strong>+2 competence bonus</strong> on Acrobatics checks.</p><hr><p><strong>Cutting Wit (Ex)</strong></p><p>Your barbed jokes find their mark. You gain a <strong>+2 competence bonus</strong> on Intimidate checks made to demoralize a foe who can hear and understand you.</p>",
    "name": "Profession Rank 5: (Court Jester)",
+   "uses": null
+  },
+  {
+   "changes": [
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.int",
+     "type": "competence"
+    },
+    {
+     "formula": "3",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.dip",
+     "type": "competence"
+    }
+   ],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "+1 morale on attacks while you perform for them"
+    }
+   ],
+   "description": "<p><em>Profession (Court Jester) - rank 16/15.</em></p><hr><p><strong>Inspiring Refrain (Su)</strong></p><p>When you raise your voice in song, your companions take heart. While you perform, allies who can hear you gain a <strong>+1 morale bonus</strong> on attack rolls.</p><hr><p><strong>Heckler's Tongue (Ex)</strong></p><p>Years of trading insults from the stage have honed your tongue to a razor. You gain a <strong>+3 competence bonus</strong> on Intimidate checks.</p><hr><p><strong>Local Celebrity (Ex)</strong></p><p>Your name is known in every alehouse and market square for a day's ride. You gain a <strong>+3 competence bonus</strong> on Diplomacy checks to gather information or sway those who recognize your reputation.</p>",
+   "name": "Profession Rank 15: (Court Jester)",
    "uses": null
   },
   {
@@ -1139,35 +1109,11 @@
    ],
    "contextNotes": [
     {
-     "target": "attack",
-     "text": "+1 morale on attacks while you perform for them"
+     "target": "allSavingThrows",
+     "text": "+2 on saves vs fear, pain, and compulsion"
     }
    ],
-   "description": "<p><em>Profession (Court Jester) - rank 16/15.</em></p><hr><p><strong>Inspiring Refrain (Su)</strong></p><p>When you raise your voice in song, your companions take heart. While you perform, allies who can hear you gain a <strong>+1 morale bonus</strong> on attack rolls.</p><hr><p><strong>Heckler's Tongue (Ex)</strong></p><p>Years of trading insults from the stage have honed your tongue to a razor. You gain a <strong>+3 competence bonus</strong> on Intimidate checks.</p><hr><p><strong>Fascinating Flourish (Sp)</strong></p><p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p>",
-   "name": "Profession Rank 15: (Court Jester)",
-   "uses": {
-    "maxFormula": "3 + @abilities.cha.mod",
-    "per": "day",
-    "value": null
-   }
-  },
-  {
-   "changes": [
-    {
-     "formula": "3",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.int",
-     "type": "competence"
-    }
-   ],
-   "contextNotes": [
-    {
-     "target": "attack",
-     "text": "+1 morale to attack and damage vs foes below half HP"
-    }
-   ],
-   "description": "<p><em>Profession (Raid Marauder) - rank 8/10. Associate skills (ranks 1/4/7/10): Sense Motive, Knowledge (local), Profession.</em></p><hr><p><strong>Savage Strike (Ex)</strong></p><p>You strike to maim, not to win. You gain a +1 morale bonus on attack and damage rolls against any creature that is below half its maximum hit points.</p><hr><p><strong>Brigand's Menace (Ex)</strong></p><p>You have shaken down enough victims to make fear your trade. You gain a +3 competence bonus on Intimidate checks, and demoralizing a creature with Intimidate takes you only a move action instead of a standard action.</p>",
+   "description": "<p><em>Profession (Raid Marauder) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Sense Motive, Craft.</em></p><hr><p><strong>Cruel Resolve (Ex)</strong></p><p>Years of inflicting pain have left you numb to your own. You gain a +2 untyped bonus on saving throws against fear, pain, and compulsion effects, and you are never sickened by the sight of blood or suffering.</p><hr><p><strong>Brigand's Menace (Ex)</strong></p><p>You have shaken down enough victims to make fear your trade. You gain a +3 competence bonus on Intimidate checks, and demoralizing a creature with Intimidate takes you only a move action instead of a standard action.</p>",
    "name": "Profession Rank 5: (Raid Marauder)",
    "uses": null
   },
@@ -1183,7 +1129,7 @@
      "text": "+2 initiative in favored terrain"
     }
    ],
-   "description": "<p><em>Profession (Storm-Wise Helmsman) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Handle Animal, Sleight of Hand.</em></p><hr><p><strong>Woodland Stride (Ex)</strong></p><p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p><hr><p><strong>Animal Companion (Ex)</strong></p><p>You gain a loyal animal companion that advances as that of a druid of a level equal to half your character level (minimum 1).</p><hr><p><strong>Favored Terrain (Ex)</strong></p><p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p>",
+   "description": "<p><em>Profession (Storm-Wise Helmsman) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Use Magic Device, Sense Motive.</em></p><hr><p><strong>Woodland Stride (Ex)</strong></p><p>The character moves through undergrowth, thorns, and natural difficult terrain at full speed, leaving the brush undisturbed behind them.</p><hr><p><strong>Animal Companion (Ex)</strong></p><p>You gain a loyal animal companion that advances as that of a druid of a level equal to half your character level (minimum 1).</p><hr><p><strong>Favored Terrain (Ex)</strong></p><p>Choose one type of terrain. While in it you gain a +2 bonus on initiative and on Knowledge (geography), Perception, Stealth, and Survival checks, and you leave no trail and cannot be tracked unless you choose.</p>",
    "name": "Profession Rank 5: (Storm-Wise Helmsman)",
    "uses": null
   },
@@ -1205,7 +1151,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Lookout Boy) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Perception, Handle Animal, Use Magic Device.</em></p><hr><p><strong>Light Fingers (Ex)</strong></p><p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Fighter gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p><hr><p><strong>Shifty Eyes (Ex)</strong></p><p>Always watching for marks and witnesses, the Fighter notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p>",
+   "description": "<p><em>Profession (Lookout Boy) - rank 10/10. Associate skills (ranks 1/4/7/10): Sense Motive, Perception, Diplomacy, Use Magic Device.</em></p><hr><p><strong>Light Fingers (Ex)</strong></p><p>A lifetime of palming coins and lifting purses makes petty theft second nature. The Fighter gains a <strong>+2</strong> circumstance bonus on Sleight of Hand checks.</p><hr><p><strong>Shifty Eyes (Ex)</strong></p><p>Always watching for marks and witnesses, the Fighter notices the small things others miss. They gain a <strong>+2</strong> competence bonus on Perception checks.</p>",
    "name": "Profession Rank 5: (Lookout Boy)",
    "uses": null
   }
@@ -1228,10 +1174,11 @@
    "ability_theme": "performance",
    "ability_tier": "average",
    "associate_skills": [
-    "Sense Motive",
-    "Profession",
-    "Knowledge (local)",
-    "Diplomacy"
+    "Use Magic Device",
+    "Perception",
+    "Appraise",
+    "Sleight of Hand",
+    "Knowledge (local)"
    ],
    "buff_ranks": 15,
    "cap": 15,
@@ -1265,15 +1212,19 @@
      "uses": null
     },
     {
-     "changes": [],
+     "changes": [
+      {
+       "formula": "3",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.dip",
+       "type": "competence"
+      }
+     ],
      "contextNotes": [],
-     "desc": "<p>With a hypnotic gesture and a lilting tune you can rivet a creature's attention. A number of times per day equal to 3 + your Charisma modifier, as a standard action you can target one creature within 30 feet that can see and hear you; unless it succeeds on a Will save (DC 10 + half your character level + your Charisma modifier) it is fascinated for as long as you continue a Perform action, up to 1 round per character level.</p>",
-     "name": "Fascinating Flourish (Sp)",
-     "uses": {
-      "maxFormula": "3 + @abilities.cha.mod",
-      "per": "day",
-      "value": null
-     }
+     "desc": "<p>Your name is known in every alehouse and market square for a day's ride. You gain a <strong>+3 competence bonus</strong> on Diplomacy checks to gather information or sway those who recognize your reputation.</p>",
+     "name": "Local Celebrity (Ex)",
+     "uses": null
     }
    ],
    "rank5_abilities": [
@@ -1298,13 +1249,13 @@
        "formula": "2",
        "operator": "add",
        "priority": 0,
-       "target": "skill.prf",
+       "target": "skill.int",
        "type": "competence"
       }
      ],
      "contextNotes": [],
-     "desc": "<p>You have a knack for playing to whatever audience is in front of you. You gain a <strong>+2 competence bonus</strong> on Perform checks to entertain a crowd.</p>",
-     "name": "Crowd-Pleaser (Ex)",
+     "desc": "<p>Your barbed jokes find their mark. You gain a <strong>+2 competence bonus</strong> on Intimidate checks made to demoralize a foe who can hear and understand you.</p>",
+     "name": "Cutting Wit (Ex)",
      "uses": null
     }
    ],
@@ -1316,9 +1267,9 @@
    "ability_theme": "villain",
    "ability_tier": "average",
    "associate_skills": [
-    "Sense Motive",
     "Knowledge (local)",
-    "Profession"
+    "Sense Motive",
+    "Craft"
    ],
    "buff_ranks": 8,
    "cap": 10,
@@ -1329,12 +1280,12 @@
      "changes": [],
      "contextNotes": [
       {
-       "target": "attack",
-       "text": "+1 morale to attack and damage vs foes below half HP"
+       "target": "allSavingThrows",
+       "text": "+2 on saves vs fear, pain, and compulsion"
       }
      ],
-     "desc": "<p>You strike to maim, not to win. You gain a +1 morale bonus on attack and damage rolls against any creature that is below half its maximum hit points.</p>",
-     "name": "Savage Strike (Ex)",
+     "desc": "<p>Years of inflicting pain have left you numb to your own. You gain a +2 untyped bonus on saving throws against fear, pain, and compulsion effects, and you are never sickened by the sight of blood or suffering.</p>",
+     "name": "Cruel Resolve (Ex)",
      "uses": null
     },
     {
@@ -1362,8 +1313,8 @@
    "ability_tier": "good",
    "associate_skills": [
     "Knowledge (local)",
-    "Handle Animal",
-    "Sleight of Hand"
+    "Use Magic Device",
+    "Sense Motive"
    ],
    "buff_ranks": 8,
    "cap": 10,
@@ -1410,9 +1361,9 @@
    "ability_theme": "skill",
    "ability_tier": "bad",
    "associate_skills": [
-    "Profession",
+    "Sense Motive",
     "Perception",
-    "Handle Animal",
+    "Diplomacy",
     "Use Magic Device"
    ],
    "buff_ranks": 10,
@@ -1478,60 +1429,60 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Talented",
-  "Seasoned Climber",
-  "Younger Sibling",
-  "Rescued",
-  "Viking Blood",
-  "Adopted",
-  "Uskwood Hunter",
-  "Isger Fixer"
+  "Whole-Hearted",
+  "Inexorable Authority",
+  "Broken Mind",
+  "Axe to Grind",
+  "A Sure Thing",
+  "Resilient Caster",
+  "Mummy-Cursed",
+  "Citizen of Kalabuto"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus on checks with a single Perform skill (your choice), and all Perform skills are always class skills for you.",
-   "name": "Talented"
+   "description": "You gain a +2 trait bonus on saving throws against charms and compulsions.",
+   "name": "Whole-Hearted"
   },
   {
-   "description": "You gain a +1 trait bonus on Climb checks, and Climb becomes a class skill for you.",
-   "name": "Seasoned Climber"
+   "description": "You gain a +2 trait bonus on Intimidate checks when enforcing or pronouncing a lawful judgment that you're legitimately deputed to enforce or pronounce.",
+   "name": "Inexorable Authority"
   },
   {
-   "description": "You gain a +1 trait bonus on all attack rolls against foes that threaten your older sibling as well as one of the following: You gain a +1 trait bonus on Will saving throws or you gain a +1 trait bonus on all Fortitude saving throws. If you’re the younger sibling of a specific NPC (consult your GM), your quick reflexes give you a +1 trait bonus on all Reflex saving throws.",
-   "name": "Younger Sibling"
+   "description": "You gain a +2 trait bonus on saving throws against madness and confusion effects.",
+   "name": "Broken Mind"
   },
   {
-   "description": "You gain a +1 trait bonus on all attack rolls against foes that threaten your savior as well as one of the following: You gain a +2 trait bonus whenever you use cure spells to heal damage or you gain a +1 trait bonus on Acrobatics checks and Acrobatics is always a class skill for you.",
-   "name": "Rescued"
+   "description": "You gain a +1 trait bonus on damage against foes who are threatened by only you.",
+   "name": "Axe to Grind"
   },
   {
-   "description": "You gain a +1 trait bonus on Intimidate checks, and Intimidate is always a class skill for you.",
-   "name": "Viking Blood"
+   "description": "Once per day, you gain a +2 bonus on a single attack against an evil-aligned creature. If the creature is not evil-aligned, this ability is wasted with no benefit.",
+   "name": "A Sure Thing"
   },
   {
-   "description": "You may select a race trait from your adoptive parents’ race.",
-   "name": "Adopted"
+   "description": "Your caster level is treated as 1 level higher whenever someone attempts to dispel one of your spells.",
+   "name": "Resilient Caster"
   },
   {
-   "description": "You gain a +1 trait bonus on Stealth checks, and Stealth is always a class skill for you.",
-   "name": "Uskwood Hunter"
+   "description": "You gain a +2 trait bonus on saving throws against curses and curse effects (including mummy rot and spells with the curse descriptor) and a +2 trait bonus on saving throws against a mummy's aura of despair.",
+   "name": "Mummy-Cursed"
   },
   {
-   "description": "Once per day, you can tinker with a broken object to allow anyone who uses it to ignore the penalties for its broken condition for 24 hours (this does not affect the object’s hit points). At the end of this time, it regains the broken condition (but you can use this trait on it over and over again).",
-   "name": "Isger Fixer"
+   "description": "You gain a +1 trait bonus on all Knowledge (local) and Knowledge (history) checks regarding the chosen region.",
+   "name": "Citizen of Kalabuto"
   }
  ],
  "selection_report": [],
  "sheet_health": 160,
- "shield_ac": "1",
- "shield_armor_check_penalty": "-2",
- "shield_enhancement_bonus": 3,
+ "shield_ac": 0,
+ "shield_armor_check_penalty": " ",
+ "shield_enhancement_bonus": 0,
  "shield_enhancement_chosen_list": [],
  "shield_material": "",
- "shield_max_dex_bonus": "",
- "shield_name": "Light wooden quickdraw",
- "shield_spell_failure": "5%",
- "shield_weight": "6 lbs.",
+ "shield_max_dex_bonus": " ",
+ "shield_name": " ",
+ "shield_spell_failure": " ",
+ "shield_weight": " ",
  "skill_rank_budget": 161,
  "skill_ranks": {
   "acrobatics": 10,
@@ -1545,14 +1496,14 @@
   "escape artist": 7,
   "fly": 7,
   "handle animal": 10,
-  "heal": 0,
-  "intimidate": 0,
+  "heal": 5,
+  "intimidate": 5,
   "knowledge arcana": 4,
-  "knowledge dungeoneering": 14,
+  "knowledge dungeoneering": 10,
   "knowledge engineering": 3,
   "knowledge geography": 5,
   "knowledge history": 10,
-  "knowledge local": 11,
+  "knowledge local": 10,
   "knowledge nature": 0,
   "knowledge nobility": 3,
   "knowledge planes": 0,
@@ -1563,7 +1514,7 @@
   "profession": 1,
   "ride": 3,
   "sense motive": 5,
-  "sleight of hand": 14,
+  "sleight of hand": 9,
   "spellcraft": 0,
   "stealth": 9,
   "survival": 1,
@@ -1571,16 +1522,16 @@
   "use magic device": 5
  },
  "skill_unlock": {
-  "base_skill": "survival",
-  "ranks": 1,
-  "skill": "Survival",
+  "base_skill": "fly",
+  "ranks": 7,
+  "skill": "Fly",
   "unlock": {
-   "10": "You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.",
-   "15": "Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.",
-   "20": "You take only a -10 penalty when tracking creatures that leave no tracks.",
-   "5": "Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks."
+   "10": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
-  "unlock_html": "<h2>Survival</h2><p><strong>5 Ranks</strong>: Reduce all nonlethal damage you take from heat, cold, starvation, or thirst by 1 point per 5 ranks.</p><p><strong>10 Ranks</strong>: You can track creatures that leave no tracks (including flying/swimming creatures and those using trackless step or pass without trace) at a -20 penalty.</p><p><strong>15 Ranks</strong>: Once per day you can spend 1 hour and succeed at a DC 30 check to gain cold or fire resistance 5 for 24 hours, sharing it with allies.</p><p><strong>20 Ranks</strong>: You take only a -10 penalty when tracking creatures that leave no tracks.</p>"
+  "unlock_html": "<h2>Fly</h2><p><strong>5 Ranks</strong>: A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement.</p><p><strong>10 Ranks</strong>: A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.</p><p><strong>15 Ranks</strong>: A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.</p><p><strong>20 Ranks</strong>: A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1593,36 +1544,35 @@
  "spellbooks": [],
  "spells_prepared_per_level": [],
  "sphere_boons": [
+  "Empowered Abilities",
   "Easy Focus"
  ],
  "sphere_counts": {},
  "sphere_drawbacks": [
   "Magical Signs",
-  "Somatic Casting",
-  "Material Casting"
+  "Painful Magic",
+  "Addictive Casting",
+  "Draining Casting"
  ],
  "sphere_feat_tax": {},
  "sphere_feats": [],
  "sphere_mana_pool": 0,
  "sphere_traits": [
   "Magical Signs",
-  "Somatic Casting",
-  "Material Casting",
+  "Painful Magic",
+  "Addictive Casting",
+  "Draining Casting",
+  "Empowered Abilities",
   "Easy Focus"
  ],
  "spheres_chosen": [],
- "stances_chosen": [
-  "Painbringer",
-  "Catfish Hold",
-  "Kraken's Coils",
-  "Insatiable Warpath"
- ],
+ "stances_chosen": [],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Woodland Sage",
-  "Distance Thrower",
-  "Plunge Anything",
-  "Night Dweller"
+  "Dragoncrafting",
+  "Butterfly's Sting",
+  "Angel Technique (combat, Technique)",
+  "Fearsome Barricade"
  ],
  "str": 19,
  "teamwork_feat_labels": [],
@@ -1630,24 +1580,61 @@
  "total_level": 16,
  "total_rolled_hp": 150,
  "trainer_calibers": [
+  1,
+  2,
+  2,
+  3,
+  3,
   2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
-  "(Trainer 1)"
+  "(Trainer 2)",
+  "(Trainer 2)",
+  "(Trainer 3)",
+  "(Trainer 3)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 4)",
+  "(Trainer 5)",
+  "(Trainer 5)",
+  "(Trainer 5)",
+  "(Trainer 6)",
+  "(Trainer 6)"
  ],
- "trainer_feat_tax_dict": {},
+ "trainer_feat_tax_dict": {
+  "Blind-Fight": [
+   "improved blind-fight",
+   "greater blind-fight"
+  ],
+  "Two-Weapon Fighting": [
+   "improved two-weapon fighting",
+   "greater two-weapon fighting"
+  ]
+ },
  "trainer_feats": [
+  "Quick Draw",
+  "Druidic Decoder",
+  "Punch Through",
+  "Careful Speaker",
+  "Healer's Mercy",
+  "Bloodstone Manhunter",
+  "Wavelord Shift",
+  "Two-Weapon Fighting",
+  "Sensory Shift",
+  "Mixed Blood (feat)",
+  "Blind-Fight",
   "Martial Charge",
-  "Bloody Assault"
+  "Urban Tracking"
  ],
  "weapon_enhancement_bonus": 5,
  "weapon_enhancement_chosen_list": [
-  "Concealed, Lesser"
+  "Shock",
+  "Spirit-Hunting"
  ],
- "weapon_material": "",
+ "weapon_material": "coldIron",
  "weapon_material_damage": 0,
- "weapon_name": "Combat scabbard, sharpened",
+ "weapon_name": "Glaive-guisarme",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,

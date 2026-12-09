@@ -4,7 +4,7 @@
  "alignment": "Lawful Good",
  "animal_companion": null,
  "appearance": [
-  "Thin"
+  "Towering"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"Mobile Fighter\": {\n        \"source\": \"Advanced Player's Guide pg. 105 Where some fighters focus on strength and raw power, the mobile fighter relies on swiftness and mobility, gliding across the battlefield like a steel whirlwind and leaving destruction in his wake.\",\n        \"agility (ex)\": \"  At 2nd level, a mobile fighter gains a +1 bonus on saving throws made against effects that cause him to become paralyzed, slowed, or entangled. This bonus increases by +1 for every four levels beyond 2nd. This ability replaces bravery.\",\n        \"leaping attack (ex)\": \"  At 5th level, when a mobile fighter moves at least 5 feet prior to attacking, he gains a +1 bonus on attack and damage rolls. This bonus increases by +1 for every four levels beyond 5th. This ability replaces weapon training 1, 2, 3, and 4.\",\n        \"rapid attack (ex)\": \"  At 11th level, a mobile fighter can combine a full attack action with a single move. He must forgo the attack at his highest bonus but may take the remaining attacks at any point during his movement. This movement provokes attacks of opportunity as normal. This ability replaces armor training 3.\",\n        \"fleet footed (ex)\": \"  At 15th level, the mobile fighter's speed increases by 10 feet. He can take 10 on Acrobatics checks even while distracted or threatened, and can take 20 on an Acrobatics check once per day for every five fighter levels he possesses. This ability replaces armor training 4.\",\n        \"whirlwind blitz (ex)\": \"  At 20th level, a mobile fighter can make a full-attack action as a standard action. He may also use the Whirlwind Attack feat as a standard action. This ability replaces weapon mastery.\"\n    }\n}",
@@ -40,7 +40,7 @@
   "bonus_spell_points": 0,
   "boons": [
    "Overcharge",
-   "Empowered Abilities"
+   "Easy Focus"
   ],
   "boons_detail": [
    {
@@ -48,37 +48,31 @@
     "name": "Overcharge"
    },
    {
-    "description": "Your sphere abilities are more potent; for example, while your current spell points are at half your total or less you gain +1 caster level, rising to +2 at 0 spell points.",
-    "name": "Empowered Abilities"
+    "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
+    "name": "Easy Focus"
    }
   ],
   "casting_ability_modifier": "Intelligence",
   "drawbacks": [
-   "Verbal Casting",
-   "Focus Casting",
-   "Skilled Casting",
-   "Magical Signs"
+   "Extended Casting",
+   "Somatic Casting",
+   "Skilled Casting"
   ],
   "drawbacks_detail": [
    {
-    "counts_as": 1,
-    "description": "You must speak in a loud, clear voice to cast; your magic fails in areas of magical silence or when you cannot speak clearly, and casting breaks stealth.",
-    "name": "Verbal Casting"
+    "counts_as": 2,
+    "description": "Every sphere ability takes one step longer to activate than normal (swift to move, move to standard, standard to full-round, etc.).",
+    "name": "Extended Casting"
    },
    {
     "counts_as": 1,
-    "description": "You must wield or wear a specific item (wand, staff, holy symbol, ring, etc.) to cast; without it you must make a concentration check (DC 20 + 1/2 caster level) or the ability fails.",
-    "name": "Focus Casting"
+    "description": "Your magic requires elaborate gestures; you need a free hand and suffer arcane-style spell failure in armor heavier than light. May be taken twice (no armor or shield at all without failure).",
+    "name": "Somatic Casting"
    },
    {
     "counts_as": 1,
     "description": "Your magic is channeled through an activity tied to a specific Craft, Perform, or Profession skill; you must succeed on a skill check (DC 15 + the ability's caster level) for any sphere ability to take effect.",
     "name": "Skilled Casting"
-   },
-   {
-    "counts_as": 1,
-    "description": "Your casting is accompanied by an obvious tell-tale sign (glowing eyes, sound, smell, sigils) that reveals you are using magic and identifies you as the source.",
-    "name": "Magical Signs"
    }
   ]
  },
@@ -113,35 +107,31 @@
     "5 E-Kats: stabilize": "Stabilize ANYONE within five feet, provided they are not already beyond stabilization.",
     "99 E-Kats: Destined Template": "Gain the \"Destined\" Template (only once per player). This action locks your slot into a future campaign and ties it to this character.",
     "99 E-Kats: survive anything": "You may exchange 99 E-Kats to survive anything.",
-    "Active modifiers": "Permanent E-Kat acquisition is doubled (Double Down).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
-   "Actions (Purchased)": {
-    "Rotten Luck": "Ignore targets luck and any luck bonuses for one roll for a number of E-kats according to the following formula."
-   },
    "Feats Not Taken (reference)": {
+    "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
+    "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
+    "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
     "Feat: Luck God": "[+4 Luck] All E-Kat costs (excluding the 99 tier and purchasing new Luck Traits) are cut in half; you gain a +2 bonus to all saves, attacks, ability checks, skill checks, AC, and Caster Level Checks. You gain a +4 Luck, and once per day can force a reroll in your favor.",
     "Feat: Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are doubled.",
     "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
-    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
-    "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
-    "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)",
     "Feat: Very Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are increased to triple."
    },
    "Feats Taken": {
-    "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-    "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
-    "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck."
+    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
+    "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
+    "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)"
    },
    "Reserve": {
-    "Your reserve": "5 E-Kat(s) carried into play, of 30 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
+    "Your reserve": "24 E-Kat(s) carried into play, of 74 earned at creation (2 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Appraise": {
-   "10 Ranks": "As a standard action you can determine the most expensive object a creature wears or wields (DC 20); you never make wildly inaccurate appraisals.",
-   "15 Ranks": "Determining the most expensive object is a move action, and you may substitute an Appraise check at -10 for a Will save against figments and glamers.",
-   "20 Ranks": "Identifying the priciest object is a move action, and observing an item grants a +2 circumstance bonus on steal and disarm checks against its bearer for 1 minute.",
-   "5 Ranks": "You can detect whether an item is magical (DC 20) and reveal its properties (DC 25 + caster level), and you automatically identify non-written forgeries."
+  "Skill Unlock: Fly": {
+   "10 Ranks": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15 Ranks": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20 Ranks": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5 Ranks": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -182,20 +172,26 @@
   "Fighter 10"
  ],
  "class_feat_tax_dict": {
-  "Alertness": [
-   "uncanny alertness"
+  "Martial Training I (Unquiet Grave)": [
+   "Martial Training II (Unquiet Grave)"
+  ],
+  "Martial Training III (Unquiet Grave)": [
+   "Martial Training IV (Unquiet Grave)"
+  ],
+  "Persuasive": [
+   "rhetorical flourish"
   ],
   "Toughness": [
    "reverse-feint"
   ]
  },
  "class_feats": [
-  "Demon Hunter",
-  "Alertness",
-  "Snapping Turtle Style",
   "Toughness",
-  "Shield Focus",
-  "Healer's Mercy"
+  "Persuasive",
+  "Martial Training I (Unquiet Grave)",
+  "Martial Training III (Unquiet Grave)",
+  "Snapping Turtle Style",
+  "Missile Shield"
  ],
  "class_feature_changes_dict": {
   "armored confidence (ex)": {
@@ -242,35 +238,31 @@
     "5 E-Kats: stabilize": "Stabilize ANYONE within five feet, provided they are not already beyond stabilization.",
     "99 E-Kats: Destined Template": "Gain the \"Destined\" Template (only once per player). This action locks your slot into a future campaign and ties it to this character.",
     "99 E-Kats: survive anything": "You may exchange 99 E-Kats to survive anything.",
-    "Active modifiers": "Permanent E-Kat acquisition is doubled (Double Down).",
     "Hero point for 5 E-Kats": "1 non-temporary Hero Point can be exchanged for 5 E-Kats (not multiplied by Lucky Boy)."
    },
-   "Actions (Purchased)": {
-    "Rotten Luck": "Ignore targets luck and any luck bonuses for one roll for a number of E-kats according to the following formula."
-   },
    "Feats Not Taken (reference)": {
+    "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
+    "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
+    "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
     "Feat: Luck God": "[+4 Luck] All E-Kat costs (excluding the 99 tier and purchasing new Luck Traits) are cut in half; you gain a +2 bonus to all saves, attacks, ability checks, skill checks, AC, and Caster Level Checks. You gain a +4 Luck, and once per day can force a reroll in your favor.",
     "Feat: Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are doubled.",
     "Feat: Middle Finger": "[+1 Luck] Gain 1 E-Kat anytime the GM has a hostile NPC utilize a Hero Point.",
-    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
-    "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
-    "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)",
     "Feat: Very Lucky Boy": "[+1 Luck] E-Kat (roll based) bonuses are increased to triple."
    },
    "Feats Taken": {
-    "Feat: Ass Pull": "[+4 Luck] Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
-    "Feat: Double Down": "[+1 Luck] Double permanent E-Kat acquisition.",
-    "Feat: It Just Works": "[+4 Luck] Gain one free Hero Point per session that expires upon the session's end, +4 Luck."
+    "Feat: Right of Deferment": "[+1 Luck] You may wait to apply E-Kats after a roll for no penalty.",
+    "Feat: Stream of Luck": "[+1 Luck] Gain one E-Kat per session (character played), two if you have Double Down.",
+    "Feat: Sweet Dreams": "[+1 Luck] Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)"
    },
    "Reserve": {
-    "Your reserve": "5 E-Kat(s) carried into play, of 30 earned at creation (1 spent on Luck Traits at 25 each). Storage cap 99."
+    "Your reserve": "24 E-Kat(s) carried into play, of 74 earned at creation (2 spent on Luck Traits at 25 each). Storage cap 99."
    }
   },
-  "Skill Unlock: Appraise": {
-   "10 Ranks": "As a standard action you can determine the most expensive object a creature wears or wields (DC 20); you never make wildly inaccurate appraisals.",
-   "15 Ranks": "Determining the most expensive object is a move action, and you may substitute an Appraise check at -10 for a Will save against figments and glamers.",
-   "20 Ranks": "Identifying the priciest object is a move action, and observing an item grants a +2 circumstance bonus on steal and disarm checks against its bearer for 1 minute.",
-   "5 Ranks": "You can detect whether an item is magical (DC 20) and reveal its properties (DC 25 + caster level), and you automatically identify non-written forgeries."
+  "Skill Unlock: Fly": {
+   "10 Ranks": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15 Ranks": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20 Ranks": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5 Ranks": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
   "armor_training": {
    "armored confidence (ex)": {
@@ -319,8 +311,8 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "You may spend an immediate action to redirect the damage from a successful attack against you to your shield. This action is taken after the result of the attack roll is known but before the damage is revealed. Attacks that do not target you directly or which do not deal hit point damage cannot be redirected in this manner.",
-   "name": "Sacrificial Shield",
+   "description": "You may expend martial focus as a free action that can be taken even when it's not your turn to apply your active defense against all valid triggering attacks until the start of your next turn without spending attacks of opportunity. If you possess the Cover Ally talent, you may apply this benefit to all allies within reach.",
+   "name": "Extensive Defense",
    "sphere": "Shield",
    "system": "Spheres of Might",
    "type": "base",
@@ -330,30 +322,8 @@
    "advanced": false,
    "changes": [],
    "contextNotes": [],
-   "description": "When you use your active defense, you may choose to make an attack roll as if making a shield bash and must use the result of this attack in place of your AC for resolving the attack, even if lower. You must be capable of making shield bash attacks with the shield to use this ability.\n\nNote: Punch Block replaces your entire AC bonus with your attack roll; treat this as though using your active defense. This is not a shield bonus, and does not apply to attacks which would bypass your Shield bonus (such as the Improved Precise Shot feat). The Deflecting Shield talent does not allow Punch Block to apply against touch attacks.",
-   "name": "Punch Block",
-   "sphere": "Shield",
-   "system": "Spheres of Might",
-   "type": "base",
-   "uses": null
-  },
-  {
-   "advanced": false,
-   "changes": [],
-   "contextNotes": [],
-   "description": "Creatures benefiting from your active defense bonus (including yourself) gain DR/- equal to the bonus from active defense against attacks that hit despite active defense. This damage reduction stacks with damage reduction from other sources.",
-   "name": "Interposing Shield",
-   "sphere": "Shield",
-   "system": "Spheres of Might",
-   "type": "base",
-   "uses": null
-  },
-  {
-   "advanced": false,
-   "changes": [],
-   "contextNotes": [],
-   "description": "You may spend a move action to use a shield to grant you cover until the beginning of your next turn. Bucklers, heavy shields, and light shields provide partial cover while tower shields provide total cover. When using a shield in this way, you must choose one edge of your space. That edge is treated as a solid wall for attacks targeting you only. You gain cover for attacks that pass through this edge. The shield does not, however, provide cover against targeted spells; a spellcaster can cast a spell on you by targeting the shield you are holding. Cover granted this way is insufficient to enable you to make a Stealth check to hide and the shield may be targeted as an attended object.\n\nAs an immediate action, you may change the selected edge of your space even when it is not your turn. If you expend martial focus, you may use this talent as an immediate action.",
-   "name": "Flexible Cover",
+   "description": "If you deal damage to or succeed on a combat maneuver against a creature that missed an attack against a creature benefiting from your active defense before the end of your next turn, that creature becomes battered for 1 round.",
+   "name": "Battering Defense",
    "sphere": "Shield",
    "system": "Spheres of Might",
    "type": "base",
@@ -371,33 +341,13 @@
    "uses": null
   },
   {
-   "advanced": false,
-   "changes": [],
-   "contextNotes": [],
-   "description": "Whenever an attack misses a creature benefiting from your active defense, if the attack was made with a piercing or slashing melee weapon, you can allow the weapon to strike your shield. If you do, the attack hits your shield, dealing damage to the shield as normal, and the weapon becomes bound. As long as the creature's weapon is bound, they cannot move from the square they currently occupy. A creature whose weapon is bound may release the weapon as a free action or attempt to break the bind as a standard action by making a successful combat maneuver check against your disarm CMD. If the bound weapon is a natural attack or unarmed strike, the creature must succeed at a successful combat maneuver check to break the bind. You cannot attack with, receive any shield bonus from, nor use active defense with the shield used to bind a creature as long as the bind is in effect. If any effect, including this attack, renders the shield broken or destroyed, this effect ends immediately.",
-   "name": "Catch Blade",
-   "sphere": "Shield",
-   "system": "Spheres of Might",
-   "type": "base",
-   "uses": null
-  },
-  {
-   "advanced": false,
-   "changes": [],
-   "contextNotes": [],
-   "description": "Whenever a melee attack misses a creature benefiting from your active defense, you may initiate a disarm combat maneuver against the attacking creature as a free action that does not provoke an attack of opportunity and that can be taken even when it is not your turn. This must target the weapon used for the triggering attack, and must be accomplished with your shield, rather than a weapon you are wielding. You may add your shield's enhancement bonus to AC to your disarm check.",
-   "name": "Jarring Block",
-   "sphere": "Shield",
-   "system": "Spheres of Might",
-   "type": "base",
-   "uses": null
-  },
-  {
    "advanced": true,
    "changes": [],
-   "contextNotes": [],
-   "description": "Whenever an attack misses a creature benefiting from your active defense, you may spend an immediate action to release a burst of energy, dealing damage as if you had made a successful shield bash to all enemies within a 15-foot cone (or a 10-foot radius burst), centered on the initial target. Creatures within the area may attempt a Reflex saving throw to negate this damage.",
-   "name": "Quaking Block",
+   "contextNotes": [
+    "You gain a resistance bonus to all saving throws equal to your shield's enhancement bonus to AC."
+   ],
+   "description": "You gain a resistance bonus to all saving throws equal to your shield's enhancement bonus to AC.",
+   "name": "Soul’s Shield",
    "sphere": "Shield",
    "system": "Spheres of Might",
    "type": "base",
@@ -425,8 +375,20 @@
    "item_name": "Belt of Mighty Constitution +2"
   },
   "body": {
-   "description": " this long, double-breasted jacket is sewn from durable, dun-colored\r canvas with a removable liner to keep its wearer comfortable in\r a wide range of temperatures. Anyone wearing the coat notes\r many small cloth patches of various shapes. Only the wearer of\r the robe can see these patches, recognize them for the items they\r become, and detach them. One patch can be detached each round. \r detaching a patch causes it to become an actual item, as indicated\r below. A pathfinder greatcoat has each of the following patches\r (unless noted otherwise, the coat has only one of each patch): 10 days of trail rations and five full waterskins\r a case containing five adamantine bolts, five cold iron bolts, \r and two silver bolts\r a large scroll case containing a 2-foot-by-10-foot roll of paper\r and two sticks of charcoal\r a quiver containing five adamantine arrows, five cold iron\r arrows, and two silver arrows\r a 10-square-yard roll of canvas containing 10 pitons and a\r small hammer\r a silver aspis consortium badge and three bronze aspis\r consortium badges\r bullseye lanterns (2; full and lit)\r daggers (2)\r disguise kit\r healer's kit\r hemp ropes (2; 50-foot coil)\r light combat-trained horse with a military saddle\r mirrors (2; highly polished 2-foot-by-4-foot steel mirrors)\r noble's outfit with jewelry worth 200 gold pieces\r oil of bless weapon oil of daylight poles (2; 10-foot length)\r potion of cure moderate wounds sacks (2)\r universal solvent wand of prestidigitation (cl 1st, 5 charges) ",
-   "item_name": "Pathfinder Greatcoat"
+   "description": " this coarse hempen robe seems made from a single strand of\r twine. The wearer can draw up to 30 feet of twine or up to 10\r feet of hemp rope per round from the robe without harming\r it. As an immediate action, the wearer can draw up to 150\r feet of twine or 50 feet of rope from the robe, but this gives\r the robe the broken condition and suppresses its powers until\r it is repaired. Twine or rope drawn from the robe remains\r connected until cut or torn, but is treated as common material\r rather than part of a magic item. Pieces removed become\r normal twine or rope. ",
+   "item_name": "Robe of Infinite Twine"
+  },
+  "chest": {
+   "description": " this pale leather vest's surface is decorated with a web of veinlike ridges. Once per day as an immediate action when you are struck by a critical hit or sneak attack, your shed blood or flesh coagulates into a short-lived guardian that appears in any adjacent square and follows your commands. This guardian has all the abilities of a homunculus, except that its type is undead. If the triggering attack inflicted bleed damage, the homunculus also gains the giant simple template. This homunculus lasts for 7 rounds before melting, and it doesn't deal damage to you when it's destroyed. ",
+   "item_name": "Vest of Shed Servitude"
+  },
+  "eyes": {
+   "description": " these blood red crystal lenses fit snugly over the wearer's\r eyes. The wearer gains the constant effects of the deathwatch spell. ",
+   "item_name": "Deathwatch Eyes"
+  },
+  "feet": {
+   "description": " these high-soled blue boots provide a great deal of comfort and\r arch support while also making the wearer appear a little bit\r taller than normal. The boot's wearer always takes the minimum\r possible damage from falls (as if the gm had rolled a 1 on each\r die of damage incurred by the fall) and at the end of a fall always\r lands on his feet. ",
+   "item_name": "Boots of the Cat"
   },
   "head": {
    "description": " this conical iron jingasa, or war hat, grants the wearer a\r +1 deflection bonus to ac. When struck by a critical\r hit or sneak attack, the wearer can spend an immediate\r action to negate the critical hit or sneak attack (similar to\r the fortification armor special ability, but without requiring a\r roll). The damage is instead rolled normally. \r this ability functions only once, though the jingasa continues to grant its deflection bonus even after the other ability is expended. ",
@@ -451,10 +413,13 @@
   "Amulet of Natural Armor +2",
   "Cloak of Resistance +3",
   "Belt of Mighty Constitution +2",
-  "Pathfinder Greatcoat"
+  "Vest of Shed Servitude",
+  "Deathwatch Eyes",
+  "Robe of Infinite Twine",
+  "Boots of the Cat"
  ],
  "eye_color": [
-  "Amber"
+  "Hazel"
  ],
  "feat_budget": {
   "bloodline": 0,
@@ -465,7 +430,7 @@
   "profession": 1,
   "story": 3,
   "teamwork": 0,
-  "trainer": 7
+  "trainer": 9
  },
  "feat_changes_dict": {
   "Crane Style": {
@@ -474,15 +439,6 @@
     {
      "target": "ac",
      "text": "While fighting defensively or using total defense: the fighting-defensively attack penalty is only -2, and you gain an additional +1 dodge bonus to AC."
-    }
-   ]
-  },
-  "Demon Hunter": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skill.kpl",
-     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
     }
    ]
   },
@@ -536,67 +492,39 @@
    "name": "Crane Style: Effect: fighting defensively costs only [[-2]] on attack rolls instead of the normal penalty, and grants an additional +[[1]] dodge bonus to AC while fighting defensively or using total defense",
    "tier": "A"
   },
-  "Death From Above": {
+  "Reverse-Feint": {
    "default": false,
    "modifiers": [
     {
      "critical": "normal",
      "damageType": [],
-     "formula": "5",
+     "formula": "2",
      "subTarget": "allAttack",
      "target": "attack",
      "type": "untyped"
     }
    ],
-   "name": "Death from Above: When you charge an opponent from higher ground, or from above while flying: +5 on attack rolls (in place of the charge and higher-ground bonuses)."
-  },
-  "Demon Hunter": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    },
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    }
-   ],
-   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
+   "name": "Reverse-Feint: Activation: move action; Effect: leave a gap in your defenses for one adjacent opponent, granting it a [[4]] bonus on its next attack against you; whether or not it hits, make an immediate action melee attack against it with a bonus on the attack roll",
+   "tier": "A"
   }
  },
  "feat_labels": [
-  "Creation 1",
   "E-Kat 1",
   "E-Kat 2",
   "E-Kat 3",
-  "Creation 2",
-  "Sphere 1",
-  "Sphere 2"
+  "Martial Training 1",
+  "Level 1"
  ],
  "feats": [
-  "Animal Affinity",
-  "Ass Pull",
-  "It Just Works",
-  "Double Down",
-  "Tandem Trip",
-  "Extra Combat Talent (Active Defense / Sacrificial Shield)",
-  "Extra Combat Talent (Punch Block)"
+  "Stream of Luck",
+  "Sweet Dreams",
+  "Right of Deferment",
+  "Martial Training V (Unquiet Grave)",
+  "Shield Focus"
  ],
  "feats_feat_tax_dict": {
-  "Extra Combat Talent (Active Defense / Sacrificial Shield)": [
-   "Extra Combat Talent"
-  ],
-  "Extra Combat Talent (Punch Block)": [
-   "Extra Combat Talent"
+  "Martial Training V (Unquiet Grave)": [
+   "Martial Training VI (Unquiet Grave)"
   ]
  },
  "flavor_feat_tax_dict": {
@@ -633,45 +561,50 @@
  "flaw_feats": [
   "Two-Weapon Defense"
  ],
- "formatted_bio": "Zoé Bertin\n- Alignment: Lawful Good\n- Deity: Iomedae\n- Race: Orc\n- Class: Level 11 Fighter\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Str\n- Homeland: Tal-falko\n\nVocation\n- Profession: Scullery Hand (rank 9)\n- Profession: Margin Scribbler (rank 10)\n- Profession: Assassin (rank 7)\n- Known for: Stonemasonry\n- Training: An excellent trainer who taught them Lost Legacy, Discipline Mastery, Janni Style\n- Training: An excellent trainer who taught them Death From Above, Mocking Dance, Arisen\n- Training: An excellent (Spheres) trainer who taught them Interposing Shield, Flexible Cover, Forced Rebound, Catch Blade, Jarring Block, Quaking Block\n\nFamily\n- Loving Mother\n- Loving Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Genuine, Impressive, Distant\n- Mannerisms: Scratches head, Puts hands in pockets, Crouches\n- Flaws: Racial Distrust\n\nAppearance\n- Hair: Straight Brown\n- Eyes: Amber\n- Build: Thin\n\nStory Hooks\n- Lost Legacy: Has a family with claim to an inherited title or position that no longer belongs to them, or has the Dishonored Family background\n- Arisen: You must have been slain and brought back from the dead",
+ "formatted_bio": "Zoé Bertin\n- Alignment: Lawful Good\n- Deity: Iomedae\n- Race: Orc\n- Class: Level 11 Fighter\n- Archetype: HP Tank\n- Tactics: Wades in and lets the enemy hit it -- rage, damage reduction, and a deep hit-point pool mean the math favors it in any war of attrition. Holds attention by being impossible to ignore and too tough to finish.\n- Stat Focus: Str\n- Disciplines: Unquiet Grave, Sagitta Stellaris\n- Homeland: Tal-falko\n\nVocation\n- Profession: Scullery Hand (rank 9)\n- Profession: Margin Scribbler (rank 10)\n- Profession: Assassin (rank 7)\n- Known for: Stonemasonry\n- Training: An excellent trainer who taught them Autonomous, Talmandor's Lifting, Enhance Manifestation\n- Training: An average trainer who taught them Reverse-Feint, Lastwall Phalanx\n- Training: An excellent (Path of War) trainer who taught them Martial Training I (Sagitta Stellaris), Martial Training III (Sagitta Stellaris), Martial Training V (Sagitta Stellaris)\n- Training: An excellent (Spheres) trainer who taught them Active Defense, Extensive Defense, Battering Defense, Forced Rebound, Soul’s Shield\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Genuine, Impressive, Distant\n- Mannerisms: Scratches head, Puts hands in pockets, Crouches\n- Flaws: Racial Distrust\n\nAppearance\n- Hair: Bald Blond\n- Eyes: Hazel\n- Build: Towering\n\nStory Hooks\n- Talmandor's Lifting: Has taken at least 10d6 falling damage on three different occasions and survived",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 5159,
  "generator_version": "2026-07-15 racial-stats",
  "gold": 0,
  "hair_color": [
-  "Brown"
+  "Blond"
  ],
  "hair_type": [
-  "Straight"
+  "Bald"
  ],
  "height_number": "7'2\"",
- "hero_points": 2,
+ "hero_points": 1,
  "homebrew_feat_desc_dict": {
-  "Alertness": "You often notice things that others might miss",
-  "Animal Affinity": "You are skilled at working with animals and mounts",
-  "Arisen": "Escaping death strengthened your bond to life, but fills you with a need for answers",
-  "Ass Pull": "Gain 4 E-Kats per session that expire upon the session's end, and a +4 Luck.",
+  "Autonomous": "You have a knack for psionic self-sufficiency. Your self-sufficiency is exemplary. you get a +2 bonus on all autohypnosis checks and knowledge (psionics) checks. if you have 10 ranks in either of these skills, your bonus on that skill increases to +4.",
   "Crane Style": "Your unarmed fighting techniques blend poise with graceful defense",
-  "Death From Above": "You allow gravity to add extra force to your charges",
-  "Demon Hunter": "You are well-versed in demonic lore",
-  "Discipline Mastery": "Youve learned to use certain skills in reference to your martial ability with practiced ease. you may take 10 on skill checks made with any associated skill of a discipline you possess (with 8 or more ranks) without increasing the time needed to make the check, even if combat or distractions would otherwise prevent you from doing so.",
-  "Double Down": "Double permanent E-Kat acquisition.",
-  "Extra Combat Talent": "Your knowledge of combat is easily expanded.\n\nBenefit: Gain an additional sphere or a talent from a combat sphere you possess.\n\nSpecial: You may take this feat multiple times. The effects stack.",
-  "Extra Combat Talent (Active Defense / Sacrificial Shield)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Active Defense (Shield): If you are using a shield and you are attacked by a creature you are aware of while not flat-footed, you may spend an attack of opportunity to increase your shield bonus to AC against that attack by +2. This decision must be made before the roll is made. For every 4 points of base attack bonus you p\n- Sacrificial Shield (Shield): You may spend an immediate action to redirect the damage from a successful attack against you to your shield. This action is taken after the result of the attack roll is known but before the damage is revealed. Attacks that do not target you directly or which do not deal hit point damage cannot be r",
-  "Extra Combat Talent (Punch Block)": "Extra Combat Talent > Extra Combat Talent (house rule: one slot, two talents).\nTalents gained:\n- Punch Block (Shield): When you use your active defense, you may choose to make an attack roll as if making a shield bash and must use the result of this attack in place of your AC for resolving the attack, even if lower. You must be capable of making shield bash attacks with the shield to use this ability.  Note: Punch B",
-  "Healer's Mercy": "Sometimes a creature is beyond your ability to heal, but you know how to grant them a swift and painless death. when you use a coup de grace action, you can substitute a heal check in place of the normal damage roll for your weapon, but still use your weapons normal critical multiplier. in addition, if the creature you are coup de gracing has regeneration of a type that can be overcome, you suppress that creatures regeneration for the duration of the round in which you coup de grace them",
-  "It Just Works": "Gain one free Hero Point per session that expires upon the session's end, +4 Luck.",
-  "Janni Style": "Your whirling fighting technique makes you difficult to hit",
-  "Lost Legacy": "What once belonged to your family shall be yours again",
-  "Mocking Dance": "You do a little dance that mocks your foe and entertains the crowd",
+  "Enhance Manifestation": "You pour additional psychic power into your attacks to assert your superiority in psychic combat When creating an offensive manifestation, you may spend additional MP to extend the duration of a condition you inflict on your foe by a number of rounds equal the amount of additional MP spent. When creating a defensive manifestation, you may increase or reduce a numerical alteration by the amount of additional MP spent. When creating a thought-form creature, increase the max MP limit on all of its augmentations by 2. while engaged in a psychic duel, you may enhance your manifestations by spending additional mp.",
+  "Lastwall Phalanx": "When battling the terrifying hordes of Belkzen, you find strength in your shield brothers and sisters",
+  "Martial Training I (Sagitta Stellaris)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
+  "Martial Training I (Unquiet Grave)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
+  "Martial Training II (Sagitta Stellaris)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training II (Unquiet Grave)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training III (Sagitta Stellaris)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training III (Unquiet Grave)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training IV (Sagitta Stellaris)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training IV (Unquiet Grave)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training V (Sagitta Stellaris)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training V (Unquiet Grave)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training VI (Sagitta Stellaris)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training VI (Unquiet Grave)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
+  "Missile Shield": "You are skilled at def lecting ranged attacks with your shield",
   "Multi Talented": "Your profession rank cap increases by 10.",
+  "Persuasive": "You are skilled at swaying attitudes and intimidating others into your way of thinking",
+  "Reverse-Feint": "You can goad an opponent into attacking you in order to make your counter attack all the more powerful",
+  "Right of Deferment": "You may wait to apply E-Kats after a roll for no penalty.",
   "Shield Focus": "You are skilled at def lecting blows with your shield",
   "Snapping Turtle Style": "Your deft unarmed style allows you to shield your body from harm",
-  "Spheres Mentor": "<strong>Spheres funded:</strong> Shield (Might)<br><br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent > Extra Combat Talent<br><br>Interposing Shield (Shield)<br>Flexible Cover (Shield)<br>Forced Rebound (Shield)<br>Catch Blade (Shield)<br>Jarring Block (Shield)<br>Quaking Block (Shield)",
+  "Spheres Mentor": "<strong>Spheres funded:</strong> Shield (Might)<br><br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent > Extra Combat Talent<br>Extra Combat Talent<br><br>Active Defense (Shield)<br>Extensive Defense (Shield)<br>Battering Defense (Shield)<br>Forced Rebound (Shield)<br>Soul’s Shield (Shield)",
+  "Stream of Luck": "Gain one E-Kat per session (character played), two if you have Double Down.",
   "Strength of a Warrior (con)": "Your muscle bound body shirks off blows with ease, your tough hide and muscles deflect arrows like thick armor",
   "Strength of a Warrior (str)": "Your muscle bound body shirks off blows with ease, your tough hide and muscles deflect arrows like thick armor",
-  "Tandem Trip": "You know how to work together to trip your foes",
+  "Sweet Dreams": "Gain one E-Kat per in-game long rest, two if you have Double Down. (Applies once to timeskips longer than a day.)",
+  "Talmandor's Lifting": "You felt the powerful wings of Talmandor surround you when you risked death from a fall, and somehow a tiny spark of his essence remains connected to your soul",
   "Toughness": "You have enhanced physical stamina",
   "Two-Weapon Defense": "You are skilled at defending yourself while dual-wielding",
   "Two-Weapon Fighting": "You can fight with a weapon wielded in each of your hands You can make one extra attack each round with the secondary weapon"
@@ -685,7 +618,7 @@
   "wis": 0
  },
  "initiation_stat": "int",
- "initiator_level": 0,
+ "initiator_level": 5,
  "int": 9,
  "item_changes_dict": {
   "Amulet of Natural Armor +2": {
@@ -717,6 +650,13 @@
     }
    ]
   },
+  "Boots of the Cat": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The boot's wearer always takes the minimum possible damage from falls (as if the gm had rolled a 1 on each die of damage incurred by the fall) and at the end of a fall always lands on his feet."
+   ]
+  },
   "Cloak of Resistance +3": {
    "changes": [
     {
@@ -741,13 +681,6 @@
    ],
    "contextNotes": []
   },
-  "Pathfinder Greatcoat": {
-   "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "A pathfinder greatcoat has each of the following patches (unless noted otherwise, the coat has only one of each patch): 10 days of trail rations and five full waterskins a case containing five adamantine bolts, five cold iron bolts, and two silver bolts a large scroll case containing a 2-foot-by-10-foot roll of paper and two sticks of charcoal a quiver containing five adamantine arrows, five cold iron arrows, and two silver arrows a 10-square-yard roll of canvas containing 10 pitons and a small hammer a silver aspis consortium badge and three bronze aspis consortium badges bullseye lanterns (2;"
-   ]
-  },
   "Ring of Protection +4": {
    "changes": [
     {
@@ -759,6 +692,22 @@
     }
    ],
    "contextNotes": []
+  },
+  "Robe of Infinite Twine": {
+   "changes": [],
+   "contextNotes": [],
+   "unplaced": [
+    "The wearer can draw up to 30 feet of twine or up to 10 feet of hemp rope per round from the robe without harming it. As an immediate action, the wearer can draw up to 150 feet of twine or 50 feet of rope from the robe, but this gives the robe the broken condition and suppresses its powers until it is repaired. Twine or rope drawn from the robe remains connected until cut or torn, but is treated as common material rather than part of a magic item."
+   ]
+  },
+  "Vest of Shed Servitude": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "attack",
+     "text": "Once per day as an immediate action when you are struck by a critical hit or sneak attack, your shed blood or flesh coagulates into a short-lived guardian that appears in any adjacent square and follows your commands. This homunculus lasts for [[7]] rounds before melting, and it doesn't deal damage to you when it's destroyed."
+    }
+   ]
   }
  },
  "item_durability": {
@@ -875,7 +824,8 @@
  "land_speed": 30,
  "language_text": [
   "Common",
-  "Orc"
+  "Orc",
+  "Gnoll"
  ],
  "level": 11,
  "level_up_stats": {
@@ -929,17 +879,17 @@
   "cap": 40,
   "derivation": [
    "Sold -18 luck for 8 HP, 8 skill points, 2 attribute point(s)",
-   "+9 from 3 luck feat(s) -- not applied (luck was sold)",
+   "+3 from 3 luck feat(s) -- not applied (luck was sold)",
    "= -18"
   ],
   "dr_pool": 0,
-  "e_kat_earned": 30,
-  "e_kat_reserve": 5,
+  "e_kat_earned": 74,
+  "e_kat_reserve": 24,
   "e_kat_store_cap": 99,
   "feats": [
-   "Ass Pull",
-   "It Just Works",
-   "Double Down"
+   "Stream of Luck",
+   "Sweet Dreams",
+   "Right of Deferment"
   ],
   "floor": -50,
   "luck_feats": [],
@@ -995,11 +945,13 @@
    "target": -18
   },
   "trait_benefits": {
-   "E-Kat Exchange: Rotten Luck": "Ignore targets luck and any luck bonuses for one roll for a number of E-kats according to the following formula."
+   "Interest Growth": "Upon rolling below 0 on a percentile you gain an additional 1 interest.",
+   "Lucky Survivor": "Each Luck Point can reduce damage by 2 rather than one."
   },
   "trait_changes": {},
   "traits": [
-   "E-Kat Exchange: Rotten Luck"
+   "Lucky Survivor",
+   "Interest Growth"
   ],
   "twist_fate_per_day": 0,
   "type": "Dimorphic",
@@ -1013,27 +965,342 @@
  },
  "magic_talent_items": [],
  "main_stat": "str",
- "maneuvers_choose_from": [],
- "maneuvers_desc_dict": {},
- "maneuvers_known_list": [],
- "maneuvers_readied_list": [],
- "maneuvers_readied_names": [],
+ "maneuvers_choose_from": [
+  [
+   "Hungry Stillness Strike",
+   "Gravekeepers Hood",
+   "Blazing Comet Trail",
+   "Celestial Warning"
+  ],
+  [
+   "Headstone Breaking Strike",
+   "Chilling Grave Defense",
+   "Black Cat's Trail",
+   "Vacuum Imbuement Trail"
+  ],
+  [
+   "Wight's Blow",
+   "Heaven's Binding Trail",
+   "Equinox"
+  ],
+  [
+   "Hunting Mohrg Strike",
+   "Rotting Axe Style",
+   "Music of the Spheres"
+  ],
+  [
+   "Flowing Gore Blow",
+   "Localized Wormhole Trail"
+  ],
+  [
+   "Headman's Descending Axe",
+   "Aurora Fortress Trail"
+  ]
+ ],
+ "maneuvers_desc_dict": {
+  "Asteroid Belt": {
+   "action": "1 swift action",
+   "description": "Attuning yourself to the cosmos, you emulate a special gravitational field around your body that lets your possessions orbit around you. When you enter this stance, you may draw out any number of objects in your possession that you can carry in one hand to a maximum of 10 lbs. each and have them start to circle around your body. Despite their lazy drifting, they are unexpectedly secure: these objects move with you when you do, and still count as attended and fastened for targeting or steal combat maneuvers, and count towards your encumbrance. You may retrieve any item in orbit around you as a free action, and any ammunition or weapon including thrown weapons you make ranged attacks with returns to your orbit at the start of your next turn. Pulling an unattended object within your natural reach into your orbit is a free action and does not need any free limbs. At 6th initiator level, weapons and fired ammunition instead return immediately after the attack resolves, and you gain the benefits of the Deflect Arrow feat, adding the projectiles of negated attacks to your orbit unless there is an effect that would say otherwise. Ammunition used while this stance is active is not destroyed as part of the attack, but if it would have been destroyed, it still loses any magical properties it had. Objects automatically stow themselves into containers on your person however you choose whenever you willingly leave this stance. In addition, while in this stance you may use mage hand as a spell-like ability at will, with caster level equal to your initiator level.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "Stance",
+   "level": 1,
+   "range": "Personal",
+   "type": "stance"
+  },
+  "Aurora Fortress Trail": {
+   "action": "1 standard action",
+   "description": "Your attack leaves a translucent rainbow trail of light behind that holds back the enemy. Make a 90 ft. trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 5d6 points of damage. Each empty space in the trail is then filled in with a 5-foot cube-shaped cube wall of force, as the spell, except with hardness equal to your initiator level, and 1 hit point. These cubes last as long as the trail does, or until destroyed. As part of any movement, a creature can make a strength check DC 16 + your initiation modifier to force through the wall and move through it at half speed for that turn, destroying any cubes it passes through. This Strength check can be made once per separate action. Allies that enter the trails area assuming a cube of force doesnt block them are coated with a thin force barrier, gaining DR/- equal to your initiator level against the first attack that hits them afterwards. Cubes of force only appear in the original path of the projectile and the associated spaces extending above and below it. Any other ability that would expand the effective area of your trails such as the Sagitta Stellaris Spotlight feat does not create more cubes of force, but still grants DR in the new areas. However, effects such as the Sagitta Stellaris Shift feat that change an existing traced trail to this one would cause cubes of force to be created in the original path of the trail as normal. Any effect like disintegrate which would destroy a wall of force destroys every cube simultaneously, even if they arent contiguous.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 6,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Avenging Revenant's Advance": {
+   "action": "1 swift action",
+   "description": "When you assume this stance, your skin pales and your breath fogs with the chill of the grave. While you maintain this stance, you are healed by negative energy and harmed by positive energy, just as an undead creature is you gain no other benefit or drawback of being undead. Additionally, the unstoppable vengeance of revenants drives you: your movement speeds may not be reduced to less than 1/2 their normal value while you maintain this stance. Grave Call: An undead creature maintaining this stance is healed by cold damage in the same manner that it is healed by negative energy damage instead of the normal effects of this stance. Its movement speeds still cannot be reduced to less than their normal value while it maintains this stance.",
+   "discipline": "Unquiet Grave",
+   "duration": "Stance",
+   "level": 3,
+   "range": "Personal",
+   "type": "stance"
+  },
+  "Bean nighe Attitude": {
+   "action": "1 swift action",
+   "description": "By reading whispers of impending death, you stay one step ahead of your fate, avoiding even magical attempts on your life. While you maintain this stance, your clothing and equipment takes on a ravaged, blood-splattered appearance, as though you have been horrifically slain; additionally, you gain a +1 insight bonus on saving throws, which improves by 1 at 4th level and again every 4 levels thereafter.",
+   "discipline": "Unquiet Grave",
+   "duration": "Stance",
+   "level": 1,
+   "range": "Personal",
+   "type": "stance"
+  },
+  "Black Cat's Trail": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Your attack traces a path of tragedy and misfortune that curses those who cross it, who can then either fulfill the curse on their own terms or suffer the consequences. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 1d6 points of damage, and the creature hit is affected as if they entered the trail. Enemies entering the trail are marked with a sigil, becoming cursed as long as they are marked. Whenever a marked enemy makes an attack roll, saving throw, or concentration check, they may choose to activate the sigil to suffer a -4 penalty to their roll, and remove the sigil. Activating this sigil deos not require an action. If a sigil-marked creatures turn ends and they still carry the sigil, they must make a Will save DC 12 + your initiation modifier, activating the sigil with the -4 penalty to this save; if they fail, they are dazed until the end of their next turn. A creature automatically passes this save if they did not take a standard or full-round action on their turn.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 2,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Blazing Comet Trail": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Imbued with the light of the heavens, your arrow sears a path across the battlefield where it flew. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal, and the creature hit is affected as if they entered the trail. Enemies entering the trail take force damage equal to your initiation modifier. The damage increases by your initiation modifier every 5 levels past 1st total damage of double your initiation modifier at 6th level, triple at 11th level, and so on.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 1,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Celestial Hurricane Stance": {
+   "action": "1 swift action",
+   "description": "The stars in the night sky number thousands and thousands; a scale that your hail of arrows can only hope to emulate. While you maintain this stance, whenever you make a ranged attack, you also automatically fire two small astral missiles. These astral missiles have a range equal to the maximum range of the triggering attack, and hit their target unerringly for 1d4 force damage each, but cannot be aimed at the triggering attacks target. Otherwise, these missiles may all share the same target. In addition, your attacks create an aura of dangerous motes of energy that orbit around you: once per turn when an enemy moves within 5 feet of you or makes a melee attack against you, you may immediately make them take 2d6 force damage. The aura is disabled for 1 round if you make any melee attacks of your own, as they disrupt the patterns of energy. At initiator level 11th, and again at 17th, you may fire one additional missile with each attack, and the force damage against nearby enemies increases by 2d6. Strikes with the [Rain] descriptor made as a full-round action create double the amount of missiles on their first attack further attacks create the normal number. In addition, you increase the range of all your [Trails] by 20 feet.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "stance",
+   "level": 3,
+   "range": "personal",
+   "type": "stance"
+  },
+  "Celestial Warning": {
+   "action": "1 immediate action",
+   "description": "As a warden of the night sky, you fire an arrow destined to strike those who stray onto the wrong path. You may initiate this counter at any time while a creature you can see within range is taking their turn, as long as they have not already moved more than half their speed. If the creature moves more than half their speed that turnnot including forced movement, or takes any further movement from the charge action after you initiate this counter, you may immediately make a ranged weapon attack against them with a wielded weapon, that automatically hits and deals damage as normal. Alternatively, you may make a ranged trip attempt against them instead of an attack: this is rolled as normal, and does not automatically succeed. Either option takes place during the targets movement, potentially interrupting it. After you initiate this counter, the target creature becomes aware of its effects, and may choose to stop any willing movement, including stopping partway through a charge.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "1 turn",
+   "level": 1,
+   "range": "medium 100 ft. + 10 ft./level",
+   "type": "counter"
+  },
+  "Celestrial Orrery Stance": {
+   "action": "1 swift action",
+   "description": "You channel visions of the entire cosmos through yourself, projecting the stars around you. While in this stance, you are surrounded by a glowing, translucent rendition of the night sky, overlaid with arcane and astronomical diagrams of your knowledge that you can consult at a moments notice, to guide the movements of every ally on the battlefield. You gain a +4 insight bonus to initiative, and a fly speed equal to your base speed, with perfect maneuverability. You can draw trails through empty spaces you have neither line of sight nor line of effect to. Your [Trail] strikes can negate the effects of cover when approaching targets from a direction where it would not apply, and even potentially target creatures behind total cover but they would still be subject to total concealment if you cannot see the target. Once per round as a free action on your turn, you can grant up to two allies in medium range 100 ft. + 10 ft./lvl the ability to immediately fly 10 feet in any direction without using their action. Alternatively, you can grant one ally in range the ability to fly in a straight line directly away from a creature of their choice until they are out of its threatened area. Neither of these movement options provoke attacks of opportunity. In addition, you increase the range of all your [Trails] by 20 feet.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "stance",
+   "level": 5,
+   "range": "personal",
+   "type": "stance"
+  },
+  "Chilling Grave Defense": {
+   "action": "1 immediate action",
+   "description": "You afflict an attacker with the chill of the grave, sapping the strength from their limbs. You may activate this counter in response to a melee or ranged attack being made against you. The creature making that attack suffers a -4 penalty to its Strength and Dexterity for 1 round. Apply these penalties before calculating the attack and damage rolls for the attack this may cause the attack to miss.",
+   "discipline": "Unquiet Grave",
+   "duration": "1 round",
+   "level": 2,
+   "range": "Close 25 ft. plus 5 ft. per 2 levels",
+   "type": "counter"
+  },
+  "Equinox": {
+   "action": "1 immediate action",
+   "description": "Trusting fate and fortune to guide your arrow, you launch it into the sky to fall at the perfect moment. You may initiate this counter at any time, including on your turn as a swift action. Make a Knowledge geography check, and record the result. You launch one thrown weapon or piece of ammunition upwards when initiating this maneuver, which cannot be retrieved until it triggers or otherwise ends. Once before the start of your next turn, as a free action that can be taken at any time when a weapon attack is made within medium range of you 100 ft. + 10 ft./level, you may trigger the maneuver to make the projectile fall at that instant and attempt to interrupt the attack, even if you are unconscious or unable to act at the time. If the result of your Knowledge geography check equals or exceeds the attack roll, the attack is negated and the attacker is flat-footed against the next attack made against them within 1 round. You instinctively know whether an attack is able to be negated by the result of your knowledge check after the attack roll is made. The projectile used lands in a space of your choice adjacent to the user of the triggering attack, or adjacent to you if the duration ends without any trigger, unless you have another ability that would return it to you.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "see text",
+   "level": 3,
+   "range": "see text",
+   "type": "counter"
+  },
+  "Flowing Gore Blow": {
+   "action": "1 standard action",
+   "description": "Your axe flows forth with negative energy, creating a cursed wound. Make a melee attack. If it hits, it deals weapon damage as normal, plus an additional 4d8 points of bleed damage. The wound left behind is laced with negative energy; the caster of a healing spell or similar effect must succeed at a caster level check DC 11 + initiator level to halt the bleed damage healing from the spell or effect still occurs even if the check fails to halt the bleeding, and the DC to apply first aid with the Heal skill increases by 5 + your initiation modifier.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous",
+   "level": 5,
+   "range": "Melee attack",
+   "type": "strike"
+  },
+  "Gravekeepers Hood": {
+   "action": "1 swift action",
+   "description": "Drawing on the power that gives sight to the sightless dead, your vision transcends mortal limits. You become immune to the blinded condition for 1 round. Grave Call: An undead creature initiating this boost may instead increase their channel resistance by 6 for 1 round.",
+   "discipline": "Unquiet Grave",
+   "duration": "1 round",
+   "level": 1,
+   "range": "Personal",
+   "type": "boost"
+  },
+  "Headman's Descending Axe": {
+   "action": "1 standard action",
+   "description": "You cleave into your foe with an executioners strike. Make a melee attack. If it hits and your victim is at more than 1/4 their maximum hit point total, it deals weapon damage as normal, plus an additional 6d8 points of negative energy damage. If your victim is at 1/4 or less of their maximum hit point total, that creature instead dies no save and you gain temporary hit points equal to twice its Hit Dice. The temporary hit points gained from this maneuver stack with those gained from other Unquiet Grave maneuvers, to the normal maximum.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous",
+   "level": 6,
+   "range": "Melee attack",
+   "type": "strike"
+  },
+  "Headstone Breaking Strike": {
+   "action": "1 standard action",
+   "description": "You mimic the savage fury of the undying, breaking the bodies of your foes. Make a melee attack. If it hits, it deals weapon damage as normal, plus an additional 1d4 points of damage to a physical ability score of your choice. This ability damage ignores the normal immunity to physical ability damage enjoyed by undead creatures, though they still cannot suffer Constitution damage.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous",
+   "level": 2,
+   "range": "Melee attack",
+   "type": "strike"
+  },
+  "Heaven's Binding Trail": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Your attack leaves a translucent trail of dusty streams behind it, which threaten to solidify and bind those who cross them. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 2d6 points of damage, and the creature hit is affected as if they entered the trail. In addition, enemies entering the trail automatically become entangled until the end of their next turn - a successful reflex save DC 13 + your initiation modifier lets the creature ignore the speed reduction of this instance of the condition, but still take all other penalties. When an attacking ally hits an adjacent affected enemy that failed their save, that ally may choose to have the binds solidify further and prevent the enemy from voluntarily moving from their space while the condition remains. As normal, if an enemy enters the trail and fails their save mid-movement, the reduced speed applies immediately to the movement they are making - if they have already moved more than their reduced speed allows, they must stop.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "",
+   "level": 3,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Hungry Stillness Strike": {
+   "action": "1 standard action",
+   "description": "You infuse your weapon with negative energy as you strike your foe. Make a melee attack. If it hits, it deals weapon damage as normal plus an additional 1d8 points of negative energy damage.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous",
+   "level": 1,
+   "range": "Melee attack",
+   "type": "strike"
+  },
+  "Hunting Mohrg Strike": {
+   "action": "1 standard action",
+   "description": "Your axe lashes out like a hungry mohrg. Make a melee attack. If it hits, it deals weapon damage as normal, plus an additional 2d8 points of negative energy damage, and your victim must succeed at a Fortitude save or become paralyzed for 1 round.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous and special; see text",
+   "level": 4,
+   "range": "Melee attack",
+   "type": "strike"
+  },
+  "Localized Wormhole Trail": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Your attack reweaves physical space. Make a 90 ft. trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 5d6 points of damage, and the creature hit is affected as if they entered the trail. Whenever an ally enters a space in the trail, you may teleport them to any other space in the trail without needing an action. When an enemy enters the trail, they must make a will save DC 15 + your initiation modifier or be teleported to any other space in the trail of your choice, as long as it isnt an inherently dangerous space for them.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 5,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Mourning Ghost Attitude": {
+   "action": "1 swift action",
+   "description": "When you assume this stance, your outline smudges gently and your hair and equipment become semi-transparent, as though you had become a ghost. While you maintain this stance, your armor has the ghost touch property even if it is not otherwise magical and you - along with your worn, carried, or held equipment - may move through solid objects as though you were incorporeal, provided you do not end your movement within a solid object.",
+   "discipline": "Unquiet Grave",
+   "duration": "Stance",
+   "level": 5,
+   "range": "Personal",
+   "type": "stance"
+  },
+  "Music of the Spheres": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Your attack empowers your allies with cosmic alacrity. Make a ranged attack. If it hits, it deals weapon damage as normal plus an additional 6d6 points of damage, then all allies within 100 feet of the struck target may immediately move any amount of distance, using any mix of their movement modes such as climbing, jumping or flight without provoking attacks of opportunity. However, each ally must maintain the same distance to the target at all times during this movement. An ally engaged in melee with the target may treat their original space as still occupied by themselves for the purposes of flanking the target until the end of their next turn. This can allow an ally to flank with themselves. Any allys movement cannot exceed one lap around the target, and they cannot willingly double back on their previous path during it.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 4,
+   "range": "ranged attack",
+   "type": "strike"
+  },
+  "Rotting Axe Style": {
+   "action": "1 swift action",
+   "description": "You draw upon the destructive entropy of the negative energy plane, infusing it into your strikes. When you initiate this boost, your melee attacks ignore hardness and overcome an amount of damage reduction equal to your initiator level for 1 round. Grave Call: Attacks by undead creatures initiating this boost overcome damage reduction entirely for the duration of this boost.",
+   "discipline": "Unquiet Grave",
+   "duration": "1 round",
+   "level": 4,
+   "range": "Personal",
+   "type": "boost"
+  },
+  "Stance of Infinite Prophecies": {
+   "action": "1 swift action",
+   "description": "By briefly committing to dozens of attack plans and then receiving scattered future visions of their outcomes, you can assess a creatures defenses before you even act. Once per round in combat as a free action, you may focus on a creature you can see or have line of effect to. For the next round, you ignore any percentage-based miss chances it has against your attacks, and you can immediately learn one of the following about the creature: Its armor class and CMD Its bonus to a saving throw against an effect your party has access to, or the answer to which of its saving throws has the lowest bonus Exact details on two categories out of its DR, resistances, immunities, spell resistance, or vulnerabilities The trigger and intent of a readied action it is currently holding The presence of any abilities to react to being attacked, and their source the martial disciplines it knows counters from, schools of magic it knows immediate action spells from, etc This foresight is extremely narrow, and does not tell you anything else you may notice on actually attacking them. Effects that guard from divination such as the nondetection spell, or the creature being an invalid target such as an illusion, may cause this assessment to fail completely. You learn that it failed, but not the reason why, and do not ignore the creatures miss chances. At 16th initiator level, effects that protect from divination do not stop this effect from working unless they also guard against the discern location spell. In addition, when in this stance you can focus to gain a perfect glance into an immediate future possibility. As a free action, you activate this ability and declare you are looking into the future, and continue taking your turn as normal. At the end of that turn, you must choose to either accept that future, in which case gameplay carries on, or avoid that future, which undoes all outcomes and consequences since you declared this abilitys activation. All actions and resources spent, damage done, and any other events and effects that occurred during that time are reversed, and nobody remembers they happened except you, and then you take the remainder of your turn again. You can make this decision even if dead or unable to act. Once you activate this ability, you cannot use it again until you spend 10 minutes on your class method to ready maneuvers even if you do not change any of your maneuvers readied. This applies even if you decided to not undo any events. When activated outside of combat, you instead decide whether to revert the future after 1 round, allowing you enough time to see the immediate consequences of your actions.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "stance",
+   "level": 6,
+   "range": "personal",
+   "type": "stance"
+  },
+  "Starving Vampire Stance": {
+   "action": "1 swift action",
+   "description": "When you assume this stance, you skin gains a deathly pallor, and your canines, if any, sharpen and elongate. While maintaining this stance, whenever you reduce a creature to 0 or fewer hit points, you gain twice that creatures Hit Dice in temporary hit points. The temporary hit points gained from this stance stack with those gained from other Unquiet Grave maneuvers, up to the normal maximum.",
+   "discipline": "Unquiet Grave",
+   "duration": "Stance",
+   "level": 1,
+   "range": "Personal",
+   "type": "stance"
+  },
+  "Vacuum Imbuement Trail": {
+   "action": "1 standard action, or [Rain]",
+   "description": "Your attack creates a trail that imbues enemies bodies and armor with the vast emptiness of the cosmos, turning them translucent and weakening their physical defenses. Make a 90 ft. trail ranged attack. If it hits, it deals weapon damage as normal, plus an additional 1d6 points of damage, and the creature hit is affected as if they entered the trail. After an enemy enters this trail, the first attack made against them before the end of your next turn resolves against the targets touch AC and ignores damage reduction, resistances and hardness.",
+   "discipline": "Sagitta Stellaris",
+   "duration": "instantaneous",
+   "level": 2,
+   "range": "ranged attack, [Trail] 90 ft.",
+   "type": "strike"
+  },
+  "Wight's Blow": {
+   "action": "1 standard action",
+   "description": "You call upon the anger of the hungry wight, draining the vital essence of your foes. Make a melee attack. If it hits, it deals weapon damage as normal, plus an additional 1d8 points of negative energy damage. The creature struck also gains a negative level, which lasts until the end of the encounter.",
+   "discipline": "Unquiet Grave",
+   "duration": "Instantaneous",
+   "level": 3,
+   "range": "Melee attack",
+   "type": "strike"
+  }
+ },
+ "maneuvers_known_list": [
+  4,
+  4,
+  3,
+  3,
+  2,
+  2
+ ],
+ "maneuvers_readied_list": [
+  1,
+  3,
+  2,
+  2,
+  2,
+  2
+ ],
+ "maneuvers_readied_names": [
+  [
+   "Hungry Stillness Strike"
+  ],
+  [
+   "Headstone Breaking Strike",
+   "Black Cat's Trail",
+   "Vacuum Imbuement Trail"
+  ],
+  [
+   "Wight's Blow",
+   "Heaven's Binding Trail"
+  ],
+  [
+   "Hunting Mohrg Strike",
+   "Music of the Spheres"
+  ],
+  [
+   "Flowing Gore Blow",
+   "Localized Wormhole Trail"
+  ],
+  [
+   "Headman's Descending Axe",
+   "Aurora Fortress Trail"
+  ]
+ ],
  "manifesters": [],
  "mannerisms": [
   "Scratches head",
   "Puts hands in pockets",
   "Crouches"
  ],
- "martial_disciplines": [],
+ "martial_disciplines": [
+  "Unquiet Grave",
+  "Sagitta Stellaris"
+ ],
  "mini_alignment": "lg",
  "mod_char_sheet_var": false,
- "mt_feats": [],
+ "mt_feats": [
+  "Martial Training I (Unquiet Grave)",
+  "Martial Training III (Unquiet Grave)",
+  "Martial Training V (Unquiet Grave)",
+  "Martial Training I (Sagitta Stellaris)",
+  "Martial Training III (Sagitta Stellaris)",
+  "Martial Training V (Sagitta Stellaris)"
+ ],
  "mythic": null,
- "normal_feat_amount": 7,
+ "normal_feat_amount": 5,
  "older_brothers": " you have 0 older brothers",
  "older_sisters": " you have 0 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, loving father, raised in a wealthy household",
+ "parents": "loving mother, absent father, raised in a wealthy household",
  "personality_traits": [
   "Genuine",
   "Impressive",
@@ -1053,7 +1320,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Scullery Hand) - rank 9/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Use Magic Device, Perception.</em></p><hr><p><strong>Free Refill (Ex)</strong></p><p>A standing pitcher of weak cider is always within reach. Each day you can provide free food and weak drink to a number of creatures equal to your Profession ranks, sparing each a day's ration cost; a creature you serve in this way that then rests for 1 hour removes the <strong>fatigued</strong> condition. You can grant this fatigue relief to a number of creatures per day equal to 1 + your Charisma modifier (minimum 1).</p><hr><p><strong>Clean Apron (Ex)</strong></p><p>You keep an immaculate station and a ready rag. You gain a <strong>+2 competence bonus</strong> on Profession (innkeeper, cook, or server) checks and on Diplomacy checks made to wait on or serve a creature, and once per day you can spend 1 minute to clean and press a creature's clothing or your own to grant a <strong>+2 circumstance bonus</strong> on its next Diplomacy or Disguise check made within 1 hour.</p>",
+   "description": "<p><em>Profession (Scullery Hand) - rank 9/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Perception, Sleight of Hand.</em></p><hr><p><strong>Clean Apron (Ex)</strong></p><p>You keep an immaculate station and a ready rag. You gain a <strong>+2 competence bonus</strong> on Profession (innkeeper, cook, or server) checks and on Diplomacy checks made to wait on or serve a creature, and once per day you can spend 1 minute to clean and press a creature's clothing or your own to grant a <strong>+2 circumstance bonus</strong> on its next Diplomacy or Disguise check made within 1 hour.</p><hr><p><strong>Free Refill (Ex)</strong></p><p>A standing pitcher of weak cider is always within reach. Each day you can provide free food and weak drink to a number of creatures equal to your Profession ranks, sparing each a day's ration cost; a creature you serve in this way that then rests for 1 hour removes the <strong>fatigued</strong> condition. You can grant this fatigue relief to a number of creatures per day equal to 1 + your Charisma modifier (minimum 1).</p>",
    "name": "Profession Rank 5: (Scullery Hand)",
    "uses": null
   },
@@ -1070,24 +1337,39 @@
      "formula": "2",
      "operator": "add",
      "priority": 0,
-     "target": "skill.lin",
+     "target": "skill.khi",
+     "type": "competence"
+    },
+    {
+     "formula": "2",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.klo",
      "type": "competence"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Margin Scribbler) - rank 10/10. Associate skills (ranks 1/4/7/10): Use Magic Device, Sleight of Hand, Diplomacy, Appraise.</em></p><hr><p><strong>Bookish (Ex)</strong></p><p>Years buried in dusty tomes let you read and write any language you know and grant a +2 competence bonus on Linguistics checks and on any one Knowledge skill in which you have at least 1 rank. Once per day you may take 20 on a Knowledge or Linguistics check made to research a written record without spending extra time.</p><hr><p><strong>Footnote Hoarder (Ex)</strong></p><p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p>",
+   "description": "<p><em>Profession (Margin Scribbler) - rank 10/10. Associate skills (ranks 1/4/7/10): Handle Animal, Use Magic Device, Sleight of Hand, Craft.</em></p><hr><p><strong>Bookish (Ex)</strong></p><p>Years buried in dusty tomes let you read and write any language you know and grant a +2 competence bonus on Linguistics checks and on any one Knowledge skill in which you have at least 1 rank. Once per day you may take 20 on a Knowledge or Linguistics check made to research a written record without spending extra time.</p><hr><p><strong>Idle Speculation (Ex)</strong></p><p>Your endless musing about history and rumor makes you a font of half-remembered lore. You gain a +2 competence bonus on Knowledge (history) and Knowledge (local) checks, and once per day you may make a Knowledge check to recall a relevant fact even for a topic in which you have no ranks, treating it as a trained check.</p>",
    "name": "Profession Rank 5: (Margin Scribbler)",
    "uses": null
   },
   {
-   "changes": [],
-   "contextNotes": [
+   "changes": [
     {
-     "target": "attack",
-     "text": "+1 dodge AC and +1 morale to attack while flanking with an ally"
+     "formula": "2",
+     "operator": "add",
+     "priority": 0,
+     "target": "cmb",
+     "type": "untyped"
     }
    ],
-   "description": "<p><em>Profession (Assassin) - rank 7/10. Associate skills (ranks 1/4/7/10): Handle Animal, Craft, Knowledge (local).</em></p><hr><p><strong>Brawler's Fury (Ex)</strong></p><p>As a swift action you can enter a focused fury for 1 minute, gaining the benefit of a single combat feat you do not possess (you must meet its prerequisites). You can use this once per day.</p><hr><p><strong>Phalanx Veteran (Ex)</strong></p><p>You fight best shoulder to shoulder. You gain a +1 dodge bonus to AC and a +1 morale bonus on attack rolls whenever at least one ally is adjacent to you and engaged with the same foe.</p><hr><p><strong>Combat Reflexes Drill (Ex)</strong></p><p>Sentry training keeps your blade always moving. You may make a number of attacks of opportunity each round equal to 1 + your Dexterity modifier, and you can do so even while flat-footed.</p>",
+   "contextNotes": [
+    {
+     "target": "cmb",
+     "text": "+2 CMB and no AoO with your two chosen maneuvers"
+    }
+   ],
+   "description": "<p><em>Profession (Assassin) - rank 7/10. Associate skills (ranks 1/4/7/10): Craft, Handle Animal, Sense Motive.</em></p><hr><p><strong>Maneuver Training (Ex)</strong></p><p>Choose two combat maneuvers (such as disarm, trip, grapple, or sunder). You gain a +2 bonus on combat maneuver checks made with those maneuvers, and using them does not provoke attacks of opportunity.</p><hr><p><strong>Brawler's Fury (Ex)</strong></p><p>As a swift action you can enter a focused fury for 1 minute, gaining the benefit of a single combat feat you do not possess (you must meet its prerequisites). You can use this once per day.</p><hr><p><strong>Combat Reflexes Drill (Ex)</strong></p><p>Sentry training keeps your blade always moving. You may make a number of attacks of opportunity each round equal to 1 + your Dexterity modifier, and you can do so even while flat-footed.</p>",
    "name": "Profession Rank 5: (Assassin)",
    "uses": {
     "maxFormula": "1",
@@ -1109,25 +1391,14 @@
    "ability_tier": "bad",
    "associate_skills": [
     "Knowledge (local)",
-    "Use Magic Device",
-    "Perception"
+    "Perception",
+    "Sleight of Hand"
    ],
    "buff_ranks": 9,
    "cap": 10,
    "name": "Scullery Hand",
    "rank15_abilities": [],
    "rank5_abilities": [
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>A standing pitcher of weak cider is always within reach. Each day you can provide free food and weak drink to a number of creatures equal to your Profession ranks, sparing each a day's ration cost; a creature you serve in this way that then rests for 1 hour removes the <strong>fatigued</strong> condition. You can grant this fatigue relief to a number of creatures per day equal to 1 + your Charisma modifier (minimum 1).</p>",
-     "name": "Free Refill (Ex)",
-     "uses": {
-      "maxFormula": "max(1, 1 + @abilities.cha.mod)",
-      "per": "day",
-      "value": null
-     }
-    },
     {
      "changes": [
       {
@@ -1146,6 +1417,17 @@
       "per": "day",
       "value": null
      }
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>A standing pitcher of weak cider is always within reach. Each day you can provide free food and weak drink to a number of creatures equal to your Profession ranks, sparing each a day's ration cost; a creature you serve in this way that then rests for 1 hour removes the <strong>fatigued</strong> condition. You can grant this fatigue relief to a number of creatures per day equal to 1 + your Charisma modifier (minimum 1).</p>",
+     "name": "Free Refill (Ex)",
+     "uses": {
+      "maxFormula": "max(1, 1 + @abilities.cha.mod)",
+      "per": "day",
+      "value": null
+     }
     }
    ],
    "ranks": 9,
@@ -1156,10 +1438,10 @@
    "ability_theme": "scholar",
    "ability_tier": "bad",
    "associate_skills": [
+    "Handle Animal",
     "Use Magic Device",
     "Sleight of Hand",
-    "Diplomacy",
-    "Appraise"
+    "Craft"
    ],
    "buff_ranks": 10,
    "cap": 10,
@@ -1191,13 +1473,20 @@
        "formula": "2",
        "operator": "add",
        "priority": 0,
-       "target": "skill.lin",
+       "target": "skill.khi",
+       "type": "competence"
+      },
+      {
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.klo",
        "type": "competence"
       }
      ],
      "contextNotes": [],
-     "desc": "<p>You obsessively annotate every margin and cross-reference the most obscure citations. You gain a +2 competence bonus on Linguistics checks, and once per day you may reroll a single failed Linguistics check and take the better result.</p>",
-     "name": "Footnote Hoarder (Ex)",
+     "desc": "<p>Your endless musing about history and rumor makes you a font of half-remembered lore. You gain a +2 competence bonus on Knowledge (history) and Knowledge (local) checks, and once per day you may make a Knowledge check to recall a relevant fact even for a topic in which you have no ranks, treating it as a trained check.</p>",
+     "name": "Idle Speculation (Ex)",
      "uses": {
       "maxFormula": "1",
       "per": "day",
@@ -1213,15 +1502,35 @@
    "ability_theme": "martial",
    "ability_tier": "good",
    "associate_skills": [
-    "Handle Animal",
     "Craft",
-    "Knowledge (local)"
+    "Handle Animal",
+    "Sense Motive"
    ],
    "buff_ranks": 7,
    "cap": 10,
    "name": "Assassin",
    "rank15_abilities": [],
    "rank5_abilities": [
+    {
+     "changes": [
+      {
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "cmb",
+       "type": "untyped"
+      }
+     ],
+     "contextNotes": [
+      {
+       "target": "cmb",
+       "text": "+2 CMB and no AoO with your two chosen maneuvers"
+      }
+     ],
+     "desc": "<p>Choose two combat maneuvers (such as disarm, trip, grapple, or sunder). You gain a +2 bonus on combat maneuver checks made with those maneuvers, and using them does not provoke attacks of opportunity.</p>",
+     "name": "Maneuver Training (Ex)",
+     "uses": null
+    },
     {
      "changes": [],
      "contextNotes": [],
@@ -1232,18 +1541,6 @@
       "per": "day",
       "value": null
      }
-    },
-    {
-     "changes": [],
-     "contextNotes": [
-      {
-       "target": "attack",
-       "text": "+1 dodge AC and +1 morale to attack while flanking with an ally"
-      }
-     ],
-     "desc": "<p>You fight best shoulder to shoulder. You gain a +1 dodge bonus to AC and a +1 morale bonus on attack rolls whenever at least one ally is adjacent to you and engaged with the same foe.</p>",
-     "name": "Phalanx Veteran (Ex)",
-     "uses": null
     },
     {
      "changes": [],
@@ -1279,43 +1576,43 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Grim Optimism",
-  "Inspiring Rush",
-  "Planar Savant",
-  "Ghoulish Affinity",
-  "Doublespeak",
-  "Town Gossip",
-  "Desperate Speed",
+  "Rahadoumi Cultist",
+  "Jungle Guide",
+  "Alchemical Adept",
+  "Signature Moves",
+  "Call for Help",
+  "Horrifying Mind",
+  "Cheap to Feed",
   "Cautious Warrior"
  ],
  "selected_traits_desc": [
   {
-   "description": "As a standard action, you can joke about a troublesome situation to lighten the load of dealing with it for yourself and others. You and all allies within 30 feet who can hear you gain a +2 morale bonus on saving throws against fear and pain effects for 1d4 rounds. A character cannot benefit from this effect more than once in 24 hours.",
-   "name": "Grim Optimism"
+   "description": "You gain a +5 trait bonus on Bluff checks to receive secret messages, and a +5 trait bonus on Sense Motive checks to intercept secret messages from others of your faith.",
+   "name": "Rahadoumi Cultist"
   },
   {
-   "description": "Once per day when you make a charge attack, you gain a +1 trait bonus on both your attack and damage rolls, as do any allies who make a charge attack before the beginning of your next turn.",
-   "name": "Inspiring Rush"
+   "description": "You gain a +1 trait bonus on Handle Animal checks, and a +1 trait bonus on Survival checks in jungle terrain. One of these skills is always a class skill for you.",
+   "name": "Jungle Guide"
   },
   {
-   "description": "You may use your Charisma modifier when making Knowledge (planes) checks instead of your Intelligence modifier.",
-   "name": "Planar Savant"
+   "description": "You gain a +2 trait bonus on all Craft (alchemy) checks made to craft alchemical items. Furthermore, when you fail a Craft (alchemy) check by 5 or more but don't roll a natural 1, you don't ruin any raw materials or have to pay that cost again.",
+   "name": "Alchemical Adept"
   },
   {
-   "description": "You gain a +2 trait bonus on Perception checks to notice undead disguised as living creatures, and a +2 trait bonus on Fortitude saves against diseases and poisons inflicted by undead.",
-   "name": "Ghoulish Affinity"
+   "description": "Your starting equipment includes a single masterwork item worth less than 900 gp, and you gain a +1 trait bonus on Bluff and Intimidate checks while wielding this item in one or both hands.",
+   "name": "Signature Moves"
   },
   {
-   "description": "You gain a +2 trait bonus on Bluff checks to pass along secret messages.",
-   "name": "Doublespeak"
+   "description": "Your allies gain a +1 trait bonus on rolls made against a creature threatening you when you use the total defense action.",
+   "name": "Call for Help"
   },
   {
-   "description": "Choose a community that you've lived in for at least 5 years. You gain a +2 trait bonus on Diplomacy checks while in that community.",
-   "name": "Town Gossip"
+   "description": "When a non-evil humanoid attempts to read your mind via a magical effect, the reader must attempt a Will save opposed by your Wisdom or Charisma check (your choice). If the reader fails this save, she is shaken for 1 round. If she fails by 10 or more, she is instead frightened for 1 round, then shaken for 1 round.",
+   "name": "Horrifying Mind"
   },
   {
-   "description": "Your eidolon receives a +5-foot enhancement bonus to one type of speed it has that you do not, such as a climb or swim speed. If your eidolon doesn't already possess such a mode of movement, you may apply this trait bonus later if it gains an evolution that grants it such a mode. Once this bonus is applied to a mode of movement, it can't be switched to another mode.",
-   "name": "Desperate Speed"
+   "description": "You gain a +3 trait bonus on Bluff checks made in order to gain food, water, or shelter.",
+   "name": "Cheap to Feed"
   },
   {
    "description": "You know when to fight carefully. Benefit: You gain an additional +1 dodge bonus to your Armor Class when fighting defensively or using total defense. (Sieg's table combat trait, ruling 2026-08-13.)",
@@ -1335,53 +1632,52 @@
  "shield_weight": "15 lbs.",
  "skill_rank_budget": 52,
  "skill_ranks": {
-  "acrobatics": 4,
-  "appraise": 3,
-  "bluff": 4,
+  "acrobatics": 3,
+  "appraise": 5,
+  "bluff": 1,
   "climb": 0,
   "craft": 0,
   "diplomacy": 0,
   "disable device": 0,
   "disguise": 0,
-  "escape artist": 4,
-  "fly": 1,
-  "handle animal": 4,
-  "heal": 5,
+  "escape artist": 7,
+  "fly": 9,
+  "handle animal": 3,
+  "heal": 1,
   "intimidate": 0,
-  "knowledge arcana": 2,
-  "knowledge dungeoneering": 3,
-  "knowledge engineering": 0,
-  "knowledge geography": 2,
-  "knowledge history": 3,
+  "knowledge arcana": 1,
+  "knowledge dungeoneering": 2,
+  "knowledge engineering": 1,
+  "knowledge geography": 0,
+  "knowledge history": 5,
   "knowledge local": 0,
-  "knowledge nature": 0,
+  "knowledge nature": 7,
   "knowledge nobility": 3,
-  "knowledge planes": 6,
+  "knowledge planes": 0,
   "knowledge religion": 0,
-  "linguistics": 0,
+  "linguistics": 1,
   "perception": 0,
-  "perform": 3,
+  "perform": 0,
   "profession": 0,
   "ride": 0,
-  "sense motive": 0,
-  "sleight of hand": 0,
+  "sleight of hand": 3,
   "spellcraft": 0,
-  "stealth": 2,
-  "survival": 3,
+  "stealth": 0,
+  "survival": 0,
   "swim": 0,
   "use magic device": 0
  },
  "skill_unlock": {
-  "base_skill": "appraise",
-  "ranks": 3,
-  "skill": "Appraise",
+  "base_skill": "fly",
+  "ranks": 9,
+  "skill": "Fly",
   "unlock": {
-   "10": "As a standard action you can determine the most expensive object a creature wears or wields (DC 20); you never make wildly inaccurate appraisals.",
-   "15": "Determining the most expensive object is a move action, and you may substitute an Appraise check at -10 for a Will save against figments and glamers.",
-   "20": "Identifying the priciest object is a move action, and observing an item grants a +2 circumstance bonus on steal and disarm checks against its bearer for 1 minute.",
-   "5": "You can detect whether an item is magical (DC 20) and reveal its properties (DC 25 + caster level), and you automatically identify non-written forgeries."
+   "10": "A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.",
+   "15": "A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.",
+   "20": "A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.",
+   "5": "A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement."
   },
-  "unlock_html": "<h2>Appraise</h2><p><strong>5 Ranks</strong>: You can detect whether an item is magical (DC 20) and reveal its properties (DC 25 + caster level), and you automatically identify non-written forgeries.</p><p><strong>10 Ranks</strong>: As a standard action you can determine the most expensive object a creature wears or wields (DC 20); you never make wildly inaccurate appraisals.</p><p><strong>15 Ranks</strong>: Determining the most expensive object is a move action, and you may substitute an Appraise check at -10 for a Will save against figments and glamers.</p><p><strong>20 Ranks</strong>: Identifying the priciest object is a move action, and observing an item grants a +2 circumstance bonus on steal and disarm checks against its bearer for 1 minute.</p>"
+  "unlock_html": "<h2>Fly</h2><p><strong>5 Ranks</strong>: A successful DC 20 Fly check lets you make a 45-degree turn without sacrificing movement.</p><p><strong>10 Ranks</strong>: A DC 30 check lets you ascend at a 45-degree angle at full speed, and a DC 10 check treats falls after a midair collision as 10 feet shorter.</p><p><strong>15 Ranks</strong>: A DC 30 check allows a 90-degree turn without sacrificing movement (or a 180-degree turn for 5 feet), and you are treated as one size larger versus wind.</p><p><strong>20 Ranks</strong>: A DC 35 check lets you fly straight up at full speed, and you are treated as two size categories larger versus wind effects.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -1396,41 +1692,29 @@
  "spells_prepared_per_level": [],
  "sphere_boons": [
   "Overcharge",
-  "Empowered Abilities"
+  "Easy Focus"
  ],
  "sphere_counts": {
   "Shield": {
    "advanced": 1,
    "feats": 0,
-   "normal": 8
+   "normal": 4
   }
  },
  "sphere_drawbacks": [
-  "Verbal Casting",
-  "Focus Casting",
-  "Skilled Casting",
-  "Magical Signs"
+  "Extended Casting",
+  "Somatic Casting",
+  "Skilled Casting"
  ],
- "sphere_feat_tax": {
-  "Extra Combat Talent (Active Defense / Sacrificial Shield)": [
-   "Extra Combat Talent"
-  ],
-  "Extra Combat Talent (Punch Block)": [
-   "Extra Combat Talent"
-  ]
- },
- "sphere_feats": [
-  "Extra Combat Talent (Active Defense / Sacrificial Shield)",
-  "Extra Combat Talent (Punch Block)"
- ],
+ "sphere_feat_tax": {},
+ "sphere_feats": [],
  "sphere_mana_pool": 0,
  "sphere_traits": [
-  "Verbal Casting",
-  "Focus Casting",
+  "Extended Casting",
+  "Somatic Casting",
   "Skilled Casting",
-  "Magical Signs",
   "Overcharge",
-  "Empowered Abilities"
+  "Easy Focus"
  ],
  "spheres_chosen": [
   {
@@ -1438,7 +1722,16 @@
    "system": "might"
   }
  ],
- "stances_chosen": [],
+ "stances_chosen": [
+  "Avenging Revenant's Advance",
+  "Bean nighe Attitude",
+  "Mourning Ghost Attitude",
+  "Starving Vampire Stance",
+  "Asteroid Belt",
+  "Celestial Hurricane Stance",
+  "Celestrial Orrery Stance",
+  "Stance of Infinite Prophecies"
+ ],
  "story_feat_tax_dict": {},
  "story_feats": [
   "Strength of a Warrior (con)",
@@ -1452,7 +1745,7 @@
  "total_rolled_hp": 100,
  "trainer_calibers": [
   3,
-  3
+  2
  ],
  "trainer_feat_labels": [
   "(Trainer 1)",
@@ -1460,23 +1753,32 @@
   "(Trainer 1)",
   "(Trainer 2)",
   "(Trainer 2)",
-  "(Trainer 2)",
-  "(Trainer 3 - Spheres)"
+  "(Trainer 3 - Path of War)",
+  "(Trainer 3 - Path of War)",
+  "(Trainer 3 - Path of War)",
+  "(Trainer 4 - Spheres)"
  ],
  "trainer_feat_tax_dict": {
-  "Janni Style": [
-   "janni tempest",
-   "janni rush"
+  "Martial Training I (Sagitta Stellaris)": [
+   "Martial Training II (Sagitta Stellaris)"
+  ],
+  "Martial Training III (Sagitta Stellaris)": [
+   "Martial Training IV (Sagitta Stellaris)"
+  ],
+  "Martial Training V (Sagitta Stellaris)": [
+   "Martial Training VI (Sagitta Stellaris)"
   ],
   "Spheres Mentor": []
  },
  "trainer_feats": [
-  "Lost Legacy",
-  "Discipline Mastery",
-  "Janni Style",
-  "Death From Above",
-  "Mocking Dance",
-  "Arisen",
+  "Autonomous",
+  "Talmandor's Lifting",
+  "Enhance Manifestation",
+  "Reverse-Feint",
+  "Lastwall Phalanx",
+  "Martial Training I (Sagitta Stellaris)",
+  "Martial Training III (Sagitta Stellaris)",
+  "Martial Training V (Sagitta Stellaris)",
   "Spheres Mentor"
  ],
  "weapon_enhancement_bonus": 2,

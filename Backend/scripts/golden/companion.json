@@ -52,7 +52,7 @@
   }
  },
  "appearance": [
-  "Pallid"
+  "Thunder thighs"
  ],
  "archetype1": null,
  "archetype_info": "{\n    \"Elemental Ally\": {\n        \"source\": \"Monster Summoner's Handbook pg. 16 An elemental ally is a druid who has crafted powerful bonds of trust and friendship with one ally from each of the four primary elemental planes. Elemental allies are most common in Qadira, where they are considered similar to genie-binders.\",\n        \"elemental eidolons\": \"  At 1st level, an elemental ally has four elemental eidolons she can summon, one each for the elements of air, earth, fire, and water. Their abilities and statistics are determined using the rules for elemental eidolons for the summoner class from page 33 of Pathfinder RPG Pathfinder Unchained , as if the elemental ally were a summoner of her druid level, except they gain no additional evolution pool ( just those evolutions from their base form and base evolutions from their subtype). Each of the four elementals has its own base form, skills, and feats. The elemental ally can summon one of these elementals with the same 1-minute ritual a summoner normally uses to do so. The elemental ally can't summon an eidolon or cast summon nature's ally if she currently has an eidolon summoned. She also can't summon an eidolon if she currently has a creature summoned through other means. If one of the elemental ally's eidolons is killed, she cannot summon any eidolons for 24 hours. The elemental ally can dismiss her eidolon as a standard action. As the elemental ally gains levels, her elemental eidolons' base statistics and base evolutions increase as if her druid level were her summoner level. The eidolons gain the darkvision, link, share spells, evasion, ability score increase, devotion, multiattack, and improved evasion abilities at the appropriate levels, but never gain an evolution pool. Abilities and spells that grant additional evolution points to eidolons do not function for elemental eidolons, though any ability that would grant evolution points to an animal companion does work. The elemental ally does not gain life link or any other class features a summoner gains in relation to her eidolon. This ability replaces nature's bond and wild shape.\",\n        \"elemental empathy (ex)\": \"  An elemental ally can improve the attitude of a creature of the elemental subtype. This ability functions just like a Diplomacy check to improve the attitude of a person. The elemental ally rolls 1d20 and adds her druid level and her Charisma modifier to determine the elemental empathy check result. To use elemental empathy, the elemental ally and the elemental must be able to study each other, which means that they must be within 30 feet of one another under normal conditions. Generally, inf luencing an elemental in this way takes 1 minute, but as with influencing people, it might take more or less time. An elemental ally can also use this ability to influence a non-elemental outsider with the air, earth, fire, or water subtype, but she takes a -4 penalty on the check. This ability replaces wild empathy.\",\n        \"elemental magic\": \"  The elemental ally can target elementals (including her elemental eidolons) with any spell she casts that targets animals, even though elementals can't normally be targeted by such spells.\",\n        \"elemental resistance (ex)\": \"  At 4th level, an elemental ally gains resist acid, cold, electricity, and fire 5. This ability replaces resist nature's lure.\"\n    }\n}",
@@ -363,31 +363,31 @@
  "c_class_display": "Druid",
  "casting_level_str_foundry": "high",
  "casting_tradition": {
-  "bonus_spell_points": 1,
+  "bonus_spell_points": 0,
   "boons": [
-   "Fortified Casting"
+   "Easy Focus"
   ],
   "boons_detail": [
    {
-    "description": "(Pairs with Draining Casting) You shore up your lifeforce against draining magic; you may use Constitution as your casting ability modifier if it is higher than your usual one.",
-    "name": "Fortified Casting"
+    "description": "(Counters Focus Casting) You no longer need to make a check to cast without your focus item, or you ignore part of the Focus Casting penalty; maintaining a sphere ability that needs a standard action to concentrate on requires only a move action.",
+    "name": "Easy Focus"
    }
   ],
   "casting_ability_modifier": "Wisdom",
   "drawbacks": [
-   "Addictive Casting",
-   "Painful Magic"
+   "Skilled Casting",
+   "Magical Signs"
   ],
   "drawbacks_detail": [
    {
-    "counts_as": 2,
-    "description": "Your magic is addictive; each time you spend spell points you must make an escalating Fortitude save or risk gaining/intensifying an addiction, taking escalating penalties until you cast again.",
-    "name": "Addictive Casting"
+    "counts_as": 1,
+    "description": "Your magic is channeled through an activity tied to a specific Craft, Perform, or Profession skill; you must succeed on a skill check (DC 15 + the ability's caster level) for any sphere ability to take effect.",
+    "name": "Skilled Casting"
    },
    {
     "counts_as": 1,
-    "description": "Spending a spell point forces a Fortitude save (DC 10 + 1/2 caster level) or you become sickened (then nauseated, then stunned on repeated failures).",
-    "name": "Painful Magic"
+    "description": "Your casting is accompanied by an obvious tell-tale sign (glowing eyes, sound, smell, sigils) that reveals you are using magic and identifies you as the source.",
+    "name": "Magical Signs"
    }
   ]
  },
@@ -406,10 +406,10 @@
    "protected assault": 3
   },
   "favored_enemies": {
-   "Animal": 1
+   "Humanoid (reptilian)": 1
   },
   "favored_terrains": {
-   "Underground": 3
+   "Swamp": 3
   }
  },
  "class feature owners": {
@@ -419,11 +419,11 @@
   "favored_terrains": "ranger"
  },
  "class features": {
-  "Skill Unlock: Ride": {
-   "10 Ranks": "When you spur your mount, its speed increases by 20 feet and it gains a +2 bonus on Reflex saves and a +2 dodge bonus to AC.",
-   "15 Ranks": "While mounted, you can substitute your Ride check for your CMD against bull rush, drag, overrun, reposition, and trip aimed at you or your mount.",
-   "20 Ranks": "Spurring your mount increases its speed by 30 feet and grants a +4 bonus on Reflex saves and a +4 dodge bonus to AC.",
-   "5 Ranks": "Your mount gains a +2 bonus (increasing per 5 ranks) on Fortitude saves or Constitution checks to avoid becoming fatigued or exhausted."
+  "Skill Unlock: Disguise": {
+   "10 Ranks": "You can create a disguise in 1d3 rounds; taking the full time means no penalty for disguising gender, race, or age.",
+   "15 Ranks": "You can create a disguise as a full-round action.",
+   "20 Ranks": "You can create a disguise as a standard action, or combine it with a Bluff diversion to hide in plain sight.",
+   "5 Ranks": "You can create a disguise in 1d3 minutes."
   },
   "Talents": {
    "Order of the Eclipse": {
@@ -442,10 +442,10 @@
    }
   },
   "favored_enemies": {
-   "Animal": "Favored enemy: +2 bonus on Bluff, Knowledge, Perception, Sense Motive and Survival checks against creatures of this type, and +2 on weapon attack and damage rolls against them. Each time a new favored enemy is gained, the bonus against one existing favored enemy rises by +2."
+   "Humanoid (reptilian)": "Favored enemy: +2 bonus on Bluff, Knowledge, Perception, Sense Motive and Survival checks against creatures of this type, and +2 on weapon attack and damage rolls against them. Each time a new favored enemy is gained, the bonus against one existing favored enemy rises by +2."
   },
   "favored_terrains": {
-   "Underground": "Favored terrain: +2 initiative and +2 on Knowledge (geography), Perception, Stealth and Survival checks in this terrain, and the ranger leaves no trail there. Each time a new favored terrain is gained, the bonus in one existing favored terrain rises by +2."
+   "Swamp": "Favored terrain: +2 initiative and +2 on Knowledge (geography), Perception, Stealth and Survival checks in this terrain, and the ranger leaves no trail there. Each time a new favored terrain is gained, the bonus in one existing favored terrain rises by +2."
   }
  },
  "class_ability": [
@@ -583,7 +583,7 @@
  ],
  "class_feat_tax_dict": {},
  "class_feats": [
-  "Precise Shot"
+  "Cleave"
  ],
  "class_feature_changes_dict": {},
  "class_feature_conditionals_dict": {},
@@ -595,10 +595,10 @@
    "protected assault": 3
   },
   "favored_enemies": {
-   "Animal": 1
+   "Humanoid (reptilian)": 1
   },
   "favored_terrains": {
-   "Underground": 3
+   "Swamp": 3
   }
  },
  "class_feature_owners": {
@@ -608,11 +608,11 @@
   "favored_terrains": "ranger"
  },
  "class_features": {
-  "Skill Unlock: Ride": {
-   "10 Ranks": "When you spur your mount, its speed increases by 20 feet and it gains a +2 bonus on Reflex saves and a +2 dodge bonus to AC.",
-   "15 Ranks": "While mounted, you can substitute your Ride check for your CMD against bull rush, drag, overrun, reposition, and trip aimed at you or your mount.",
-   "20 Ranks": "Spurring your mount increases its speed by 30 feet and grants a +4 bonus on Reflex saves and a +4 dodge bonus to AC.",
-   "5 Ranks": "Your mount gains a +2 bonus (increasing per 5 ranks) on Fortitude saves or Constitution checks to avoid becoming fatigued or exhausted."
+  "Skill Unlock: Disguise": {
+   "10 Ranks": "You can create a disguise in 1d3 rounds; taking the full time means no penalty for disguising gender, race, or age.",
+   "15 Ranks": "You can create a disguise as a full-round action.",
+   "20 Ranks": "You can create a disguise as a standard action, or combine it with a Bluff diversion to hide in plain sight.",
+   "5 Ranks": "You can create a disguise in 1d3 minutes."
   },
   "Talents": {
    "Order of the Eclipse": {
@@ -631,10 +631,10 @@
    }
   },
   "favored_enemies": {
-   "Animal": "Favored enemy: +2 bonus on Bluff, Knowledge, Perception, Sense Motive and Survival checks against creatures of this type, and +2 on weapon attack and damage rolls against them. Each time a new favored enemy is gained, the bonus against one existing favored enemy rises by +2."
+   "Humanoid (reptilian)": "Favored enemy: +2 bonus on Bluff, Knowledge, Perception, Sense Motive and Survival checks against creatures of this type, and +2 on weapon attack and damage rolls against them. Each time a new favored enemy is gained, the bonus against one existing favored enemy rises by +2."
   },
   "favored_terrains": {
-   "Underground": "Favored terrain: +2 initiative and +2 on Knowledge (geography), Perception, Stealth and Survival checks in this terrain, and the ranger leaves no trail there. Each time a new favored terrain is gained, the bonus in one existing favored terrain rises by +2."
+   "Swamp": "Favored terrain: +2 initiative and +2 on Knowledge (geography), Perception, Stealth and Survival checks in this terrain, and the ranger leaves no trail there. Each time a new favored terrain is gained, the bonus in one existing favored terrain rises by +2."
   }
  },
  "classes": [
@@ -721,113 +721,80 @@
  "enhancement_desc_dict": {},
  "enhancement_effects_dict": {},
  "equip_descrip": {
-  "belts": {
-   "description": " at first glance, there is nothing at all unique about this length of woven brown wool; however, in the hands of a spellcaster it can be a devious resource. The wearer of a diminishing sash can tear off a piece of the item and use it as a substitute for spell components worth up to 50. Each piece torn from a diminishing sash (an action subsumed in the casting of a spell) provides components for one spell, and multiple pieces cannot be combined to provide more expensive components. After providing the components for 50 spells, a diminishing sash becomes a nonmagical piece of cloth. If the sash is used to generate material components for a spell that normally uses no components or components that cost 1or less, the wearer casts the spell at +1 caster level. ",
-   "item_name": "Diminishing Sash"
+  "chest": {
+   "description": " this woolen garment is decorated with a pattern of linked chains\r embroidered in silver and black thread. It assists the wearer with\r maintaining focus during spellcasting, granting a +2 bonus on\r concentration checks. ",
+   "item_name": "Tunic of Careful Casting"
   },
-  "body": {
-   "description": " this coarse hempen robe seems made from a single strand of\r twine. The wearer can draw up to 30 feet of twine or up to 10\r feet of hemp rope per round from the robe without harming\r it. As an immediate action, the wearer can draw up to 150\r feet of twine or 50 feet of rope from the robe, but this gives\r the robe the broken condition and suppresses its powers until\r it is repaired. Twine or rope drawn from the robe remains\r connected until cut or torn, but is treated as common material\r rather than part of a magic item. Pieces removed become\r normal twine or rope. ",
-   "item_name": "Robe of Infinite Twine"
+  "headband": {
+   "description": " the wearer of this black leather headband can spend 10 minutes attuning the headband to one touched vermin of medium or larger size. Once the headband is attuned, any creature wearing it can attempt handle animal and ride checks to influence or control that vermin as if it were an animal and had animal-level intelligence. The attunement lasts until the vermin dies, the headband is destroyed, or the headband is attuned to a different vermin. Duergar-created items of this type are usually protected by a dust ward spell. ",
+   "item_name": "Headband of Vermin Control"
   }
  },
  "equipment_list": [
-  "Diminishing Sash",
-  "Robe of Infinite Twine"
+  "Tunic of Careful Casting",
+  "Headband of Vermin Control"
  ],
  "eye_color": [
-  "Amber"
+  "Green"
  ],
  "feat_budget": {
   "bloodline": 0,
   "class": 1,
   "flavor": 1,
   "flaw": 2,
-  "normal": 6,
+  "normal": 4,
   "profession": 4,
   "story": 3,
   "teamwork": 1,
-  "trainer": 3
+  "trainer": 4
  },
  "feat_changes_dict": {
-  "Demon Hunter": {
-   "changes": [],
-   "contextNotes": [
-    {
-     "target": "skill.kpl",
-     "text": "+2 on Knowledge (planes) checks to identify demons' powers, and +2 morale on caster level checks to overcome the spell resistance of creatures you recognize as demons."
-    }
-   ]
-  },
-  "Divination Guide": {
+  "Fearless Curiosity": {
    "changes": [],
    "contextNotes": [
     {
      "target": "allSavingThrows",
-     "text": "After casting augury or divination, +1 sacred on all saving throws for 10 min/caster level."
+     "text": "+1 on saving throws against effects with the emotion descriptor."
+    }
+   ]
+  },
+  "Mythic Companion": {
+   "changes": [],
+   "contextNotes": [
+    {
+     "target": "allSavingThrows",
+     "text": "+1 bonus on all saves against mythic spells and effects (only if you become a mythic creature)."
     }
    ]
   }
  },
- "feat_conditionals_dict": {
-  "Demon Hunter": {
-   "default": false,
-   "modifiers": [
-    {
-     "critical": "normal",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    },
-    {
-     "critical": "crit",
-     "damageType": [],
-     "formula": "2",
-     "subTarget": "allAttack",
-     "target": "attack",
-     "type": "morale"
-    }
-   ],
-   "name": "Demon Hunter (vs demons): +2 morale on attack rolls"
-  },
-  "Hammer the Gap": {
-   "default": false,
-   "modifiers": [],
-   "name": "Hammer the Gap: Effect: each consecutive hit against the same target this turn deals extra damage equal to the number of prior consecutive hits you have made against it this turn (multiplied on a critical hit); apply manually per attack",
-   "tier": "A"
-  }
- },
+ "feat_conditionals_dict": {},
  "feat_labels": [
   "Human",
-  "Creation 1",
-  "Creation 2",
   "Martial Training 1",
   "Martial Training 2",
   "Martial Training 3"
  ],
  "feats": [
-  "Damned",
-  "Master Craftsman",
-  "Demon Hunter",
-  "Martial Training I (Sagitta Stellaris)",
-  "Martial Training III (Sagitta Stellaris)",
-  "Martial Training V (Sagitta Stellaris)"
+  "Favored Defense",
+  "Martial Training I (Elemental Flux)",
+  "Martial Training III (Elemental Flux)",
+  "Martial Training V (Elemental Flux)"
  ],
  "feats_feat_tax_dict": {
-  "Martial Training I (Sagitta Stellaris)": [
-   "Martial Training II (Sagitta Stellaris)"
+  "Martial Training I (Elemental Flux)": [
+   "Martial Training II (Elemental Flux)"
   ],
-  "Martial Training III (Sagitta Stellaris)": [
-   "Martial Training IV (Sagitta Stellaris)"
+  "Martial Training III (Elemental Flux)": [
+   "Martial Training IV (Elemental Flux)"
   ],
-  "Martial Training V (Sagitta Stellaris)": [
-   "Martial Training VI (Sagitta Stellaris)"
+  "Martial Training V (Elemental Flux)": [
+   "Martial Training VI (Elemental Flux)"
   ]
  },
  "flavor_feat_tax_dict": {},
  "flavor_feats": [
-  "Prophet"
+  "Impassioned Spell"
  ],
  "flaw": [
   "Grudge Keeper",
@@ -859,51 +826,47 @@
  },
  "flaw_feat_tax_dict": {},
  "flaw_feats": [
-  "Hammer the Gap",
-  "Divination Guide"
+  "Strongclaw Shift",
+  "Out of the Sun"
  ],
- "formatted_bio": "Laurène Long\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 4 Druid / Magus And Ranger And Samurai\n- Archetype: Beastmaster\n- Tactics: Fights as a two-body unit: the companion engages or flanks while the handler supports from the second rank with strikes, spells, or aid. Protects the companion like a second character sheet, because it is one.\n- Stat Focus: Wis\n- Disciplines: Sagitta Stellaris, Veiled Moon\n- Homeland: Tal-falko\n\nVocation\n- Profession: Equine Dentist (rank 15)\n- Profession: Wizard (rank 10)\n- Profession: Torchbearer (rank 8)\n- Profession: Wayfarer's Lackey (rank 2)\n- Profession: Ledger Clerk (rank 4)\n- Known for: Toys\n- Training: An excellent (Path of War) trainer who taught them Martial Training I (Veiled Moon), Martial Training III (Veiled Moon), Martial Training V (Veiled Moon)\n\nFamily\n- Loving Mother\n- Dead Father\n- Raised In A Wealthy Household\n- No Siblings\n\nPersonality\n- Personality: Astute, Energetic, Chill\n- Mannerisms: Flexes muscles, Withdraws into oneself, Covers eyes, Cracks knuckles\n- Flaws: Grudge Keeper, Haunted\n\nAppearance\n- Hair: Flowing Grey\n- Eyes: Amber\n- Build: Pallid\n\nStory Hooks\n- Damned: Has had friendly contact with an evil outsider that was a challenging foe, has a fiend-related sorcerous bloodline, has direct fiendish ancestry, or has the Fiend Raised or The Fiend background\n- Devil's Foe: Has faced 10 different devils in combat and endured five or more injurious attacks from each without falling unconscious, fleeing, or being unable to strike back\n- Prophet: And you must either have received a vision from your god (or another appropriate supernatural entity) or have the marked by the gods background",
+ "formatted_bio": "Laurène Long\n- Alignment: Neutral Good\n- Deity: Shelyn\n- Race: Human\n- Class: Level 4 Druid / Magus And Ranger And Samurai\n- Archetype: Beastmaster\n- Tactics: Fights as a two-body unit: the companion engages or flanks while the handler supports from the second rank with strikes, spells, or aid. Protects the companion like a second character sheet, because it is one.\n- Stat Focus: Wis\n- Disciplines: Elemental Flux\n- Homeland: Tal-falko\n\nVocation\n- Profession: Equine Dentist (rank 15)\n- Profession: Wizard (rank 10)\n- Profession: Torchbearer (rank 8)\n- Profession: Wayfarer's Lackey (rank 2)\n- Profession: Ledger Clerk (rank 4)\n- Known for: Toys\n- Training: An average trainer who taught them Team Pickpocketing, Night Dweller\n- Training: An average trainer who taught them Fearless Curiosity, Mythic Companion\n\nFamily\n- Loving Mother\n- Absent Father\n- Raised In A Poor Household\n- 2 Older Sisters\n\nPersonality\n- Personality: Astute, Energetic, Chill\n- Mannerisms: Flexes muscles, Withdraws into oneself, Covers eyes, Cracks knuckles\n- Flaws: Grudge Keeper, Haunted\n\nAppearance\n- Hair: Bald Red\n- Eyes: Green\n- Build: Thunder Thighs\n\nStory Hooks\n- Nameless Servitor: Holds a place in the Risen Guard\n- Nameless Servitor: Has earned standing with a faction (risen guard 10 tpa: total prestige award)\n- Mythic Companion: You must be non-mythic",
  "full_domain": [],
  "gender": "Female",
  "generation_seed": 7899,
  "generator_version": "2026-07-15 racial-stats",
  "gold": 0,
  "hair_color": [
-  "Grey"
+  "Red"
  ],
  "hair_type": [
-  "Flowing"
+  "Bald"
  ],
  "height_number": "5'1\"",
- "hero_points": 0,
+ "hero_points": 2,
  "homebrew_feat_desc_dict": {
   "Always Improving": "You can spend ordinary skill ranks in your chosen profession. (Requires True Calling and 15 ranks.)",
-  "Cypher Script": "Through researching lengthy, ancient, arcane scripts, you have discovered a more efficient method of recording spells As with the Cypher Magic feat, Cypher Script was originally developed by the Cyphermages of Riddleport, but has been spreading through the Inner Sea region recently",
-  "Damned": "From your earliest days, you were destined to sacrifice everything in your quest for power",
-  "Demon Hunter": "You are well-versed in demonic lore",
-  "Devil's Foe": "Once you were just another helpless victim, but now even the deepest pits of Hell ring with the lamentations of your adversaries",
-  "Divination Guide": "Consulting the agents of your deity, you gain more guidance than most would",
-  "Hammer the Gap": "You repeatedly strike the same location, causing increasing amounts of damage",
-  "Martial Training I (Sagitta Stellaris)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
-  "Martial Training I (Veiled Moon)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
-  "Martial Training II (Sagitta Stellaris)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training II (Veiled Moon)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training III (Sagitta Stellaris)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training III (Veiled Moon)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training IV (Sagitta Stellaris)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training IV (Veiled Moon)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training V (Sagitta Stellaris)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training V (Veiled Moon)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training VI (Sagitta Stellaris)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
-  "Martial Training VI (Veiled Moon)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
-  "Master Craftsman": "Your superior crafting skills allow you to create simple magic items",
+  "Cleave": "You can strike two adjacent foes with a single swing",
+  "Discipline Mastery": "Youve learned to use certain skills in reference to your martial ability with practiced ease. you may take 10 on skill checks made with any associated skill of a discipline you possess (with 8 or more ranks) without increasing the time needed to make the check, even if combat or distractions would otherwise prevent you from doing so.",
+  "Favored Defense": "Your cunning is your shield against your quarry's attacks",
+  "Fearless Curiosity": "Your desire to see and experience the world overrides healthy caution",
+  "Hard to Fool": "You treat strange sights with healthy skepticism. Upon reaching 10 ranks in Perception, the distance you can see through illusions increases to 20 feet. At 15 ranks in Perception, it increases to 30 feet. Normal You only get a saving throw against many illusion effects if you directly interact with that effect. when you come within 10 feet of an active illusion effect that would require you to interact with it to disbelieve the effect, you automatically get a saving throw (as if you interacted with it). the gm should make your saving throw in secret.",
+  "Impassioned Spell": "By pushing your heart into your magic you produce wonderful effects. Level Increase +3 (an Impassioned spell uses up a spell slot three levels higher than the spells actual level.) you may replace a spells normal damage type with love damage (see the dynamancers entry). any variables of the spell dependent on intelligence or wisdom modifier are instead made to be dependent on charisma. creatures damaged by this spell receive a will save to halve the damage, as normal for love damage. if the spell allows for a fortitude or reflex save for partial effect, this will save replaces that save. this feat has no effect on spells that deal no damage",
+  "Martial Training I (Elemental Flux)": "Youve learned the basics in a martial discipline. Special If you ever gain levels in a martial adept class or possess them previously, these maneuvers continue to use their own initiator level and recovery method, independent of your martial adept level. Those wishing to add new maneuvers from a discipline that is already available to their class should instead select the Advanced Study feat instead. select a martial discipline. the associated skill for this discipline is now a class skill. your initiation modifier is chosen from intelligence, wisdom, or charisma. your martial initiator level for maneuvers granted by this feat (and subsequent martial training feats) is equal to half your character level + your initiation modifier. you may select any two maneuvers from the 1st level maneuvers from this discipline, and you may ready one of your maneuvers for use. you may recover one maneuver by expending a full round action to recover it.",
+  "Martial Training II (Elemental Flux)": "Youve continued to progress your martial studies. you may select two new maneuvers and one stance from your chosen discipline of up to 2nd level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training III (Elemental Flux)": "Your mastery of your martial discipline improves. you may select an additional new maneuver from your chosen discipline of up to 3rd level, plus one new stance, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 2nd level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training IV (Elemental Flux)": "You are fast approaching mastery of your chosen discipline. you may select two new maneuvers from your chosen discipline of up to 4th level, and you may ready an additional maneuver. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training V (Elemental Flux)": "You are truly enlightened with using your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 5th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 4th level. you must meet the minimum initiator level to select any maneuver.",
+  "Martial Training VI (Elemental Flux)": "You have reached your limits in mastering your chosen discipline. you may select two new maneuvers or one new maneuver and one new stance from your chosen discipline of up to 6th level, and you may ready an additional maneuver. you may also trade out any one maneuver from your chosen discipline you know and replace it with a different maneuver from that discipline of up to 5th level. you must meet the minimum initiator level to select any maneuver.",
   "Multi Talented": "Your profession rank cap increases by 10.",
   "Multi Talented (2nd)": "Your profession rank cap increases by 10. This is the 2nd time you have taken this feat.",
-  "Precise Shot": "You are adept at firing ranged attacks into melee",
-  "Prophet": "The truth has been revealed, and you have been chosen to deliver it",
-  "Punch Through": "You and your allies are adept at bypassing enemy defenses",
-  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession.",
-  "Veiled Moon Style": "Your secret knowledge of ethereal pathways allows you to slip through cracks in this world and come out the other side. Special You can use this feat to bypass a 5 feet worth of obstacles when making a charge; you treat a square you bypass as empty for the purposes of determining if you can charge your target. whenever you move, you can treat up to 10 feet of that movement as teleportation. this teleportation may be taken at any point during your movement, and cannot exceed the total movement you would normally be allowed to make. you must have line of sight to your destination, and cannot teleport into an occupied space. this is a supernatural ability."
+  "Mythic Companion": "Despite your non-mythic nature, you're a vital part of the greater mythic world",
+  "Nameless Servitor": "The fact that you have given up your real name makes you resistant to certain types of magic",
+  "Night Dweller": "Your long time spent in darkness has made you accustomed to its terrors. you gain a +4 bonus on saving throws against fear, phantasm, darkness, shadow, and shadowmorph effects. the dc of intimidate checks made to demoralize you increases by 5.",
+  "Out of the Sun": "Your allies use the sun's glare to their advantage",
+  "Silent Magic": "",
+  "Strongclaw Shift": "Special At 3 Shifting feats, you gain a climb speed equal to your base land speed. When making a 2 round shift, your claws overcome all magic or material based DR or Regeneration. At 5 Shifting feats, you gain a burrow speed equal to your base land speed. When making a 2 round shift, You gain the rend special ability with your claws. Once per round, when you hit a creature with two of your claws, you deal additional damage as if you had hit again with one of your claws, plus 1-1/2 your Strength bonus (if any). you gain a +2 bonus on climb checks for each shifting feat you possess. this shift lasts for 1 hour. however, if you reduce the shift duration to 2 rounds, you also gain two claw attacks, which function as primary natural weapons dealing 1d4 damage each for medium creatures, +1 damage for every 2 shifting feats you possess.",
+  "Team Pickpocketing": "You distract a mark with friendly conversation while your partner robs the victim blind",
+  "True Calling": "Your natural Profession rank cap rises to 15 in one qualifying profession."
  },
  "inherents": {
   "cha": 0,
@@ -917,18 +880,20 @@
  "initiator_level": 7,
  "int": 13,
  "item_changes_dict": {
-  "Diminishing Sash": {
+  "Headband of Vermin Control": {
    "changes": [],
    "contextNotes": [],
    "unplaced": [
-    "The wearer of a diminishing sash can tear off a piece of the item and use it as a substitute for spell components worth up to 50. After providing the components for 50 spells, a diminishing sash becomes a nonmagical piece of cloth. If the sash is used to generate material components for a spell that normally uses no components or components that cost 1or less, the wearer casts the spell at +1 caster level."
+    "The wearer of this black leather headband can spend 10 minutes attuning the headband to one touched vermin of medium or larger size."
    ]
   },
-  "Robe of Infinite Twine": {
+  "Tunic of Careful Casting": {
    "changes": [],
-   "contextNotes": [],
-   "unplaced": [
-    "The wearer can draw up to 30 feet of twine or up to 10 feet of hemp rope per round from the robe without harming it. As an immediate action, the wearer can draw up to 150 feet of twine or 50 feet of rope from the robe, but this gives the robe the broken condition and suppresses its powers until it is repaired. Twine or rope drawn from the robe remains connected until cut or torn, but is treated as common material rather than part of a magic item."
+   "contextNotes": [
+    {
+     "target": "concentration",
+     "text": "It assists the wearer with maintaining focus during spellcasting, granting a +[[2]] bonus on concentration checks."
+    }
    ]
   }
  },
@@ -1011,24 +976,10 @@
  "language_text": [
   "Common",
   "Druidic",
-  "Protean",
-  "Wayang",
-  "Abyssal",
+  "Kelish",
   "Undercommon",
-  "Drow Sign Language",
-  "Terran",
-  "Sphinx",
-  "Gnoll",
-  "Dwarven",
-  "Auran",
-  "Giant",
-  "Tengu",
-  "Aklo",
-  "Orc",
-  "Grippli",
-  "Celestial",
-  "Infernal",
-  "Gnome"
+  "Wayang",
+  "Grippli"
  ],
  "level": 4,
  "level_up_stats": {
@@ -1109,311 +1060,179 @@
  "main_stat": "wis",
  "maneuvers_choose_from": [
   [
-   "Milky Way Trail",
-   "Blazing Comet Trail",
-   "Inner Sense",
-   "Dimensional Strike"
+   "Variable Flux",
+   "Fluctuation Movement"
   ],
   [
-   "Astral Displacement",
-   "Black Cat's Trail",
-   "Resonance Strike",
-   "Fading Strike"
+   "Degrade Resistance",
+   "Arcane Shield"
   ],
   [
-   "Heaven's Binding Trail",
-   "Micromassive Black Hole",
-   "Brilliant Moon",
-   "Altered Penumbra"
+   "Raging Flux",
+   "Energy Jolt"
   ],
   [
-   "Lucent Flashback",
-   "Breath of the Moon"
+   "Arcane Torrent"
   ],
   [
-   "Gravity Well",
-   "Essence Shattering Strike"
+   "Elemental Drive"
   ],
   [
-   "Aurora Fortress Trail",
-   "Spiritual Weapon Stance"
+   "Elemental Destruction Ring"
   ]
  ],
  "maneuvers_desc_dict": {
-  "Altered Penumbra": {
+  "Arcane Shield": {
    "action": "1 immediate action",
-   "description": "Position is relative to the Veiled Moon disciples thinking, and his position in the universe is mutable. Using these principles, the disciple may circumvent reality to remove himself from harms way when necessary. The initiator makes a Stealth check opposing the attackers Perception check. If successful then the initiator may teleport to any spot within 10- ft. away from his current position and leave a minor image duplicate of himself behind to take the attack of his foe in his place.Minor imagescreated by this counter last for 1d4 rounds or until dispersed. This ability may be used to defend against spells and effects that directly target the initiator with an attack roll such as ranged touch effects or for those that allow for a Reflex save. If the attack would still encompass an area to where the initiator is teleporting such as with thefireballspell he has not vacated, the initiator would still be struck by the attack.",
-   "discipline": "Veiled Moon",
+   "description": "You rely on your unique insight into eldritch powers to create a shield of energy that protects you from an attack. You can initiate this counter in response to a melee or ranged attack including touch or ranged touch spell attacks being made against you. Make a Spellcraft check, using your opponents attack roll as the DC. If you succeed, the attack is negated. This is a force effect, and may be used to block incorporeal attacks.",
+   "discipline": "Elemental Flux",
    "duration": "Instantaneous",
-   "level": 3,
+   "level": 2,
    "range": "Personal",
    "type": "counter"
   },
-  "Astral Displacement": {
-   "action": "1 immediate action",
-   "description": "Your insight of the heavens tells you how to be where you need to be, and how to not be where you shouldnt. You can initiate this counter in response to a melee or ranged attack being made against you. Make a Knowledge geography check, using your opponents attack roll as the DCIf you succeed, the attack is negated. Additionally, if successful and you have an active trail, you may teleport to any space in it within 20 ft. at the end of that turn.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 2,
-   "range": "personal",
-   "type": "counter"
-  },
-  "Aurora Fortress Trail": {
+  "Arcane Torrent": {
    "action": "1 standard action",
-   "description": "Your attack leaves a translucent rainbow trail of light behind that holds back the enemy. Make a 90 ft. trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 5d6 points of damage. Each empty space in the trail is then filled in with a 5-foot cube-shaped cube wall of force, as the spell, except with hardness equal to your initiator level, and 1 hit point. These cubes last as long as the trail does, or until destroyed. As part of any movement, a creature can make a strength check DC 16 + your initiation modifier to force through the wall and move through it at half speed for that turn, destroying any cubes it passes through. This Strength check can be made once per separate action. Allies that enter the trails area assuming a cube of force doesnt block them are coated with a thin force barrier, gaining DR/- equal to your initiator level against the first attack that hits them afterwards. Cubes of force only appear in the original path of the projectile and the associated spaces extending above and below it. Any other ability that would expand the effective area of your trails such as the Sagitta Stellaris Spotlight feat does not create more cubes of force, but still grants DR in the new areas. However, effects such as the Sagitta Stellaris Shift feat that change an existing traced trail to this one would cause cubes of force to be created in the original path of the trail as normal. Any effect like disintegrate which would destroy a wall of force destroys every cube simultaneously, even if they arent contiguous.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 6,
-   "range": "ranged attack, [Trail] 90 ft.",
-   "type": "strike"
-  },
-  "Black Cat's Trail": {
-   "action": "1 standard action, or [Rain]",
-   "description": "Your attack traces a path of tragedy and misfortune that curses those who cross it, who can then either fulfill the curse on their own terms or suffer the consequences. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 1d6 points of damage, and the creature hit is affected as if they entered the trail. Enemies entering the trail are marked with a sigil, becoming cursed as long as they are marked. Whenever a marked enemy makes an attack roll, saving throw, or concentration check, they may choose to activate the sigil to suffer a -4 penalty to their roll, and remove the sigil. Activating this sigil deos not require an action. If a sigil-marked creatures turn ends and they still carry the sigil, they must make a Will save DC 12 + your initiation modifier, activating the sigil with the -4 penalty to this save; if they fail, they are dazed until the end of their next turn. A creature automatically passes this save if they did not take a standard or full-round action on their turn.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 2,
-   "range": "ranged attack, [Trail] 90 ft.",
-   "type": "strike"
-  },
-  "Blazing Comet Trail": {
-   "action": "1 standard action, or [Rain]",
-   "description": "Imbued with the light of the heavens, your arrow sears a path across the battlefield where it flew. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal, and the creature hit is affected as if they entered the trail. Enemies entering the trail take force damage equal to your initiation modifier. The damage increases by your initiation modifier every 5 levels past 1st total damage of double your initiation modifier at 6th level, triple at 11th level, and so on.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 1,
-   "range": "ranged attack, [Trail] 90 ft.",
-   "type": "strike"
-  },
-  "Breath of the Moon": {
-   "action": "1 standard action",
-   "description": "The moon is a source of madness, so the legend goes, and by using the principles of lunar cycles on the psyche of mortals, the disciple may temporarily relieve a target of its sanity for a few moments in combat. The initiator must make a melee attack against a target creature, and if successful, in addition to damage the target must make a Will save DC 14 + initiation modifier or be confused as the spell confusion for 1d4 rounds. After the application of this maneuver, the subject briefly forgets that the initiator exists and thus may not target the initiator while confused.",
-   "discipline": "Veiled Moon",
-   "duration": "1d4 rounds",
+   "description": "You unleash a sudden burst of eldritch energy that surges towards a distant foe. When you initiate this strike, select a target within 60 feet. Magical missiles of explosive force swiftly fly at this target, dealing 6d6 points of force damage to the target unless it succeeds at a Reflex save DC 14 + your initiation modifier.",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous",
    "level": 4,
-   "range": "Melee or ranged attack",
+   "range": "60 ft.",
    "type": "strike"
   },
-  "Brilliant Moon": {
-   "action": "1 standard action",
-   "description": "By partially phasing a portion of his attack out of this reality, the disciple may ignore certain obstacles, such as armor, when striking at an opponent. The initiator makes an attack roll and ignores the targets armor bonus to AC unless this armor bonus comes from a force effect, such asmage armor. A successful hit inflicts an additional 4d4 points of force damage from the spiritual power the disciple infuses into the attack.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous",
-   "level": 3,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Celestial Hurricane Stance": {
+  "Degrade Resistance": {
    "action": "1 swift action",
-   "description": "The stars in the night sky number thousands and thousands; a scale that your hail of arrows can only hope to emulate. While you maintain this stance, whenever you make a ranged attack, you also automatically fire two small astral missiles. These astral missiles have a range equal to the maximum range of the triggering attack, and hit their target unerringly for 1d4 force damage each, but cannot be aimed at the triggering attacks target. Otherwise, these missiles may all share the same target. In addition, your attacks create an aura of dangerous motes of energy that orbit around you: once per turn when an enemy moves within 5 feet of you or makes a melee attack against you, you may immediately make them take 2d6 force damage. The aura is disabled for 1 round if you make any melee attacks of your own, as they disrupt the patterns of energy. At initiator level 11th, and again at 17th, you may fire one additional missile with each attack, and the force damage against nearby enemies increases by 2d6. Strikes with the [Rain] descriptor made as a full-round action create double the amount of missiles on their first attack further attacks create the normal number. In addition, you increase the range of all your [Trails] by 20 feet.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "stance",
-   "level": 3,
-   "range": "personal",
-   "type": "stance"
-  },
-  "Celestrial Orrery Stance": {
-   "action": "1 swift action",
-   "description": "You channel visions of the entire cosmos through yourself, projecting the stars around you. While in this stance, you are surrounded by a glowing, translucent rendition of the night sky, overlaid with arcane and astronomical diagrams of your knowledge that you can consult at a moments notice, to guide the movements of every ally on the battlefield. You gain a +4 insight bonus to initiative, and a fly speed equal to your base speed, with perfect maneuverability. You can draw trails through empty spaces you have neither line of sight nor line of effect to. Your [Trail] strikes can negate the effects of cover when approaching targets from a direction where it would not apply, and even potentially target creatures behind total cover but they would still be subject to total concealment if you cannot see the target. Once per round as a free action on your turn, you can grant up to two allies in medium range 100 ft. + 10 ft./lvl the ability to immediately fly 10 feet in any direction without using their action. Alternatively, you can grant one ally in range the ability to fly in a straight line directly away from a creature of their choice until they are out of its threatened area. Neither of these movement options provoke attacks of opportunity. In addition, you increase the range of all your [Trails] by 20 feet.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "stance",
-   "level": 5,
-   "range": "personal",
-   "type": "stance"
-  },
-  "Dimensional Strike": {
-   "action": "1 standard action",
-   "description": "By shifting slightly between two worlds, the disciple confuses the senses of his foe so he may land his attack more easily. The initiator initiating this strike causes his foe to be flat-footed to this attack.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous",
-   "level": 1,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Essence Shattering Strike": {
-   "action": "1 standard action",
-   "description": "With a powerful strike, the Veiled Moon disciple attacks at the very spirit of his foe with his silver-blue light. The initiator makes an attack against a target creature, and inflicts an additional 6d6 points of force damage and dazes his foe for 1d4 rounds due to the disturbance on a failed Fortitude save DC 15 + initiation modifier.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous, 1d4 rounds",
-   "level": 5,
-   "range": "Melee or ranged attack",
-   "type": "strike"
-  },
-  "Fading Strike": {
-   "action": "1 standard action",
-   "description": "The disciple learns the basic technique at this level for walking between worlds to reach locations that previously could be inaccessible on the mortal world and potentially attack foes at those locales. As a standard action, the initiator may either teleport to a location no farther away than his maximum movement speed, and make an attack action against an opponent as part of the same standard action, or attack an adjacent target and then teleport to a location no farther away than his maximum movement speed. The teleportation destination must be clearly seen by the disciple to teleport to that location, and it must be unoccupied.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous",
-   "level": 2,
-   "range": "Personal",
-   "type": "strike"
-  },
-  "Formless Dance": {
-   "action": "1 swift action",
-   "description": "The Veiled Moon disciple immerses himself in a sort of dimensional flux, causing him to be able to see what cannot be perceived and seemingly be in many places at once. While in this stance, the initiator gains the benefits of asee invisibilityspell and theblurspell.",
-   "discipline": "Veiled Moon",
-   "duration": "Stance",
-   "level": 3,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Gravity Well": {
-   "action": "1 immediate action",
-   "description": "You fire a sudden shot that drastically increases the targets gravity towards selective objects. You can initiate this counter in response to an attack being made against you or an ally by a creature you can see. Make a ranged attack against that creature. If it hits, it deals weapon damage as normal, the creature is pushed 20 feet. in any direction you choose except directly towards you, and for 1 round, whenever an enemy within 100 feet. of the struck creature makes a ranged attack including attacks made by the creature itselfthere is a 50% chance that the ranged attack is instead redirected and resolved against the affected creature, using the same attack roll without any modifications such as from cover or range increments. Whenever an attack is redirected towards the affected creature, subtract 10% from the redirection chance - the effect ends early if the chance reaches 0%. This effect is obvious to all creatures in range while it is active. If you successfully used this counter in response to an enemy ranged attack, the triggering attack is also subject to the redirection chance. Enemy [Trail] strikes ignore this redirection chance.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous, and 1 round",
-   "level": 5,
-   "range": "ranged attack",
-   "type": "counter"
-  },
-  "Heaven's Binding Trail": {
-   "action": "1 standard action, or [Rain]",
-   "description": "Your attack leaves a translucent trail of dusty streams behind it, which threaten to solidify and bind those who cross them. Make a 90-foot trail ranged attack. If it hits, it deals weapon damage as normal plus an additional 2d6 points of damage, and the creature hit is affected as if they entered the trail. In addition, enemies entering the trail automatically become entangled until the end of their next turn - a successful reflex save DC 13 + your initiation modifier lets the creature ignore the speed reduction of this instance of the condition, but still take all other penalties. When an attacking ally hits an adjacent affected enemy that failed their save, that ally may choose to have the binds solidify further and prevent the enemy from voluntarily moving from their space while the condition remains. As normal, if an enemy enters the trail and fails their save mid-movement, the reduced speed applies immediately to the movement they are making - if they have already moved more than their reduced speed allows, they must stop.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "",
-   "level": 3,
-   "range": "ranged attack, [Trail] 90 ft.",
-   "type": "strike"
-  },
-  "Inner Sense": {
-   "action": "1 immediate action",
-   "description": "By sensing ripples in the spiritual world around him, the Veiled Moon disciple is capable of better avoiding dangerous effects and situations. This counter grants the disciple a +2 insight bonus to a single saving throw.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous",
-   "level": 1,
-   "range": "Personal",
-   "type": "counter"
-  },
-  "Leaping Spirit Dance": {
-   "action": "1 swift action",
-   "description": "Light as a feather, the Veiled Moon disciple moves gracefully in combat, with the smooth and practiced grace of an incorporeal being. The disciple gains a +2 dodge bonus to AC and a +2 competence bonus to Reflex saves while in this stance so long as he moves at least 10 feet on his turn each round. This bonus increases by +2 at initiator level 9, and by an additional +2 at initiator level 17.",
-   "discipline": "Veiled Moon",
-   "duration": "Stance",
-   "level": 1,
-   "range": "Personal",
-   "type": "stance"
-  },
-  "Lucent Flashback": {
-   "action": "1 swift action",
-   "description": "You gather a mote of volatile star-energy in your hand and fling it into the fray where it bursts in a concentrated wave of light, vibrations and radiation. Each creature in the area becomes flat-footed against the next attack made against them and must make a reflex save DC 10 + one-half your initiator level + your initiation modifier or take 2d6 force damage and have their senses overloaded. A creature has a -2 penalty to this saving throw if you have hit them with a ranged attack this turn. When overloaded, a creature cannot make attacks of opportunity, cannot see any of your trails, and all senses except smell, hearing and touch cannot perceive anything more than 15 feet away from them: they are also flat-footed against all attacks from outside this range. A creature can use a move action to refocus and remove all effects of being overloaded from themselves, but otherwise all effects end after 1 round. You may move up to 10 feet without provoking attacks of opportunity after using this maneuver.",
-   "discipline": "Sagitta Stellaris",
+   "description": "As a disciple of the Elemental Flux, you understand how to use elements to assault those normally resistant to them. When you initiate this boost, your attacks ignore the first 10 points of energy resistance to your active element for one round.",
+   "discipline": "Elemental Flux",
    "duration": "1 round",
-   "level": 4,
-   "range": "medium 100 ft. + 10 ft./level",
-   "type": "boost"
-  },
-  "Micromassive Black Hole": {
-   "action": "1 swift action",
-   "description": "You will gravity to condense for a moment, pulling all mass towards it. When you initiate this boost, choose a point within medium range 100 ft. + 10 ft./level. Make a single Knowledge geography check against the Combat Maneuver Defense of each creature within 20 feet of that point. Creatures you beat the CMD of are immediately pulled as close to that point as possible, in the order you choose, as are all unattended objects in range. If this would pull a creature into an inherently dangerous space, they get a +6 bonus to their CMD. You may choose to affect a smaller radius when you use this boost; if the radius is 10 feet or less, you gain a +4 bonus to your Knowledge geography check. If creatures released from this boosts pull would fall, they do not take fall damage for the first 20 feet fallen.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 3,
-   "range": "medium 100 ft. + 10 ft./level",
-   "type": "boost"
-  },
-  "Milky Way Trail": {
-   "action": "1 standard action, or [Rain]",
-   "description": "Your attack leaves a shimmering trail of light behind it, subtly affecting gravity to influence movements. Make a 90-foot trail ranged attack and choose low or high gravity. If the attack hits, it deals damage as normal. If you chose low gravity, allies never provoke attacks of opportunity for movement when leaving a space within the trail. If you chose high gravity, enemies treat the area of the trail as difficult terrain. Once you are 8th initiator level or above, you can choose both modes at once. The effects of this trail are constant as long as the trail exists, rather than triggering once for each creature.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "instantaneous",
-   "level": 1,
-   "range": "ranged attack, [Trail] 90 ft.",
-   "type": "strike"
-  },
-  "Resonance Strike": {
-   "action": "1 standard action",
-   "description": "By funneling his spiritual power into his attack, the Veiled Moon practitioner may strike an opponent with glowing silvery light on the Material or the Ethereal plane. This strike is resolved as a melee or ranged touch attack, and it inflicts 3d6 + initiator level points of force damage in lieu of normal damage, and this attack may strike incorporeal creatures without suffering reduced damage. This is an Ethereal plane using maneuver.",
-   "discipline": "Veiled Moon",
-   "duration": "Instantaneous",
    "level": 2,
-   "range": "Melee or ranged attack",
+   "range": "Personal",
+   "type": "boost"
+  },
+  "Elemental Destruction Ring": {
+   "action": "1 standard action",
+   "description": "You whip the elements around you into a fury, then unleash the energy at all the foes who surround you. When you initiate this maneuver, you release a 20-foot burst of energy centered on you that deals 12d6 points of damage of your active elements associated energy type to any creatures in the area. You do not take damage from this burst. This strike also has one of the following effcts, based on your active element: Creatures caught in the burst can make a Reflex save DC 16 + your initiation modifier to take half damage and negate the added effect.",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous see text",
+   "level": 6,
+   "range": "20 ft.",
    "type": "strike"
   },
-  "Slivers of a Shattered Star": {
+  "Elemental Drive": {
+   "action": "1 standard action",
+   "description": "You charge your weapon with kinetic and elemental energy, driving them back with a wave of elemental power. You fie a ray against an opponent within 30 feet. This ray requires a ranged touch attack to hit and deals 9d6 points of damage of your active elements associated energy type, and you attempt a bull rush against your target, calculating your CMB using your initiation modifier and initiator level in place of your Strength modifier and base attack bonus.",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous",
+   "level": 5,
+   "range": "30 ft.",
+   "type": "strike"
+  },
+  "Elemental Flux Stance": {
    "action": "1 swift action",
-   "description": "Your projectiles carry the explosive energy of a destroyed star within them - but it manifests as fate rather than force. While you maintain this stance, all your ranged attacks have their range increment increased by 10 feet, and once per attack they may change direction in mid-air in any empty space of their path, determining cover and line of effect to their target from the space they changed direction in. This does not negate total concealment against targets you cannot see. When a non-trail attack changes course, it leaves behind an insubstantial mote of energy that remains in that space for 1 round or until claimed. An ally in a motes space may claim the mote as a free action, gaining a +10-foot sacred bonus to their speed which stacks with itself, and immediately applies to any current movement, and a +1 sacred bonus to their attack and damage rolls for 1 round this bonus does not stack. The bonus to attack and damage increases by 1 at 6th initiator level and again every 6 levels after. [Trail] strikes made when in this stance instead are drawn as normal but have their maximum range increased by 15 feet and can create their mote within any space in the trail, determining cover from the motes position.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "stance",
-   "level": 1,
-   "range": "personal",
+   "description": "Filling both your body and soul with the power of the elements, you open yourself up to new powers. While you maintain this stance, your attacks deal an additional 2d6 points of damage of your active elements associated energy type, you gain energy resistance 15 to your active elements associated energy type, and you gain one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
+   "duration": "Stance",
+   "level": 3,
+   "range": "Personal",
    "type": "stance"
   },
-  "Spirit Sensing Stance": {
+  "Embrace the Elements": {
    "action": "1 swift action",
-   "description": "By sensing the different patterns all beings that exist have, the senses of the Veiled Moon disciple exceed that of natural beings and move into the realm of supernatural awareness. While in this stance, the initiators gains the scent special ability and he may detect creatures on the Ethereal plane that are near the Material plane within 30-ft. of his position.",
-   "discipline": "Veiled Moon",
+   "description": "By filing yourself with the fundamentals of an element, you are capable of altering how your body defends itself in the realm of martial combat. While you maintain this stance, you gain one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
    "duration": "Stance",
    "level": 1,
    "range": "Personal",
    "type": "stance"
   },
-  "Spiritual Weapon Stance": {
-   "action": "1 swift action",
-   "description": "By channeling ethereal energies along his weapons and his body, the initiator becomes immersed in both worlds, being as solid on the Ethereal Plane as he is on the Material. While in this stance, the initiators weapons, armor, and equipment are treated as if they had theghost touchproperty ammunition retains the property until used, and his attacks inflict an additional 2d6 points or force damage. As a side-effect of this empowerment from the Ethereal plane, this energy acts a buffer against magical attacks, and grants the disciple spell resistance equal to 5 + his initiator level. This is an Ethereal plane using stance.",
-   "discipline": "Veiled Moon",
-   "duration": "Stance",
-   "level": 6,
-   "range": "Personal",
-   "type": "counter"
+  "Energy Jolt": {
+   "action": "1 standard action",
+   "description": "You fill the opponent with harmful elemental energy, dealing damage and causing them to suffer debilitating effects. You fire a ray against an opponent within 30 feet. This ray requires a ranged touch attack to hit and deals 3d6 points of damage of your active elements associated energy type. This strike also has one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous see text",
+   "level": 3,
+   "range": "30 ft.",
+   "type": "strike"
   },
-  "Stance of Infinite Prophecies": {
+  "Enter the Vortex": {
    "action": "1 swift action",
-   "description": "By briefly committing to dozens of attack plans and then receiving scattered future visions of their outcomes, you can assess a creatures defenses before you even act. Once per round in combat as a free action, you may focus on a creature you can see or have line of effect to. For the next round, you ignore any percentage-based miss chances it has against your attacks, and you can immediately learn one of the following about the creature: Its armor class and CMD Its bonus to a saving throw against an effect your party has access to, or the answer to which of its saving throws has the lowest bonus Exact details on two categories out of its DR, resistances, immunities, spell resistance, or vulnerabilities The trigger and intent of a readied action it is currently holding The presence of any abilities to react to being attacked, and their source the martial disciplines it knows counters from, schools of magic it knows immediate action spells from, etc This foresight is extremely narrow, and does not tell you anything else you may notice on actually attacking them. Effects that guard from divination such as the nondetection spell, or the creature being an invalid target such as an illusion, may cause this assessment to fail completely. You learn that it failed, but not the reason why, and do not ignore the creatures miss chances. At 16th initiator level, effects that protect from divination do not stop this effect from working unless they also guard against the discern location spell. In addition, when in this stance you can focus to gain a perfect glance into an immediate future possibility. As a free action, you activate this ability and declare you are looking into the future, and continue taking your turn as normal. At the end of that turn, you must choose to either accept that future, in which case gameplay carries on, or avoid that future, which undoes all outcomes and consequences since you declared this abilitys activation. All actions and resources spent, damage done, and any other events and effects that occurred during that time are reversed, and nobody remembers they happened except you, and then you take the remainder of your turn again. You can make this decision even if dead or unable to act. Once you activate this ability, you cannot use it again until you spend 10 minutes on your class method to ready maneuvers even if you do not change any of your maneuvers readied. This applies even if you decided to not undo any events. When activated outside of combat, you instead decide whether to revert the future after 1 round, allowing you enough time to see the immediate consequences of your actions.",
-   "discipline": "Sagitta Stellaris",
-   "duration": "stance",
-   "level": 6,
-   "range": "personal",
-   "type": "stance"
-  },
-  "Stance of the Ether Gate": {
-   "action": "1 swift action",
-   "description": "By shifting his essence partially into the Astral plane, the disciple finds that moving through that plane as just as easy as moving through the Material plane. While the disciple is in this stance, he may teleport up to his movement speed as a move action, or twice his movement speed as a full round action, at will. He must see his destination clearly to be able to teleport to it. The initiator may not take any creatures with him when teleporting; only himself and the gear he is carrying plus up to an additional 20 lbs. This stance meets the qualifications for the Dimensional Agility feats, should the initiator wish to take them.",
-   "discipline": "Veiled Moon",
+   "description": "Riding on the currents of elemental energy, you gain the benefit of a new form of movement. While you maintain this stance, you gain the ability to throw blasts of elemental energy as if using a ranged weapon. These blasts are considered to be part of the thrown weapon group, have a range increment of 30 feet, and deal double damage on a critical hit. Attacks made with these blasts are ranged touch attacks that deal 4d6 points of damage of your active elements associated energy type. In addition, you gain one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
    "duration": "Stance",
    "level": 5,
    "range": "Personal",
    "type": "stance"
+  },
+  "Fluctuation Movement": {
+   "action": "1 swift action",
+   "description": "Coating your feet in the power of the elements, you alter your movement to grant you a burst of speed and maneuverability. This boost has one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
+   "duration": "1 round",
+   "level": 1,
+   "range": "Personal",
+   "type": "boost"
+  },
+  "Nexus of Elemental Retribution": {
+   "action": "1 swift action",
+   "description": "You can absorb and redirect the flow of elemental power, syphoning away energies that would harm you and making them your own. While you maintain this stance, you gain energy resistance 30 to acid, cold, electricity, and fire. Any time your resistance reduces damage of one of those types, it is stored in a pool of up to twice your initiator level. As a swift action, you can unleash your stored energy, creating a 20-foot burst centered on you that deals damage of your active elements associated energy equal to the amount stored, then reducing the pool to 0. You do not take damage from this burst. Creatures caught within the area can make a Reflex save DC 16 + your initiation modifier to take half damage.",
+   "discipline": "Elemental Flux",
+   "duration": "Stance",
+   "level": 6,
+   "range": "Personal see text",
+   "type": "stance"
+  },
+  "Raging Flux": {
+   "action": "1 standard action",
+   "description": "You know how to strike with such eldritch force that it drives your foes backwards. Make an attack. If it hits, it deals weapon damage as normal plus an additional 4d6 points of damage of your active elements associated energy type. For every 10 points of damage you deal, the target of this attack is pushed 5 feet away from you in any direction. If this movement causes the target to collide with a solid object such as a tree or a wall, it takes an additional 1d6 points of bludgeoning damage from striking the surface.",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous",
+   "level": 3,
+   "range": "Melee or ranged attack",
+   "type": "strike"
+  },
+  "Variable Flux": {
+   "action": "1 standard action",
+   "description": "Filling your weapon with the power of the elements, you lash out with barely-contained eldritch power. Make an attack. If it hits, it deals weapon damage as normal plus one of the following effects, based on your active element:",
+   "discipline": "Elemental Flux",
+   "duration": "Instantaneous see text",
+   "level": 1,
+   "range": "Melee or ranged attack",
+   "type": "strike"
   }
  },
  "maneuvers_known_list": [
-  4,
-  4,
-  4,
   2,
   2,
-  2
+  2,
+  1,
+  1,
+  1
  ],
  "maneuvers_readied_list": [
   0,
+  1,
   2,
-  4,
-  2,
-  2,
-  2
+  1,
+  1,
+  1
  ],
  "maneuvers_readied_names": [
   [],
   [
-   "Black Cat's Trail",
-   "Fading Strike"
+   "Degrade Resistance"
   ],
   [
-   "Heaven's Binding Trail",
-   "Micromassive Black Hole",
-   "Altered Penumbra",
-   "Brilliant Moon"
+   "Energy Jolt",
+   "Raging Flux"
   ],
   [
-   "Lucent Flashback",
-   "Breath of the Moon"
+   "Arcane Torrent"
   ],
   [
-   "Gravity Well",
-   "Essence Shattering Strike"
+   "Elemental Drive"
   ],
   [
-   "Aurora Fortress Trail",
-   "Spiritual Weapon Stance"
+   "Elemental Destruction Ring"
   ]
  ],
  "manifesters": [],
@@ -1424,25 +1243,21 @@
   "Cracks knuckles"
  ],
  "martial_disciplines": [
-  "Sagitta Stellaris",
-  "Veiled Moon"
+  "Elemental Flux"
  ],
  "mini_alignment": "ng",
  "mod_char_sheet_var": false,
  "mt_feats": [
-  "Martial Training I (Sagitta Stellaris)",
-  "Martial Training III (Sagitta Stellaris)",
-  "Martial Training V (Sagitta Stellaris)",
-  "Martial Training I (Veiled Moon)",
-  "Martial Training III (Veiled Moon)",
-  "Martial Training V (Veiled Moon)"
+  "Martial Training I (Elemental Flux)",
+  "Martial Training III (Elemental Flux)",
+  "Martial Training V (Elemental Flux)"
  ],
  "mythic": null,
- "normal_feat_amount": 6,
+ "normal_feat_amount": 4,
  "older_brothers": " you have 0 older brothers",
- "older_sisters": " you have 0 older sisters",
+ "older_sisters": " you have 2 older sisters",
  "opposing_school": "N/A",
- "parents": "loving mother, dead father, raised in a wealthy household",
+ "parents": "loving mother, absent father, raised in a poor household",
  "personality_traits": [
   "Astute",
   "Energetic",
@@ -1452,29 +1267,21 @@
  "powers_desc_dict": {},
  "profession_ability_items": [
   {
-   "changes": [
-    {
-     "formula": "3",
-     "operator": "add",
-     "priority": 0,
-     "target": "skill.hea",
-     "type": "competence"
-    }
-   ],
+   "changes": [],
    "contextNotes": [
     {
      "target": "fort",
      "text": "+2 vs disease, poison, and nausea"
     }
    ],
-   "description": "<p><em>Profession (Equine Dentist) - rank 15/15. Associate skills (ranks 1/4/7/10): Appraise, Perception, Sense Motive, Use Magic Device.</em></p><hr><p><strong>Steady Hands (Ex)</strong></p><p>Years of delicate work have given you unflinching control. You gain a +3 competence bonus on Heal checks, and you never take a penalty on Heal checks for working in poor conditions or under duress.</p><hr><p><strong>Disease Ward (Ex)</strong></p><p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p>",
+   "description": "<p><em>Profession (Equine Dentist) - rank 15/15. Associate skills (ranks 1/4/7/10): Appraise, Perception, Knowledge (local), Use Magic Device, Diplomacy.</em></p><hr><p><strong>Disease Ward (Ex)</strong></p><p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p><hr><p><strong>Battlefield Surgeon (Ex)</strong></p><p>You work fast under fire. You can treat deadly wounds or stabilize a dying creature as a standard action rather than a full round, and on a successful Heal check a creature you stabilize regains 1 hit point.</p>",
    "name": "Profession Rank 5: (Equine Dentist)",
    "uses": null
   },
   {
    "changes": [],
    "contextNotes": [],
-   "description": "<p><em>Profession (Equine Dentist) - rank 15/15.</em></p><hr><p><strong>Antivenom Expert (Sp)</strong></p><p>You have a near-perfect understanding of toxins. You can cast delay poison at will on touch, and once per day each you can cast lesser restoration and remove sickness as spell-like abilities (caster level equal to your character level).</p><hr><p><strong>Poultice Maker (Sp)</strong></p><p>You can prepare a healing poultice that, when applied as a standard action, acts as cure light wounds (caster level equal to your character level). You can apply such a poultice a number of times per day equal to 3 + your Wisdom modifier.</p><hr><p><strong>Healer's Touch (Sp)</strong></p><p>You can cast cure light wounds three times per day as a spell-like ability, and you can remove the fatigued, shaken, or sickened condition from a creature by touch (caster level equal to your character level).</p>",
+   "description": "<p><em>Profession (Equine Dentist) - rank 15/15.</em></p><hr><p><strong>Poultice Maker (Sp)</strong></p><p>You can prepare a healing poultice that, when applied as a standard action, acts as cure light wounds (caster level equal to your character level). You can apply such a poultice a number of times per day equal to 3 + your Wisdom modifier.</p><hr><p><strong>Antivenom Expert (Sp)</strong></p><p>You have a near-perfect understanding of toxins. You can cast delay poison at will on touch, and once per day each you can cast lesser restoration and remove sickness as spell-like abilities (caster level equal to your character level).</p><hr><p><strong>Triage (Ex)</strong></p><p>You instantly assess the wounded. As a swift action you can tell the exact remaining hit points and conditions of any creature you can see, and once per round you may grant an ally within 30 feet a number of temporary hit points equal to half your level (minimum 1).</p>",
    "name": "Profession Rank 15: (Equine Dentist)",
    "uses": null
   },
@@ -1489,7 +1296,7 @@
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Wizard) - rank 10/10. Associate skills (ranks 1/4/7/10): Profession, Appraise, Handle Animal, Use Magic Device.</em></p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Druid can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Druid's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p>",
+   "description": "<p><em>Profession (Wizard) - rank 10/10. Associate skills (ranks 1/4/7/10): Appraise, Sense Motive, Handle Animal, Knowledge (local).</em></p><hr><p><strong>Apprentice Spellcasting (Sp)</strong></p><p>Choose two spells of 1st or 2nd level from the wizard/sorcerer spell list (such as mage armor, shield, or magic missile). You can cast each twice per day as a spell-like ability (caster level equal to your character level).</p><hr><p><strong>Scholar's Insight (Ex)</strong></p><p>Years bent over grimoires sharpen the Druid's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p><hr><p><strong>Mage Armor (Sp)</strong></p><p>Once per day the Druid can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
    "name": "Profession Rank 5: (Wizard)",
    "uses": null
   },
@@ -1501,10 +1308,17 @@
      "priority": 0,
      "target": "skill.apr",
      "type": "competence"
+    },
+    {
+     "formula": "2",
+     "operator": "add",
+     "priority": 0,
+     "target": "skill.sur",
+     "type": "competence"
     }
    ],
    "contextNotes": [],
-   "description": "<p><em>Profession (Torchbearer) - rank 8/10. Associate skills (ranks 1/4/7/10): Sleight of Hand, Knowledge (local), Profession.</em></p><hr><p><strong>Scavenger's Knack (Ex)</strong></p><p>You make do with what the road leaves behind. You gain a +2 competence bonus on Appraise checks and on Survival checks to forage food and water in the wild.</p><hr><p><strong>Roadworn Feet (Ex)</strong></p><p>You have walked farther than most folk ever will. You can hustle for 1 additional hour each day before risking nonlethal damage, and you gain a +2 competence bonus on Constitution checks to avoid fatigue from a forced march.</p>",
+   "description": "<p><em>Profession (Torchbearer) - rank 8/10. Associate skills (ranks 1/4/7/10): Knowledge (local), Sense Motive, Handle Animal.</em></p><hr><p><strong>Scavenger's Knack (Ex)</strong></p><p>You make do with what the road leaves behind. You gain a +2 competence bonus on Appraise checks and on Survival checks to forage food and water in the wild.</p><hr><p><strong>Trail Sense (Ex)</strong></p><p>A lifetime of muddy roads and cold camps has sharpened your senses. You gain a +2 competence bonus on Survival checks and on Perception checks to notice hazards along a path.</p>",
    "name": "Profession Rank 5: (Torchbearer)",
    "uses": null
   }
@@ -1529,24 +1343,14 @@
    "associate_skills": [
     "Appraise",
     "Perception",
-    "Sense Motive",
-    "Use Magic Device"
+    "Knowledge (local)",
+    "Use Magic Device",
+    "Diplomacy"
    ],
    "buff_ranks": 15,
    "cap": 15,
    "name": "Equine Dentist",
    "rank15_abilities": [
-    {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>You have a near-perfect understanding of toxins. You can cast delay poison at will on touch, and once per day each you can cast lesser restoration and remove sickness as spell-like abilities (caster level equal to your character level).</p>",
-     "name": "Antivenom Expert (Sp)",
-     "uses": {
-      "maxFormula": "2",
-      "per": "day",
-      "value": null
-     }
-    },
     {
      "changes": [],
      "contextNotes": [],
@@ -1561,31 +1365,23 @@
     {
      "changes": [],
      "contextNotes": [],
-     "desc": "<p>You can cast cure light wounds three times per day as a spell-like ability, and you can remove the fatigued, shaken, or sickened condition from a creature by touch (caster level equal to your character level).</p>",
-     "name": "Healer's Touch (Sp)",
+     "desc": "<p>You have a near-perfect understanding of toxins. You can cast delay poison at will on touch, and once per day each you can cast lesser restoration and remove sickness as spell-like abilities (caster level equal to your character level).</p>",
+     "name": "Antivenom Expert (Sp)",
      "uses": {
-      "maxFormula": "3",
+      "maxFormula": "2",
       "per": "day",
       "value": null
      }
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>You instantly assess the wounded. As a swift action you can tell the exact remaining hit points and conditions of any creature you can see, and once per round you may grant an ally within 30 feet a number of temporary hit points equal to half your level (minimum 1).</p>",
+     "name": "Triage (Ex)",
+     "uses": null
     }
    ],
    "rank5_abilities": [
-    {
-     "changes": [
-      {
-       "formula": "3",
-       "operator": "add",
-       "priority": 0,
-       "target": "skill.hea",
-       "type": "competence"
-      }
-     ],
-     "contextNotes": [],
-     "desc": "<p>Years of delicate work have given you unflinching control. You gain a +3 competence bonus on Heal checks, and you never take a penalty on Heal checks for working in poor conditions or under duress.</p>",
-     "name": "Steady Hands (Ex)",
-     "uses": null
-    },
     {
      "changes": [],
      "contextNotes": [
@@ -1597,6 +1393,13 @@
      "desc": "<p>Constant exposure to contagion has toughened your constitution. You gain a +2 resistance bonus on Fortitude saves against disease, poison, and nausea.</p>",
      "name": "Disease Ward (Ex)",
      "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>You work fast under fire. You can treat deadly wounds or stabilize a dying creature as a standard action rather than a full round, and on a successful Heal check a creature you stabilize regains 1 hit point.</p>",
+     "name": "Battlefield Surgeon (Ex)",
+     "uses": null
     }
    ],
    "ranks": 15,
@@ -1607,10 +1410,10 @@
    "ability_theme": "arcane",
    "ability_tier": "good",
    "associate_skills": [
-    "Profession",
     "Appraise",
+    "Sense Motive",
     "Handle Animal",
-    "Use Magic Device"
+    "Knowledge (local)"
    ],
    "buff_ranks": 10,
    "cap": 10,
@@ -1629,17 +1432,6 @@
      }
     },
     {
-     "changes": [],
-     "contextNotes": [],
-     "desc": "<p>Once per day the Druid can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
-     "name": "Mage Armor (Sp)",
-     "uses": {
-      "maxFormula": "1",
-      "per": "day",
-      "value": null
-     }
-    },
-    {
      "changes": [
       {
        "formula": "2",
@@ -1653,6 +1445,17 @@
      "desc": "<p>Years bent over grimoires sharpen the Druid's recall of arcane lore. They gain a <strong>+2 competence</strong> bonus on Knowledge (arcana) checks, and may always take 10 on Knowledge (arcana) even when distracted or threatened.</p>",
      "name": "Scholar's Insight (Ex)",
      "uses": null
+    },
+    {
+     "changes": [],
+     "contextNotes": [],
+     "desc": "<p>Once per day the Druid can sheathe themselves in <strong>mage armor</strong>, conjuring a tangible field of force that wards off blows for the better part of a day.</p>",
+     "name": "Mage Armor (Sp)",
+     "uses": {
+      "maxFormula": "1",
+      "per": "day",
+      "value": null
+     }
     }
    ],
    "ranks": 10,
@@ -1663,9 +1466,9 @@
    "ability_theme": "wayfarer",
    "ability_tier": "bad",
    "associate_skills": [
-    "Sleight of Hand",
     "Knowledge (local)",
-    "Profession"
+    "Sense Motive",
+    "Handle Animal"
    ],
    "buff_ranks": 8,
    "cap": 10,
@@ -1688,10 +1491,18 @@
      "uses": null
     },
     {
-     "changes": [],
+     "changes": [
+      {
+       "formula": "2",
+       "operator": "add",
+       "priority": 0,
+       "target": "skill.sur",
+       "type": "competence"
+      }
+     ],
      "contextNotes": [],
-     "desc": "<p>You have walked farther than most folk ever will. You can hustle for 1 additional hour each day before risking nonlethal damage, and you gain a +2 competence bonus on Constitution checks to avoid fatigue from a forced march.</p>",
-     "name": "Roadworn Feet (Ex)",
+     "desc": "<p>A lifetime of muddy roads and cold camps has sharpened your senses. You gain a +2 competence bonus on Survival checks and on Perception checks to notice hazards along a path.</p>",
+     "name": "Trail Sense (Ex)",
      "uses": null
     }
    ],
@@ -1703,7 +1514,7 @@
    "ability_theme": "wayfarer",
    "ability_tier": "bad",
    "associate_skills": [
-    "Sense Motive"
+    "Appraise"
    ],
    "buff_ranks": 2,
    "cap": 10,
@@ -1718,8 +1529,8 @@
    "ability_theme": "scholar",
    "ability_tier": "average",
    "associate_skills": [
-    "Appraise",
-    "Knowledge (local)"
+    "Knowledge (local)",
+    "Sleight of Hand"
    ],
    "buff_ranks": 4,
    "cap": 10,
@@ -1754,47 +1565,47 @@
  },
  "school": "N/A",
  "selected_traits": [
-  "Nature's Mimic",
-  "Commercial Savvy",
-  "Enduring Mutagen",
-  "Fools for Friends",
-  "Silvertongued Eunuch",
-  "Inexorable Authority",
-  "Dealmaker",
-  "Sound of Mind"
+  "Undermarket Smuggler",
+  "Precocious Spellcaster",
+  "Force For Good",
+  "Whisper Woods Hunter",
+  "Redeemer",
+  "Startling Report",
+  "Tianjing Temple Guard",
+  "Devoted Healer"
  ],
  "selected_traits_desc": [
   {
-   "description": "You gain a +1 trait bonus on all Knowledge (nature) checks, and Knowledge (nature) is always a class skill for you. You can make Knowledge (nature) checks pertaining to animals that correspond to your style feats untrained.",
-   "name": "Nature's Mimic"
+   "description": "You gain a +1 trait bonus on Bluff and Sleight of Hand checks.",
+   "name": "Undermarket Smuggler"
   },
   {
-   "description": "Whenever you buy from or sell to a merchant, you treat a settlement's Base Value and Purchase Limit as 10% higher.",
-   "name": "Commercial Savvy"
+   "description": "Select one cantrip and one 1st-level spell; when you cast these spells, they function at one caster level higher than your actual caster level.",
+   "name": "Precocious Spellcaster"
   },
   {
-   "description": "The bonuses and penalties granted by your mutagens last for 1 additional minute per alchemist level.",
-   "name": "Enduring Mutagen"
+   "description": "Your good-aligned spells function at +1 caster level. This trait makes your aura more powerful (one step higher), as outlined in the detect evil spell.",
+   "name": "Force For Good"
   },
   {
-   "description": "Whenever you perform the Aid Another action, or whenever an ally aids you in this manner, a successful check grants an additional +1 trait bonus to the check for which aid was being rendered. Additionally, as long as one of your friends is within 30 feet, you gain a +1 trait bonus on all saving throws against charm and compulsion effects.",
-   "name": "Fools for Friends"
+   "description": "You gain a +2 trait bonus on Survival checks to track evil outsiders and a +2 trait bonus on initiative checks when you know your opponent is an evil outsider.",
+   "name": "Whisper Woods Hunter"
   },
   {
-   "description": "You gain a +1 trait bonus on Knowledge (nobility) and Diplomacy checks.",
-   "name": "Silvertongued Eunuch"
+   "description": "When acting as a sponsor for an evil creature seeking redemption, your patience and kindness grant the creature a +3 bonus on its save rather than a +1 bonus.",
+   "name": "Redeemer"
   },
   {
-   "description": "You gain a +2 trait bonus on Intimidate checks when enforcing or pronouncing a lawful judgment that you're legitimately deputed to enforce or pronounce.",
-   "name": "Inexorable Authority"
+   "description": "When you shoot a firearm, you gain a +2 trait bonus on Intimidate checks for 1 round against those who heard the shot.",
+   "name": "Startling Report"
   },
   {
-   "description": "Once per week, when looking for an item with a price greater than the local community’s base value, make a DC 10 Diplomacy check; add 10 to the DC for each community size category between the current community and the community size with a base value sufficient for that item. Success means (with GM approval) you’re able to sell or purchase that item as if the local community were of sufficient size. Each additional attempt (successful or otherwise) in that community increases the DC by an additional +10.",
-   "name": "Dealmaker"
+   "description": "You gain a +1 trait bonus on attacks of opportunity made with polearm weapons.",
+   "name": "Tianjing Temple Guard"
   },
   {
-   "description": "You gain a +2 trait bonus on saving throws against mind-affecting effects.",
-   "name": "Sound of Mind"
+   "description": "Whenever you take 20 on a Heal check to treat deadly wounds, you restore an additional 1d4 hit points to those you aid.",
+   "name": "Devoted Healer"
   }
  ],
  "selection_report": [],
@@ -1810,53 +1621,53 @@
  "shield_weight": " ",
  "skill_rank_budget": 190,
  "skill_ranks": {
-  "acrobatics": 9,
-  "appraise": 14,
-  "bluff": 8,
-  "climb": 0,
-  "craft": 10,
+  "acrobatics": 5,
+  "appraise": 3,
+  "bluff": 7,
+  "climb": 5,
+  "craft": 17,
   "diplomacy": 0,
   "disable device": 0,
-  "disguise": 0,
-  "escape artist": 11,
+  "disguise": 7,
+  "escape artist": 5,
   "fly": 0,
   "handle animal": 9,
-  "heal": 3,
+  "heal": 6,
   "intimidate": 0,
   "knowledge arcana": 0,
   "knowledge dungeoneering": 6,
-  "knowledge engineering": 11,
-  "knowledge geography": 22,
-  "knowledge history": 2,
+  "knowledge engineering": 17,
+  "knowledge geography": 12,
+  "knowledge history": 15,
   "knowledge local": 0,
   "knowledge nature": 0,
-  "knowledge nobility": 5,
-  "knowledge planes": 6,
-  "knowledge religion": 9,
-  "linguistics": 17,
-  "perception": 0,
-  "perform": 5,
+  "knowledge nobility": 2,
+  "knowledge planes": 0,
+  "knowledge religion": 8,
+  "linguistics": 3,
+  "perception": 5,
+  "perform": 10,
   "profession": 0,
-  "ride": 13,
-  "sense motive": 0,
-  "sleight of hand": 10,
-  "spellcraft": 4,
-  "stealth": 6,
-  "survival": 0,
-  "swim": 10,
+  "ride": 0,
+  "sense motive": 10,
+  "sleight of hand": 15,
+  "spellcraft": 9,
+  "stealth": 7,
+  "survival": 7,
+  "swim": 0,
   "use magic device": 0
  },
  "skill_unlock": {
-  "base_skill": "ride",
-  "ranks": 13,
-  "skill": "Ride",
+  "base_skill": "disguise",
+  "ranks": 7,
+  "skill": "Disguise",
   "unlock": {
-   "10": "When you spur your mount, its speed increases by 20 feet and it gains a +2 bonus on Reflex saves and a +2 dodge bonus to AC.",
-   "15": "While mounted, you can substitute your Ride check for your CMD against bull rush, drag, overrun, reposition, and trip aimed at you or your mount.",
-   "20": "Spurring your mount increases its speed by 30 feet and grants a +4 bonus on Reflex saves and a +4 dodge bonus to AC.",
-   "5": "Your mount gains a +2 bonus (increasing per 5 ranks) on Fortitude saves or Constitution checks to avoid becoming fatigued or exhausted."
+   "10": "You can create a disguise in 1d3 rounds; taking the full time means no penalty for disguising gender, race, or age.",
+   "15": "You can create a disguise as a full-round action.",
+   "20": "You can create a disguise as a standard action, or combine it with a Bluff diversion to hide in plain sight.",
+   "5": "You can create a disguise in 1d3 minutes."
   },
-  "unlock_html": "<h2>Ride</h2><p><strong>5 Ranks</strong>: Your mount gains a +2 bonus (increasing per 5 ranks) on Fortitude saves or Constitution checks to avoid becoming fatigued or exhausted.</p><p><strong>10 Ranks</strong>: When you spur your mount, its speed increases by 20 feet and it gains a +2 bonus on Reflex saves and a +2 dodge bonus to AC.</p><p><strong>15 Ranks</strong>: While mounted, you can substitute your Ride check for your CMD against bull rush, drag, overrun, reposition, and trip aimed at you or your mount.</p><p><strong>20 Ranks</strong>: Spurring your mount increases its speed by 30 feet and grants a +4 bonus on Reflex saves and a +4 dodge bonus to AC.</p>"
+  "unlock_html": "<h2>Disguise</h2><p><strong>5 Ranks</strong>: You can create a disguise in 1d3 minutes.</p><p><strong>10 Ranks</strong>: You can create a disguise in 1d3 rounds; taking the full time means no penalty for disguising gender, race, or age.</p><p><strong>15 Ranks</strong>: You can create a disguise as a full-round action.</p><p><strong>20 Ranks</strong>: You can create a disguise as a standard action, or combine it with a Bluff diversion to hide in plain sight.</p>"
  },
  "slots": [],
  "specialty_schools": [
@@ -2099,74 +1910,70 @@
   7
  ],
  "sphere_boons": [
-  "Fortified Casting"
+  "Easy Focus"
  ],
  "sphere_counts": {},
  "sphere_drawbacks": [
-  "Addictive Casting",
-  "Painful Magic"
+  "Skilled Casting",
+  "Magical Signs"
  ],
  "sphere_feat_tax": {},
  "sphere_feats": [],
  "sphere_mana_pool": 0,
  "sphere_traits": [
-  "Addictive Casting",
-  "Painful Magic",
-  "Fortified Casting"
+  "Skilled Casting",
+  "Magical Signs",
+  "Easy Focus"
  ],
  "spheres_chosen": [],
  "stances_chosen": [
-  "Celestial Hurricane Stance",
-  "Slivers of a Shattered Star",
-  "Celestrial Orrery Stance",
-  "Stance of Infinite Prophecies",
-  "Spirit Sensing Stance",
-  "Formless Dance",
-  "Stance of the Ether Gate",
-  "Leaping Spirit Dance"
+  "Embrace the Elements",
+  "Elemental Flux Stance",
+  "Enter the Vortex",
+  "Nexus of Elemental Retribution"
  ],
  "story_feat_tax_dict": {},
  "story_feats": [
-  "Devil's Foe",
-  "Punch Through",
-  "Veiled Moon Style"
+  "Hard to Fool",
+  "Silent Magic",
+  "Nameless Servitor"
  ],
  "str": 8,
  "teamwork_feat_labels": [
   "Samurai 1"
  ],
  "teamwork_feats": [
-  "Cypher Script"
+  "Discipline Mastery"
  ],
  "total_level": 14,
  "total_rolled_hp": 116,
- "trainer_calibers": [],
+ "trainer_calibers": [
+  2,
+  2
+ ],
  "trainer_feat_labels": [
-  "(Trainer 1 - Path of War)",
-  "(Trainer 1 - Path of War)",
-  "(Trainer 1 - Path of War)"
+  "(Trainer 1)",
+  "(Trainer 1)",
+  "(Trainer 2)",
+  "(Trainer 2)"
  ],
  "trainer_feat_tax_dict": {
-  "Martial Training I (Veiled Moon)": [
-   "Martial Training II (Veiled Moon)"
-  ],
-  "Martial Training III (Veiled Moon)": [
-   "Martial Training IV (Veiled Moon)"
-  ],
-  "Martial Training V (Veiled Moon)": [
-   "Martial Training VI (Veiled Moon)"
+  "Fearless Curiosity": [
+   "dauntless destiny",
+   "intimidating confidence"
   ]
  },
  "trainer_feats": [
-  "Martial Training I (Veiled Moon)",
-  "Martial Training III (Veiled Moon)",
-  "Martial Training V (Veiled Moon)"
+  "Team Pickpocketing",
+  "Night Dweller",
+  "Fearless Curiosity",
+  "Mythic Companion"
  ],
  "weapon_enhancement_bonus": 1,
  "weapon_enhancement_chosen_list": [],
  "weapon_material": "",
  "weapon_material_damage": 0,
- "weapon_name": "Punching dagger",
+ "weapon_name": "Brass knife",
  "weapon_size": "Medium",
  "weapon_size_attack_penalty": 0,
  "weapon_size_source": null,
