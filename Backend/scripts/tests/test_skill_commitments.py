@@ -135,6 +135,25 @@ def check_the_settlement(report):
     poor = hero({a['skill']: 0, 'climb': 1})
     short = skill_ranks.settle_skill_commitments(poor, [first])
     report.check(short and short[0][0] == a['skill'], f'a need that cannot be met returned no shortfall: {short}')
+    # EITHER OF TWO SKILLS, AND ONE OF THEM CANNOT MOVE. "Knowledge (arcana) 5 ranks or Knowledge
+    # (nature) 5 ranks": the checker lets the feat through on the skill that can still take ranks,
+    # so the settlement has to rest it on that one. It rested on whichever was written first, and
+    # a wizard whose skill unlock had already read Knowledge (arcana) came out a rank short with
+    # 98 ranks on the sheet.
+    either = next((name for name, row in sorted(table.items())
+                   if len(row.get('req', {}).get('any') or []) == 2
+                   and all(leaf.get('kind') == 'skill_ranks' and leaf['min'] <= 6 for leaf in row['req']['any'])
+                   and row['req']['any'][0]['skill'] != row['req']['any'][1]['skill']), None)
+    report.check(either is not None, 'no feat in the table rests on either of two skills alone: this case tests nothing')
+    if either:
+        one, other = table[either]['req']['any']
+        torn = hero({one['skill']: one['min'] - 1, other['skill']: 0, 'climb': 6, 'swim': 6}, fixed={one['skill']})
+        report.check(verdict(table[either]['req'], torn) is MET, f'{either!r}: the checker takes the skill that can move')
+        short = skill_ranks.settle_skill_commitments(torn, [either])
+        report.check(not short, f'{either!r}: settled against the skill that cannot move: {short}')
+        report.check(torn.skill_ranks_assigned[other['skill']] >= other['min']
+                     and torn.skill_ranks_assigned[one['skill']] == one['min'] - 1,
+                     f'{either!r}: the ranks did not go to the skill that can move: {torn.skill_ranks_assigned}')
     # A skill a feat names is held where it is.
     named = hero({'stealth': 10, 'climb': 0})
     skill_ranks.hold_named_skills(named, ['Skill Focus (Stealth)', 'Weapon Focus (Longsword)'])

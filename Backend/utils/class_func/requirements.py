@@ -473,7 +473,15 @@ def _met_as_things_stand(node, facts, skills=True):
 def skill_leaves_rested_on(node, facts):
     """The skill-rank leaves a HELD feat rests on. Under `all`, every one. Under `any`, those of
     the alternative the feat is held by: one that is met as things stand (and one that needs no
-    ranks, if there is one), else the first whose other requirements are met."""
+    ranks, if there is one), else the first whose other requirements are met AND whose ranks can
+    still be moved in.
+
+    That last clause is what keeps this in step with the checker. `Facts._skill_ranks` refuses a
+    skill another step has already read (`skill_fixed`), so "Knowledge (arcana) 5 ranks or
+    Knowledge (nature) 5 ranks" is let through on Knowledge (nature) when a skill unlock holds
+    Knowledge (arcana) at 4. Taking the first alternative regardless rested the feat on the one
+    skill that could not move, and the settlement came up a rank short with spare ranks all over
+    the sheet."""
     if not node:
         return []
     if 'all' in node:
@@ -484,7 +492,11 @@ def skill_leaves_rested_on(node, facts):
             needs = [skill_leaves_rested_on(child, facts) for child in met]
             return [] if any(not need for need in needs) else needs[0]
         able = [child for child in node['any'] if _met_as_things_stand(child, facts, skills=False)]
-        return skill_leaves_rested_on((able or node['any'])[0], facts)
+        able = able or node['any']
+        fixed = getattr(facts, 'skill_fixed', None) or ()
+        movable = [child for child in able
+                   if not any(leaf['skill'] in fixed for leaf in skill_leaves_rested_on(child, facts))]
+        return skill_leaves_rested_on((movable or able)[0], facts)
     return [node] if node.get('kind') == 'skill_ranks' else []
 
 
