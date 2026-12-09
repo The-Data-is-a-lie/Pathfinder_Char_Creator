@@ -46,10 +46,11 @@ from .pipeline import phase
 # The keys a `selection` object may carry. Anything else is reported rather than ignored: an
 # unrecognised key is almost always a misspelled one, and silence would read as "honoured".
 REQUEST_KEYS = ('classes', 'stat_priority', 'schools', 'spheres', 'path_of_war', 'feats', 'build',
-                'class_options')
+                'class_options', 'domains')
 
 # Capabilities `options()` advertises under `features` (see the comment there).
-FEATURES = ('random_class_rows', 'field_report', 'profession_buff_ranks')
+FEATURES = ('random_class_rows', 'field_report', 'profession_buff_ranks', 'domain_pins',
+            'bloodline_options')
 
 # A3: an ordered list of one to four classes, the first being the primary.
 MAX_PINNED_CLASSES = 4
@@ -396,10 +397,11 @@ def phase_selection(character, request):
         'feats': _resolve_feats(character, request.get('feats')),
         'build': _resolve_build(character, request.get('build')),
         'class_options': _resolve_class_options(request.get('class_options')),
+        'domains': _resolve_domains(character, request.get('domains')),
     }
     schools, martial = plan['schools'], plan['path_of_war']
     pinned_anything = (plan['classes'] or plan['stat_priority'] or plan['spheres'] or plan['feats']
-                       or plan['build'] or plan['class_options']
+                       or plan['build'] or plan['class_options'] or plan['domains']
                        or schools['specialty'] or schools['preferred'] or schools['opposition']
                        or martial['disciplines'] or martial['paths'] is not None)
     if pinned_anything:
@@ -525,6 +527,56 @@ def _resolve_class_options(raw):
         if str(name).strip() and str(name).strip() not in out:
             out.append(str(name).strip())
     return out
+
+
+def _resolve_domains(character, raw):
+    """Pinned domains, as written: a list of names, in pin order, duplicates dropped.
+
+    Nothing is judged here. Whether a domain is legal depends on the character's deity, which is
+    not rolled yet; `take_pinned_domains` decides at the chooser and `report_domains` reports."""
+    if raw not in (None, '', [], {}) and not isinstance(raw, (list, tuple, str)):
+        unmet(character, 'domains', 'expected a list of domain names')
+        return []
+    out = []
+    for name in _as_list(raw):
+        name = str(name).strip()
+        if name and _norm(name) not in {_norm(kept) for kept in out}:
+            out.append(name)
+    return out
+
+
+def pinned_domains(character):
+    """Pinned domain names in pin order, as the request spelled them."""
+    plan = _plan(character)
+    return list(plan.get('domains') or []) if plan else []
+
+
+def take_pinned_domains(character, offered, count):
+    """Up to `count` of `offered` (the domains a chooser may legally give, as its data spells
+    them) that a pin names, in pin order. Draws nothing, so an unpinned character is untouched.
+
+    ONE GOD: `offered` is the deity's own domain list, so a pinned domain the deity does not grant
+    is simply not there to take. It is reported, not honoured."""
+    by_key = {_norm(name): name for name in offered}
+    taken = []
+    for name in pinned_domains(character):
+        hit = by_key.get(_norm(name))
+        if hit is not None and hit not in taken and len(taken) < count:
+            taken.append(hit)
+    return taken
+
+
+def report_domains(character, chosen):
+    """Report every pinned domain that is not among `chosen`. Called once by the domain chooser,
+    whether or not the character takes domains at all."""
+    held = {_norm(name) for name in chosen or []}
+    deity = getattr(character, 'deity_choice', None)
+    deity_name = (deity.get('Name') or ['its deity'])[0] if isinstance(deity, dict) else 'its deity'
+    for name in pinned_domains(character):
+        if _norm(name) not in held:
+            unmet(character, f'domains: {name}',
+                  f'not taken: {deity_name} does not grant it, the character has no class that '
+                  f'takes a domain, or its two domains were already pinned')
 
 
 def take_pinned_option(character, offered):
@@ -684,6 +736,17 @@ def audit_feats(character, held, tax_dicts=()):
             unmet(character, pin, 'no feat slot left')
 
 
+def _domains_by_deity(character):
+    """{deity's first name: its domains}, each deity once (the table's "All" list repeats them)."""
+    out = {}
+    for rows in character.deity.values():
+        for row in rows:
+            names = row.get('Name')
+            name = names[0] if isinstance(names, list) else names
+            out.setdefault(str(name), sorted(row.get('Domains') or []))
+    return dict(sorted(out.items()))
+
+
 # --------------------------------------------------------------------------- #
 # GET /selection_options: the pickers' lists, straight from the data
 # --------------------------------------------------------------------------- #
@@ -738,6 +801,17 @@ def options(character):
         },
         'spheres': {system: sorted(key.title() for key in spheres_module._available_spheres(system))
                     for system in ('power', 'might')},
+        # `domain_pins`: the `domains` key. A pinned domain is honoured only when the character's
+        # deity grants it (one god), so `by_deity` lets a picker say so before the request is sent.
+        'domains': {
+            'cleric': sorted(character.cleric_domains.get('domains', {})),
+            'druid': sorted(character.druid_domains),
+            'by_deity': _domains_by_deity(character),
+        },
+        # `bloodline_options`: a bloodline is pinned through `class_options`, like any other
+        # class option; these are the names each class's chooser offers.
+        'bloodlines': {name: sorted((getattr(character, name, None) or {}).get('bloodline', {}))
+                       for name in ('sorcerer', 'bloodrager')},
         'disciplines': [name for name in data.disciplines
                         if pow_module._dnorm(name) in resolvable],
         'feats': [{'name': info['name'], 'type': info['type'], 'homebrew': info['homebrew']}

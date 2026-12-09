@@ -1,9 +1,30 @@
 import random
 
+from utils.class_func import selection
 from utils.class_func.generic_func import class_entry_for, record_bucket_owner
 
 
+def _two_deity_domains(character, deity_choice_list):
+    """Two of the deity's domains: the pinned ones first (selection `domains`), the rest rolled.
+
+    ONE GOD: the pool is the deity's own list and nothing else, so a pin can only choose AMONG its
+    domains. With nothing pinned the draw is exactly what it was."""
+    pinned = selection.take_pinned_domains(character, deity_choice_list, 2)
+    if not pinned:
+        return random.sample(deity_choice_list, k=2)
+    rest = [name for name in deity_choice_list if name not in pinned]
+    return pinned + random.sample(rest, k=min(2 - len(pinned), len(rest)))
+
+
 def domain_chooser(character):
+    chosen = _choose_domains(character)
+    # Every pinned domain that did not land is reported, whether or not this character takes
+    # domains at all -- a pin on a fighter is a pick that was not honoured, too.
+    selection.report_domains(character, character.chosen_domain)
+    return chosen
+
+
+def _choose_domains(character):
     chosen_dict = {}
     character.chosen_domain = []
     has_cleric = class_entry_for(character, 'cleric') is not None
@@ -13,7 +34,7 @@ def domain_chooser(character):
     if has_cleric:
         deity_choice_list = list(character.deity_choice['Domains'])
         character.deity_choice_list = deity_choice_list
-        character.chosen_domain = random.sample(deity_choice_list,k=2)
+        character.chosen_domain = _two_deity_domains(character, deity_choice_list)
         chosen_first = character.chosen_domain[0].capitalize()
         chosen_second = character.chosen_domain[1].capitalize()
     # The druid's domain-vs-companion flip is owned by animal_companions.resolve_bonded_creatures,
@@ -24,13 +45,18 @@ def domain_chooser(character):
     if has_druid and getattr(character, 'bond_outcomes', {}).get('druid') == 'domain':
 
         druid_domains_list = list(character.druid_domains.keys())
-        chosen_domain = random.choice(druid_domains_list)
+        pinned = selection.take_pinned_domains(character, druid_domains_list, 1)
+        chosen_domain = pinned[0] if pinned else random.choice(druid_domains_list)
         character.chosen_domain.append(chosen_domain)
 
-    if has_inquisitor and not has_cleric and character.domain_chance > 90:
+    # An inquisitor takes a domain one time in ten -- or when one of its deity's is pinned: a pin
+    # is a pick, and the roll gives way to it.
+    inquisitor_domains = list(character.deity_choice['Domains']) if has_inquisitor and not has_cleric else []
+    if inquisitor_domains and (character.domain_chance > 90
+                               or selection.take_pinned_domains(character, inquisitor_domains, 2)):
 
-        deity_choice_list = list(character.deity_choice['Domains'])
-        character.chosen_domain = random.sample(deity_choice_list,k=2)
+        deity_choice_list = inquisitor_domains
+        character.chosen_domain = _two_deity_domains(character, deity_choice_list)
         chosen_first = character.chosen_domain[0].capitalize()
         chosen_second = character.chosen_domain[1].capitalize()
 
